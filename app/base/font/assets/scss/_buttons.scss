@@ -1,0 +1,20 @@
+@import 'variables';
+
+.button-square {
+  border-radius: 5px;
+  height: 40px;
+  min-width: 40px;
+  font-family: Roboto;
+
+  &.success {
+    background-color: $green;
+  }
+
+  &.warning {
+    background-color: $yellow;
+  }
+
+  &.error {
+    background-color: $red;
+  }
+}
