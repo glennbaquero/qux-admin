@@ -1,16 +1,12 @@
 {
-  "name": "react-boilerplate",
+  "name": "qux-admin-web",
   "version": "4.0.0",
-  "description": "A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices",
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/react-boilerplate/react-boilerplate.git"
-  },
+  "description": "web app for managing contents and accounts for QUX",
   "engines": {
     "npm": ">=5",
     "node": ">=8.15.1"
   },
-  "author": "Max Stoiber",
+  "author": "QUX Dev Team",
   "license": "MIT",
   "scripts": {
     "analyze:clean": "rimraf stats.json",
