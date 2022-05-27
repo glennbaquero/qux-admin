@@ -3,9 +3,10 @@
  *
  * Exports the generators so plop knows them
  */
-
 const fs = require('fs');
 const path = require('path');
+// eslint-disable-next-line import/no-unresolved
+const { snakeCase } = require('lodash');
 const { execSync } = require('child_process');
 const componentGenerator = require('./component/index.js');
 const containerGenerator = require('./container/index.js');
@@ -17,7 +18,7 @@ const languageGenerator = require('./language/index.js');
  */
 const BACKUPFILE_EXTENSION = 'rbgen';
 
-module.exports = plop => {
+module.exports = plop => {  
   plop.setGenerator('component', componentGenerator);
   plop.setGenerator('container', containerGenerator);
   plop.setGenerator('language', languageGenerator);
@@ -32,7 +33,19 @@ module.exports = plop => {
       return `components/${comp}`;
     }
   });
+  // or 
+  plop.addHelper('or', (...args) => Array.prototype.slice.call(args, 0, -1).some(Boolean));
+  // snake_cases
+  plop.addHelper('snake_cases', snakeCase)
+
+  // redux_constant
+  plop.addHelper('redux_constant', (s = '') =>  snakeCase(s).toUpperCase())
+
+
   plop.addHelper('curly', (object, open) => (open ? '{' : '}'));
+
+
+  
   plop.setActionType('prettify', (answers, config) => {
     const folderPath = `${path.join(
       __dirname,

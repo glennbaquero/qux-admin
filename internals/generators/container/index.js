@@ -141,15 +141,43 @@ module.exports = {
         abortOnFail: true,
       });
     }
-
-    // Sagas
-    if (data.wantSaga) {
+    // composer
+    if (data.wantActionsAndReducer || data.memo) {
       actions.push({
         type: 'add',
-        path: '../../app/containers/{{properCase name}}/saga.js',
-        templateFile: './container/saga.js.hbs',
+        path: '../../app/containers/{{properCase name}}/composer.js',
+        templateFile: './container/composer.js.hbs',
         abortOnFail: true,
       });
+    }
+    // Sagas
+    if (data.wantSaga) {
+      // actions.push({
+      //   type: 'add',
+      //   path: '../../app/containers/{{properCase name}}/saga.js',
+      //   templateFile: './container/saga.js.hbs',
+      //   abortOnFail: true,
+      // });
+      actions.push({
+        type: 'add',
+        path: '../../app/containers/{{properCase name}}/saga/index.js',
+        templateFile: './container/saga/index.js.hbs',
+        abortOnFail: true,
+      });
+      actions.push({
+        type: 'add',
+        path: '../../app/containers/{{properCase name}}/saga/fetch.saga.js',
+        templateFile: './container/saga/fetch.saga.js.hbs',
+        abortOnFail: true,
+      });
+      actions.push({
+        type: 'add',
+        path: '../../app/containers/{{properCase name}}/saga/save.saga.js',
+        templateFile: './container/saga/save.saga.js.hbs',
+        abortOnFail: true,
+      });
+
+
       actions.push({
         type: 'add',
         path: '../../app/containers/{{properCase name}}/tests/saga.test.js',

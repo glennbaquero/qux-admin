@@ -1,35 +1,30 @@
 /**
- *
- * {{properCase name }}
- *
- */
+*
+* {{properCase name }}
+*
+*/
 
-{{#if memo}}
-import React, { memo } from 'react';
-{{else}}
 import React from 'react';
-{{/if}}
-import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
+// import PropTypes from 'prop-types';
 {{#if wantHeaders}}
 import { Helmet } from 'react-helmet';
 {{/if}}
 {{#if wantMessages}}
 import { FormattedMessage } from 'react-intl';
 {{/if}}
-{{#if wantActionsAndReducer}}
-import { createStructuredSelector } from 'reselect';
-{{/if}}
-import { compose } from 'redux';
 
 {{#if wantSaga}}
 import { useInjectSaga } from 'utils/injectSaga';
 {{/if}}
 {{#if wantActionsAndReducer}}
 import { useInjectReducer } from 'utils/injectReducer';
-import makeSelect{{properCase name}} from './selectors';
 import reducer from './reducer';
 {{/if}}
+
+{{#if (or memo wantActionsAndReducer)}}
+import composer from './composer'; 
+{{/if}}
+
 {{#if wantSaga}}
 import saga from './saga';
 {{/if}}
@@ -38,53 +33,42 @@ import messages from './messages';
 {{/if}}
 
 export function {{ properCase name }}() {
-  {{#if wantActionsAndReducer}}
-  useInjectReducer({ key: '{{ camelCase name }}', reducer });
-  {{/if}}
-  {{#if wantSaga}}
-  useInjectSaga({ key: '{{ camelCase name }}', saga });
-  {{/if}}
+{{#if wantActionsAndReducer}}
+useInjectReducer({ key: '{{ camelCase name }}', reducer });
+{{/if}}
+{{#if wantSaga}}
+useInjectSaga({ key: '{{ camelCase name }}', saga });
+{{/if}}
 
-  return (
-    <div>
-    {{#if wantHeaders}}
-      <Helmet>
-        <title>{{properCase name}}</title>
-        <meta name="description" content="Description of {{properCase name}}" />
-      </Helmet>
-    {{/if}}
-    {{#if wantMessages}}
-      <FormattedMessage {...messages.header} />
-    {{/if}}
-    </div>
-  );
+return (
+<div>
+  {{#if wantHeaders}}
+  <Helmet>
+    <title>{{properCase name}}</title>
+    <meta name="description" content="Description of {{properCase name}}" />
+  </Helmet>
+  {{/if}}
+  {{#if wantMessages}}
+  <FormattedMessage {...messages.header} />
+  {{/if}}
+</div>
+);
 }
 
 {{ properCase name }}.propTypes = {
-  dispatch: PropTypes.func.isRequired,
+{{#if wantActionsAndReducer}}
+  //  {{ camelCase name }}: PropTypes.object.isRequired,
+  //  on{{ properCase name }}Merge: PropTypes.func.isRequired,
+  //  {{#if wantSaga}}
+  //  on{{ properCase name }}Fetch: PropTypes.func.isRequired,
+  //  on{{ properCase name }}Save: PropTypes.func.isRequired,
+  {{/if}}
+{{/if}}
 };
 
-{{#if wantActionsAndReducer}}
-const mapStateToProps = createStructuredSelector({
-  {{ camelCase name }}: makeSelect{{properCase name}}(),
-});
-{{/if}}
 
-function mapDispatchToProps(dispatch) {
-  return {
-    dispatch,
-  };
-}
-
-{{#if wantActionsAndReducer}}
-const withConnect = connect(mapStateToProps, mapDispatchToProps);
+{{#if (or memo wantActionsAndReducer)}}
+export default composer({{ properCase name }});
 {{else}}
-const withConnect = connect(null, mapDispatchToProps);
+export default {{ properCase name }};
 {{/if}}
-
-export default compose(
-  withConnect,
-{{#if memo}}
-  memo,
-{{/if}}
-)({{ properCase name }});
