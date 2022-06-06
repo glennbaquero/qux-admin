@@ -12,6 +12,7 @@ import styled from 'styled-components';
 import { Switch, Route } from 'react-router-dom';
 import NotFoundPage from 'containers/NotFoundPage/Loadable';
 import SignIn from 'containers/SignIn';
+import { AuthenticatedRoute } from '../../components/ProtectedComponent';
 
 import GlobalStyle from '../../global-styles';
 

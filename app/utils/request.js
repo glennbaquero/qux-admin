@@ -1,3 +1,9 @@
+import Axios from 'axios';
+import { reduxStore } from '../configureStore';
+import { makeSelectAuth } from '../containers/Auth/selectors';
+import history from './history';
+import { createToken } from './string';
+
 /**
  * Parses the JSON returned by a network request
  *
@@ -42,3 +48,78 @@ export default function request(url, options) {
     .then(checkStatus)
     .then(parseJSON);
 }
+
+const getHeader = async () => makeSelectAuth()(await reduxStore.getState());
+const addBearerToken = (userToken, headerToken) => {
+  const token = headerToken;
+  if (userToken && userToken.user && userToken.user.token) {
+    const accessToken = userToken.user.token;
+    token.Authorization = createToken({
+      tokenType: 'Bearer',
+      accessToken,
+    });
+    return token;
+  }
+  return token;
+};
+
+export const axios = async params => {
+  const headerToken = {};
+  const userToken = await getHeader();
+  if (userToken.accessToken && userToken.tokenType) {
+    headerToken.Authorization = createToken(userToken);
+  }
+
+  // get token here
+  return Axios({
+    method: 'get',
+    responseType: 'json',
+    data: {},
+    headers: {
+      'Content-Type': 'application/json',
+      ...headerToken,
+    },
+    ...params,
+  });
+};
+
+export const post = async (url, data = {}) => {
+  let headerToken = {};
+  const userToken = await getHeader();
+  if (userToken.accessToken && userToken.tokenType) {
+    headerToken.Authorization = createToken(userToken);
+  }
+  headerToken = addBearerToken(userToken, headerToken);
+
+  return request(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...headerToken,
+    },
+    body: JSON.stringify(data),
+  });
+};
+
+export const get = async (url, data = {}) => {
+  let headerToken = {};
+  const userToken = await getHeader();
+
+  if (userToken.accessToken && userToken.tokenType) {
+    headerToken.Authorization = createToken(userToken);
+  }
+
+  headerToken = addBearerToken(userToken, headerToken);
+
+  // get token here
+  return request(url, {
+    method: 'GET',
+    params: JSON.stringify(data) || null,
+    headers: {
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+      ...headerToken,
+    },
+  });
+};

@@ -1,3 +1,7 @@
+// auth
+export const auth = '/auth';
+export const authLogin = '/auth/login';
+export const authLogout = '/auth/logout';
 // users
 export const users = '/users';
 export const allUsers = '/users/all';

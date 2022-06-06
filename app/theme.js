@@ -15,7 +15,7 @@ export const theme = createTheme({
       xs1: '1.13rem', // 18px
       xs2: '1.rem', // 20px
 
-      md: '1.375rem', // 22px
+      md: '.1375rem', // 22px
       sm: '1.5rem', // 24px
       sm1: '1.75rem', // 28px
       md1: '1.8rem', // 36px
