@@ -32,7 +32,7 @@ export default function App() {
         titleTemplate="%s - React.js Boilerplate"
         defaultTitle="QUX Admin"
       >
-        <meta name="description" content="A React.js Boilerplate application" />
+        <meta name="description" content="QUX ADMIN" />
       </Helmet>
       <Switch>
         <Route exact path="/" component={SignIn} />

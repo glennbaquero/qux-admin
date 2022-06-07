@@ -10,6 +10,9 @@ import { Helmet } from 'react-helmet';
 
 import { useInjectSaga } from 'utils/injectSaga';
 import { useInjectReducer } from 'utils/injectReducer';
+import { Route, Switch } from 'react-router-dom';
+import * as route from '../../constants/route';
+import AuthLogin from '../SignIn';
 import reducer from './reducer';
 
 import composer from './composer';
@@ -26,6 +29,9 @@ export function Auth() {
         <title>Auth</title>
         <meta name="description" content="Description of Auth" />
       </Helmet>
+      <Switch>
+        <Route path={route.authLogin} component={AuthLogin} />
+      </Switch>
     </div>
   );
 }
