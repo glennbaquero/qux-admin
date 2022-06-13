@@ -4,7 +4,12 @@
  *
  */
 
-import { AUTH_MERGE, AUTH_FETCH, AUTH_SAVE } from './constants';
+import {
+  AUTH_MERGE,
+  AUTH_FETCH,
+  AUTH_SAVE,
+  AUTH_LOGIN_SUCCESS,
+} from './constants';
 
 export function authMerge(payload = {}) {
   return {
@@ -40,5 +45,12 @@ export function authSetMessage(message = '') {
   return {
     type: AUTH_MERGE,
     payload: { message },
+  };
+}
+
+export function authLoginSuccess(payload = {}) {
+  return {
+    type: AUTH_LOGIN_SUCCESS,
+    payload,
   };
 }

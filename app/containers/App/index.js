@@ -6,39 +6,75 @@
  * contain code that should be seen on all pages. (e.g. navigation bar)
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { Switch, Route } from 'react-router-dom';
+import { useInjectSaga } from 'utils/injectSaga';
+import { useInjectReducer } from 'utils/injectReducer';
+
+// components
 import NotFoundPage from 'containers/NotFoundPage/Loadable';
+import LinearProgress from '@mui/material/LinearProgress';
 import SignIn from 'containers/SignIn';
+import Structure from '../../components/Structure/Loadable';
+
+// saga and reducer
+import reducer from './reducer';
+import saga from './saga';
+import AuthReducer from '../Auth/reducer';
+import AuthSaga from '../Auth/saga';
 import { AuthenticatedRoute } from '../../components/ProtectedComponent';
 
 import GlobalStyle from '../../global-styles';
+import composer from './composer';
+
+const key = 'app';
 
 const AppWrapper = styled.div`
-  max-width: calc(768px + 16px * 2);
+  width: 100%;
   margin: 0 auto;
-  display: flex;
   min-height: 100%;
-  padding: 0 16px;
-  flex-direction: column;
 `;
 
-export default function App() {
+function App({ app, onAppInitialize, history }) {
+  useInjectSaga({ key, saga });
+  useInjectReducer({ key, reducer });
+  useInjectSaga({ key: 'auth', saga: AuthSaga });
+  useInjectReducer({ key: 'auth', reducer: AuthReducer });
+
+  useEffect(() => {
+    onAppInitialize();
+  }, []);
+
+  console.log({ history });
+  console.log({ app });
+  // const loading = true;
+  if (app.loading) {
+    return (
+      <AppWrapper>
+        <Helmet defaultTitle="QUX Admin">
+          <meta name="description" content="QUX ADMIN" />
+        </Helmet>
+        <LinearProgress />
+        <GlobalStyle />
+      </AppWrapper>
+    );
+  }
   return (
     <AppWrapper>
-      <Helmet
-        titleTemplate="%s - React.js Boilerplate"
-        defaultTitle="QUX Admin"
-      >
+      {/* <Helmet defaultTitle="QUX Admin">
         <meta name="description" content="QUX ADMIN" />
-      </Helmet>
-      <Switch>
-        <Route exact path="/" component={SignIn} />
-        <Route path="" component={NotFoundPage} />
-      </Switch>
+      </Helmet> */}
+      <Structure>
+        <Switch>
+          <Route exact path="/" component={SignIn} />
+          <Route path="" component={NotFoundPage} />
+        </Switch>
+      </Structure>
       <GlobalStyle />
     </AppWrapper>
   );
 }
+
+export default composer(App);
