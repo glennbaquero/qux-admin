@@ -25,6 +25,7 @@ import saga from './saga';
 import AuthReducer from '../Auth/reducer';
 import AuthSaga from '../Auth/saga';
 import { AuthenticatedRoute } from '../../components/ProtectedComponent';
+import * as routes from '../../constants/route';
 
 import GlobalStyle from '../../global-styles';
 import composer from './composer';
@@ -37,7 +38,7 @@ const AppWrapper = styled.div`
   min-height: 100%;
 `;
 
-function App({ app, onAppInitialize, history }) {
+function App({ app, onAppInitialize, history, auth, user }) {
   useInjectSaga({ key, saga });
   useInjectReducer({ key, reducer });
   useInjectSaga({ key: 'auth', saga: AuthSaga });
@@ -49,6 +50,9 @@ function App({ app, onAppInitialize, history }) {
 
   console.log({ history });
   console.log({ app });
+  console.log({ auth });
+  console.log({ user });
+
   // const loading = true;
   if (app.loading) {
     return (
@@ -63,12 +67,12 @@ function App({ app, onAppInitialize, history }) {
   }
   return (
     <AppWrapper>
-      {/* <Helmet defaultTitle="QUX Admin">
+      <Helmet defaultTitle="QUX Admin">
         <meta name="description" content="QUX ADMIN" />
-      </Helmet> */}
-      <Structure>
+      </Helmet>
+      <Structure loading={app.loading}>
         <Switch>
-          <Route exact path="/" component={SignIn} />
+          <Route exact path={routes.authLogin} component={SignIn} />
           <Route path="" component={NotFoundPage} />
         </Switch>
       </Structure>

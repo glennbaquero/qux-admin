@@ -7,7 +7,7 @@ export const users = '/users';
 export const allUsers = '/users/all';
 export const addNewUsers = '/users/add';
 export const reportedUsers = '/users/reported';
-export const bannedUsers = '/users/banned';
+export const bannedBox = '/users/banned';
 // portal manager
 export const portals = '/portals';
 export const portalList = '/portals/list';

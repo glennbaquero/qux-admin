@@ -15,7 +15,7 @@ export const theme = createTheme({
       xs1: '1.13rem', // 18px
       xs2: '1.rem', // 20px
 
-      md: '.1375rem', // 22px
+      md: '1.375rem', // 22px
       sm: '1.5rem', // 24px
       sm1: '1.75rem', // 28px
       md1: '1.8rem', // 36px
@@ -28,7 +28,7 @@ export const theme = createTheme({
   palette: {
     type: 'dark',
     primary: {
-      main: 'rgba(255, 255, 255, 0.56)',
+      main: '#ffffff8f',
       blackShaft: '#231F1F',
       tondura: '#404040',
       whiteCottonCandy: '#ffffff',
@@ -36,18 +36,18 @@ export const theme = createTheme({
     },
     secondary: {
       main: '#FFFFFF',
-      blackShaft80: 'rgba(35, 31, 31, 0.8)',
-      blackShaft56: 'rgba(35, 31, 31, 0.56)',
-      blackShaft32: 'rgba(35, 31, 31, 0.32)',
-      gray80: 'rgba(127, 127, 127, 0.80)',
-      gray56: 'rgba(127, 127, 127, 0.56)',
-      gray32: 'rgba(127, 127, 127, 0.32)',
-      tondura80: 'rgba(64, 64, 64, 0.8)',
-      tondura56: 'rgba(64, 64, 64, 0.56)',
-      tondura32: 'rgba(64, 64, 64, 0.32)',
-      cottonCandy80: 'rgba(255, 255, 255, 0.8)',
-      cottonCandy56: 'rgba(255, 255, 255, 0.56)',
-      cottonCandy32: 'rgba(255, 255, 255, 0.32)',
+      blackShaft80: '#231f1fcc',
+      blackShaft56: '#231f1f8f',
+      blackShaft32: '#231f1f52',
+      gray80: '#7f7f7fcc',
+      gray56: '#7f7f7f8f',
+      gray32: '#7f7f7f52',
+      tondura80: '#404040cc',
+      tondura56: '#4040408f',
+      tondura32: '#40404052',
+      cottonCandy80: '#ffffffcc',
+      cottonCandy56: '#ffffff8f',
+      cottonCandy32: '#ffffff52',
     },
     success: {
       main: '#20B878',
@@ -62,7 +62,7 @@ export const theme = createTheme({
       main: '#FF4838',
     },
     disabled: {
-      main: 'rgba(127, 127, 127, 0.32)',
+      main: '#7f7f7f52',
     },
     active: {
       main: '#ffffff',
@@ -85,10 +85,10 @@ export const theme = createTheme({
     },
     MuiInput: {
       focus: {
-        borderColor: 'rgba(255, 255, 255, 0.56)',
+        borderColor: '#ffffff8f',
       },
       hover: {
-        borderColor: 'rgba(255, 255, 255, 0.56)',
+        borderColor: '#ffffff8f',
       },
     },
     MuiPaper: {

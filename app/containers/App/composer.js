@@ -6,9 +6,12 @@ import { createStructuredSelector } from 'reselect';
 
 import { appInitialize } from './actions';
 import { makeSelectApp } from './selectors';
+import { makeSelectAuth, makeSelectUser } from '../Auth/selectors';
 
 const mapStateToProps = createStructuredSelector({
   app: makeSelectApp(),
+  auth: makeSelectAuth(),
+  user: makeSelectUser(),
 });
 
 const mapDispatchToProps = {
