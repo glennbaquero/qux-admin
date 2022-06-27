@@ -1,51 +1,37 @@
-## Setting Up
+# QUX Admin Web
 
-Clone the repository
+Web app for managing contents and accounts for QUX
 
-```
-git clone git@git.quxtech.com:quxtech-ph/qux-admin-web.git
+## Setup
 
-```
-
-## Install Dependencies
-
-Install all the needed dependencies from `package.json` file using `yarn`
+- git clone this repo
+- npm install
+- npm run dev
 
 ```
-yarn install
+*if ever you encounter errors during npm install, you can try to run `npm i --legacy-peer-deps`
 ```
 
-## Start React Service
+## Directory Structure
 
-Run your react app
+The boilerplate has basic default folders. The top level directory structure will be as follows:
 
-```
-yarn start
+- .vscode - A default vscode configuration to help organize imports
+- components - This is where we put global shared/reusable components, such as layout (wrappers, navigation), form components, buttons
+- pages - NextJS page files
+- public - folder for self hosted assets
+- store - Global state management tool
 
-```
+## Path aliasing
 
-## Difference between components and containers in ReactJs Boilerplate
+Added path aliasing **(@folder-name)** is used to easily determine which files were imported locally and from library, this is very helpful for better organization of imports. Library imports should come first then local.
 
-We use the container/component architecture. containers/ contains React components which are connected to the redux store. components/ contains dumb React components which depend on containers for data. Container components care about how things work, while components care about how things look.
+## We use this tools
 
-For more info check out [container/component architecture](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0#.4rmjqneiw)
+- [ESLint](https://eslint.org/docs/user-guide/configuring/)
+- [Husky](https://typicode.github.io/husky/#/)
+- [Prettier](https://prettier.io/)
+- [Lint Staged](https://github.com/okonet/lint-staged)
+- [npm-check-updates](https://www.npmjs.com/package/npm-check-updates)
 
-## Creating a new React Component
-
-Run yarn generate commands. Component should use the Pascal Case naming convention
-
-```
-yarn generate component <ComponentName>
-```
-
-## Creating a new React Container
-
-Run yarn generate commands. Containers should use the Pascal Case naming convention
-
-```
-yarn generate container <ContainerName>
-```
-
-## ReactJS boilerplate
-
-For more in depth understanding of how this boilerplate works, visit [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate)
+### [Structure reference](https://www.taniarascia.com/react-architecture-directory-structure)
