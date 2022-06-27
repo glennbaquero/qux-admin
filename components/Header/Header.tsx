@@ -4,7 +4,7 @@ import { VFC } from 'react';
 const Header: VFC = () => {
   return (
     <Box bg="#231F1F">
-      <Box h="119px" maxW="1440px" m="auto">
+      <Box h="119px">
         <Flex justifyContent="space-between" alignItems="center" h="119px">
           <Image alt="logo" src="/images/logo.png" h="56px" w="194px" />
           <Flex alignItems="center">
