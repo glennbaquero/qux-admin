@@ -1,5 +1,6 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
 import useNavigation from '@store/useNavigation';
+import useUnbanModal from '@store/useUnbanModal';
 
 export const HEADING = [
   {
@@ -82,7 +83,7 @@ export const BANNED_USERS_DATA = [
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
             <MenuItem>Delete account info</MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem onClick={(): void => useUnbanModal.getState().setVisible(true)}>Unban the account</MenuItem>
           </MenuList>
         </Menu>
       </>
