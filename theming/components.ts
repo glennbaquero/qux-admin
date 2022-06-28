@@ -7,6 +7,13 @@ const Button = {
       background: '#FFFFFF',
       color: '#000000',
       height: '39px',
+      _hover: {
+        cursor: 'pointer',
+        background: '#ffffff',
+      },
+      _disabled: {
+        background: '#6d6d6d',
+      },
     },
   },
 };
