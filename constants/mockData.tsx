@@ -317,3 +317,77 @@ export const ALL_PORTAL_DATA = [
     ),
   },
 ];
+
+export const MERCHANT_HEADING = [
+  {
+    name: 'Store Name',
+    key: 'storeName',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Zip Code',
+    key: 'zipCode',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const ALL_STORES_DATA = [
+  {
+    storeName: 'Qux Store',
+    email: 'jgalvez@guxtech.com',
+    zipCode: '75020',
+    status: <Text color="#20B878">Active</Text>,
+    actions: (
+      <>
+        <Menu>
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
+            Action
+          </MenuButton>
+          <MenuList color="black">
+            <MenuItem>Edit</MenuItem>
+            <MenuItem>Delete Store</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('unban-portal')}>Ban Store</MenuItem>
+          </MenuList>
+        </Menu>
+      </>
+    ),
+  },
+  {
+    storeName: 'Qux Store',
+    email: 'jgalvez@guxtech.com',
+    zipCode: '75020',
+    status: <Text color="#20B878">Active</Text>,
+    actions: (
+      <>
+        <Menu>
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
+            Action
+          </MenuButton>
+          <MenuList color="black">
+            <MenuItem>Edit</MenuItem>
+            <MenuItem>Delete Store</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('unban-portal')}>Ban Store</MenuItem>
+          </MenuList>
+        </Menu>
+      </>
+    ),
+  },
+];
