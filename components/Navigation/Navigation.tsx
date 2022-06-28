@@ -1,3 +1,4 @@
+import EditUser from '@components/EditUser';
 import AddNewUser from '@components/NavLists/AddNewUser';
 import AdvertisingManager from '@components/NavLists/AdvertisingManager';
 import AllPortals from '@components/NavLists/AllPortals';
@@ -29,6 +30,7 @@ const Navigation: FC = () => {
     'merchant-manager': <MerchantManager />,
     'advertising-manager': <AdvertisingManager />,
     'qux-token-manager': <QuxTokenManager />,
+    'edit-user': <EditUser />,
   };
   return screen[currentNav];
 };

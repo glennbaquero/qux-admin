@@ -13,7 +13,8 @@ export type Pages =
   | 'banned-portals'
   | 'merchant-manager'
   | 'advertising-manager'
-  | 'qux-token-manager';
+  | 'qux-token-manager'
+  | 'edit-user';
 
 type UseNavigationProps = {
   page: Pages;

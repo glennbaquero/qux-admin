@@ -1,4 +1,5 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
+import useNavigation from '@store/useNavigation';
 
 export const HEADING = [
   {
@@ -36,7 +37,7 @@ export const ALL_USERS_DATA = [
             Action
           </MenuButton>
           <MenuList color="black">
-            <MenuItem>Edit</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-user')}>Edit</MenuItem>
             <MenuItem>Delete account info</MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
