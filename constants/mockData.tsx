@@ -2,6 +2,7 @@ import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/r
 import useDeleteAccountModal from '@store/useDeleteAccountModal';
 import useNavigation from '@store/useNavigation';
 import useUnbanModal from '@store/useUnbanModal';
+import Image from 'next/image';
 
 export const HEADING = [
   {
@@ -35,7 +36,11 @@ export const ALL_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -57,11 +62,15 @@ export const ALL_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
-            <MenuItem>Edit</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-user')}>Edit</MenuItem>
             <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
               Delete account info
             </MenuItem>
@@ -82,7 +91,11 @@ export const BANNED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -104,7 +117,11 @@ export const BANNED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -126,7 +143,11 @@ export const BANNED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -148,7 +169,11 @@ export const BANNED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -173,7 +198,11 @@ export const REPORTED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -195,7 +224,11 @@ export const REPORTED_USERS_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
@@ -243,13 +276,17 @@ export const ALL_PORTAL_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
             <MenuItem>Delete portal</MenuItem>
-            <MenuItem>Unban portal</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('unban-portal')}>Unban portal</MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -263,13 +300,17 @@ export const ALL_PORTAL_DATA = [
     actions: (
       <>
         <Menu>
-          <MenuButton as={Button} color="black">
+          <MenuButton
+            as={Button}
+            color="black"
+            rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+          >
             Action
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
             <MenuItem>Delete portal</MenuItem>
-            <MenuItem>Unban portal</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('unban-portal')}>Unban portal</MenuItem>
           </MenuList>
         </Menu>
       </>

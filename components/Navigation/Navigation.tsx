@@ -10,6 +10,7 @@ import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import ReportedPortals from '@components/NavLists/ReportedPortals';
 import ReportedUser from '@components/NavLists/ReportedUser';
 import UserAccountManger from '@components/NavLists/UserAccountManger';
+import UnbanPortal from '@components/UnbanPortal/UnbanPortal';
 import useNavigation from '@store/useNavigation';
 import { FC } from 'react';
 
@@ -31,6 +32,7 @@ const Navigation: FC = () => {
     'advertising-manager': <AdvertisingManager />,
     'qux-token-manager': <QuxTokenManager />,
     'edit-user': <EditUser />,
+    'unban-portal': <UnbanPortal />,
   };
   return screen[currentNav];
 };

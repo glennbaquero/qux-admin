@@ -14,7 +14,8 @@ export type Pages =
   | 'merchant-manager'
   | 'advertising-manager'
   | 'qux-token-manager'
-  | 'edit-user';
+  | 'edit-user'
+  | 'unban-portal';
 
 type UseNavigationProps = {
   page: Pages;
