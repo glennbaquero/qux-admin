@@ -1,4 +1,5 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
+import useDeleteAccountModal from '@store/useDeleteAccountModal';
 import useNavigation from '@store/useNavigation';
 import useUnbanModal from '@store/useUnbanModal';
 
@@ -39,7 +40,9 @@ export const ALL_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-user')}>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -59,7 +62,9 @@ export const ALL_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -82,7 +87,9 @@ export const BANNED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem onClick={(): void => useUnbanModal.getState().setVisible(true)}>Unban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -102,7 +109,9 @@ export const BANNED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -122,7 +131,9 @@ export const BANNED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -142,7 +153,9 @@ export const BANNED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -165,7 +178,9 @@ export const REPORTED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
           </MenuList>
         </Menu>
@@ -185,8 +200,76 @@ export const REPORTED_USERS_DATA = [
           </MenuButton>
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
-            <MenuItem>Delete account info</MenuItem>
+            <MenuItem onClick={(): void => useDeleteAccountModal.getState().setVisible(true)}>
+              Delete account info
+            </MenuItem>
             <MenuItem>Ban the account</MenuItem>
+          </MenuList>
+        </Menu>
+      </>
+    ),
+  },
+];
+
+export const PORTAL_HEADING = [
+  {
+    name: 'Portal Name',
+    key: 'portalName',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Zip Code',
+    key: 'zipCode',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const ALL_PORTAL_DATA = [
+  {
+    portalName: 'Qux Portal',
+    email: 'jgalvez@guxtech.com',
+    zipCode: '75020',
+    status: <Text color="#20B878">Active</Text>,
+    actions: (
+      <>
+        <Menu>
+          <MenuButton as={Button} color="black">
+            Action
+          </MenuButton>
+          <MenuList color="black">
+            <MenuItem>Edit</MenuItem>
+            <MenuItem>Delete portal</MenuItem>
+            <MenuItem>Unban portal</MenuItem>
+          </MenuList>
+        </Menu>
+      </>
+    ),
+  },
+  {
+    portalName: 'Qux Portal',
+    email: 'jgalvez@guxtech.com',
+    zipCode: '75020',
+    status: <Text color="#20B878">Active</Text>,
+    actions: (
+      <>
+        <Menu>
+          <MenuButton as={Button} color="black">
+            Action
+          </MenuButton>
+          <MenuList color="black">
+            <MenuItem>Edit</MenuItem>
+            <MenuItem>Delete portal</MenuItem>
+            <MenuItem>Unban portal</MenuItem>
           </MenuList>
         </Menu>
       </>
