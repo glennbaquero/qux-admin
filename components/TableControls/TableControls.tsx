@@ -1,6 +1,5 @@
 import { SearchIcon } from '@chakra-ui/icons';
 import { Box, Button, Flex, Image, Input, InputGroup, InputLeftElement, Select, Text } from '@chakra-ui/react';
-import { capitalize } from 'lodash';
 import { FC } from 'react';
 
 type TableControllerProps = {
@@ -11,7 +10,7 @@ const TableController: FC<TableControllerProps> = ({ name }) => {
   return (
     <>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
-        All {capitalize(name)}s
+        {name}
       </Text>
       <Box>
         <Flex mt="14px" justifyContent="space-between">
@@ -35,7 +34,7 @@ const TableController: FC<TableControllerProps> = ({ name }) => {
               </InputGroup>
             </Box>
             <Box mx="3">
-              <Button variant="simple">Search {name}</Button>
+              <Button variant="simple">Search user</Button>
             </Box>
             <Box>
               <Select

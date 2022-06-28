@@ -20,7 +20,7 @@ const Navigation: FC = () => {
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
     'all-users': <AllUsers />,
-    'banner-box': <BannedBox />,
+    'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
     'all-portals': <AllPortals />,

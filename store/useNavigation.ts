@@ -5,7 +5,7 @@ export type Pages =
   | 'user-account-manager'
   | 'add-new-user'
   | 'all-users'
-  | 'banner-box'
+  | 'banned-box'
   | 'reported-user'
   | 'portal-manager'
   | 'all-portals'
