@@ -16,7 +16,10 @@ const adminNavLinks: {
     link: 'portal-manager',
     sublist: [{ link: 'all-portals' }, { link: 'reported-portals' }, { link: 'banned-portals' }],
   },
-  { link: 'merchant-manager' },
+  {
+    link: 'merchant-manager',
+    sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
+  },
   { link: 'advertising-manager' },
   { link: 'qux-token-manager' },
 ];

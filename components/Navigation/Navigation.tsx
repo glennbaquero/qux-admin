@@ -2,12 +2,14 @@ import EditUser from '@components/EditUser';
 import AddNewUser from '@components/NavLists/AddNewUser';
 import AdvertisingManager from '@components/NavLists/AdvertisingManager';
 import AllPortals from '@components/NavLists/AllPortals';
+import AllStores from '@components/NavLists/AllStores';
 import AllUsers from '@components/NavLists/AllUsers';
 import BannedBox from '@components/NavLists/BannedBox';
 import BannedPortals from '@components/NavLists/BannedPortals';
-import MerchantManager from '@components/NavLists/MerchantManager';
+import BannedStores from '@components/NavLists/BannedStores';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import ReportedPortals from '@components/NavLists/ReportedPortals';
+import ReportedStores from '@components/NavLists/ReportedStores';
 import ReportedUser from '@components/NavLists/ReportedUser';
 import UserAccountManger from '@components/NavLists/UserAccountManger';
 import UnbanPortal from '@components/UnbanPortal/UnbanPortal';
@@ -28,11 +30,14 @@ const Navigation: FC = () => {
     'all-portals': <AllPortals />,
     'reported-portals': <ReportedPortals />,
     'banned-portals': <BannedPortals />,
-    'merchant-manager': <MerchantManager />,
+    'merchant-manager': <AllStores />,
     'advertising-manager': <AdvertisingManager />,
     'qux-token-manager': <QuxTokenManager />,
     'edit-user': <EditUser />,
     'unban-portal': <UnbanPortal />,
+    'all-stores': <AllStores />,
+    'reported-stores': <ReportedStores />,
+    'banned-stores': <BannedStores />,
   };
   return screen[currentNav];
 };
