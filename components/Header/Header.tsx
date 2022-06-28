@@ -3,7 +3,7 @@ import { FC } from 'react';
 
 const Header: FC = () => {
   return (
-    <Box bg="#231F1F">
+    <Box bg="#231F1F" pr="1.5rem">
       <Box h="119px">
         <Flex justifyContent="space-between" alignItems="center" h="119px">
           <Image alt="logo" src="/images/logo.png" h="56px" w="194px" cursor="pointer" />

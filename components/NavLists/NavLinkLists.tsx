@@ -35,7 +35,7 @@ const NavLinkLists: FC<
             cursor: 'pointer',
           }}
           d="flex"
-          alignItems="center"
+          // alignItems="center"
         >
           {title || startCase(link)}
           {!parent && currentNav === link && (
