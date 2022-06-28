@@ -21,6 +21,6 @@
     "strictNullChecks": true,
     "incremental": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "components/NavLists"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "components/NavLists", "components/AdminTable"],
   "exclude": ["node_modules"]
 }

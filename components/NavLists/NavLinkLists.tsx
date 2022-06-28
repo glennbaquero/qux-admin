@@ -1,4 +1,4 @@
-import { Box, ListItem, ListItemProps, Text } from '@chakra-ui/react';
+import { Box, Image, ListItem, ListItemProps, Text } from '@chakra-ui/react';
 import useNavigation, { Pages } from '@store/useNavigation';
 import { startCase } from 'lodash';
 import { FC } from 'react';
@@ -38,6 +38,9 @@ const NavLinkLists: FC<
           alignItems="center"
         >
           {title || startCase(link)}
+          {!parent && currentNav === link && (
+            <Image alt="polygon" src="/images/polygon.png" h="15px" w="15px" ml="1rem" />
+          )}
         </Text>
       </Box>
       {children}

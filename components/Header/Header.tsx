@@ -1,12 +1,12 @@
 import { Box, Flex, Image, Text } from '@chakra-ui/react';
-import { VFC } from 'react';
+import { FC } from 'react';
 
-const Header: VFC = () => {
+const Header: FC = () => {
   return (
     <Box bg="#231F1F">
       <Box h="119px">
         <Flex justifyContent="space-between" alignItems="center" h="119px">
-          <Image alt="logo" src="/images/logo.png" h="56px" w="194px" />
+          <Image alt="logo" src="/images/logo.png" h="56px" w="194px" cursor="pointer" />
           <Flex alignItems="center">
             <Text color="white" mr="9px" lineHeight="1rem" fontSize="18px" fontWeight="500">
               QUX Admin

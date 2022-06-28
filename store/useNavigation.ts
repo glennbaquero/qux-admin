@@ -1,6 +1,7 @@
 import create from 'zustand';
 
 export type Pages =
+  | 'admin-page'
   | 'user-account-manager'
   | 'add-new-user'
   | 'all-users'
@@ -20,7 +21,7 @@ type UseNavigationProps = {
 };
 
 const useNavigation = create<UseNavigationProps>((set) => ({
-  page: 'user-account-manager',
+  page: 'admin-page',
   setPage: (page: Pages): void =>
     set(() => ({
       page,
