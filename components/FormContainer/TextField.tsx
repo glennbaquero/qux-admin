@@ -7,7 +7,7 @@ const TextField: FC<InputProps> = ({ ...restProp }) => {
       h="25px"
       w="250px"
       borderRadius={0}
-      bg="#a3a3a3"
+      bg={restProp.defaultValue ? '#a3a3a3' : 'white'}
       border="transparent"
       _placeholder={{
         color: 'black',

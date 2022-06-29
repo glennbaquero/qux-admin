@@ -1,5 +1,5 @@
+import AddNewUser from '@components/AddNewUser';
 import EditUser from '@components/EditUser';
-import AddNewUser from '@components/NavLists/AddNewUser';
 import AdvertisingManager from '@components/NavLists/AdvertisingManager';
 import AllPortals from '@components/NavLists/AllPortals';
 import AllStores from '@components/NavLists/AllStores';
