@@ -18,7 +18,8 @@ export type Pages =
   | 'all-stores'
   | 'reported-stores'
   | 'banned-stores'
-  | 'edit-portal';
+  | 'edit-portal'
+  | 'edit-merchant-store';
 
 type UseNavigationProps = {
   page: Pages;

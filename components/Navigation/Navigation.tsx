@@ -1,4 +1,5 @@
 import AddNewUser from '@components/AddNewUser';
+import EditMerchantStore from '@components/EditMerchantStore';
 import EditPortal from '@components/EditPortal';
 import EditUser from '@components/EditUser';
 import AdvertisingManager from '@components/NavLists/AdvertisingManager';
@@ -38,6 +39,7 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-portal': <EditPortal />,
+    'edit-merchant-store': <EditMerchantStore />,
   };
   return screen[currentNav];
 };

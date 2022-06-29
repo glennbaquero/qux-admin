@@ -453,7 +453,9 @@ export const ALL_STORES_DATA = [
             Action
           </MenuButton>
           <MenuList color="black">
-            <MenuItem>Edit</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-merchant-store')}>
+              Edit Store
+            </MenuItem>
             <MenuItem>Delete Store</MenuItem>
             <MenuItem>Ban Store</MenuItem>
           </MenuList>
