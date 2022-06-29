@@ -58,6 +58,11 @@ const Text = {
       fontWeight: '400',
       color: '#FFFFFF',
     },
+    'semi-simple': {
+      fontSize: '14px',
+      lineHeight: '16px',
+      fontWeight: '500',
+    },
   },
 };
 

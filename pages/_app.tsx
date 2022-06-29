@@ -1,6 +1,5 @@
 import { ChakraProvider } from '@chakra-ui/react';
-import DeleteAccountInfoModal from '@components/Modals/DeleteAccountInfoModal';
-import UnbanTheAccountModal from '@components/Modals/UnbanTheAccountModal';
+import Modals from '@components/Modals';
 import theme from '@theming/index';
 import { AppProps } from 'next/app';
 import { FC } from 'react';
@@ -12,8 +11,7 @@ const App: FC<AppProps> = ({ Component, pageProps }) => (
   <QueryClientProvider client={queryClient}>
     <ChakraProvider theme={theme}>
       <Component {...pageProps} />
-      <UnbanTheAccountModal />
-      <DeleteAccountInfoModal />
+      <Modals />
     </ChakraProvider>
   </QueryClientProvider>
 );

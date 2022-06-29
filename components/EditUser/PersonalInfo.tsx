@@ -2,10 +2,12 @@ import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/FormContainer/TextField';
 import useNavigation from '@store/useNavigation';
+import useUpdateUserInfoModal from '@store/useUpdateUserInfoModal';
 import { FC } from 'react';
 
 const PersonalInfo: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
+  const setVisible = useUpdateUserInfoModal((e) => e.setVisible);
   return (
     <Box bg="gray.600" w="540px" h="865px" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="19rem">
@@ -45,7 +47,7 @@ const PersonalInfo: FC = () => {
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
             Cancel
           </Button>
-          <Button borderRadius="5px" variant="success">
+          <Button borderRadius="5px" variant="success" onClick={(): void => setVisible(true)}>
             Update Users
           </Button>
         </Stack>

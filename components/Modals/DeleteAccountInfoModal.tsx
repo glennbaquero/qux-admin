@@ -11,12 +11,12 @@ const DeleteAccountInfoModal: FC = () => {
     <>
       <Modal isOpen={visible} onClose={(): void => setVisible(false)} isCentered closeOnOverlayClick={false}>
         <ModalOverlay />
-        <ModalContent bg="#7F7F7F" color="white">
+        <ModalContent bg="gray.700" color="white">
           <ModalHeader fontSize="24px" fontWeight={700} lineHeight="10px" mt="1rem">
             Delete account Info
           </ModalHeader>
-          <ModalBody mb="5rem">
-            <Text fontSize="18px" fontWeight={700} mt="1rem">
+          <ModalBody mb="3rem">
+            <Text fontSize="18px" fontWeight={700} mt="0.5rem">
               Are you sure you want to delete the account information?
             </Text>
           </ModalBody>
