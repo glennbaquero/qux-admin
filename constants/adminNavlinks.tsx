@@ -20,7 +20,10 @@ const adminNavLinks: {
     link: 'merchant-manager',
     sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
   },
-  { link: 'advertising-manager' },
+  {
+    link: 'advertising-manager',
+    sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
+  },
   { link: 'qux-token-manager' },
 ];
 
