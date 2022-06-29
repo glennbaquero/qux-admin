@@ -31,6 +31,22 @@ const Button = {
         background: '#6d6d6d',
       },
     },
+    danger: {
+      fontSize: '14px',
+      lineHeight: '16px',
+      fontWeight: 500,
+      background: 'btn.danger',
+      color: '#ffff',
+      height: '2rem',
+      width: '144px',
+      _hover: {
+        cursor: 'pointer',
+        background: 'btn.danger',
+      },
+      _disabled: {
+        background: '#6d6d6d',
+      },
+    },
     transparent: {
       fontSize: '14px',
       lineHeight: '16px',

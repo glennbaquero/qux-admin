@@ -5,7 +5,7 @@ import { FC } from 'react';
 const Reports: FC<{ data: Reports[]; title: string }> = ({ data, title }) => {
   return (
     <Flex>
-      <Text variant="simple" w="126px" mr="10px">
+      <Text variant="simple" w="126px" mr="1rem">
         {title}
       </Text>
       <Box bg="white" w="266px" h="121px" px="9px" py="7px">

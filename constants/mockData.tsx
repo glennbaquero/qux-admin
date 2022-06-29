@@ -290,7 +290,7 @@ export const ALL_PORTAL_DATA = [
             Action
           </MenuButton>
           <MenuList color="black">
-            <MenuItem>Edit</MenuItem>
+            <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-portal')}>Edit</MenuItem>
             <MenuItem>Delete portal</MenuItem>
             <MenuItem onClick={(): void => useNavigation.getState().setPage('unban-portal')}>Unban portal</MenuItem>
           </MenuList>
@@ -399,7 +399,9 @@ export const ALL_STORES_DATA = [
 ];
 
 export const accountType = ['User', 'Content Creator', 'Merchant', 'Advertiser'];
+
 export const accountStatus = ['Active', 'Inactive', 'Ban User', 'Ban Box'];
+
 export const PORTAL_REPORTS_DATA: Reports[] = [
   {
     index: 1,

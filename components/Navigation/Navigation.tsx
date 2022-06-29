@@ -1,4 +1,5 @@
 import AddNewUser from '@components/AddNewUser';
+import EditPortal from '@components/EditPortal';
 import EditUser from '@components/EditUser';
 import AdvertisingManager from '@components/NavLists/AdvertisingManager';
 import AllPortals from '@components/NavLists/AllPortals';
@@ -38,6 +39,7 @@ const Navigation: FC = () => {
     'all-stores': <AllStores />,
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
+    'edit-portal': <EditPortal />,
   };
   return screen[currentNav];
 };

@@ -5,6 +5,9 @@ const COLOR = {
   green: {
     900: '#20B878',
   },
+  yellow: {
+    500: '#FFB010',
+  },
   blue: {
     200: '#1BBCB2',
   },
