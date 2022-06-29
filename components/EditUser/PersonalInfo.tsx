@@ -1,12 +1,14 @@
 import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/FormContainer/TextField';
+import useNavigation from '@store/useNavigation';
 import { FC } from 'react';
 
 const PersonalInfo: FC = () => {
+  const setCurrentNav = useNavigation((state) => state.setPage);
   return (
-    <Box bg="gray.600" w="540px" h="800px" mr="24px" borderRadius="10px">
-      <Stack m="30px" spacing="56">
+    <Box bg="gray.600" w="540px" h="865px" mr="24px" borderRadius="10px">
+      <Stack m="30px" spacing="19rem">
         <Box>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Name
@@ -40,7 +42,7 @@ const PersonalInfo: FC = () => {
           </FormContainer>
         </Box>
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent">
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
             Cancel
           </Button>
           <Button borderRadius="5px" variant="success">

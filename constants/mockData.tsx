@@ -4,6 +4,12 @@ import useNavigation from '@store/useNavigation';
 import useUnbanModal from '@store/useUnbanModal';
 import Image from 'next/image';
 
+export type Reports = {
+  index: number;
+  name: string;
+  date: string;
+};
+
 export const HEADING = [
   {
     name: 'Box ID',
@@ -389,5 +395,38 @@ export const ALL_STORES_DATA = [
         </Menu>
       </>
     ),
+  },
+];
+
+export const accountType = ['User', 'Content Creator', 'Merchant', 'Advertiser'];
+export const accountStatus = ['Active', 'Inactive', 'Ban User', 'Ban Box'];
+export const PORTAL_REPORTS_DATA: Reports[] = [
+  {
+    index: 1,
+    name: 'Nudity',
+    date: '19/05/2022',
+  },
+  {
+    index: 2,
+    name: 'Nudity',
+    date: '19/05/2022',
+  },
+  {
+    index: 3,
+    name: 'Nudity',
+    date: '19/05/2022',
+  },
+];
+
+export const PRODUCT_REPORTS_DATA: Reports[] = [
+  {
+    index: 1,
+    name: 'Wrong Category',
+    date: '19/05/2022',
+  },
+  {
+    index: 2,
+    name: 'Inappropriate',
+    date: '19/05/2022',
   },
 ];

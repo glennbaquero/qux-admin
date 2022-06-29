@@ -1,12 +1,12 @@
 import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { accountStatus, accountType, PORTAL_REPORTS_DATA, PRODUCT_REPORTS_DATA } from 'constants/mockData';
 import Image from 'next/image';
 import { FC } from 'react';
+import Reports from './Reports';
 
 const AccountStatus: FC = () => {
-  const accountType = ['User', 'Content Creator', 'Merchant', 'Advertiser'];
-  const accountStatus = ['Active', 'Inactive', 'Ban User', 'Ban Box'];
   return (
-    <Box bg="gray.600" w="540px" h="361" borderRadius="10px">
+    <Box bg="gray.600" w="540px" h="664px" borderRadius="10px">
       <Box p="30px">
         <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="36px">
           Account Status
@@ -80,10 +80,12 @@ const AccountStatus: FC = () => {
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               No. of Reports:
             </Text>
-            <Text variant="simple" color="green.900" alignSelf="center" w="126px" ml="8px">
+            <Text variant="simple" alignSelf="center" w="126px" ml="8px">
               0
             </Text>
           </Flex>
+          <Reports data={PORTAL_REPORTS_DATA} title="Portal Reports" />
+          <Reports data={PRODUCT_REPORTS_DATA} title="Product Reports" />
         </Stack>
       </Box>
     </Box>
