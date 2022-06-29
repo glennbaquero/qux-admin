@@ -1,12 +1,12 @@
 import { FC } from 'react';
-import DeleteAccountInfoModal from './DeleteAccountInfoModal';
+import DeleteModal from './DeleteModal';
 import UnbanTheAccountModal from './UnbanTheAccountModal';
 import UpdateModal from './UpdateModal';
 
 const Modals: FC = () => (
   <>
     <UnbanTheAccountModal />
-    <DeleteAccountInfoModal />
+    <DeleteModal />
     <UpdateModal />
   </>
 );

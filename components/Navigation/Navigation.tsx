@@ -13,7 +13,6 @@ import ReportedPortals from '@components/NavLists/ReportedPortals';
 import ReportedStores from '@components/NavLists/ReportedStores';
 import ReportedUser from '@components/NavLists/ReportedUser';
 import UserAccountManger from '@components/NavLists/UserAccountManger';
-import UnbanPortal from '@components/UnbanPortal/UnbanPortal';
 import useNavigation from '@store/useNavigation';
 import { FC } from 'react';
 
@@ -35,7 +34,6 @@ const Navigation: FC = () => {
     'advertising-manager': <AdvertisingManager />,
     'qux-token-manager': <QuxTokenManager />,
     'edit-user': <EditUser />,
-    'unban-portal': <UnbanPortal />,
     'all-stores': <AllStores />,
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,

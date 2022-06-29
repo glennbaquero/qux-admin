@@ -15,7 +15,6 @@ export type Pages =
   | 'advertising-manager'
   | 'qux-token-manager'
   | 'edit-user'
-  | 'unban-portal'
   | 'all-stores'
   | 'reported-stores'
   | 'banned-stores'
