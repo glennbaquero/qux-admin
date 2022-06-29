@@ -16,7 +16,7 @@ const Table: FC<TableProps> = ({ heading, data }) => {
   const keys = heading.map((head) => head.key);
 
   return (
-    <TableContainer bg="#231F1F" mt="15px">
+    <TableContainer bg="gray.600" mt="15px">
       <ChakraTable variant="simple">
         <Thead>
           <Tr>

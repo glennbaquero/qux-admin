@@ -15,6 +15,38 @@ const Button = {
         background: '#6d6d6d',
       },
     },
+    success: {
+      fontSize: '14px',
+      lineHeight: '16px',
+      fontWeight: 500,
+      background: 'btn.success',
+      color: '#ffff',
+      height: '2rem',
+      width: '144px',
+      _hover: {
+        cursor: 'pointer',
+        background: 'btn.success',
+      },
+      _disabled: {
+        background: '#6d6d6d',
+      },
+    },
+    transparent: {
+      fontSize: '14px',
+      lineHeight: '16px',
+      fontWeight: 500,
+      background: 'white',
+      color: 'black',
+      height: '2rem',
+      width: '144px',
+      _hover: {
+        cursor: 'pointer',
+        background: 'white',
+      },
+      _disabled: {
+        background: '#6d6d6d',
+      },
+    },
   },
 };
 

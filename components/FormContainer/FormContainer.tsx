@@ -12,7 +12,8 @@ const InputForm: FC<BoxProps & { label: string }> = ({ label, children }) => (
         mt="1.5"
         d="flex"
         justifyContent="start"
-        w="20%"
+        w="23%"
+        alignSelf="center"
       >
         {label}
       </FormLabel>

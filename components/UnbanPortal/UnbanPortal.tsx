@@ -11,7 +11,7 @@ const UnbanPortal: FC = () => (
       Qux Portal
     </Text>
     <Flex>
-      <Box bg="#231F1F" w="630px" h="630px" mr="24px" borderRadius="10px">
+      <Box bg="gray.600" w="630px" h="630px" mr="24px" borderRadius="10px">
         <Box m="30px">
           <Flex justifyContent="space-between" mb="40px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
@@ -26,7 +26,7 @@ const UnbanPortal: FC = () => (
               <Text>Status</Text>
             </Stack>
             <Stack direction="column" spacing="3rem" mt="3">
-              <Text color="#20B878">Active</Text>
+              <Text color="green.900">Active</Text>
             </Stack>
             <Stack direction="column" spacing="2rem">
               <Box>

@@ -32,7 +32,7 @@ export const ALL_USERS_DATA = [
     boxId: '0012-3456-789',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>
@@ -58,7 +58,7 @@ export const ALL_USERS_DATA = [
     boxId: '0012-3456-789',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>
@@ -272,7 +272,7 @@ export const ALL_PORTAL_DATA = [
     portalName: 'Qux Portal',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>
@@ -296,7 +296,7 @@ export const ALL_PORTAL_DATA = [
     portalName: 'Qux Portal',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>
@@ -346,7 +346,7 @@ export const ALL_STORES_DATA = [
     storeName: 'Qux Store',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>
@@ -370,7 +370,7 @@ export const ALL_STORES_DATA = [
     storeName: 'Qux Store',
     email: 'jgalvez@guxtech.com',
     zipCode: '75020',
-    status: <Text color="#20B878">Active</Text>,
+    status: <Text color="green.900">Active</Text>,
     actions: (
       <>
         <Menu>

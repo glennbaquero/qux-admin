@@ -23,7 +23,7 @@ const UnbanTheAccountModal: FC = () => {
 
           <ModalFooter>
             <Button
-              bg="#231F1F"
+              bg="gray.600"
               _hover={{ bg: '#231F1F' }}
               mr={3}
               onClick={(): void => setVisible(false)}
