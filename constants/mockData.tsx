@@ -1,4 +1,5 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
+import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useUnbanModal from '@store/useUnbanModal';
@@ -64,7 +65,16 @@ export const ALL_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -100,7 +110,16 @@ export const ALL_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -175,7 +194,16 @@ export const BANNED_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -211,7 +239,16 @@ export const BANNED_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -247,7 +284,16 @@ export const BANNED_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -286,7 +332,16 @@ export const REPORTED_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -322,7 +377,16 @@ export const REPORTED_USERS_DATA = [
             >
               Delete account info
             </MenuItem>
-            <MenuItem>Ban the account</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+              }}
+            >
+              Ban the account
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -381,7 +445,16 @@ export const ALL_PORTAL_DATA = [
             >
               Delete Portal
             </MenuItem>
-            <MenuItem>Ban portal</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+              }}
+            >
+              Ban portal
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -405,7 +478,16 @@ export const ALL_PORTAL_DATA = [
           <MenuList color="black">
             <MenuItem onClick={(): void => useNavigation.getState().setPage('edit-portal')}>Edit Portal</MenuItem>
             <MenuItem>Delete portal</MenuItem>
-            <MenuItem>Ban portal</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+              }}
+            >
+              Ban portal
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -457,7 +539,16 @@ export const ALL_STORES_DATA = [
               Edit Store
             </MenuItem>
             <MenuItem>Delete Store</MenuItem>
-            <MenuItem>Ban Store</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+              }}
+            >
+              Ban Store
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
@@ -481,7 +572,16 @@ export const ALL_STORES_DATA = [
           <MenuList color="black">
             <MenuItem>Edit</MenuItem>
             <MenuItem>Delete Store</MenuItem>
-            <MenuItem>Ban Store</MenuItem>
+            <MenuItem
+              onClick={(): void => {
+                useBannedModal.getState().setVisible(true);
+                useBannedModal
+                  .getState()
+                  .setTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+              }}
+            >
+              Ban Store
+            </MenuItem>
           </MenuList>
         </Menu>
       </>
