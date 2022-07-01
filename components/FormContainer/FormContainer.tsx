@@ -26,7 +26,7 @@ const FormContainer: FC<BoxProps & { label: string; errorMessage?: string; hideE
         <Box pos="relative">
           {children}
           {errorMessage && !hideErrorMessage && (
-            <FormErrorMessage pos="absolute" fontSize="0.9rem" mb="0" color="danger">
+            <FormErrorMessage pos="absolute" fontSize="12px" color="danger">
               {errorMessage}
             </FormErrorMessage>
           )}
