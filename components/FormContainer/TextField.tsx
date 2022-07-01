@@ -4,6 +4,7 @@ import { FC } from 'react';
 const TextField: FC<InputProps> = ({ ...restProp }) => {
   return (
     <Input
+      {...restProp}
       h="25px"
       w="250px"
       borderRadius={0}
@@ -12,7 +13,6 @@ const TextField: FC<InputProps> = ({ ...restProp }) => {
       _placeholder={{
         color: 'black',
       }}
-      defaultValue={restProp.defaultValue}
       color="black"
       fontSize="14px"
       lineHeight="1rem"

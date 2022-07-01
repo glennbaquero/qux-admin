@@ -1,69 +1,156 @@
-import { Box, Button, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/FormContainer/TextField';
-import useNavigation from '@store/useNavigation';
-import { FC } from 'react';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 
 const AddPersonalInfo: FC = () => {
-  const setCurrentNav = useNavigation((state) => state.setPage);
+  const { control } = useFormContext();
+
   return (
-    <Box bg="gray.600" w="540px" h="763px" mr="24px" borderRadius="10px">
-      <Stack m="30px" spacing="5em">
-        <Box>
-          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
-            Name
-          </Text>
-          <FormContainer label="First Name">
-            <TextField type="text" />
-          </FormContainer>
-          <FormContainer label="Last Name">
-            <TextField type="text" />
-          </FormContainer>
-          <Box mb="30px">
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
-              Contact Information
-            </Text>
-          </Box>
-          <FormContainer label="Email">
-            <TextField type="email" />
-          </FormContainer>
-          <FormContainer label="Phone">
-            <TextField type="number" />
-          </FormContainer>
-          <Box mb="30px">
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
-              Username
-            </Text>
-          </Box>
-          <FormContainer label="Username">
-            <TextField type="text" />
-          </FormContainer>
-          <Box mb="30px">
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
-              Password
-            </Text>
-          </Box>
-          <Stack direction="row">
-            <FormContainer label="Password">
-              <Box mt="3px">
-                <TextField type="password" />
-              </Box>
-              <Button variant="transparent" width="5rem" ml="18px">
-                Generate
-              </Button>
+    <Stack m="30px" spacing="5em">
+      <Box>
+        <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
+          Name
+        </Text>
+
+        <Controller
+          control={control}
+          rules={{ required: 'First Name should be entered' }}
+          name="firstName"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="First Name" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="firstName"
+                value={value ?? ''}
+                onBlur={onBlur}
+                textTransform="capitalize"
+              />
             </FormContainer>
-          </Stack>
+          )}
+        />
+
+        <Controller
+          control={control}
+          rules={{ required: 'Last Name should be entered' }}
+          name="lastName"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Last Name" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="lastName"
+                value={value ?? ''}
+                onBlur={onBlur}
+                textTransform="capitalize"
+              />
+            </FormContainer>
+          )}
+        />
+
+        <Box mb="30px">
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
+            Contact Information
+          </Text>
         </Box>
-        <Stack direction="row" spacing="23px" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
-            Cancel
-          </Button>
-          <Button borderRadius="5px" variant="success">
-            Add New User
-          </Button>
+
+        <Controller
+          control={control}
+          rules={{ required: 'E-mail is required' }}
+          name="email"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Email" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="email"
+                value={value ?? ''}
+                onBlur={onBlur}
+                type="email"
+                textTransform="capitalize"
+              />
+            </FormContainer>
+          )}
+        />
+
+        <Controller
+          control={control}
+          rules={{ required: 'Phone no. is required' }}
+          name="phone"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Phone" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="phone"
+                value={value ?? ''}
+                onBlur={onBlur}
+                type="number"
+                textTransform="capitalize"
+                onKeyDown={(e): void => {
+                  const invalidChars = ['+', '-', '.', 'e', 'E'];
+                  if (invalidChars.includes(e.key)) {
+                    e.preventDefault();
+                  }
+                }}
+              />
+            </FormContainer>
+          )}
+        />
+
+        <Box mb="30px">
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
+            Username
+          </Text>
+        </Box>
+
+        <Controller
+          control={control}
+          rules={{ required: 'Username is required' }}
+          name="username"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Username" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="username"
+                value={value ?? ''}
+                onBlur={onBlur}
+                textTransform="capitalize"
+              />
+            </FormContainer>
+          )}
+        />
+
+        <Box mb="30px">
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
+            Password
+          </Text>
+        </Box>
+        <Stack direction="row">
+          <Controller
+            control={control}
+            rules={{ required: 'Password is required' }}
+            name="password"
+            render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+              <FormContainer label="Username" errorMessage={error?.message ?? ''}>
+                <Flex>
+                  <Box mt="3px">
+                    <TextField
+                      onChange={onChange}
+                      name="password"
+                      value={value ?? ''}
+                      onBlur={onBlur}
+                      type="password"
+                    />
+                  </Box>
+                  <Button variant="transparent" width="5rem" ml="18px">
+                    Generate
+                  </Button>
+                </Flex>
+              </FormContainer>
+            )}
+          />
         </Stack>
-      </Stack>
-    </Box>
+      </Box>
+    </Stack>
   );
 };
 

@@ -20,8 +20,8 @@ const NavLinkLists: FC<
     <ListItem fontSize="1rem" {...props}>
       <Box
         bg={parent ? '#231F1F' : currentNav === link ? '#1BBCB2' : '#231F1F'}
-        pt="14px"
-        pb="21px"
+        h="3rem"
+        py="1rem"
         onClick={(): void => {
           setCurrentNav(link);
         }}
@@ -38,7 +38,7 @@ const NavLinkLists: FC<
         >
           {title || startCase(link)}
           {!parent && currentNav === link && (
-            <Image alt="polygon" src="/images/polygon.png" h="15px" w="15px" ml="1rem" />
+            <Image alt="polygon" src="/images/polygon.png" h="12px" w="12px" ml="1rem" />
           )}
         </Text>
       </Box>
