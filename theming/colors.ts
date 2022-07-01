@@ -12,6 +12,7 @@ const COLOR = {
     200: '#1BBCB2',
   },
   gray: {
+    50: '#a3a3a3',
     100: '#f0f0f0',
     200: '#cccccc',
     300: '#b8b8b8',

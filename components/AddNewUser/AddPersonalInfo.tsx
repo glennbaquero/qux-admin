@@ -1,6 +1,6 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
-import TextField from '@components/FormContainer/TextField';
+import TextField from '@components/TextField';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -139,6 +139,7 @@ const AddPersonalInfo: FC = () => {
                       value={value ?? ''}
                       onBlur={onBlur}
                       type="password"
+                      isPassword
                     />
                   </Box>
                   <Button variant="transparent" width="5rem" ml="18px">

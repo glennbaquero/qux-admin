@@ -1,7 +1,7 @@
 import { Box, Button, Flex, Grid, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
-import TextField from '@components/FormContainer/TextField';
+import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
 import { accountStatus, PORTAL_REPORTS_DATA } from 'constants/mockData';

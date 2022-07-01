@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
-import TextField from '@components/FormContainer/TextField';
+import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
 import { FC } from 'react';
