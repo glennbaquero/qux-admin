@@ -130,7 +130,7 @@ const AddPersonalInfo: FC = () => {
             rules={{ required: 'Password is required' }}
             name="password"
             render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
-              <FormContainer label="Username" errorMessage={error?.message ?? ''}>
+              <FormContainer label="Password" errorMessage={error?.message ?? ''}>
                 <Flex>
                   <Box mt="3px">
                     <TextField
