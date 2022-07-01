@@ -8,6 +8,7 @@ type Me = Maybe<{
   lastname: string;
   profile_picture?: string;
   role: string[];
+  token: string;
 }>;
 
 type Props = {

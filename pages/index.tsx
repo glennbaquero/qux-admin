@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { FC, ReactElement } from 'react';
 import { Controller, FieldValues, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
+import { Toast } from 'utils/toast';
 
 type LoginProps = {
   email: string;
@@ -29,28 +30,14 @@ const Home: FC = () => {
       onSuccess: ({ data }) => {
         if (data.status.success) {
           void router.push('/admin');
-          toast({
-            position: 'top',
-            title: `${data.status.message}`,
-            status: 'success',
-            duration: 2000,
-            isClosable: true,
-          });
+          Toast(toast, `${data.status.message}`, 'success');
           setUser(data.data);
           localStorage.setItem(storage.QUX_USER_DETAILS, JSON.stringify(data.data));
         }
       },
       onError: (ex) => {
         console.error(ex); // eslint-disable-line
-        // showError('Invalid Credentials', 'description')
-        toast({
-          position: 'top',
-          title: 'Invalid Credentials',
-          description: 'Email or Password is invalid',
-          status: 'error',
-          duration: 2000,
-          isClosable: true,
-        });
+        Toast(toast, 'Invalid Credentials', 'error', 'Email or Password is invalid');
       },
     }
   );
