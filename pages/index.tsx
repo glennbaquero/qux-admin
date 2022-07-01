@@ -3,6 +3,7 @@ import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useUser from '@store/useUser';
 import axios from 'axios';
+import storage from 'constants/storage';
 import { STAGING_URL } from 'constants/url';
 import { useRouter } from 'next/router';
 import { FC, ReactElement } from 'react';
@@ -15,42 +16,50 @@ type LoginProps = {
 };
 
 const Home: FC = () => {
-  const { isLoading, mutate, data, error } = useMutation(async ({ email, password }: LoginProps) => {
-    const login = axios.post(`${STAGING_URL}/admin/login`, { email, password });
-    return login;
-  });
-
   const { control, handleSubmit } = useForm();
   const router = useRouter();
   const toast = useToast();
   const setUser = useUser((e) => e.setUser);
+
+  const { isLoading, mutate } = useMutation(
+    async ({ email, password }: LoginProps) => {
+      return axios.post(`${STAGING_URL}/admin/login`, { email, password });
+    },
+    {
+      onSuccess: ({ data }) => {
+        if (data.status.success) {
+          void router.push('/admin');
+          toast({
+            position: 'top',
+            title: `${data.status.message}`,
+            status: 'success',
+            duration: 2000,
+            isClosable: true,
+          });
+          setUser(data.data);
+          localStorage.setItem(storage.QUX_USER_DETAILS, JSON.stringify(data.data));
+        }
+      },
+      onError: (ex) => {
+        console.error(ex); // eslint-disable-line
+        // showError('Invalid Credentials', 'description')
+        toast({
+          position: 'top',
+          title: 'Invalid Credentials',
+          description: 'Email or Password is invalid',
+          status: 'error',
+          duration: 2000,
+          isClosable: true,
+        });
+      },
+    }
+  );
 
   const onSubmit: SubmitHandler<FieldValues> = async ({ email, password }): Promise<void> => {
     mutate({
       email,
       password,
     });
-    if (data?.data.status.success) {
-      void router.push('/admin');
-      toast({
-        position: 'top',
-        title: `${data.data.status.message}`,
-        status: 'success',
-        duration: 2000,
-        isClosable: true,
-      });
-      setUser(data.data);
-    }
-    if (error) {
-      toast({
-        position: 'top',
-        title: 'Invalid Credentials',
-        description: 'Email or Password is invalid',
-        status: 'error',
-        duration: 2000,
-        isClosable: true,
-      });
-    }
   };
 
   return (
