@@ -9,10 +9,11 @@ type HeadingProps = {
 
 type TableProps = {
   heading: HeadingProps[];
-  data: Record<string, any>[];
+  data?: Record<string, any>[];
+  actions?: (id: string) => ReactElement;
 };
 
-const Table: FC<TableProps> = ({ heading, data }) => {
+const Table: FC<TableProps> = ({ heading, data, actions }) => {
   const keys = heading.map((head) => head.key);
 
   return (
@@ -29,13 +30,14 @@ const Table: FC<TableProps> = ({ heading, data }) => {
         </Thead>
 
         <Tbody border="none">
-          {data.map((item, index) => {
+          {data?.map((item, index) => {
             return (
               <Tr key={index}>
                 {keys.map((key) => {
                   return (
-                    <Td border="none" key={key}>
-                      {item[key]}
+                    <Td border="none" key={key} color={key === 'status' ? 'green.900' : 'white'}>
+                      {item[key] || (key !== 'actions' && '-')}
+                      {key === 'actions' && actions?.(item['id'])}
                     </Td>
                   );
                 })}

@@ -14,7 +14,7 @@ export type Reports = {
 export const HEADING = [
   {
     name: 'Box ID',
-    key: 'boxId',
+    key: 'box_id',
   },
   {
     name: 'Email',
