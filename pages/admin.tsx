@@ -30,13 +30,13 @@ const Admin: VFC = () => {
                   <NavLinkLists link={q.link} parent={q.parent ?? false} title={q.title}>
                     {q.sublist?.map((r, s) => {
                       return (
-                        <Box key={s}>
+                        <Box key={s} transition="0.5 ease-in">
                           {links.includes(page) && (
-                            <Box pos="relative" transition="0.5 ease-in">
+                            <Box pos="relative">
                               {page === r.link && <Box pos="absolute" h="3rem" w="4px" bg="white" />}
                               <Box
                                 bg={q.parent ? 'gray.600' : page === r.link ? 'gray.500' : 'gray.600'}
-                                color="gray.800"
+                                color={q.parent ? 'gray.800' : page === r.link ? 'blue.200' : 'gray.800'}
                                 h="3rem"
                                 py="1rem"
                                 onClick={(): void => {
@@ -44,14 +44,12 @@ const Admin: VFC = () => {
                                 }}
                               >
                                 <Text
+                                  d="flex"
                                   justifyContent="center"
-                                  fontWeight={500}
-                                  fontSize="14px"
-                                  lineHeight="1rem"
+                                  variant="semi-simple"
                                   _hover={{
                                     cursor: 'pointer',
                                   }}
-                                  d="flex"
                                 >
                                   {startCase(r.link)}
                                 </Text>
