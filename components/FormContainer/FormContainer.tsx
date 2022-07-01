@@ -9,30 +9,6 @@ const FormContainer: FC<BoxProps & { label: string; errorMessage?: string; hideE
   ...rest
 }) => {
   return (
-    // <FormControl isInvalid={Boolean(errorMessage)}>
-    //   <Box mb={{ base: '3', md: '5' }} {...rest}>
-    //     <FormLabel
-    //       fontSize="0.9rem"
-    //       mb="0.3rem"
-    //       color="gray.200"
-    //       htmlFor={label}
-    //       {...(!label && {
-    //         h: '1.3125rem',
-    //       })}
-    //     >
-    //       {label}
-    //     </FormLabel>
-    //     {children}
-    //     {errorMessage && !hideErrorMessage && (
-    //       <SlideFade in={true} offsetY="-1rem">
-    //         <FormErrorMessage fontSize="0.9rem" mb="0" color="basecolor">
-    //           {errorMessage}
-    //         </FormErrorMessage>
-    //       </SlideFade>
-    //     )}
-    //   </Box>
-    // </FormControl>
-
     <FormControl isInvalid={Boolean(errorMessage)}>
       <Flex alignSelf="center" mb="30px" {...rest}>
         <FormLabel
@@ -47,10 +23,10 @@ const FormContainer: FC<BoxProps & { label: string; errorMessage?: string; hideE
         >
           {label}
         </FormLabel>
-        <Box>
+        <Box pos="relative">
           {children}
           {errorMessage && !hideErrorMessage && (
-            <FormErrorMessage fontSize="0.9rem" mb="0" color="danger">
+            <FormErrorMessage pos="absolute" fontSize="0.9rem" mb="0" color="danger">
               {errorMessage}
             </FormErrorMessage>
           )}
