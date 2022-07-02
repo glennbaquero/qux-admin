@@ -6,7 +6,7 @@ import { FC } from 'react';
 
 const AllStores: FC = () => (
   <PageContainer>
-    <TableControls name="All Portals" />
+    <TableControls name="All Store" />
     <Table heading={MERCHANT_HEADING} data={ALL_STORES_DATA} />
   </PageContainer>
 );
