@@ -1,4 +1,4 @@
-import { Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
+import { Box, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
 import { FC, ReactElement } from 'react';
 
 type HeadingProps = {
@@ -46,6 +46,14 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
           })}
         </Tbody>
       </ChakraTable>
+
+      {data?.length ? (
+        <></>
+      ) : (
+        <Box textAlign="center" my="15rem" color="gray.200">
+          No Current Data!
+        </Box>
+      )}
     </TableContainer>
   );
 };

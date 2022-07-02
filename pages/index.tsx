@@ -6,7 +6,7 @@ import axios from 'axios';
 import storage from 'constants/storage';
 import { STAGING_URL } from 'constants/url';
 import { useRouter } from 'next/router';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, FieldValues, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import { Toast } from 'utils/toast';
@@ -21,6 +21,11 @@ const Home: FC = () => {
   const router = useRouter();
   const toast = useToast();
   const setUser = useUser((e) => e.setUser);
+  const [isRememberMe, setIsRememberMe] = useState(false);
+
+  const changeIsRememberMe = (): void => {
+    setIsRememberMe(!isRememberMe);
+  };
 
   const { isLoading, mutate } = useMutation(
     async ({ email, password }: LoginProps) => {
@@ -89,7 +94,9 @@ const Home: FC = () => {
               />
               <Stack spacing={10}>
                 <Stack direction={{ base: 'column', sm: 'row' }} align={'start'} justify={'space-between'}>
-                  <Checkbox>Remember me</Checkbox>
+                  <Checkbox isChecked={isRememberMe} onChange={changeIsRememberMe}>
+                    Remember me
+                  </Checkbox>
                   <Link color={'blue.400'}>Forgot password?</Link>
                 </Stack>
                 <Button
