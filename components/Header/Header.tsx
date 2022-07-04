@@ -1,9 +1,25 @@
-import { Avatar, AvatarBadge, Box, Flex, Image, Text } from '@chakra-ui/react';
+import {
+  Avatar,
+  AvatarBadge,
+  Box,
+  Flex,
+  IconButton,
+  Image,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Text,
+} from '@chakra-ui/react';
 import useUser from '@store/useUser';
+import storage from 'constants/storage';
+import { useRouter } from 'next/router';
 import { FC } from 'react';
+import { uuid } from 'uuidv4';
 
 const Header: FC = () => {
   const user = useUser((e) => e.user);
+  const router = useRouter();
   return (
     <Box bg="gray.600" pr="1.5rem">
       <Box h="119px">
@@ -18,7 +34,34 @@ const Header: FC = () => {
                 <AvatarBadge boxSize="1rem" bg="green.500" pos="absolute" top={-2} borderColor="gray.500" />
               </Avatar>
             </Box>
-            <Image src="/images/chevron.png" alt="avatar" w="21px" h="12.35px" borderRadius="10px" mt="2rem" />
+            <Menu>
+              <MenuButton
+                as={IconButton}
+                bg="transparent"
+                _active={{
+                  bg: 'transparent',
+                }}
+                _hover={{
+                  bg: 'transparent',
+                }}
+                p={0}
+                icon={
+                  <Image src="/images/chevron.png" alt="avatar" w="21px" h="12.35px" borderRadius="10px" mt="2rem" />
+                }
+              />
+              <MenuList color="black">
+                <MenuItem
+                  key={uuid()}
+                  onClick={(): void => {
+                    void router.push('/');
+                    localStorage.removeItem(storage.QUX_USER_DETAILS);
+                  }}
+                  _hover={{ bg: 'blue.200', color: 'white' }}
+                >
+                  Logout
+                </MenuItem>
+              </MenuList>
+            </Menu>
           </Flex>
         </Flex>
       </Box>
