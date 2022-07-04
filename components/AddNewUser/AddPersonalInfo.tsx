@@ -5,7 +5,7 @@ import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const AddPersonalInfo: FC = () => {
-  const { control } = useFormContext();
+  const { control, getValues } = useFormContext();
 
   return (
     <Stack m="30px" spacing="5em">
@@ -142,7 +142,7 @@ const AddPersonalInfo: FC = () => {
                       isPassword
                     />
                   </Box>
-                  <Button variant="transparent" width="5rem" ml="18px">
+                  <Button variant="transparent" width="4.5rem" ml="18px">
                     Generate
                   </Button>
                 </Flex>
@@ -150,6 +150,21 @@ const AddPersonalInfo: FC = () => {
             )}
           />
         </Stack>
+        <Controller
+          control={control}
+          rules={{
+            required: 'Confirm Password is Required',
+            validate: {
+              passwordsMatch: (e): boolean | string => e === getValues().password || 'Passwords Must Match',
+            },
+          }}
+          name="confirmPassword"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Confirm Password" errorMessage={error?.message ?? ''}>
+              <TextField value={value ?? ''} onChange={onChange} onBlur={onBlur} isPassword />
+            </FormContainer>
+          )}
+        />
       </Box>
     </Stack>
   );

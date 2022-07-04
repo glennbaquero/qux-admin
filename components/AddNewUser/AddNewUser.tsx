@@ -6,16 +6,55 @@ import { FormProvider, useForm } from 'react-hook-form';
 import AddAccountStatus from './AddAccountStatus';
 import AddPersonalInfo from './AddPersonalInfo';
 
+// type CreateUserProps = {
+//   firstName: string;
+//   lastName: string;
+//   email: string;
+//   password: string;
+//   password_confirmation: string;
+//   phone_no: string;
+//   username: string;
+// };
+
 const AddNewUser: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
-
   const methods = useForm();
-
   const { handleSubmit } = methods;
 
+  // const { isLoading, mutate } = useMutation(
+  //   async ({ firstName, lastName, email, password, password_confirmation, phone_no, username }: CreateUserProps) => {
+  //     const params = qs.stringify({ firstName, lastName, email, password, password_confirmation, phone_no, username });
+
+  //     return axios.post(`${STAGING_URL}/admin/users/create?${params}`);
+  //   },
+  //   {
+  //     onSuccess: ({ data }) => {
+  //       if (data.status.success) {
+  //         void router.push('/admin');
+  //       }
+  //     },
+  //     onError: (ex) => {
+  //       console.log(ex);
+
+  //       console.error(ex); // eslint-disable-line
+  //       // Toast(toast, 'Invalid Credentials', 'error', 'Email or Password is invalid');
+  //     },
+  //   }
+  // );
+
   const onSubmit = (): void => {
-    // console.log(e, 'here');
+    // console.log();
   };
+
+  // const onSubmit: SubmitHandler<FieldValues> = async ({
+  //   firstName,
+  //   lastName,
+  //   email,
+  //   password,
+  //   password_confirmation,
+  // }): Promise<void> => {
+  //   mutate({ firstName, lastName, email, password, password_confirmation, phone_no, username });
+  // };
 
   return (
     <PageContainer>
