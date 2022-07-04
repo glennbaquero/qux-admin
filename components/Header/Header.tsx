@@ -29,13 +29,15 @@ const Header: FC = () => {
             <Text color="white" mr="9px" lineHeight="1rem" fontSize="18px" fontWeight="500">
               {`${user?.firstname} ${user?.lastname}`}
             </Text>
-            <Box pos="relative" mr="15px">
+            <Box pos="relative" mr="40px">
               <Avatar name={`${user?.firstname} ${user?.lastname}`} src="" w="59px" h="54px" borderRadius="10px">
                 <AvatarBadge boxSize="1rem" bg="green.500" pos="absolute" top={-2} borderColor="gray.500" />
               </Avatar>
             </Box>
             <Menu>
               <MenuButton
+                pos="absolute"
+                right={0}
                 as={IconButton}
                 bg="transparent"
                 _active={{
@@ -44,6 +46,7 @@ const Header: FC = () => {
                 _hover={{
                   bg: 'transparent',
                 }}
+                mr="25px"
                 p={0}
                 icon={
                   <Image src="/images/chevron.png" alt="avatar" w="21px" h="12.35px" borderRadius="10px" mt="2rem" />
