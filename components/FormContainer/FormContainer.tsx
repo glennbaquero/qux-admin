@@ -19,7 +19,7 @@ const FormContainer: FC<BoxProps & { label: string; errorMessage?: string; hideE
           mt="1.5"
           d="flex"
           justifyContent="start"
-          w="23%"
+          w="25%"
         >
           {label}
         </FormLabel>
