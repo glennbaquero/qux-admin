@@ -12,7 +12,7 @@ const BannedPortals: FC = () => {
   const user = useUser((e) => e.user);
 
   const { data } = useQuery(
-    'user',
+    'banPortal',
     async () => {
       const response = await axios.get(`${STAGING_URL}/admin/portal/list/ban`, {
         headers: {

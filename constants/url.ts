@@ -1,1 +1,1 @@
-export const STAGING_URL = 'https://staging.api.quxtech.com';
+export const STAGING_URL = 'https://api.quxtech.com';

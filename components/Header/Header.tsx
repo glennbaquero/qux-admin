@@ -30,7 +30,13 @@ const Header: FC = () => {
               {`${user?.firstname} ${user?.lastname}`}
             </Text>
             <Box pos="relative" mr="40px">
-              <Avatar name={`${user?.firstname} ${user?.lastname}`} src="" w="59px" h="54px" borderRadius="10px">
+              <Avatar
+                name={`${user?.firstname} ${user?.lastname}`}
+                src={user?.profile_picture}
+                w="59px"
+                h="54px"
+                borderRadius="10px"
+              >
                 <AvatarBadge boxSize="1rem" bg="green.500" pos="absolute" top={-2} borderColor="gray.500" />
               </Avatar>
             </Box>

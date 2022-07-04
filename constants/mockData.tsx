@@ -21,8 +21,8 @@ export const HEADING = [
     key: 'email',
   },
   {
-    name: 'Zip Code',
-    key: 'zipCode',
+    name: 'Type of account',
+    key: 'type_of_account',
   },
   {
     name: 'Status',
@@ -397,15 +397,15 @@ export const REPORTED_USERS_DATA = [
 export const PORTAL_HEADING = [
   {
     name: 'Portal Name',
-    key: 'portalName',
+    key: 'portal_name',
   },
   {
     name: 'Email',
     key: 'email',
   },
   {
-    name: 'Zip Code',
-    key: 'zipCode',
+    name: 'Type of account',
+    key: 'type_of_account',
   },
   {
     name: 'Status',
@@ -498,15 +498,15 @@ export const ALL_PORTAL_DATA = [
 export const MERCHANT_HEADING = [
   {
     name: 'Store Name',
-    key: 'storeName',
+    key: 'store_name',
   },
   {
     name: 'Email',
     key: 'email',
   },
   {
-    name: 'Zip Code',
-    key: 'zipCode',
+    name: 'Category',
+    key: 'category',
   },
   {
     name: 'Status',

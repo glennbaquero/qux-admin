@@ -22,7 +22,7 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
         <Thead>
           <Tr>
             {heading.map((head) => (
-              <Td key={head.key} borderBottom="4px solid" borderColor="#575555">
+              <Td key={head.key} borderBottom="4px solid" borderColor="#575555" textAlign="center">
                 {head.name}
               </Td>
             ))}
@@ -35,7 +35,7 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
               <Tr key={index}>
                 {keys.map((key) => {
                   return (
-                    <Td border="none" key={key} color={key === 'status' ? 'green.900' : 'white'}>
+                    <Td border="none" key={key} color={key === 'status' ? 'green.900' : 'white'} textAlign="center">
                       {item[key] || (key !== 'actions' && '-')}
                       {key === 'actions' && actions?.(item['id'])}
                     </Td>

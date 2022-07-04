@@ -12,7 +12,7 @@ const ReportedPortals: FC = () => {
   const user = useUser((e) => e.user);
 
   const { data } = useQuery(
-    'user',
+    'reportedPortal',
     async () => {
       const response = await axios.get(`${STAGING_URL}/admin/portal/reported/list`, {
         headers: {

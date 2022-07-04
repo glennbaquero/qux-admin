@@ -20,7 +20,7 @@ const AllUsers: FC = () => {
   const user = useUser((e) => e.user);
 
   const { data } = useQuery(
-    'user',
+    'bannedUser',
     async () => {
       const response = await axios.get(`${STAGING_URL}/admin/users/list/ban`, {
         headers: {
