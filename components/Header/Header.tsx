@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Text } from '@chakra-ui/react';
+import { Avatar, AvatarBadge, Box, Flex, Image, Text } from '@chakra-ui/react';
 import useUser from '@store/useUser';
 import { FC } from 'react';
 
@@ -14,16 +14,9 @@ const Header: FC = () => {
               {`${user?.firstname} ${user?.lastname}`}
             </Text>
             <Box pos="relative" mr="15px">
-              <Box
-                bg="#109865"
-                boxSize="1rem"
-                border="2px solid #231F1F"
-                borderRadius="50%"
-                pos="absolute"
-                right={-1.5}
-                top={-1.5}
-              ></Box>
-              <Image src="/images/avatar.png" alt="avatar" w="59px" h="54px" borderRadius="10px" />
+              <Avatar name={`${user?.firstname} ${user?.lastname}`} src="" w="59px" h="54px" borderRadius="10px">
+                <AvatarBadge boxSize="1rem" bg="green.500" pos="absolute" top={-2} borderColor="gray.500" />
+              </Avatar>
             </Box>
             <Image src="/images/chevron.png" alt="avatar" w="21px" h="12.35px" borderRadius="10px" mt="2rem" />
           </Flex>
