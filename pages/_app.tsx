@@ -6,6 +6,7 @@ import storage from 'constants/storage';
 import { AppProps } from 'next/app';
 import { FC, useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from 'react-query';
+import { ReactQueryDevtools } from 'react-query/devtools';
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,9 @@ const App: FC<AppProps> = ({ Component, pageProps }) => {
         <Component {...pageProps} />
         <Modals />
       </ChakraProvider>
+      {typeof window !== 'undefined' && window.location.host === 'localhost:3000' && (
+        <ReactQueryDevtools position="bottom-right" />
+      )}
     </QueryClientProvider>
   );
 };
