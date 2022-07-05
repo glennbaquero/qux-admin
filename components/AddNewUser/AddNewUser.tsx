@@ -29,6 +29,8 @@ const AddNewUser: FC = () => {
       password_confirmation,
       contact_number,
       username,
+      role,
+      status,
     }: CreateUserProps) => {
       const params = qs.stringify({
         firstname,
@@ -38,6 +40,8 @@ const AddNewUser: FC = () => {
         password_confirmation,
         contact_number,
         username,
+        role,
+        status,
       });
 
       return axios.post(`${STAGING_URL}/admin/users/create?${params}`, null, {
@@ -68,8 +72,10 @@ const AddNewUser: FC = () => {
     password_confirmation,
     contact_number,
     username,
+    role,
+    status,
   }): Promise<void> => {
-    mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username });
+    mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username, role, status });
   };
 
   return (

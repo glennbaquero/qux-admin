@@ -6,6 +6,8 @@ export type CreateUserProps = {
   password_confirmation: string;
   contact_number: string;
   username: string;
+  role: string;
+  status: string;
 };
 
 export type LoginProps = {
