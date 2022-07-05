@@ -27,7 +27,7 @@ const ReportedStores: FC = () => {
 
   return (
     <PageContainer>
-      <TableControls name="Ban Store" />
+      <TableControls name="Ban Store" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table
         heading={MERCHANT_HEADING}
         data={data?.data ?? []}

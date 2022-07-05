@@ -27,7 +27,7 @@ const AllStores: FC = () => {
 
   return (
     <PageContainer>
-      <TableControls name="All Store" />
+      <TableControls name="All Store" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table
         heading={MERCHANT_HEADING}
         data={data?.data ?? []}

@@ -20,7 +20,7 @@ const AllUsers: FC = () => {
 
   return (
     <PageContainer>
-      <TableControls name="Ban Users" />
+      <TableControls name="Ban Users" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table
         heading={HEADING}
         data={data?.data ?? []}

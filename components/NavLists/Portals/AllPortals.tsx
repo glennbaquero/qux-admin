@@ -27,7 +27,7 @@ const AllPortals: FC = () => {
 
   return (
     <PageContainer>
-      <TableControls name="All Portals" />
+      <TableControls name="All Portals" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table
         heading={PORTAL_HEADING}
         data={data?.data ?? []}

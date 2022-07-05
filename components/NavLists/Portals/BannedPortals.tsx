@@ -12,7 +12,7 @@ const BannedPortals: FC = () => {
 
   return (
     <PageContainer>
-      <TableControls name="Banned Portals" />
+      <TableControls name="Banned Portals" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
     </PageContainer>
   );
