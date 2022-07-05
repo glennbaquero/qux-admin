@@ -15,6 +15,7 @@ import useUser from '@store/useUser';
 import storage from 'constants/storage';
 import { useRouter } from 'next/router';
 import { FC } from 'react';
+import { toast } from 'utils/toast';
 import { uuid } from 'uuidv4';
 
 const Header: FC = () => {
@@ -64,6 +65,7 @@ const Header: FC = () => {
                   onClick={(): void => {
                     void router.push('/');
                     localStorage.removeItem(storage.QUX_USER_DETAILS);
+                    toast('Successfully Logout');
                   }}
                   _hover={{ bg: 'blue.200', color: 'white' }}
                 >

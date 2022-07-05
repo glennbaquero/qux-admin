@@ -1,4 +1,4 @@
-import { Box, Button, Checkbox, Flex, Heading, Link, Stack, useColorModeValue } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Heading, Link, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useUser from '@store/useUser';
@@ -50,7 +50,7 @@ const Home: FC = () => {
   };
 
   return (
-    <Flex minH={'100vh'} align={'center'} justify={'center'} bg={useColorModeValue('gray.50', 'gray.800')}>
+    <Flex minH={'100vh'} align={'center'} justify={'center'} bg="gray.500">
       <Stack spacing={8} mx={'auto'} maxW={'lg'} py={12} px={6}>
         <Box rounded={'lg'} boxShadow={'lg'} p={8} bg="gray.600">
           <Stack align={'center'}>
