@@ -1,10 +1,11 @@
-import { Box, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
+import { Box, Checkbox, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
 import { FC, ReactElement } from 'react';
 
 type HeadingProps = {
-  name: string;
+  name: string | any;
   key: string;
   render?: ReactElement;
+  actions?: (id: string) => ReactElement;
 };
 
 type TableProps = {
@@ -36,8 +37,9 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
                 {keys.map((key) => {
                   return (
                     <Td border="none" key={key} color={key === 'status' ? 'green.900' : 'white'} textAlign="center">
-                      {item[key] || (key !== 'actions' && '-')}
+                      {item[key] || (['actions', 'check_box'].includes(key) ? '' : '-')}
                       {key === 'actions' && actions?.(item['id'])}
+                      {key === 'check_box' && <Checkbox bg="white" />}
                     </Td>
                   );
                 })}

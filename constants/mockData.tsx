@@ -1,4 +1,4 @@
-import { Button, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
+import { Button, Checkbox, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
@@ -12,6 +12,10 @@ export type Reports = {
 };
 
 export const HEADING = [
+  {
+    name: <Checkbox bg="white" />,
+    key: 'check_box',
+  },
   {
     name: 'Box ID',
     key: 'box_id',
@@ -396,6 +400,10 @@ export const REPORTED_USERS_DATA = [
 
 export const PORTAL_HEADING = [
   {
+    name: <Checkbox bg="white" />,
+    key: 'check_box',
+  },
+  {
     name: 'Portal Name',
     key: 'portal_name',
   },
@@ -496,6 +504,10 @@ export const ALL_PORTAL_DATA = [
 ];
 
 export const MERCHANT_HEADING = [
+  {
+    name: <Checkbox bg="white" />,
+    key: 'check_box',
+  },
   {
     name: 'Store Name',
     key: 'store_name',
