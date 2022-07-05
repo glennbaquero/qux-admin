@@ -1,4 +1,4 @@
-import { Box, Button, Checkbox, Flex, Heading, Link, Stack, useColorModeValue, useToast } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Heading, Link, Stack, useColorModeValue } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useUser from '@store/useUser';
@@ -9,17 +9,12 @@ import { useRouter } from 'next/router';
 import { FC, ReactElement, useState } from 'react';
 import { Controller, FieldValues, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { Toast } from 'utils/toast';
-
-type LoginProps = {
-  email: string;
-  password: string;
-};
+import { LoginProps } from 'types/typing';
+import { toast } from 'utils/toast';
 
 const Home: FC = () => {
   const { control, handleSubmit } = useForm();
   const router = useRouter();
-  const toast = useToast();
   const setUser = useUser((e) => e.setUser);
   const [isRememberMe, setIsRememberMe] = useState(false);
 
@@ -35,14 +30,14 @@ const Home: FC = () => {
       onSuccess: ({ data }) => {
         if (data.status.success) {
           void router.push('/admin');
-          Toast(toast, `${data.status.message}`, 'success');
+          toast(`${data.status.message}`);
           setUser(data.data);
           localStorage.setItem(storage.QUX_USER_DETAILS, JSON.stringify(data.data));
         }
       },
       onError: (ex) => {
         console.error(ex); // eslint-disable-line
-        Toast(toast, 'Invalid Credentials', 'error', 'Email or Password is invalid');
+        toast('Invalid Credentials', { status: 'error' }, 'Email or Password is invalid');
       },
     }
   );

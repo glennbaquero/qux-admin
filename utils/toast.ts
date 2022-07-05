@@ -1,17 +1,20 @@
-type Status = 'error' | 'success';
-type toast = (q) => string | number | undefined;
+import { createStandaloneToast } from '@chakra-ui/react';
+import theme from '@theming/index';
 
-export const Toast = (
-  toastAlert: toast,
+export const toast = (
   title: string,
-  status: Status,
+  option?: {
+    status?: 'error' | 'success' | 'info';
+  },
   message?: string
-): string | number | undefined =>
-  toastAlert({
+): void => {
+  createStandaloneToast({ theme })({
     title,
-    status,
+    status: 'success',
     duration: 3000,
     isClosable: true,
     description: message,
     position: 'top',
+    ...option,
   });
+};
