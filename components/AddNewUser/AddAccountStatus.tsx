@@ -1,9 +1,24 @@
-import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Flex,
+  FormControl,
+  FormErrorMessage,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+} from '@chakra-ui/react';
 import { accountStatus, accountType } from 'constants/mockData';
 import Image from 'next/image';
-import { FC } from 'react';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 
 const AddAccountStatus: FC = () => {
+  const { control } = useFormContext();
+
   return (
     <Box bg="gray.600" w="540px" h="361px" borderRadius="10px">
       <Box p="30px">
@@ -12,54 +27,92 @@ const AddAccountStatus: FC = () => {
         </Text>
         <Stack direction="column" spacing="27px">
           <Stack direction="column" spacing="30px">
-            <Stack direction="row">
-              <Text variant="simple" alignSelf="center" w="126px" mr="10px">
-                Status
-              </Text>
-              <Text variant="simple" color="green.900" alignSelf="center" w="126px">
-                Active
-              </Text>
-              <Menu>
-                <MenuButton
-                  as={Button}
-                  variant="transparent"
-                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                >
-                  Change Status
-                </MenuButton>
-                <MenuList color="black">
-                  {accountStatus.map((type) => (
-                    <>
-                      <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{type}</MenuItem>
-                    </>
-                  ))}
-                </MenuList>
-              </Menu>
-            </Stack>
-            <Stack direction="row">
-              <Text variant="simple" alignSelf="center" w="126px" mr="10px">
-                Type of Account
-              </Text>
-              <Text variant="simple" color="green.900" alignSelf="center" w="126px">
-                User
-              </Text>
-              <Menu>
-                <MenuButton
-                  as={Button}
-                  variant="transparent"
-                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                >
-                  Change Status
-                </MenuButton>
-                <MenuList color="black">
-                  {accountType.map((type) => (
-                    <>
-                      <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{type}</MenuItem>
-                    </>
-                  ))}
-                </MenuList>
-              </Menu>
-            </Stack>
+            <Controller
+              control={control}
+              rules={{ required: 'Status is required' }}
+              name="status"
+              render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                <FormControl isInvalid={Boolean(error)}>
+                  <Stack direction="row">
+                    <Text variant="simple" alignSelf="center" w="126px" mr="12px">
+                      Status
+                    </Text>
+                    <Text variant="simple" color="green.900" alignSelf="center" w="126px">
+                      {value}
+                    </Text>
+                    {error && (
+                      <FormErrorMessage pos="absolute" bottom={-4} fontSize="12px" color="danger">
+                        {error.message}
+                      </FormErrorMessage>
+                    )}
+
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        variant="transparent"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        Select Status
+                      </MenuButton>
+                      <MenuList color="black">
+                        {accountStatus.map((type) => (
+                          <>
+                            <MenuItem
+                              _hover={{ bg: 'blue.200', color: 'white' }}
+                              value={type}
+                              onClick={(): void => onChange(type)}
+                            >
+                              {type}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
+                    </Menu>
+                  </Stack>
+                </FormControl>
+              )}
+            />
+
+            <Controller
+              control={control}
+              rules={{ required: 'Role is required' }}
+              name="role"
+              render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                <FormControl isInvalid={Boolean(error)}>
+                  <Stack direction="row">
+                    <Text variant="simple" alignSelf="center" w="126px" mr="10px">
+                      Type of Account
+                    </Text>
+                    <Text variant="simple" color="green.900" alignSelf="center" w="126px">
+                      {value}
+                    </Text>
+                    {error && (
+                      <FormErrorMessage pos="absolute" bottom={-4} fontSize="12px" color="danger">
+                        {error.message}
+                      </FormErrorMessage>
+                    )}
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        variant="transparent"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        Select Type
+                      </MenuButton>
+                      <MenuList color="black">
+                        {accountType.map((type) => (
+                          <>
+                            <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>
+                              {type}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
+                    </Menu>
+                  </Stack>
+                </FormControl>
+              )}
+            />
           </Stack>
           <Flex mt="27px">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">

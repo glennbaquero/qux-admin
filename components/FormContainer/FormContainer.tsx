@@ -1,7 +1,7 @@
 import { Box, BoxProps, Flex, FormControl, FormErrorMessage, FormLabel } from '@chakra-ui/react';
 import { FC } from 'react';
 
-const FormContainer: FC<BoxProps & { label: string; errorMessage?: string; hideErrorMessage?: boolean }> = ({
+const FormContainer: FC<BoxProps & { label?: string; errorMessage?: string; hideErrorMessage?: boolean }> = ({
   label,
   children,
   errorMessage,
