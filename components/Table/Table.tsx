@@ -19,7 +19,14 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
   const keys = heading.map((head) => head.key);
 
   return (
-    <TableContainer bg="gray.600" mt="15px" h="calc(100vh - 233px)" overflow="auto" className="custom-scroll">
+    <TableContainer
+      bg="gray.600"
+      mt="15px"
+      h="calc(100vh - 280px)"
+      overflow-y="auto"
+      overflow-x="hidden"
+      className="custom-scroll"
+    >
       <ChakraTable variant="simple">
         <Thead>
           <Tr>
