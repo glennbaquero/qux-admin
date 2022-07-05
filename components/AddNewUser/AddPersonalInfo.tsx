@@ -17,12 +17,12 @@ const AddPersonalInfo: FC = () => {
         <Controller
           control={control}
           rules={{ required: 'First Name should be entered' }}
-          name="firstName"
+          name="firstname"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="First Name" errorMessage={error?.message ?? ''}>
               <TextField
                 onChange={onChange}
-                name="firstName"
+                name="firstname"
                 value={value ?? ''}
                 onBlur={onBlur}
                 textTransform="capitalize"
@@ -34,12 +34,12 @@ const AddPersonalInfo: FC = () => {
         <Controller
           control={control}
           rules={{ required: 'Last Name should be entered' }}
-          name="lastName"
+          name="lastname"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Last Name" errorMessage={error?.message ?? ''}>
               <TextField
                 onChange={onChange}
-                name="lastName"
+                name="lastname"
                 value={value ?? ''}
                 onBlur={onBlur}
                 textTransform="capitalize"
@@ -60,27 +60,19 @@ const AddPersonalInfo: FC = () => {
           name="email"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Email" errorMessage={error?.message ?? ''}>
-              <TextField
-                onChange={onChange}
-                name="email"
-                value={value ?? ''}
-                onBlur={onBlur}
-                type="email"
-                textTransform="capitalize"
-              />
+              <TextField onChange={onChange} name="email" value={value ?? ''} onBlur={onBlur} type="email" />
             </FormContainer>
           )}
         />
 
         <Controller
           control={control}
-          rules={{ required: 'Phone no. is required' }}
-          name="phone"
+          name="contact_number"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Phone" errorMessage={error?.message ?? ''}>
               <TextField
                 onChange={onChange}
-                name="phone"
+                name="contact_number"
                 value={value ?? ''}
                 onBlur={onBlur}
                 type="number"
@@ -158,7 +150,7 @@ const AddPersonalInfo: FC = () => {
               passwordsMatch: (e): boolean | string => e === getValues().password || 'Passwords Must Match',
             },
           }}
-          name="confirmPassword"
+          name="password_confirmation"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Confirm Password" errorMessage={error?.message ?? ''}>
               <TextField value={value ?? ''} onChange={onChange} onBlur={onBlur} isPassword />

@@ -1,60 +1,76 @@
 import { Button, Flex, Stack, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useNavigation from '@store/useNavigation';
+import useUser from '@store/useUser';
+import axios from 'axios';
+import { STAGING_URL } from 'constants/url';
+import qs from 'query-string';
 import { FC } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { CreateUserProps } from 'types/typing';
+import { toast } from 'utils/toast';
 import AddAccountStatus from './AddAccountStatus';
 import AddPersonalInfo from './AddPersonalInfo';
-
-// type CreateUserProps = {
-//   firstName: string;
-//   lastName: string;
-//   email: string;
-//   password: string;
-//   password_confirmation: string;
-//   phone_no: string;
-//   username: string;
-// };
 
 const AddNewUser: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const methods = useForm();
   const { handleSubmit } = methods;
+  const user = useUser((e) => e.user);
+  const setNav = useNavigation((e) => e.setPage);
 
-  // const { isLoading, mutate } = useMutation(
-  //   async ({ firstName, lastName, email, password, password_confirmation, phone_no, username }: CreateUserProps) => {
-  //     const params = qs.stringify({ firstName, lastName, email, password, password_confirmation, phone_no, username });
+  const { isLoading, mutate } = useMutation(
+    async ({
+      firstname,
+      lastname,
+      email,
+      password,
+      password_confirmation,
+      contact_number,
+      username,
+    }: CreateUserProps) => {
+      const params = qs.stringify({
+        firstname,
+        lastname,
+        email,
+        password,
+        password_confirmation,
+        contact_number,
+        username,
+      });
 
-  //     return axios.post(`${STAGING_URL}/admin/users/create?${params}`);
-  //   },
-  //   {
-  //     onSuccess: ({ data }) => {
-  //       if (data.status.success) {
-  //         void router.push('/admin');
-  //       }
-  //     },
-  //     onError: (ex) => {
-  //       console.log(ex);
+      return axios.post(`${STAGING_URL}/admin/users/create?${params}`, null, {
+        headers: {
+          Authorization: `Bearer ${user?.token}`,
+        },
+      });
+    },
+    {
+      onSuccess: ({ data }) => {
+        if (data.status.success) {
+          setNav('all-users');
+          toast(`${data?.status.message}`);
+        }
+      },
+      onError: (ex: XMLHttpRequest) => {
+        console.error(ex); // eslint-disable-line
+        toast(`${ex.response.data.error}`, { status: 'error' });
+      },
+    }
+  );
 
-  //       console.error(ex); // eslint-disable-line
-  //       // Toast(toast, 'Invalid Credentials', 'error', 'Email or Password is invalid');
-  //     },
-  //   }
-  // );
-
-  const onSubmit = (): void => {
-    // console.log();
+  const onSubmit: SubmitHandler<FieldValues> = async ({
+    firstname,
+    lastname,
+    email,
+    password,
+    password_confirmation,
+    contact_number,
+    username,
+  }): Promise<void> => {
+    mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username });
   };
-
-  // const onSubmit: SubmitHandler<FieldValues> = async ({
-  //   firstName,
-  //   lastName,
-  //   email,
-  //   password,
-  //   password_confirmation,
-  // }): Promise<void> => {
-  //   mutate({ firstName, lastName, email, password, password_confirmation, phone_no, username });
-  // };
 
   return (
     <PageContainer>
@@ -70,7 +86,7 @@ const AddNewUser: FC = () => {
                 <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
                   Cancel
                 </Button>
-                <Button borderRadius="5px" variant="success" type="submit">
+                <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading}>
                   Add New User
                 </Button>
               </Stack>
