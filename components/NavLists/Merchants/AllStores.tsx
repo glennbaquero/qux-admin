@@ -5,15 +5,13 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
-import axios from 'axios';
-import { PORTAL_HEADING } from 'constants/mockData';
-import { STAGING_URL } from 'constants/url';
+import { FETCH_MERCHANT } from 'constants/api';
+import { MERCHANT_HEADING } from 'constants/mockData';
 import { FC, ReactElement } from 'react';
 import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
-const AllPortals: FC = () => {
-  const user = useUser((e) => e.user);
+const AllStores: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
@@ -25,51 +23,35 @@ const AllPortals: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { data } = useQuery(
-    'activePortal',
-    async () => {
-      const response = await axios.get(`${STAGING_URL}/admin/portal/list/active`, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-      return response.data;
-    },
-
-    {
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-      },
-    }
-  );
+  const { data } = useQuery('merchant', FETCH_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
-      <TableControls name="All Portals" />
+      <TableControls name="All Store" />
       <Table
-        heading={PORTAL_HEADING}
-        data={data?.data}
+        heading={MERCHANT_HEADING}
+        data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder
               key={id}
               menus={[
                 {
-                  title: 'Edit Portal',
-                  onClick: (): void => setPage('edit-portal'),
+                  title: 'Edit',
+                  onClick: (): void => setPage('edit-merchant-store'),
                 },
                 {
-                  title: 'Delete the portal',
+                  title: 'Delete Store',
                   onClick: (): void => {
                     setVisible(true);
-                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Portal?`);
+                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
                   },
                 },
                 {
-                  title: 'Ban portal',
+                  title: 'Ban Store',
                   onClick: (): void => {
                     setBanVisible(true),
-                      setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
                   },
                 },
               ]}
@@ -81,4 +63,4 @@ const AllPortals: FC = () => {
   );
 };
 
-export default AllPortals;
+export default AllStores;

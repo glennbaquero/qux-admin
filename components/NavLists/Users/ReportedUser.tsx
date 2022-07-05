@@ -5,15 +5,13 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
-import axios from 'axios';
-import { MERCHANT_HEADING } from 'constants/mockData';
-import { STAGING_URL } from 'constants/url';
+import { FETCH_REPORTED_USERS } from 'constants/api';
+import { HEADING } from 'constants/mockData';
 import { FC, ReactElement } from 'react';
 import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
-const AllStores: FC = () => {
-  const user = useUser((e) => e.user);
+const ReportedUsers: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
@@ -26,28 +24,17 @@ const AllStores: FC = () => {
   }));
 
   const { data } = useQuery(
-    'merchant',
-    async () => {
-      const response = await axios.get(`${STAGING_URL}/admin/store/list/active`, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-      return response.data;
-    },
+    'reportedUser',
+    FETCH_REPORTED_USERS,
 
-    {
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-      },
-    }
+    errorHandler
   );
   return (
     <PageContainer>
-      <TableControls name="All Store" />
+      <TableControls name="Reported Users" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
       <Table
-        heading={MERCHANT_HEADING}
-        data={data?.data}
+        heading={HEADING}
+        data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder
@@ -55,20 +42,23 @@ const AllStores: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setPage('edit-merchant-store'),
+                  onClick: (): void => setPage('edit-user'),
                 },
                 {
-                  title: 'Delete Store',
+                  title: 'Delete',
                   onClick: (): void => {
                     setVisible(true);
-                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
+                    setTitleAndContent(
+                      `Delete account info`,
+                      `Are you sure you want to delete the account information?`
+                    );
                   },
                 },
                 {
-                  title: 'Ban Store',
+                  title: 'Ban the account',
                   onClick: (): void => {
                     setBanVisible(true),
-                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                      setBanTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
                   },
                 },
               ]}
@@ -80,4 +70,4 @@ const AllStores: FC = () => {
   );
 };
 
-export default AllStores;
+export default ReportedUsers;

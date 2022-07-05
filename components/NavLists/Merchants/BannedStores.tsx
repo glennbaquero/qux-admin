@@ -5,15 +5,13 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
-import axios from 'axios';
-import { HEADING } from 'constants/mockData';
-import { STAGING_URL } from 'constants/url';
+import { FETCH_BANNED_MERCHANT } from 'constants/api';
+import { MERCHANT_HEADING } from 'constants/mockData';
 import { FC, ReactElement } from 'react';
 import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
-const ReportedUsers: FC = () => {
-  const user = useUser((e) => e.user);
+const BannedStores: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
@@ -25,29 +23,14 @@ const ReportedUsers: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { data } = useQuery(
-    'reportedUser',
-    async () => {
-      const response = await axios.get(`${STAGING_URL}/admin/users/reported/list`, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-      return response.data;
-    },
+  const { data } = useQuery('merchant', FETCH_BANNED_MERCHANT, errorHandler);
 
-    {
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-      },
-    }
-  );
   return (
     <PageContainer>
-      <TableControls name="Reported Users" />
+      <TableControls name="Ban Store" />
       <Table
-        heading={HEADING}
-        data={data?.data}
+        heading={MERCHANT_HEADING}
+        data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder
@@ -55,23 +38,20 @@ const ReportedUsers: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setPage('edit-user'),
+                  onClick: (): void => setPage('edit-merchant-store'),
                 },
                 {
-                  title: 'Delete',
+                  title: 'Delete Store',
                   onClick: (): void => {
                     setVisible(true);
-                    setTitleAndContent(
-                      `Delete account info`,
-                      `Are you sure you want to delete the account information?`
-                    );
+                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
                   },
                 },
                 {
-                  title: 'Ban the account',
+                  title: 'Ban Store',
                   onClick: (): void => {
                     setBanVisible(true),
-                      setBanTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
                   },
                 },
               ]}
@@ -83,4 +63,4 @@ const ReportedUsers: FC = () => {
   );
 };
 
-export default ReportedUsers;
+export default BannedStores;

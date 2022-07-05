@@ -33,6 +33,7 @@ const Home: FC = () => {
           toast(`${data.status.message}`);
           setUser(data.data);
           localStorage.setItem(storage.QUX_USER_DETAILS, JSON.stringify(data.data));
+          localStorage.setItem(storage.QUX_USER_TOKEN, data.data.token);
         }
       },
       onError: (ex) => {

@@ -1,5 +1,6 @@
 import { Box, Checkbox, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
 import { FC, ReactElement } from 'react';
+import { ResponseTypes } from 'types/responses';
 
 type HeadingProps = {
   name: string | any;
@@ -10,7 +11,7 @@ type HeadingProps = {
 
 type TableProps = {
   heading: HeadingProps[];
-  data?: Record<string, any>[];
+  data: ResponseTypes;
   actions?: (id: string) => ReactElement;
 };
 
@@ -31,7 +32,7 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
         </Thead>
 
         <Tbody border="none">
-          {data?.map((item, index) => {
+          {data.map((item, index) => {
             return (
               <Tr key={index}>
                 {keys.map((key) => {
@@ -49,7 +50,7 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
         </Tbody>
       </ChakraTable>
 
-      {data?.length ? (
+      {data.length ? (
         <></>
       ) : (
         <Box textAlign="center" my="15rem" color="gray.200">

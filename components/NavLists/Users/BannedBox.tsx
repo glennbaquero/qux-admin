@@ -5,44 +5,25 @@ import TableControls from '@components/TableControls';
 import useBannedModalStore from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigationStore from '@store/useNavigation';
-import useUser from '@store/useUser';
-import axios from 'axios';
+import { FETCH_BANNED_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
-import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement } from 'react';
 import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
 const useDeleteModal = useDeleteModalStore.getState();
 const useNavigation = useNavigationStore.getState();
 const useBannedModal = useBannedModalStore.getState();
 
 const AllUsers: FC = () => {
-  const user = useUser((e) => e.user);
-
-  const { data } = useQuery(
-    'bannedUser',
-    async () => {
-      const response = await axios.get(`${STAGING_URL}/admin/users/list/ban`, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-      return response.data;
-    },
-
-    {
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-      },
-    }
-  );
+  const { data } = useQuery('bannedUser', FETCH_BANNED_USERS, errorHandler);
 
   return (
     <PageContainer>
       <TableControls name="Ban Users" />
       <Table
         heading={HEADING}
-        data={data?.data}
+        data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder

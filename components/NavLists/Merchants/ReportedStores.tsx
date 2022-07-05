@@ -5,15 +5,13 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
-import axios from 'axios';
+import { FETCH_REPORTED_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
-import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement } from 'react';
 import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
 const ReportedStores: FC = () => {
-  const user = useUser((e) => e.user);
   const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
@@ -25,30 +23,14 @@ const ReportedStores: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { data } = useQuery(
-    'reportedStore',
-    async () => {
-      const response = await axios.get(`${STAGING_URL}/admin/store/reported/list`, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-      return response.data;
-    },
-
-    {
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-      },
-    }
-  );
+  const { data } = useQuery('merchant', FETCH_REPORTED_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
       <TableControls name="Ban Store" />
       <Table
         heading={MERCHANT_HEADING}
-        data={data?.data}
+        data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder

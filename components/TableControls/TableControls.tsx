@@ -4,9 +4,13 @@ import { FC } from 'react';
 
 type TableControllerProps = {
   name: string;
+  currentPage?: number;
+  lastPage?: number;
+  onPrev?: () => void;
+  onNext?: () => void;
 };
 
-const TableController: FC<TableControllerProps> = ({ name }) => {
+const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage, onNext, onPrev }) => {
   return (
     <>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
@@ -56,13 +60,13 @@ const TableController: FC<TableControllerProps> = ({ name }) => {
             <Button variant="simple" disabled mr="12px">
               <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" transform="rotate(180deg)" />
             </Button>
-            <Button variant="simple" fontSize="18px" mr="13px">
-              1
+            <Button variant="simple" fontSize="18px" mr="13px" onClick={onPrev}>
+              {currentPage}
             </Button>
             <Text mr="12px" variant="simple" fontSize="18px">
-              of 10
+              of {lastPage}
             </Text>
-            <Button variant="simple">
+            <Button variant="simple" isDisabled={currentPage === lastPage} onClick={onNext}>
               <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" />
             </Button>
           </Flex>
