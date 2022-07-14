@@ -1,0 +1,40 @@
+import create from 'zustand';
+
+export type Pages =
+  | 'admin-page'
+  | 'user-account-manager'
+  | 'add-new-user'
+  | 'all-users'
+  | 'banned-box'
+  | 'reported-user'
+  | 'portal-manager'
+  | 'all-portals'
+  | 'reported-portals'
+  | 'banned-portals'
+  | 'merchant-manager'
+  | 'advertising-manager'
+  | 'qux-token-manager'
+  | 'edit-user'
+  | 'all-stores'
+  | 'reported-stores'
+  | 'banned-stores'
+  | 'edit-portal'
+  | 'edit-merchant-store'
+  | 'all-ads'
+  | 'reported-ads'
+  | 'banned-ads';
+
+type UseNavigationProps = {
+  page: Pages;
+  setPage: (e: Pages) => void;
+};
+
+const useNavigation = create<UseNavigationProps>((set) => ({
+  page: 'admin-page',
+  setPage: (page: Pages): void =>
+    set(() => ({
+      page,
+    })),
+}));
+
+export default useNavigation;

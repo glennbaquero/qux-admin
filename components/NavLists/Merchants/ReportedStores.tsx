@@ -1,0 +1,66 @@
+import MenuBuilder from '@components/MenuBuilder';
+import PageContainer from '@components/PageContainer';
+import Table from '@components/Table';
+import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
+import useDeleteModal from '@store/useDeleteModal';
+import useNavigation from '@store/useNavigation';
+import { FETCH_REPORTED_MERCHANT } from 'constants/api';
+import { MERCHANT_HEADING } from 'constants/mockData';
+import { FC, ReactElement } from 'react';
+import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+
+const ReportedStores: FC = () => {
+  const setPage = useNavigation((e) => e.setPage);
+  const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+  }));
+
+  const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
+    setBanVisible: e.setVisible,
+    setBanTitleAndContent: e.setTitleAndContent,
+  }));
+
+  const { data } = useQuery('merchant', FETCH_REPORTED_MERCHANT, errorHandler);
+
+  return (
+    <PageContainer>
+      <TableControls name="Ban Store" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
+      <Table
+        heading={MERCHANT_HEADING}
+        data={data?.data ?? []}
+        actions={(id: string): ReactElement => {
+          return (
+            <MenuBuilder
+              key={id}
+              menus={[
+                {
+                  title: 'Edit',
+                  onClick: (): void => setPage('edit-merchant-store'),
+                },
+                {
+                  title: 'Delete Store',
+                  onClick: (): void => {
+                    setVisible(true);
+                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
+                  },
+                },
+                {
+                  title: 'Ban Store',
+                  onClick: (): void => {
+                    setBanVisible(true),
+                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                  },
+                },
+              ]}
+            />
+          );
+        }}
+      />
+    </PageContainer>
+  );
+};
+
+export default ReportedStores;
