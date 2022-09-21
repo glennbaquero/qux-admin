@@ -86,6 +86,7 @@ export interface Page {
 }
 
 export interface PageCreate {
+  forEach(arg0: (_data: any, key: any) => void): unknown;
   data: PageCreateData[];
   meta: ResponseMeta;
 }

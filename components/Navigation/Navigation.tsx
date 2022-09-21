@@ -20,6 +20,7 @@ import useNavigation from '@store/useNavigation';
 
 
 import AddNewPage from '@components/AddNewPage';
+import EditPage from '@components/EditPage';
 import PageTableList from '@components/PageList';
 import { FC } from 'react';
 
@@ -51,6 +52,7 @@ const Navigation: FC = () => {
     'qux-token-manager': <QuxTokenManager />,
     'page-table-list': <PageTableList />,
     'page-create': <AddNewPage />,
+    'page-edit': <EditPage />,
   };
   return screen[currentNav];
 };

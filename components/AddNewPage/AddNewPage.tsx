@@ -4,6 +4,7 @@ import useNavigation from '@store/useNavigation';
 import useUser from '@store/useUser';
 import axios from 'axios';
 import { STAGING_URL } from 'constants/url';
+import { useRouter } from 'next/router';
 import qs from 'query-string';
 import { FC } from 'react';
 import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
@@ -59,27 +60,51 @@ const AddNewPage: FC = () => {
         mutate({ type, name, content_ids });
     };
 
+    const payloads = {
+        type: '',
+        name: '',
+        content_ids: []
+    }
+
+    const router = useRouter()
+
+    const handleAddPage = (event) => {
+        event.preventDefault();
+
+        axios.post(`${STAGING_URL}/admin/page/create`, payloads, {
+            headers: {
+                Authorization: `Bearer ${user?.token}`,
+            }
+        })
+            .then(response => {
+                setNav('page-table-list');
+
+            }).catch(error => {
+                //
+            })
+    }
+
     return (
         <PageContainer>
             <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
                 Add New Page
             </Text>
             <FormProvider {...methods}>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <Flex>
-                        <Stack bg="gray.600" w="540px" h="auto" mr="24px" borderRadius="10px" spacing="2rem">
-                            <AddPageInfo />
-                            <Stack direction="row" spacing="23px" justifyContent="flex-end" px="30px" pb="2rem">
-                                <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('page-table-list')}>
-                                    Cancel
-                                </Button>
-                                <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading}>
-                                    Add New Page
-                                </Button>
-                            </Stack>
+                {/* <form onSubmit={handleSubmit(onSubmit)}> */}
+                <Flex>
+                    <Stack bg="gray.600" w="540px" h="auto" mr="24px" borderRadius="10px" spacing="2rem">
+                        <AddPageInfo payloads={payloads} />
+                        <Stack direction="row" spacing="23px" justifyContent="flex-end" px="30px" pb="2rem">
+                            <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('page-table-list')}>
+                                Cancel
+                            </Button>
+                            <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading} onClick={handleAddPage}>
+                                Add New Page
+                            </Button>
                         </Stack>
-                    </Flex>
-                </form>
+                    </Stack>
+                </Flex>
+                {/* </form> */}
             </FormProvider>
         </PageContainer>
     );

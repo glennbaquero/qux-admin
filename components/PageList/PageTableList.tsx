@@ -1,6 +1,7 @@
 import React, { FC } from "react";
 import styled from "styled-components";
 
+import useNavigation from "@store/useNavigation";
 import { FETCH_LIST } from 'constants/api';
 import { useQuery } from 'react-query';
 import Table from "./Table";
@@ -51,19 +52,25 @@ const PageTableList: FC = () => {
             Header: "Section name",
             accessor: "name"
           },
+          {
+            Header: "Action",
+            accessor: ""
+          }
         ]
       },
     ],
     []
   );
+  const setNav = useNavigation((e) => e.setPage);
 
   // const [data, setData] = React.useState(makeData(20));
   let { data } = useQuery('fetchData', FETCH_LIST, {
     onSuccess: (data) => {
-      console.log('onSuccess', data)
+      // setNav('page-table-list');
+      // console.log('onSuccess', data)
     }
   });
-  console.log('data', data);
+  // console.log('data', data);
   const [datav1, setData] = React.useState(data);
   // console.log('datav1', React.useState(makeData(2)));
   // console.log('test', responseData, data)

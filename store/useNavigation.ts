@@ -24,7 +24,8 @@ export type Pages =
   | 'reported-ads'
   | 'banned-ads'
   | 'page-table-list'
-  | 'page-create';
+  | 'page-create'
+  | 'page-edit';
 
 type UseNavigationProps = {
   page: Pages;
