@@ -45,6 +45,26 @@ export interface MerchantData {
   updated_at: string;
 }
 
+export interface PageData {
+  id: string;
+  name: string;
+  type: string;
+  order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PageCreateData {
+  id: string;
+  name: string;
+  type: string;
+  order: number;
+  created_at: string;
+  updated_at: string;
+  data: any;
+}
+
+
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -60,4 +80,14 @@ export interface Merchant {
   meta: ResponseMeta;
 }
 
-export type ResponseTypes = UserData[] | PortalData[] | MerchantData[];
+export interface Page {
+  data: PageData[];
+  meta: ResponseMeta;
+}
+
+export interface PageCreate {
+  data: PageCreateData[];
+  meta: ResponseMeta;
+}
+
+export type ResponseTypes = UserData[] | PortalData[] | MerchantData[] | PageData[] | PageCreateData[];

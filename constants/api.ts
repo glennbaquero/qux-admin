@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Merchant, Portals, Users } from 'types/responses';
+import { Merchant, Page, PageCreate, Portals, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -52,4 +52,16 @@ export const FETCH_BANNED_MERCHANT = async (): Promise<Merchant> => {
 export const FETCH_REPORTED_MERCHANT = async (): Promise<Merchant> => {
   const response = await axios.get(`${STAGING_URL}/admin/store/reported/list`, options);
   return response.data;
+};
+
+export const FETCH_LIST = async (): Promise<Page> => {
+  const response = await axios.get(`${STAGING_URL}/admin/page/list`, options);
+  console.log('fetching...', response.data.pages);
+  return response.data.pages;
+};
+
+export const FETCH_SELECTIONS = async (): Promise<PageCreate> => {
+  const response = await axios.get(`${STAGING_URL}/admin/page/selections`, options);
+  console.log('selections...', response.data.data.types);
+  return response.data.data.types;
 };

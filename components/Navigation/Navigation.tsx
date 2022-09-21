@@ -17,6 +17,10 @@ import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
+
+
+import AddNewPage from '@components/AddNewPage';
+import PageTableList from '@components/PageList';
 import { FC } from 'react';
 
 const Navigation: FC = () => {
@@ -45,6 +49,8 @@ const Navigation: FC = () => {
     'reported-ads': <ReportedAds />,
     'banned-ads': <BannedAds />,
     'qux-token-manager': <QuxTokenManager />,
+    'page-table-list': <PageTableList />,
+    'page-create': <AddNewPage />,
   };
   return screen[currentNav];
 };

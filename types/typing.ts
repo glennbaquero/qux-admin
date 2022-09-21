@@ -14,3 +14,9 @@ export type LoginProps = {
   email: string;
   password: string;
 };
+
+export type CreatePageProps = {
+  name: string;
+  type: string;
+  content_ids: any;
+};
