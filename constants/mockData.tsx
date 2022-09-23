@@ -635,3 +635,5 @@ export const PRODUCT_REPORTS_DATA: Reports[] = [
     date: '19/05/2022',
   },
 ];
+
+export const typeOfPages = ['Portal', 'Content'];
