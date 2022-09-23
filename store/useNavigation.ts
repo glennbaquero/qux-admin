@@ -22,7 +22,10 @@ export type Pages =
   | 'edit-merchant-store'
   | 'all-ads'
   | 'reported-ads'
-  | 'banned-ads';
+  | 'banned-ads'
+  | 'page-table-list'
+  | 'page-create'
+  | 'page-edit';
 
 type UseNavigationProps = {
   page: Pages;
