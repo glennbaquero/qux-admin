@@ -8,12 +8,11 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllStores: FC = () => {
-  const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
@@ -24,16 +23,39 @@ const AllStores: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { searchText, page } = useSearch((e) => ({
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
+  const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
+    nextPrevPage: e.setPage,
   }));
+
+  useEffect(() => {
+    if (currentNav === 'portal-manager') {
+      nextPrevPage(1);
+    }
+  }, [currentNav, nextPrevPage]);
+
+  const onNext = (): void => {
+    nextPrevPage(page + 1);
+  };
+
+  const onPrev = (): void => {
+    nextPrevPage(page - 1);
+  };
 
   const { data } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
-      <TableControls name="All Store" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
+      <TableControls
+        name="All Store"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={onNext}
+        onPrev={onPrev}
+      />
       <Table
         heading={MERCHANT_HEADING}
         data={data?.data ?? []}
@@ -44,7 +66,7 @@ const AllStores: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setPage('edit-merchant-store'),
+                  onClick: (): void => setCurrentNav('edit-merchant-store'),
                 },
                 {
                   title: 'Delete Store',

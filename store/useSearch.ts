@@ -3,7 +3,7 @@ import create from 'zustand';
 export interface SearchProps {
   searchText?: string;
   setSearchText: (e: string) => void;
-  page?: number;
+  page: number;
   setPage: (e: number) => void;
 }
 
