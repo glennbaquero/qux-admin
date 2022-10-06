@@ -5,6 +5,7 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
 import { FC, ReactElement } from 'react';
@@ -23,7 +24,12 @@ const ReportedStores: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { data } = useQuery('merchant', FETCH_REPORTED_MERCHANT, errorHandler);
+  const { searchText, page } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+  }));
+
+  const { data } = useQuery(['reportedMerchant', searchText, page], FETCH_REPORTED_MERCHANT, errorHandler);
 
   return (
     <PageContainer>

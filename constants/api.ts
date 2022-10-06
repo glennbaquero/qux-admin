@@ -18,13 +18,19 @@ export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<U
   return data;
 };
 
-export const FETCH_REPORTED_USERS = async (): Promise<Users> => {
-  const response = await axios.get(`${STAGING_URL}/admin/users/reported/list`, options);
+export const FETCH_REPORTED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
-export const FETCH_BANNED_USERS = async (): Promise<Users> => {
-  const response = await axios.get(`${STAGING_URL}/admin/users/list/ban`, options);
+export const FETCH_BANNED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/users/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
@@ -36,13 +42,19 @@ export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise
   return response.data;
 };
 
-export const FETCH_BANNED_PORTALS = async (): Promise<Portals> => {
-  const response = await axios.get(`${STAGING_URL}/admin/portal/list/ban`, options);
+export const FETCH_BANNED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/portal/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
-export const FETCH_REPORTED_PORTALS = async (): Promise<Portals> => {
-  const response = await axios.get(`${STAGING_URL}/admin/portal/reported/list`, options);
+export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/portal/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
@@ -54,22 +66,31 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
   return response.data;
 };
 
-export const FETCH_BANNED_MERCHANT = async (): Promise<Merchant> => {
-  const response = await axios.get(`${STAGING_URL}/admin/store/list/ban`, options);
+export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
-export const FETCH_REPORTED_MERCHANT = async (): Promise<Merchant> => {
-  const response = await axios.get(`${STAGING_URL}/admin/store/reported/list`, options);
+export const FETCH_REPORTED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
-export const FETCH_LIST = async (): Promise<Page> => {
-  const response = await axios.get(`${STAGING_URL}/admin/page/list`, options);
+export const FETCH_LIST = async ({ queryKey }: QueryFunctionContext): Promise<Page> => {
+  const response = await axios.get(`${STAGING_URL}/admin/page/list?search=${queryKey[1]}&page=${queryKey[2]}`, options);
   return response.data.pages;
 };
 
-export const FETCH_SELECTIONS = async (): Promise<PageCreate> => {
-  const response = await axios.get(`${STAGING_URL}/admin/page/selections`, options);
+export const FETCH_SELECTIONS = async ({ queryKey }: QueryFunctionContext): Promise<PageCreate> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/page/selections?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data.data.types;
 };

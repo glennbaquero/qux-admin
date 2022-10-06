@@ -5,6 +5,7 @@ import TableControls from '@components/TableControls';
 import useBannedModalStore from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigationStore from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_BANNED_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
 import { FC, ReactElement } from 'react';
@@ -16,7 +17,12 @@ const useNavigation = useNavigationStore.getState();
 const useBannedModal = useBannedModalStore.getState();
 
 const AllUsers: FC = () => {
-  const { data } = useQuery('bannedUser', FETCH_BANNED_USERS, errorHandler);
+  const { searchText, page } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+  }));
+
+  const { data } = useQuery(['bannedUser', searchText, page], FETCH_BANNED_USERS, errorHandler);
 
   return (
     <PageContainer>
