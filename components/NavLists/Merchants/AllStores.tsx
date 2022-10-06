@@ -32,7 +32,7 @@ const AllStores: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'portal-manager') {
+    if (currentNav === 'all-stores') {
       nextPrevPage(1);
     }
   }, [currentNav, nextPrevPage]);

@@ -32,7 +32,7 @@ const BannedStores: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'user-account-manager') {
+    if (currentNav === 'banned-stores') {
       setPage(1);
     }
   }, [currentNav, setPage]);

@@ -31,7 +31,7 @@ const ReportedStores: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'user-account-manager') {
+    if (currentNav === 'reported-stores') {
       setPage(1);
     }
   }, [currentNav, setPage]);
@@ -43,6 +43,7 @@ const ReportedStores: FC = () => {
   const onPrev = (): void => {
     setPage(page - 1);
   };
+
   const { data } = useQuery(['reportedMerchant', searchText, page], FETCH_REPORTED_MERCHANT, errorHandler);
 
   return (
