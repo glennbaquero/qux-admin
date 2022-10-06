@@ -28,8 +28,11 @@ export const FETCH_BANNED_USERS = async (): Promise<Users> => {
   return response.data;
 };
 
-export const FETCH_PORTALS = async (): Promise<Portals> => {
-  const response = await axios.get(`${STAGING_URL}/admin/portal/list/active`, options);
+export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 

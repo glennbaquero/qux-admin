@@ -38,7 +38,10 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
                   fontSize="14px"
                   fontWeight="400"
                   lineHeight="16px"
-                  onChange={(e): void => setTemp(e.target.value)}
+                  onChange={(e): void => {
+                    setSearchText(e.target.value);
+                    setTemp(e.target.value);
+                  }}
                 />
               </InputGroup>
             </Box>
