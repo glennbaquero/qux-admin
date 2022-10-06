@@ -46,8 +46,11 @@ export const FETCH_REPORTED_PORTALS = async (): Promise<Portals> => {
   return response.data;
 };
 
-export const FETCH_MERCHANT = async (): Promise<Merchant> => {
-  const response = await axios.get(`${STAGING_URL}/admin/store/list/active`, options);
+export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> => {
+  const response = await axios.get(
+    `${STAGING_URL}/admin/store/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
   return response.data;
 };
 
