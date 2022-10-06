@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { QueryFunctionContext } from 'react-query';
 import { Merchant, Page, PageCreate, Portals, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
@@ -9,9 +10,12 @@ const options = {
   },
 };
 
-export const FETCH_USERS = async (): Promise<Users> => {
-  const res = await axios.get(`${STAGING_URL}/admin/users/list/active`, options);
-  return res.data;
+export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> => {
+  const { data } = await axios.get(
+    `${STAGING_URL}/admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    options
+  );
+  return data;
 };
 
 export const FETCH_REPORTED_USERS = async (): Promise<Users> => {

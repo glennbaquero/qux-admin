@@ -1,6 +1,7 @@
 import { SearchIcon } from '@chakra-ui/icons';
 import { Box, Button, Flex, Image, Input, InputGroup, InputLeftElement, Select, Text } from '@chakra-ui/react';
-import { FC } from 'react';
+import useSearch from '@store/useSearch';
+import { FC, useState } from 'react';
 
 type TableControllerProps = {
   name: string;
@@ -11,6 +12,9 @@ type TableControllerProps = {
 };
 
 const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage, onNext, onPrev }) => {
+  const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
+  const [temp, setTemp] = useState(searchText ?? '');
+
   return (
     <>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
@@ -34,11 +38,19 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
                   fontSize="14px"
                   fontWeight="400"
                   lineHeight="16px"
+                  onChange={(e): void => setTemp(e.target.value)}
                 />
               </InputGroup>
             </Box>
             <Box mx="3">
-              <Button variant="simple">Search user</Button>
+              <Button
+                variant="simple"
+                onClick={(): void => {
+                  setSearchText(temp);
+                }}
+              >
+                Search user
+              </Button>
             </Box>
             <Box>
               <Select
@@ -56,7 +68,7 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
             </Box>
           </Flex>
 
-          {currentPage !== 1 && (
+          {currentPage !== 3 && (
             <Flex alignItems="center">
               <Button disabled mr="12px">
                 <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" transform="rotate(180deg)" />
