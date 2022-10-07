@@ -16,7 +16,7 @@ const getData = async <T>(url: string): Promise<T> => {
 };
 
 export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/users/list/active?searchText=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_REPORTED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
