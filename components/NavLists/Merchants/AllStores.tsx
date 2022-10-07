@@ -37,14 +37,6 @@ const AllStores: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const onNext = (): void => {
-    nextPrevPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    nextPrevPage(page - 1);
-  };
-
   const { data } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
 
   return (
@@ -53,8 +45,8 @@ const AllStores: FC = () => {
         name="All Store"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
       />
       <Table
         heading={MERCHANT_HEADING}

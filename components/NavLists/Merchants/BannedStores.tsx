@@ -37,14 +37,6 @@ const BannedStores: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   const { data } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
 
   return (
@@ -53,8 +45,8 @@ const BannedStores: FC = () => {
         name="Ban Store"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       <Table
         heading={MERCHANT_HEADING}

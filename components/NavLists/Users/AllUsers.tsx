@@ -36,22 +36,14 @@ const AllUsers: FC = () => {
 
   const { data: response } = useQuery(['user', searchText, page], FETCH_USERS, errorHandler);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   return (
     <PageContainer>
       <TableControls
         name="All Users"
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       {response?.data && (
         <Table

@@ -36,14 +36,6 @@ const ReportedStores: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   const { data } = useQuery(['reportedMerchant', searchText, page], FETCH_REPORTED_MERCHANT, errorHandler);
 
   return (
@@ -52,8 +44,8 @@ const ReportedStores: FC = () => {
         name="Ban Store"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       <Table
         heading={MERCHANT_HEADING}

@@ -24,14 +24,6 @@ const ReportedPortals: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   const { data } = useQuery(['reportedPortal', searchText, page], FETCH_REPORTED_PORTALS, errorHandler);
 
   return (
@@ -40,8 +32,8 @@ const ReportedPortals: FC = () => {
         name="Banned Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
     </PageContainer>

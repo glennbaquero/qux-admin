@@ -24,14 +24,6 @@ const BannedPortals: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const onNext = (): void => {
-    nextPrevPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    nextPrevPage(page - 1);
-  };
-
   const { data } = useQuery(['banPortal', searchText, page], FETCH_BANNED_PORTALS, errorHandler);
 
   return (
@@ -40,8 +32,8 @@ const BannedPortals: FC = () => {
         name="Banned Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
       />
       <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
     </PageContainer>

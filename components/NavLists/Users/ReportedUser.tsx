@@ -36,14 +36,6 @@ const ReportedUsers: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   const { data } = useQuery(['reportedUser', searchText, page], FETCH_REPORTED_USERS, errorHandler);
   return (
     <PageContainer>
@@ -51,8 +43,8 @@ const ReportedUsers: FC = () => {
         name="Reported Users"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       <Table
         heading={HEADING}

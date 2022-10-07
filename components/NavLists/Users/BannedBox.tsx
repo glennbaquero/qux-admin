@@ -34,14 +34,6 @@ const AllUsers: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const onNext = (): void => {
-    setPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    setPage(page - 1);
-  };
-
   const { data } = useQuery(['bannedUser', searchText, page], FETCH_BANNED_USERS, errorHandler);
 
   return (
@@ -50,8 +42,8 @@ const AllUsers: FC = () => {
         name="Ban Users"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
       />
       <Table
         heading={HEADING}

@@ -40,22 +40,14 @@ const AllPortals: FC = () => {
 
   const { data } = useQuery(['activePortal', searchText, page], FETCH_PORTALS, errorHandler);
 
-  const onNext = (): void => {
-    nextPrevPage(page + 1);
-  };
-
-  const onPrev = (): void => {
-    nextPrevPage(page - 1);
-  };
-
   return (
     <PageContainer>
       <TableControls
         name="All Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={onNext}
-        onPrev={onPrev}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
       />
       <Table
         heading={PORTAL_HEADING}
