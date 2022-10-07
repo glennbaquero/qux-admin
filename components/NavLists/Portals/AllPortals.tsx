@@ -14,9 +14,10 @@ import errorHandler from 'utils/errorHandler';
 
 const AllPortals: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
-  const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setId } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
+    setId: e.setId,
   }));
 
   const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
@@ -66,6 +67,7 @@ const AllPortals: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Portal?`);
+                    setId(+id, `admin/portal/${+id}/destroy`);
                   },
                 },
                 {

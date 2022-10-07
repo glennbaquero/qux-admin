@@ -1,14 +1,29 @@
 import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text } from '@chakra-ui/react';
 import useDeleteModal from '@store/useDeleteModal';
+import useSearch from '@store/useSearch';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
+import { useMutation } from 'react-query';
 
 const DeleteModal: FC = () => {
-  const { visible, setVisible, title, content } = useDeleteModal((e) => ({
+  const { visible, setVisible, title, content, url } = useDeleteModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
     title: e.title,
     content: e.content,
+    url: e.url,
   }));
+  const setPage = useSearch((e) => e.setPage);
+
+  const { mutate, isLoading } = useMutation(() => axios.delete(`${STAGING_URL}/${url}`, options), {
+    onSuccess: () => {
+      setVisible(false);
+      setPage(1);
+    },
+  });
+
   return (
     <>
       <Modal isOpen={visible} onClose={(): void => setVisible(false)} isCentered closeOnOverlayClick={false}>
@@ -35,7 +50,15 @@ const DeleteModal: FC = () => {
             >
               Cancel
             </Button>
-            <Button bg="white" color="black" fontSize="14px" fontWeight={500} lineHeight="1rem">
+            <Button
+              bg="white"
+              color="black"
+              fontSize="14px"
+              fontWeight={500}
+              lineHeight="1rem"
+              isLoading={isLoading}
+              onClick={(): void => void mutate()}
+            >
               Apply
             </Button>
           </ModalFooter>

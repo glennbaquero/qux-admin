@@ -4,7 +4,7 @@ import { Merchant, Page, PageCreate, Portals, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
-const options = {
+export const options = {
   headers: {
     Authorization: `Bearer ${token}`,
   },

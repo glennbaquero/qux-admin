@@ -13,9 +13,10 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllStores: FC = () => {
-  const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setId } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
+    setId: e.setId,
   }));
 
   const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
@@ -65,6 +66,7 @@ const AllStores: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
+                    setId(+id, `admin/store/${+id}/destroy`);
                   },
                 },
                 {
