@@ -13,15 +13,15 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllUsers: FC = () => {
-  const { setVisible, setTitleAndContent, setId } = useDeleteModalStore((state) => ({
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModalStore((state) => ({
     setVisible: state.setVisible,
     setTitleAndContent: state.setTitleAndContent,
-    setId: state.setId,
+    setUrl: state.setUrl,
   }));
-  const { setBannedModalVisible, setBannedModalTitleAndContent, setUrl } = useBannedModal((state) => ({
+  const { setBannedModalVisible, setBannedModalTitleAndContent, setBannedUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
     setBannedModalTitleAndContent: state.setTitleAndContent,
-    setUrl: state.setUrl,
+    setBannedUrl: state.setUrl,
   }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
@@ -69,23 +69,23 @@ const AllUsers: FC = () => {
                         `Delete account info`,
                         `Are you sure you want to delete the account information?`
                       );
-                      setId(+id, `admin/users/${+id}/destroy`);
+                      setUrl(`admin/users/${+id}/destroy`);
                     },
                   },
                   {
                     title: 'Ban the account',
                     onClick: (): void => {
-                      setBannedModalVisible(true),
-                        setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
-                      setUrl(`admin/users/${+id}/ban`);
+                      setBannedModalVisible(true);
+                      setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+                      setBannedUrl(`admin/users/${+id}/ban`);
                     },
                   },
                   {
                     title: 'Ban the box',
                     onClick: (): void => {
-                      setBannedModalVisible(true),
-                        setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
-                      setUrl(`admin/users/box/${+id}/ban`);
+                      setBannedModalVisible(true);
+                      setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
+                      setBannedUrl(`admin/users/box/${+id}/ban`);
                     },
                   },
                 ]}

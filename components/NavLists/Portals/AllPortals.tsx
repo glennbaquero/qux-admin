@@ -14,15 +14,16 @@ import errorHandler from 'utils/errorHandler';
 
 const AllPortals: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
-  const { setVisible, setTitleAndContent, setId } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
-    setId: e.setId,
+    setUrl: e.setUrl,
   }));
 
-  const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
+  const { setBanVisible, setBanTitleAndContent, setBannedUrl } = useBannedModal((e) => ({
     setBanVisible: e.setVisible,
     setBanTitleAndContent: e.setTitleAndContent,
+    setBannedUrl: e.setUrl,
   }));
 
   const currentNav = useNavigation((e) => e.page);
@@ -67,14 +68,15 @@ const AllPortals: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Portal?`);
-                    setId(+id, `admin/portal/${+id}/destroy`);
+                    setUrl(`admin/portal/${+id}/destroy`);
                   },
                 },
                 {
                   title: 'Ban portal',
                   onClick: (): void => {
-                    setBanVisible(true),
-                      setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+                    setBanVisible(true);
+                    setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+                    setBannedUrl(`admin/portal/${+id}/ban`);
                   },
                 },
               ]}

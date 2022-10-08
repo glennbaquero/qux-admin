@@ -13,15 +13,16 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllStores: FC = () => {
-  const { setVisible, setTitleAndContent, setId } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
-    setId: e.setId,
+    setUrl: e.setUrl,
   }));
 
-  const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
+  const { setBanVisible, setBanTitleAndContent, setBanUrl } = useBannedModal((e) => ({
     setBanVisible: e.setVisible,
     setBanTitleAndContent: e.setTitleAndContent,
+    setBanUrl: e.setUrl,
   }));
 
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
@@ -66,14 +67,15 @@ const AllStores: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
-                    setId(+id, `admin/store/${+id}/destroy`);
+                    setUrl(`admin/store/${+id}/destroy`);
                   },
                 },
                 {
                   title: 'Ban Store',
                   onClick: (): void => {
-                    setBanVisible(true),
-                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                    setBanVisible(true);
+                    setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                    setBanUrl(`admin/store/${+id}/ban`);
                   },
                 },
               ]}

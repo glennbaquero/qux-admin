@@ -1,21 +1,36 @@
+import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
+import useUnbanModal from '@store/useUnbanModal';
 import { FETCH_BANNED_PORTALS } from 'constants/api';
 import { PORTAL_HEADING } from 'constants/mockData';
-import { FC, useEffect } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const BannedPortals: FC = () => {
-  const currentNav = useNavigation((e) => e.page);
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     nextPrevPage: e.setPage,
+  }));
+
+  const { setVisible, setTitleAndContent, setDeleteUrl } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+    setDeleteUrl: e.setUrl,
+  }));
+
+  const { setUnbanVisible, setUnbanTitleAndContent, setUnbannedUrl } = useUnbanModal((e) => ({
+    setUnbanVisible: e.setVisible,
+    setUnbanTitleAndContent: e.setTitleAndContent,
+    setUnbannedUrl: e.setUrl,
   }));
 
   useEffect(() => {
@@ -35,7 +50,39 @@ const BannedPortals: FC = () => {
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
       />
-      <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
+      <Table
+        heading={PORTAL_HEADING}
+        data={data?.data ?? []}
+        actions={(id: string): ReactElement => {
+          return (
+            <MenuBuilder
+              key={id}
+              menus={[
+                {
+                  title: 'Edit',
+                  onClick: (): void => setCurrentNav('edit-user'),
+                },
+                {
+                  title: 'Delete',
+                  onClick: (): void => {
+                    setVisible(true);
+                    setTitleAndContent(`Delete the portal`, `Are you sure you want to delete the portal?`);
+                    setDeleteUrl(`admin/portal/${+id}/destroy`);
+                  },
+                },
+                {
+                  title: 'Unban the portal',
+                  onClick: (): void => {
+                    setUnbanVisible(true);
+                    setUnbanTitleAndContent('Unban the portal', 'Are you sure you want to unban the portal?');
+                    setUnbannedUrl(`admin/portal/${+id}/unban`);
+                  },
+                },
+              ]}
+            />
+          );
+        }}
+      />
     </PageContainer>
   );
 };
