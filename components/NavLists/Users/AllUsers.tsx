@@ -2,6 +2,7 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
@@ -17,9 +18,10 @@ const AllUsers: FC = () => {
     setTitleAndContent: state.setTitleAndContent,
     setId: state.setId,
   }));
-  const { setBannedModalVisible, setBannedModalTitleAndContent } = useDeleteModalStore((state) => ({
+  const { setBannedModalVisible, setBannedModalTitleAndContent, setUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
     setBannedModalTitleAndContent: state.setTitleAndContent,
+    setUrl: state.setUrl,
   }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
@@ -75,6 +77,7 @@ const AllUsers: FC = () => {
                     onClick: (): void => {
                       setBannedModalVisible(true),
                         setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+                      setUrl(`admin/users/${+id}/ban`);
                     },
                   },
                   {
@@ -82,6 +85,7 @@ const AllUsers: FC = () => {
                     onClick: (): void => {
                       setBannedModalVisible(true),
                         setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
+                      setUrl(`admin/users/box/${+id}/ban`);
                     },
                   },
                 ]}
