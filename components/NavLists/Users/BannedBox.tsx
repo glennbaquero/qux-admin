@@ -2,6 +2,7 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
@@ -16,9 +17,10 @@ const AllUsers: FC = () => {
     setVisible: state.setVisible,
     setTitleAndContent: state.setTitleAndContent,
   }));
-  const { setBannedModalVisible, setBannedModalTitleAndContent } = useDeleteModalStore((state) => ({
+  const { setBannedModalVisible, setBannedModalTitleAndContent, setUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
     setBannedModalTitleAndContent: state.setTitleAndContent,
+    setUrl: state.setUrl,
   }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
@@ -75,6 +77,7 @@ const AllUsers: FC = () => {
                         'Unban this account',
                         'Are you sure you want to unban this account?'
                       );
+                    setUrl(`admin/users/${+id}/unban`);
                   },
                 },
                 {

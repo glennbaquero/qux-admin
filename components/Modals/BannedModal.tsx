@@ -22,11 +22,11 @@ const BannedModal: FC = () => {
     onSuccess: ({ data }) => {
       setVisible(false);
       setPage(1);
-      toast(`Successfully ${data.status.message}`, { status: 'error' });
+      toast(`Successfully ${data.status.message}`);
     },
     onError: () => {
       setVisible(false);
-      toast(`Failed to ${title}`);
+      toast(`Failed to ${title}`, { status: 'error' });
     },
   });
 
