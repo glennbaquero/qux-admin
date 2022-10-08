@@ -77,6 +77,13 @@ const AllUsers: FC = () => {
                       );
                   },
                 },
+                {
+                  title: 'Ban the box',
+                  onClick: (): void => {
+                    // eslint-disable-next-line no-console
+                    console.log('here');
+                  },
+                },
               ]}
             />
           );
