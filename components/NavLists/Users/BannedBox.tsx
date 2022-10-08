@@ -6,6 +6,7 @@ import useBannedModal from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
+import useUnbanModal from '@store/useUnbanModal';
 import { FETCH_BANNED_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
 import { FC, ReactElement, useEffect } from 'react';
@@ -22,6 +23,13 @@ const AllUsers: FC = () => {
     setBannedModalTitleAndContent: state.setTitleAndContent,
     setUrl: state.setUrl,
   }));
+
+  const { setUnbannedModalVisible, setUnbannedModalTitleAndContent, setUnbannedUrl } = useUnbanModal((state) => ({
+    setUnbannedModalVisible: state.setVisible,
+    setUnbannedModalTitleAndContent: state.setTitleAndContent,
+    setUnbannedUrl: state.setUrl,
+  }));
+
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const { searchText, page, setPage } = useSearch((e) => ({
@@ -72,19 +80,20 @@ const AllUsers: FC = () => {
                 {
                   title: 'Unban the account',
                   onClick: (): void => {
-                    setBannedModalVisible(true),
-                      setBannedModalTitleAndContent(
-                        'Unban this account',
-                        'Are you sure you want to unban this account?'
-                      );
-                    setUrl(`admin/users/${+id}/unban`);
+                    setUnbannedModalVisible(true);
+                    setUnbannedModalTitleAndContent(
+                      'Unban this account',
+                      'Are you sure you want to unban this account?'
+                    );
+                    setUnbannedUrl(`admin/users/${+id}/unban`);
                   },
                 },
                 {
                   title: 'Ban the box',
                   onClick: (): void => {
-                    // eslint-disable-next-line no-console
-                    console.log('here');
+                    setBannedModalVisible(true);
+                    setBannedModalTitleAndContent('Ban the box', 'Are you sure you want to ban the box?');
+                    setUrl(`admin/users/box/${+id}/ban`);
                   },
                 },
               ]}

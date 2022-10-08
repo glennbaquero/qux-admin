@@ -1,12 +1,34 @@
 import { CommonModalProps } from 'types/modal';
 import create from 'zustand';
 
-const useUnbanModal = create<CommonModalProps>((set) => ({
+type Props = CommonModalProps & {
+  title: string;
+  content: string;
+  setTitleAndContent: (e: string, f: string) => void;
+  url: string;
+  setUrl: (url: string) => void;
+};
+
+const useUnbanModal = create<Props>((set) => ({
   visible: false,
   setVisible: (visible: boolean): void =>
     set(() => ({
       visible,
     })),
+  title: '',
+  content: '',
+  setTitleAndContent: (title: string, content: string): void => {
+    set(() => ({
+      title,
+      content,
+    }));
+  },
+  url: '',
+  setUrl: (url: string): void => {
+    set(() => ({
+      url,
+    }));
+  },
 }));
 
 export default useUnbanModal;

@@ -1,12 +1,35 @@
 import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text } from '@chakra-ui/react';
+import useSearch from '@store/useSearch';
 import useUnbanModal from '@store/useUnbanModal';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 const UnbanTheAccountModal: FC = () => {
-  const { visible, setVisible } = useUnbanModal((e) => ({
+  const { visible, setVisible, title, url } = useUnbanModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
+    title: e.title,
+    content: e.content,
+    url: e.url,
   }));
+  const setPage = useSearch((e) => e.setPage);
+
+  const { mutate, isLoading } = useMutation(() => axios.get(`${STAGING_URL}/${url}`, options), {
+    onSuccess: ({ data }) => {
+      setVisible(false);
+      setPage(1);
+      toast(`Successfully ${data.status.message}`);
+    },
+    onError: () => {
+      setVisible(false);
+      toast(`Failed to ${title}`, { status: 'error' });
+    },
+  });
+
   return (
     <>
       <Modal isOpen={visible} onClose={(): void => setVisible(false)} isCentered closeOnOverlayClick={false}>
@@ -33,7 +56,15 @@ const UnbanTheAccountModal: FC = () => {
             >
               Cancel
             </Button>
-            <Button bg="white" color="black" fontSize="14px" fontWeight={500} lineHeight="1rem">
+            <Button
+              bg="white"
+              color="black"
+              fontSize="14px"
+              fontWeight={500}
+              lineHeight="1rem"
+              isLoading={isLoading}
+              onClick={(): void => void mutate()}
+            >
               Apply
             </Button>
           </ModalFooter>
