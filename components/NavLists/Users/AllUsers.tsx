@@ -56,11 +56,11 @@ const AllUsers: FC = () => {
                 key={id}
                 menus={[
                   {
-                    title: 'Edit',
+                    title: 'Edit account',
                     onClick: (): void => setCurrentNav('edit-user'),
                   },
                   {
-                    title: 'Delete',
+                    title: 'Delete account info',
                     onClick: (): void => {
                       setVisible(true);
                       setTitleAndContent(
@@ -75,6 +75,13 @@ const AllUsers: FC = () => {
                     onClick: (): void => {
                       setBannedModalVisible(true),
                         setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+                    },
+                  },
+                  {
+                    title: 'Ban the box',
+                    onClick: (): void => {
+                      setBannedModalVisible(true),
+                        setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
                     },
                   },
                 ]}
