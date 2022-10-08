@@ -2,10 +2,10 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import useUnbanModal from '@store/useUnbanModal';
 import { FETCH_BANNED_PORTALS } from 'constants/api';
 import { PORTAL_HEADING } from 'constants/mockData';
 import { FC, ReactElement, useEffect } from 'react';
@@ -27,7 +27,7 @@ const BannedPortals: FC = () => {
     setDeleteUrl: e.setUrl,
   }));
 
-  const { setUnbanVisible, setUnbanTitleAndContent, setUnbannedUrl } = useUnbanModal((e) => ({
+  const { setUnbanVisible, setUnbanTitleAndContent, setUnbannedUrl } = useBannedModal((e) => ({
     setUnbanVisible: e.setVisible,
     setUnbanTitleAndContent: e.setTitleAndContent,
     setUnbannedUrl: e.setUrl,

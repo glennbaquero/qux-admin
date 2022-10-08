@@ -69,8 +69,8 @@ const ReportedStores: FC = () => {
                 {
                   title: 'Ban Store',
                   onClick: (): void => {
-                    setBanVisible(true),
-                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                    setBanVisible(true);
+                    setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
                   },
                 },
               ]}
