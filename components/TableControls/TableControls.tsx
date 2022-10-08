@@ -1,5 +1,6 @@
 import { SearchIcon } from '@chakra-ui/icons';
 import { Box, Button, Flex, Image, Input, InputGroup, InputLeftElement, Select, Text } from '@chakra-ui/react';
+import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FC, useState } from 'react';
 
@@ -14,6 +15,7 @@ type TableControllerProps = {
 const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage, onNext, onPrev }) => {
   const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
   const [temp, setTemp] = useState(searchText ?? '');
+  const setCurrentNav = useNavigation((e) => e.setPage);
 
   return (
     <>
@@ -69,6 +71,11 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
             <Box mx="3">
               <Button variant="simple">Apply</Button>
             </Box>
+            {name === 'All Users' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>
+                Add User
+              </Button>
+            )}
           </Flex>
 
           {lastPage !== 1 && (
