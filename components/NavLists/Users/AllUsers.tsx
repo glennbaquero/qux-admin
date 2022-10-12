@@ -6,6 +6,7 @@ import useBannedModal from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
+import useUserById from '@store/useUserById';
 import { FETCH_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
 import { FC, ReactElement, useEffect } from 'react';
@@ -24,6 +25,8 @@ const AllUsers: FC = () => {
     setBannedUrl: state.setUrl,
   }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
+  const setUserId = useUserById((e) => e.setUserId);
 
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -59,7 +62,10 @@ const AllUsers: FC = () => {
                 menus={[
                   {
                     title: 'Edit account',
-                    onClick: (): void => setCurrentNav('edit-user'),
+                    onClick: (): void => {
+                      setCurrentNav('edit-user');
+                      setUserId(+id);
+                    },
                   },
                   {
                     title: 'Delete account info',
