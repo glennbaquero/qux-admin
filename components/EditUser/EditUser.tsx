@@ -1,38 +1,85 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
+import UpdateModal from '@components/Modals/UpdateModal';
 import PageContainer from '@components/PageContainer';
+import useNavigation from '@store/useNavigation';
+import useUserById from '@store/useUserById';
+import axios from 'axios';
+import { FETCH_USERS_ID, options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMutation, useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+import { toast } from 'utils/toast';
 import AccountStatus from './AccountStatus';
 import PersonalInfo from './PersonalInfo';
 
 const EditUser: FC = () => {
+  const userId = useUserById((e) => e.userId);
+  const setCurrentNav = useNavigation((e) => e.setPage);
+  const { data } = useQuery(['userById', userId], FETCH_USERS_ID, errorHandler);
+  const { mutate, isLoading } = useMutation(
+    (variable) => axios.patch(`${STAGING_URL}/admin/users/${userId}/update`, variable, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        setCurrentNav('all-users');
+      },
+      onError: () => {
+        toast(`Failed to update user info`, { status: 'error' });
+      },
+    }
+  );
+
+  const methods = useForm();
+
+  const { handleSubmit } = methods;
+
+  const onSubmit = async (val): Promise<void> => {
+    await mutate({
+      firstname: val.firstname ?? data?.firstname,
+      lastname: val.lastname ?? data?.lastname,
+      email: val.email ?? data?.email,
+      contact_number: val.contact_number ?? data?.contact_number,
+      status: val.status ?? data?.status,
+      roles: [val.roles],
+    } as any);
+  };
+
   return (
     <PageContainer>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
-        Justin Aries Galvez
+        {`${data?.firstname} ${data?.lastname}`}
       </Text>
-      <Flex>
-        <PersonalInfo />
-        <Stack direction="column" spacing="20px">
-          <Box bg="gray.600" w="540px" h="180px" borderRadius="10px">
-            <Stack p="30px" direction="column" spacing="2rem">
-              <Box>
-                <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
-                  Suggested Change:
-                </Text>
-                <Text color="danger" mt="18px">
-                  Ban the user
-                </Text>
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Flex>
+            <PersonalInfo data={data} />
+            <Stack direction="column" spacing="20px">
+              <Box bg="gray.600" w="540px" h="180px" borderRadius="10px">
+                <Stack p="30px" direction="column" spacing="2rem">
+                  <Box>
+                    <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
+                      Suggested Change:
+                    </Text>
+                    <Text color="danger" mt="18px">
+                      Ban the user
+                    </Text>
+                  </Box>
+                  <Box d="flex" justifyContent="flex-end">
+                    <Button borderRadius="5px" variant="transparent">
+                      Accept Change
+                    </Button>
+                  </Box>
+                </Stack>
               </Box>
-              <Box d="flex" justifyContent="flex-end">
-                <Button borderRadius="5px" variant="transparent">
-                  Accept Change
-                </Button>
-              </Box>
+
+              <AccountStatus data={data} />
             </Stack>
-          </Box>
-          <AccountStatus />
-        </Stack>
-      </Flex>
+            <UpdateModal loading={isLoading} />
+          </Flex>
+        </form>
+      </FormProvider>
     </PageContainer>
   );
 };

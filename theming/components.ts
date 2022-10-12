@@ -63,6 +63,20 @@ const Button = {
         background: '#6d6d6d',
       },
     },
+    add: {
+      fontSize: '14px',
+      lineHeight: '16px',
+      fontWeight: 500,
+      background: 'btn.success',
+      color: '#ffff',
+      _hover: {
+        cursor: 'pointer',
+        background: 'btn.success',
+      },
+      _disabled: {
+        background: '#6d6d6d',
+      },
+    },
   },
 };
 

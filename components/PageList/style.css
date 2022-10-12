@@ -1,0 +1,13 @@
+#root {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 100vh;
+    padding: 8px;
+}
+
+.item {
+    outline: 1px solid black;
+    padding: 4px;
+}

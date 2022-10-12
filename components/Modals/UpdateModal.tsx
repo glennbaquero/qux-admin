@@ -2,7 +2,7 @@ import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Modal
 import useUpdateModal from '@store/useUpdateModal';
 import { FC } from 'react';
 
-const UpdateModal: FC = () => {
+const UpdateModal: FC<{ loading?: boolean }> = ({ loading }) => {
   const { visible, setVisible, title, content } = useUpdateModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
@@ -33,7 +33,7 @@ const UpdateModal: FC = () => {
             >
               Cancel
             </Button>
-            <Button bg="white" color="black" variant="simple">
+            <Button bg="white" color="black" variant="simple" isLoading={loading} type="submit">
               Apply
             </Button>
           </ModalFooter>

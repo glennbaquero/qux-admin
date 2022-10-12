@@ -5,14 +5,14 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const ReportedUsers: FC = () => {
-  const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
@@ -23,15 +23,29 @@ const ReportedUsers: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
   }));
 
-  const { data } = useQuery(
-    'reportedUser',
-    FETCH_REPORTED_USERS,
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-    errorHandler
-  );
+  const { searchText, page, setPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
+  }));
+  useEffect(() => {
+    if (currentNav === 'reported-user') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
+
+  const { data } = useQuery(['reportedUser', searchText, page], FETCH_REPORTED_USERS, errorHandler);
   return (
     <PageContainer>
-      <TableControls name="Reported Users" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
+      <TableControls
+        name="Reported Users"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
+      />
       <Table
         heading={HEADING}
         data={data?.data ?? []}
@@ -42,7 +56,7 @@ const ReportedUsers: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setPage('edit-user'),
+                  onClick: (): void => setCurrentNav('edit-user'),
                 },
                 {
                   title: 'Delete',

@@ -2,15 +2,18 @@ import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
-import useUpdateModal from '@store/useUpdateModal';
-import { FC } from 'react';
+// import useUpdateModal from '@store/useUpdateModal';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { UserInfoProps } from 'types/typing';
 
-const PersonalInfo: FC = () => {
+const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
-  const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
-    setTitleAndContent: e.setTitleAndContent,
-    setVisible: e.setVisible,
-  }));
+  // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
+  //   setTitleAndContent: e.setTitleAndContent,
+  //   setVisible: e.setVisible,
+  // }));
+  const { control } = useFormContext();
 
   return (
     <Box bg="gray.600" w="540px" h="865px" mr="24px" borderRadius="10px">
@@ -20,10 +23,22 @@ const PersonalInfo: FC = () => {
             Name
           </Text>
           <FormContainer label="First Name">
-            <TextField defaultValue="Justin Aries" type="text" />
+            <Controller
+              control={control}
+              name="firstname"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.firstname} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
           </FormContainer>
           <FormContainer label="Last Name">
-            <TextField defaultValue="Galvez" type="text" />
+            <Controller
+              control={control}
+              name="lastname"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.lastname} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
           </FormContainer>
           <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
@@ -31,10 +46,22 @@ const PersonalInfo: FC = () => {
             </Text>
           </Box>
           <FormContainer label="Email">
-            <TextField defaultValue="jgalvez@quxtech.com" type="email" />
+            <Controller
+              control={control}
+              name="email"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.email} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
           </FormContainer>
           <FormContainer label="Phone">
-            <TextField defaultValue="(877) 700-QUX" type="number" />
+            <Controller
+              control={control}
+              name="contact_number"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.contact_number} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
           </FormContainer>
           <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
@@ -54,10 +81,11 @@ const PersonalInfo: FC = () => {
           <Button
             borderRadius="5px"
             variant="success"
-            onClick={(): void => {
-              setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
-              setVisible(true);
-            }}
+            // onClick={(): void => {
+            //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
+            //   setVisible(true);
+            // }}
+            type="submit"
           >
             Update Portal
           </Button>

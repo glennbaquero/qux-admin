@@ -2,25 +2,53 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
-import useBannedModalStore from '@store/useBannedModal';
+import useBannedModal from '@store/useBannedModal';
 import useDeleteModalStore from '@store/useDeleteModal';
-import useNavigationStore from '@store/useNavigation';
+import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_BANNED_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
-const useDeleteModal = useDeleteModalStore.getState();
-const useNavigation = useNavigationStore.getState();
-const useBannedModal = useBannedModalStore.getState();
-
 const AllUsers: FC = () => {
-  const { data } = useQuery('bannedUser', FETCH_BANNED_USERS, errorHandler);
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModalStore((state) => ({
+    setVisible: state.setVisible,
+    setTitleAndContent: state.setTitleAndContent,
+    setUrl: state.setUrl,
+  }));
+  const { setBannedModalVisible, setBannedModalTitleAndContent, setBanUrl } = useBannedModal((state) => ({
+    setBannedModalVisible: state.setVisible,
+    setBannedModalTitleAndContent: state.setTitleAndContent,
+    setBanUrl: state.setUrl,
+  }));
+
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
+  const { searchText, page, setPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
+  }));
+
+  useEffect(() => {
+    if (currentNav === 'banned-box') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
+
+  const { data } = useQuery(['bannedUser', searchText, page], FETCH_BANNED_USERS, errorHandler);
 
   return (
     <PageContainer>
-      <TableControls name="Ban Users" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
+      <TableControls
+        name="Ban Users"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
+      />
       <Table
         heading={HEADING}
         data={data?.data ?? []}
@@ -31,26 +59,33 @@ const AllUsers: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => useNavigation.setPage('edit-user'),
+                  onClick: (): void => setCurrentNav('edit-user'),
                 },
                 {
                   title: 'Delete',
                   onClick: (): void => {
-                    useDeleteModal.setVisible(true);
-                    useDeleteModal.setTitleAndContent(
+                    setVisible(true);
+                    setTitleAndContent(
                       `Delete account info`,
                       `Are you sure you want to delete the account information?`
                     );
+                    setUrl(`admin/users/${+id}/destroy`);
                   },
                 },
                 {
                   title: 'Unban the account',
                   onClick: (): void => {
-                    useBannedModal.setVisible(true),
-                      useBannedModal.setTitleAndContent(
-                        'Unban this account',
-                        'Are you sure you want to unban this account?'
-                      );
+                    setBannedModalVisible(true);
+                    setBannedModalTitleAndContent('Unban this account', 'Are you sure you want to unban this account?');
+                    setBanUrl(`admin/users/${+id}/unban`);
+                  },
+                },
+                {
+                  title: 'Ban the box',
+                  onClick: (): void => {
+                    setBannedModalVisible(true);
+                    setBannedModalTitleAndContent('Ban the box', 'Are you sure you want to ban the box?');
+                    setBanUrl(`admin/users/box/${+id}/ban`);
                   },
                 },
               ]}

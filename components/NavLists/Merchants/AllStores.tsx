@@ -5,29 +5,51 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllStores: FC = () => {
-  const setPage = useNavigation((e) => e.setPage);
-  const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
+    setUrl: e.setUrl,
   }));
 
-  const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
+  const { setBanVisible, setBanTitleAndContent, setBanUrl } = useBannedModal((e) => ({
     setBanVisible: e.setVisible,
     setBanTitleAndContent: e.setTitleAndContent,
+    setBanUrl: e.setUrl,
   }));
 
-  const { data } = useQuery('merchant', FETCH_MERCHANT, errorHandler);
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
+  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    nextPrevPage: e.setPage,
+  }));
+
+  useEffect(() => {
+    if (currentNav === 'all-stores') {
+      nextPrevPage(1);
+    }
+  }, [currentNav, nextPrevPage]);
+
+  const { data } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
-      <TableControls name="All Store" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
+      <TableControls
+        name="All Store"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
+      />
       <Table
         heading={MERCHANT_HEADING}
         data={data?.data ?? []}
@@ -38,20 +60,22 @@ const AllStores: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setPage('edit-merchant-store'),
+                  onClick: (): void => setCurrentNav('edit-merchant-store'),
                 },
                 {
                   title: 'Delete Store',
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
+                    setUrl(`admin/store/${+id}/destroy`);
                   },
                 },
                 {
                   title: 'Ban Store',
                   onClick: (): void => {
-                    setBanVisible(true),
-                      setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                    setBanVisible(true);
+                    setBanTitleAndContent('Ban this store', 'Are you sure you want to ban this store?');
+                    setBanUrl(`admin/store/${+id}/ban`);
                   },
                 },
               ]}

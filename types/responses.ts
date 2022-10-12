@@ -45,6 +45,37 @@ export interface MerchantData {
   updated_at: string;
 }
 
+export interface AdsData {
+  id: number;
+  email: string;
+  name: string;
+  type_of_account: string;
+  status: 'active' | 'banned' | 'reported';
+  created_at: string;
+  updated_at: string;
+  uploaded_video: string;
+  uploaded_image: string;
+}
+
+export interface PageData {
+  id: string;
+  name: string;
+  type: string;
+  order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PageCreateData {
+  id: string;
+  name: string;
+  type: string;
+  order: number;
+  created_at: string;
+  updated_at: string;
+  data: any;
+}
+
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -60,4 +91,20 @@ export interface Merchant {
   meta: ResponseMeta;
 }
 
-export type ResponseTypes = UserData[] | PortalData[] | MerchantData[];
+export interface Ads {
+  data: AdsData[];
+  meta: ResponseMeta;
+}
+
+export interface Page {
+  data: PageData[];
+  meta: ResponseMeta;
+}
+
+export interface PageCreate {
+  forEach(arg0: (_data: any, key: any) => void): unknown;
+  data: PageCreateData[];
+  meta: ResponseMeta;
+}
+
+export type ResponseTypes = UserData[] | PortalData[] | MerchantData[] | PageData[] | PageCreateData[] | AdsData[];

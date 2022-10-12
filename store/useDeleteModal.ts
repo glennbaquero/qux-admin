@@ -5,6 +5,8 @@ type Props = CommonModalProps & {
   title: string;
   content: string;
   setTitleAndContent: (e: string, f: string) => void;
+  url: string;
+  setUrl: (url: string) => void;
 };
 
 const useDeleteModal = create<Props>((set) => ({
@@ -19,6 +21,12 @@ const useDeleteModal = create<Props>((set) => ({
     set(() => ({
       title,
       content,
+    }));
+  },
+  url: '',
+  setUrl: (url: string): void => {
+    set(() => ({
+      url,
     }));
   },
 }));

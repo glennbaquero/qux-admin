@@ -1,19 +1,88 @@
+import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
+import useDeleteModal from '@store/useDeleteModal';
+import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
 import { FETCH_BANNED_PORTALS } from 'constants/api';
 import { PORTAL_HEADING } from 'constants/mockData';
-import { FC } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const BannedPortals: FC = () => {
-  const { data } = useQuery('banPortal', FETCH_BANNED_PORTALS, errorHandler);
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
+  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    nextPrevPage: e.setPage,
+  }));
+
+  const { setVisible, setTitleAndContent, setDeleteUrl } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+    setDeleteUrl: e.setUrl,
+  }));
+
+  const { setUnbanVisible, setUnbanTitleAndContent, setUnbannedUrl } = useBannedModal((e) => ({
+    setUnbanVisible: e.setVisible,
+    setUnbanTitleAndContent: e.setTitleAndContent,
+    setUnbannedUrl: e.setUrl,
+  }));
+
+  useEffect(() => {
+    if (currentNav === 'portal-manager') {
+      nextPrevPage(1);
+    }
+  }, [currentNav, nextPrevPage]);
+
+  const { data } = useQuery(['banPortal', searchText, page], FETCH_BANNED_PORTALS, errorHandler);
 
   return (
     <PageContainer>
-      <TableControls name="Banned Portals" currentPage={data?.meta.current_page} lastPage={data?.meta.last_page} />
-      <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
+      <TableControls
+        name="Banned Portals"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
+      />
+      <Table
+        heading={PORTAL_HEADING}
+        data={data?.data ?? []}
+        actions={(id: string): ReactElement => {
+          return (
+            <MenuBuilder
+              key={id}
+              menus={[
+                {
+                  title: 'Edit',
+                  onClick: (): void => setCurrentNav('edit-user'),
+                },
+                {
+                  title: 'Delete',
+                  onClick: (): void => {
+                    setVisible(true);
+                    setTitleAndContent(`Delete the portal`, `Are you sure you want to delete the portal?`);
+                    setDeleteUrl(`admin/portal/${+id}/destroy`);
+                  },
+                },
+                {
+                  title: 'Unban the portal',
+                  onClick: (): void => {
+                    setUnbanVisible(true);
+                    setUnbanTitleAndContent('Unban the portal', 'Are you sure you want to unban the portal?');
+                    setUnbannedUrl(`admin/portal/${+id}/unban`);
+                  },
+                },
+              ]}
+            />
+          );
+        }}
+      />
     </PageContainer>
   );
 };
