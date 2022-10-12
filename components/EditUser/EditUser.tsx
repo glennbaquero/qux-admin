@@ -30,6 +30,7 @@ const EditUser: FC = () => {
       },
     }
   );
+
   const methods = useForm();
 
   const { handleSubmit } = methods;
