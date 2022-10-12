@@ -29,9 +29,9 @@ export const HEADING = (onClick: () => void): any => [
   },
 ];
 
-export const PORTAL_HEADING = [
+export const PORTAL_HEADING = (onClick: () => void): any => [
   {
-    name: <Checkbox bg="white" />,
+    name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
   },
   {

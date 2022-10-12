@@ -1,6 +1,7 @@
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_PORTALS } from 'constants/api';
@@ -24,6 +25,7 @@ const ReportedPortals: FC = () => {
     }
   }, [currentNav, setPage]);
 
+  const setIds = useIdsList((e) => e.setIds);
   const { data } = useQuery(['reportedPortal', searchText, page], FETCH_REPORTED_PORTALS, errorHandler);
 
   return (
@@ -37,15 +39,20 @@ const ReportedPortals: FC = () => {
         selectOptions={[
           {
             key: 'delete',
-            name: 'Bulk Delete',
+            name: 'Bulk Delete Portal',
           },
           {
             key: 'ban_users',
-            name: 'Bulk Ban Users',
+            name: 'Bulk Ban Portal',
           },
         ]}
       />
-      <Table heading={PORTAL_HEADING} data={data?.data ?? []} />
+      <Table
+        heading={PORTAL_HEADING(() => {
+          setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+        })}
+        data={data?.data ?? []}
+      />
     </PageContainer>
   );
 };

@@ -46,7 +46,11 @@ const TableController: FC<TableControllerProps> = ({
   const { mutate: bulkDeleteMutation } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/${deleteUrl}`, variable, options),
     {
-      onSuccess: () => toast('Successfully deleted users'),
+      onSuccess: () => {
+        toast('Successfully deleted users');
+        name === 'All Users' && setCurrentNav('all-users');
+        name === 'All Portals' && setCurrentNav('all-portals');
+      },
       onError: () => toast('Failed to delete users'),
     }
   );
@@ -56,7 +60,8 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successfully ban users');
-        setCurrentNav('banned-box');
+        name === 'All Users' && setCurrentNav('banned-box');
+        name === 'All Portals' && setCurrentNav('banned-portals');
       },
       onError: () => toast('Failed to ban users'),
     }
@@ -67,7 +72,8 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successfully Unban users');
-        setCurrentNav('all-users');
+        name === 'Ban Users' && setCurrentNav('all-users');
+        name === 'Banned Portals' && setCurrentNav('all-portals');
       },
       onError: () => toast('Failed to Unban users'),
     }
@@ -88,6 +94,22 @@ const TableController: FC<TableControllerProps> = ({
       }
       if (bulkValue === 'unban') {
         bulkUnbanMutation({ user_ids: ids } as any);
+      }
+    }
+    if (name === 'All Portals') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ portal_ids: ids } as any);
+      }
+      if (bulkValue === 'ban_users') {
+        bulkBanMutation({ portal_ids: ids } as any);
+      }
+    }
+    if (name === 'Banned Portals') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ portal_ids: ids } as any);
+      }
+      if (bulkValue === 'unban') {
+        bulkUnbanMutation({ portal_ids: ids } as any);
       }
     }
   };

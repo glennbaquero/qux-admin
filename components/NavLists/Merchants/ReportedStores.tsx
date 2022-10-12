@@ -49,11 +49,11 @@ const ReportedStores: FC = () => {
         selectOptions={[
           {
             key: 'delete',
-            name: 'Bulk Delete',
+            name: 'Bulk Delete Store',
           },
           {
             key: 'ban_users',
-            name: 'Bulk Ban Users',
+            name: 'Bulk Ban Store',
           },
         ]}
       />
