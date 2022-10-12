@@ -2,9 +2,9 @@ import { Checkbox } from '@chakra-ui/react';
 
 export type Reports = string[];
 
-export const HEADING = [
+export const HEADING = (onClick: () => void): any => [
   {
-    name: <Checkbox bg="white" />,
+    name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
   },
   {

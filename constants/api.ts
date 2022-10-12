@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { Merchant, Page, PageCreate, Portals, Users } from 'types/responses';
+import { Ads, Merchant, Page, PageCreate, Portals, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -17,6 +17,9 @@ const getData = async <T>(url: string): Promise<T> => {
 
 export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/users/${queryKey[1]}/show`);
 
 export const FETCH_REPORTED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
@@ -41,6 +44,8 @@ export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext):
 
 export const FETCH_REPORTED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(`admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_ADS = async (): Promise<Ads> => await getData<Ads>(`admin/advertisers/list/active`);
 
 export const FETCH_LIST = async ({ queryKey }: QueryFunctionContext): Promise<Page> => {
   const response = await axios.get(`${STAGING_URL}/admin/page/list?search=${queryKey[1]}&page=${queryKey[2]}`, options);

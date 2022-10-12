@@ -4,6 +4,7 @@ import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_USERS } from 'constants/api';
@@ -17,13 +18,12 @@ const ReportedUsers: FC = () => {
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
   }));
-
   const { setBanVisible, setBanTitleAndContent } = useBannedModal((e) => ({
     setBanVisible: e.setVisible,
     setBanTitleAndContent: e.setTitleAndContent,
   }));
-
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const setIds = useIdsList((e) => e.setIds);
 
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -45,9 +45,21 @@ const ReportedUsers: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        selectOptions={[
+          {
+            key: 'delete',
+            name: 'Bulk Delete',
+          },
+          {
+            key: 'ban_users',
+            name: 'Bulk Ban Users',
+          },
+        ]}
       />
       <Table
-        heading={HEADING}
+        heading={HEADING(() => {
+          setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+        })}
         data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (

@@ -1,8 +1,14 @@
 import { SearchIcon } from '@chakra-ui/icons';
 import { Box, Button, Flex, Image, Input, InputGroup, InputLeftElement, Select, Text } from '@chakra-ui/react';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC, useState } from 'react';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 type TableControllerProps = {
   name: string;
@@ -10,12 +16,81 @@ type TableControllerProps = {
   lastPage?: number;
   onPrev?: () => void;
   onNext?: () => void;
+  selectOptions?: {
+    key: string;
+    name: string;
+  }[];
+  banUrl?: string;
+  deleteUrl?: string;
+  unbanUrl?: string;
 };
 
-const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage, onNext, onPrev }) => {
+const TableController: FC<TableControllerProps> = ({
+  name,
+  currentPage,
+  lastPage,
+  selectOptions,
+  onNext,
+  onPrev,
+  deleteUrl,
+  banUrl,
+  unbanUrl,
+}) => {
   const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
   const [temp, setTemp] = useState(searchText ?? '');
   const setCurrentNav = useNavigation((e) => e.setPage);
+  const ids = useIdsList((e) => e.ids);
+
+  const [bulkValue, setBulkValue] = useState('');
+
+  const { mutate: bulkDeleteMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${deleteUrl}`, variable, options),
+    {
+      onSuccess: () => toast('Successfully deleted users'),
+      onError: () => toast('Failed to delete users'),
+    }
+  );
+
+  const { mutate: bulkBanMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${banUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successfully ban users');
+        setCurrentNav('banned-box');
+      },
+      onError: () => toast('Failed to ban users'),
+    }
+  );
+
+  const { mutate: bulkUnbanMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${unbanUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successfully Unban users');
+        setCurrentNav('all-users');
+      },
+      onError: () => toast('Failed to Unban users'),
+    }
+  );
+
+  const bulkActionButton = (): void => {
+    if (name === 'All Users') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ user_ids: ids } as any);
+      }
+      if (bulkValue === 'ban_users') {
+        bulkBanMutation({ user_ids: ids } as any);
+      }
+    }
+    if (name === 'Ban Users') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ user_ids: ids } as any);
+      }
+      if (bulkValue === 'unban') {
+        bulkUnbanMutation({ user_ids: ids } as any);
+      }
+    }
+  };
 
   return (
     <>
@@ -66,10 +141,19 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
                 bg="white"
                 color="black"
                 mr="3rem"
-              />
+                onChange={(e): void => setBulkValue(e.target.value)}
+              >
+                {selectOptions?.map((option) => (
+                  <>
+                    <option value={option.key}>{option.name}</option>
+                  </>
+                ))}
+              </Select>
             </Box>
             <Box mx="3">
-              <Button variant="simple">Apply</Button>
+              <Button variant="simple" onClick={bulkActionButton}>
+                Apply
+              </Button>
             </Box>
             {name === 'All Users' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>

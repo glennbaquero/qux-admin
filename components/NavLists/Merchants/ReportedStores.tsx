@@ -46,6 +46,16 @@ const ReportedStores: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        selectOptions={[
+          {
+            key: 'delete',
+            name: 'Bulk Delete',
+          },
+          {
+            key: 'ban_users',
+            name: 'Bulk Ban Users',
+          },
+        ]}
       />
       <Table
         heading={MERCHANT_HEADING}
