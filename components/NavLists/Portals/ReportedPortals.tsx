@@ -48,8 +48,12 @@ const ReportedPortals: FC = () => {
         ]}
       />
       <Table
-        heading={PORTAL_HEADING(() => {
-          setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+        heading={PORTAL_HEADING((e) => {
+          if (e.target.checked) {
+            setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+          } else {
+            setIds([]);
+          }
         })}
         data={data?.data ?? []}
       />

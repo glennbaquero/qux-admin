@@ -1,8 +1,9 @@
 import { Checkbox } from '@chakra-ui/react';
+import React from 'react';
 
 export type Reports = string[];
 
-export const HEADING = (onClick: () => void): any => [
+export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
@@ -29,7 +30,7 @@ export const HEADING = (onClick: () => void): any => [
   },
 ];
 
-export const PORTAL_HEADING = (onClick: () => void): any => [
+export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
@@ -56,9 +57,9 @@ export const PORTAL_HEADING = (onClick: () => void): any => [
   },
 ];
 
-export const MERCHANT_HEADING = [
+export const MERCHANT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
-    name: <Checkbox bg="white" />,
+    name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
   },
   {

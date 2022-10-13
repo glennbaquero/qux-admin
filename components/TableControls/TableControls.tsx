@@ -39,7 +39,7 @@ const TableController: FC<TableControllerProps> = ({
   const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
   const [temp, setTemp] = useState(searchText ?? '');
   const setCurrentNav = useNavigation((e) => e.setPage);
-  const ids = useIdsList((e) => e.ids);
+  const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
 
   const [bulkValue, setBulkValue] = useState('');
 
@@ -50,6 +50,7 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successfully deleted users');
         name === 'All Users' && setCurrentNav('all-users');
         name === 'All Portals' && setCurrentNav('all-portals');
+        setIds([]);
       },
       onError: () => toast('Failed to delete users'),
     }
@@ -62,6 +63,7 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successfully ban users');
         name === 'All Users' && setCurrentNav('banned-box');
         name === 'All Portals' && setCurrentNav('banned-portals');
+        setIds([]);
       },
       onError: () => toast('Failed to ban users'),
     }
@@ -74,6 +76,7 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successfully Unban users');
         name === 'Ban Users' && setCurrentNav('all-users');
         name === 'Banned Portals' && setCurrentNav('all-portals');
+        setIds([]);
       },
       onError: () => toast('Failed to Unban users'),
     }
@@ -110,6 +113,24 @@ const TableController: FC<TableControllerProps> = ({
       }
       if (bulkValue === 'unban') {
         bulkUnbanMutation({ portal_ids: ids } as any);
+      }
+    }
+
+    if (name === 'All Store' || name === 'Reported Store') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ store_ids: ids } as any);
+      }
+      if (bulkValue === 'ban_users') {
+        bulkBanMutation({ store_ids: ids } as any);
+      }
+    }
+
+    if (name === 'Ban Store') {
+      if (bulkValue === 'delete') {
+        bulkDeleteMutation({ store_ids: ids } as any);
+      }
+      if (bulkValue === 'unban') {
+        bulkUnbanMutation({ store_ids: ids } as any);
       }
     }
   };

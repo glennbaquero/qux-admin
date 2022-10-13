@@ -4,6 +4,7 @@ import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_BANNED_MERCHANT } from 'constants/api';
@@ -39,6 +40,8 @@ const BannedStores: FC = () => {
     }
   }, [currentNav, setPage]);
 
+  const setIds = useIdsList((e) => e.setIds);
+
   const { data } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
 
   return (
@@ -61,7 +64,13 @@ const BannedStores: FC = () => {
         ]}
       />
       <Table
-        heading={MERCHANT_HEADING}
+        heading={MERCHANT_HEADING((e) => {
+          if (e.target.checked) {
+            setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+          } else {
+            setIds([]);
+          }
+        })}
         data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (

@@ -64,8 +64,12 @@ const AllUsers: FC = () => {
         ]}
       />
       <Table
-        heading={HEADING(() => {
-          setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+        heading={HEADING((e) => {
+          if (e.target.checked) {
+            setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+          } else {
+            setIds([]);
+          }
         })}
         data={data?.data ?? []}
         actions={(id: string): ReactElement => {
