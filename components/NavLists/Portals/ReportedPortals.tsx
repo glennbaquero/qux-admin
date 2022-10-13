@@ -31,7 +31,7 @@ const ReportedPortals: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="Banned Portals"
+        name="Reported Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}

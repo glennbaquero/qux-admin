@@ -87,7 +87,7 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
       bulkValue === 'ban_users' && bulkBanMutation({ user_ids: ids } as any);
     }
-    if (name === 'Ban Users') {
+    if (name === 'Banned Users') {
       bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
       bulkValue === 'unban' && bulkUnbanMutation({ user_ids: ids } as any);
     }
@@ -100,12 +100,12 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'unban' && bulkUnbanMutation({ portal_ids: ids } as any);
     }
 
-    if (name === 'All Store' || name === 'Reported Store') {
+    if (name === 'All Stores' || name === 'Reported Store') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'Ban Store') {
+    if (name === 'Banned Store') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
     }

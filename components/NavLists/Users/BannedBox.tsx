@@ -45,7 +45,7 @@ const AllUsers: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="Ban Users"
+        name="Banned Users"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}
