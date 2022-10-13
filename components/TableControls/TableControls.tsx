@@ -36,8 +36,7 @@ const TableController: FC<TableControllerProps> = ({
   banUrl,
   unbanUrl,
 }) => {
-  const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
-  const [temp, setTemp] = useState(searchText ?? '');
+  const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
 
@@ -119,7 +118,7 @@ const TableController: FC<TableControllerProps> = ({
       <Box>
         <Flex mt="14px" justifyContent="space-between">
           <Flex>
-            <Box>
+            <Box mr="3">
               <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
                 <InputLeftElement pointerEvents="none">
                   <SearchIcon color="#FFFFFF" />
@@ -136,21 +135,11 @@ const TableController: FC<TableControllerProps> = ({
                   lineHeight="16px"
                   onChange={(e): void => {
                     setSearchText(e.target.value);
-                    setTemp(e.target.value);
                   }}
                 />
               </InputGroup>
             </Box>
-            <Box mx="3">
-              <Button
-                variant="simple"
-                onClick={(): void => {
-                  setSearchText(temp);
-                }}
-              >
-                Search user
-              </Button>
-            </Box>
+
             <Box>
               <Select
                 fontWeight={500}
