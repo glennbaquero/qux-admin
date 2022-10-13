@@ -84,54 +84,30 @@ const TableController: FC<TableControllerProps> = ({
 
   const bulkActionButton = (): void => {
     if (name === 'All Users') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ user_ids: ids } as any);
-      }
-      if (bulkValue === 'ban_users') {
-        bulkBanMutation({ user_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ user_ids: ids } as any);
     }
     if (name === 'Ban Users') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ user_ids: ids } as any);
-      }
-      if (bulkValue === 'unban') {
-        bulkUnbanMutation({ user_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ user_ids: ids } as any);
     }
     if (name === 'All Portals') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ portal_ids: ids } as any);
-      }
-      if (bulkValue === 'ban_users') {
-        bulkBanMutation({ portal_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ portal_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ portal_ids: ids } as any);
     }
     if (name === 'Banned Portals') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ portal_ids: ids } as any);
-      }
-      if (bulkValue === 'unban') {
-        bulkUnbanMutation({ portal_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ portal_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ portal_ids: ids } as any);
     }
 
     if (name === 'All Store' || name === 'Reported Store') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ store_ids: ids } as any);
-      }
-      if (bulkValue === 'ban_users') {
-        bulkBanMutation({ store_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
     }
 
     if (name === 'Ban Store') {
-      if (bulkValue === 'delete') {
-        bulkDeleteMutation({ store_ids: ids } as any);
-      }
-      if (bulkValue === 'unban') {
-        bulkUnbanMutation({ store_ids: ids } as any);
-      }
+      bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
     }
   };
 
