@@ -6,8 +6,9 @@ import Multiselect from 'multiselect-react-dropdown';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
+import { PageProps } from './EditPage';
 
-const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
+const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
   const { control, watch, setValue } = useFormContext();
 
   const { data } = useQuery('fetchData', FETCH_SELECTIONS);

@@ -10,12 +10,18 @@ import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
 import EditPageInfo from './EditPageInfo';
 
+export type PageProps = {
+  type: string;
+  name: string;
+  content_ids: number[];
+};
+
 const EditPage: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const localStorageData = localStorage.getItem('pageEditData') ?? '';
   const pageData = JSON.parse(localStorageData);
 
-  const payloads = {
+  const payloads: PageProps = {
     type: pageData.type,
     name: pageData.name,
     content_ids: pageData.content_ids,
