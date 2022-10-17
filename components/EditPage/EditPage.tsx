@@ -33,7 +33,7 @@ const EditPage: FC = () => {
   const bannerImage = watch('banner_image');
 
   const { mutate, isLoading } = useMutation(
-    (variable) => axios.patch(`${STAGING_URL}/admin/page/${pageData.id}/update`, variable, options),
+    (variable) => axios.post(`${STAGING_URL}/admin/page/${pageData.id}/update`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
@@ -48,7 +48,7 @@ const EditPage: FC = () => {
   const onSubmit: SubmitHandler<FieldValues> = async (val) => {
     const contentIds = val.content_ids?.map((a) => a.id);
 
-    if (watch('type')?.label !== 'Banner' && pageData.type !== 'Banner') {
+    if (watch('type')?.label !== 'Banner') {
       await mutate({
         type: val.type?.label ?? pageData.type,
         name: val.name ?? pageData.name,
