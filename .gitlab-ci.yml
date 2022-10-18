@@ -29,7 +29,7 @@ before_script:
 deploy_staging:
   stage: deploy-staging
   script:
-    - ssh -o StrictHostKeyChecking=no ploi@139.59.252.0 "cd admin.quxtech.com && git pull"
+    - ssh -o StrictHostKeyChecking=no ploi@139.59.252.0 "cd admin.quxtech.com && git pull && echo "" | sudo -S service php7.3-fpm reload"
   environment:
     name: staging
     url: https://admin.quxtech.com
