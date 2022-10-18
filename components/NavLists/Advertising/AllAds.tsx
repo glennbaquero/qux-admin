@@ -29,7 +29,7 @@ const AllAds: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Users"
+        name="All Ads"
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
         // onNext={(): void => setPage(page + 1)}
@@ -55,30 +55,27 @@ const AllAds: FC = () => {
                 key={id}
                 menus={[
                   {
-                    title: 'Delete account info',
-                    onClick: (): void => {
-                      setVisible(true);
-                      setTitleAndContent(
-                        `Delete account info`,
-                        `Are you sure you want to delete the account information?`
-                      );
-                      setUrl(`admin/users/${+id}/destroy`);
-                    },
-                  },
-                  {
-                    title: 'Ban the account',
-                    onClick: (): void => {
-                      setBannedModalVisible(true);
-                      setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
-                      setBannedUrl(`admin/users/${+id}/ban`);
-                    },
-                  },
-                  {
-                    title: 'Ban the box',
+                    title: 'Edit Ads',
                     onClick: (): void => {
                       setBannedModalVisible(true);
                       setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
                       setBannedUrl(`admin/users/box/${+id}/ban`);
+                    },
+                  },
+                  {
+                    title: 'Delete Ads',
+                    onClick: (): void => {
+                      setVisible(true);
+                      setTitleAndContent(`Delete account info`, `Are you sure you want to delete the Ads?`);
+                      setUrl(`admin/advertisers/${+id}/destroy`);
+                    },
+                  },
+                  {
+                    title: 'Ban Ads',
+                    onClick: (): void => {
+                      setBannedModalVisible(true);
+                      setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban Ads?');
+                      setBannedUrl(`admin/advertisers/${+id}/ban`);
                     },
                   },
                 ]}

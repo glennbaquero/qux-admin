@@ -45,7 +45,14 @@ export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext):
 export const FETCH_REPORTED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(`admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
-export const FETCH_ADS = async (): Promise<Ads> => await getData<Ads>(`admin/advertisers/list/active`);
+export const FETCH_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
+  await getData<Ads>(`admin/advertisers/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
+  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}`);
+
+export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
+  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
 
 export const FETCH_LIST = async ({ queryKey }: QueryFunctionContext): Promise<Page> => {
   const response = await axios.get(`${STAGING_URL}/admin/page/list?search=${queryKey[1]}&page=${queryKey[2]}`, options);
