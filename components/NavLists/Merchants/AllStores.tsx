@@ -4,6 +4,7 @@ import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_MERCHANT } from 'constants/api';
@@ -27,6 +28,8 @@ const AllStores: FC = () => {
 
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
+  const setIds = useIdsList((e) => e.setIds);
+
   const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
@@ -39,20 +42,39 @@ const AllStores: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
+  const { data: response } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
       <TableControls
-        name="All Store"
-        currentPage={data?.meta.current_page}
-        lastPage={data?.meta.last_page}
+        name="All Stores"
+        currentPage={response?.meta.current_page}
+        lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        deleteUrl="admin/store/bulk/delete"
+        banUrl="admin/store/bulk/ban"
+        unbanUrl="admin/store/bulk/unban"
+        selectOptions={[
+          {
+            key: 'delete',
+            name: 'Bulk Delete Store',
+          },
+          {
+            key: 'ban_users',
+            name: 'Bulk Ban Store',
+          },
+        ]}
       />
       <Table
-        heading={MERCHANT_HEADING}
-        data={data?.data ?? []}
+        heading={MERCHANT_HEADING((e) => {
+          if (e.target.checked) {
+            setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+          } else {
+            setIds([]);
+          }
+        })}
+        data={response?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
             <MenuBuilder

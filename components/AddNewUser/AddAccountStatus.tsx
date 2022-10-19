@@ -131,7 +131,7 @@ const AddAccountStatus: FC = () => {
                 <Image src="/images/qux-token-icon.png" alt="token-icon" height="14px" width="14px" />
               </Box>
               <Text variant="simple" alignSelf="center" w="126px" fontWeight={600}>
-                100
+                0
               </Text>
             </Flex>
           </Flex>

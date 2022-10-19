@@ -1,8 +1,14 @@
 import { SearchIcon } from '@chakra-ui/icons';
 import { Box, Button, Flex, Image, Input, InputGroup, InputLeftElement, Select, Text } from '@chakra-ui/react';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC, useState } from 'react';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 type TableControllerProps = {
   name: string;
@@ -10,12 +16,99 @@ type TableControllerProps = {
   lastPage?: number;
   onPrev?: () => void;
   onNext?: () => void;
+  selectOptions?: {
+    key: string;
+    name: string;
+  }[];
+  banUrl?: string;
+  deleteUrl?: string;
+  unbanUrl?: string;
 };
 
-const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage, onNext, onPrev }) => {
-  const [searchText, setSearchText] = useSearch((state) => [state.searchText, state.setSearchText]);
-  const [temp, setTemp] = useState(searchText ?? '');
+const TableController: FC<TableControllerProps> = ({
+  name,
+  currentPage,
+  lastPage,
+  selectOptions,
+  onNext,
+  onPrev,
+  deleteUrl,
+  banUrl,
+  unbanUrl,
+}) => {
+  const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
+  const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
+
+  const [bulkValue, setBulkValue] = useState('');
+
+  const { mutate: bulkDeleteMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${deleteUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successfully deleted users');
+        name === 'All Users' && setCurrentNav('all-users');
+        name === 'All Portals' && setCurrentNav('all-portals');
+        setIds([]);
+      },
+      onError: () => toast('Failed to delete users'),
+    }
+  );
+
+  const { mutate: bulkBanMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${banUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successfully ban users');
+        name === 'All Users' && setCurrentNav('banned-box');
+        name === 'All Portals' && setCurrentNav('banned-portals');
+        setIds([]);
+      },
+      onError: () => toast('Failed to ban users'),
+    }
+  );
+
+  const { mutate: bulkUnbanMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${unbanUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successfully Unban users');
+        name === 'Ban Users' && setCurrentNav('all-users');
+        name === 'Banned Portals' && setCurrentNav('all-portals');
+        setIds([]);
+      },
+      onError: () => toast('Failed to Unban users'),
+    }
+  );
+
+  const bulkActionButton = (): void => {
+    if (name === 'All Users') {
+      bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ user_ids: ids } as any);
+    }
+    if (name === 'Banned Users') {
+      bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ user_ids: ids } as any);
+    }
+    if (name === 'All Portals') {
+      bulkValue === 'delete' && bulkDeleteMutation({ portal_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ portal_ids: ids } as any);
+    }
+    if (name === 'Banned Portals') {
+      bulkValue === 'delete' && bulkDeleteMutation({ portal_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ portal_ids: ids } as any);
+    }
+
+    if (name === 'All Stores' || name === 'Reported Store') {
+      bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
+    }
+
+    if (name === 'Banned Store') {
+      bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
+    }
+  };
 
   return (
     <>
@@ -25,7 +118,7 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
       <Box>
         <Flex mt="14px" justifyContent="space-between">
           <Flex>
-            <Box>
+            <Box mr="3">
               <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
                 <InputLeftElement pointerEvents="none">
                   <SearchIcon color="#FFFFFF" />
@@ -42,21 +135,11 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
                   lineHeight="16px"
                   onChange={(e): void => {
                     setSearchText(e.target.value);
-                    setTemp(e.target.value);
                   }}
                 />
               </InputGroup>
             </Box>
-            <Box mx="3">
-              <Button
-                variant="simple"
-                onClick={(): void => {
-                  setSearchText(temp);
-                }}
-              >
-                Search user
-              </Button>
-            </Box>
+
             <Box>
               <Select
                 fontWeight={500}
@@ -66,10 +149,19 @@ const TableController: FC<TableControllerProps> = ({ name, currentPage, lastPage
                 bg="white"
                 color="black"
                 mr="3rem"
-              />
+                onChange={(e): void => setBulkValue(e.target.value)}
+              >
+                {selectOptions?.map((option) => (
+                  <>
+                    <option value={option.key}>{option.name}</option>
+                  </>
+                ))}
+              </Select>
             </Box>
             <Box mx="3">
-              <Button variant="simple">Apply</Button>
+              <Button variant="simple" onClick={bulkActionButton}>
+                Apply
+              </Button>
             </Box>
             {name === 'All Users' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>

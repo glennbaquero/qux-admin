@@ -4,6 +4,7 @@ import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_PORTALS } from 'constants/api';
@@ -25,6 +26,7 @@ const AllPortals: FC = () => {
     setBanTitleAndContent: e.setTitleAndContent,
     setBannedUrl: e.setUrl,
   }));
+  const setIds = useIdsList((e) => e.setIds);
 
   const currentNav = useNavigation((e) => e.page);
 
@@ -50,9 +52,27 @@ const AllPortals: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        banUrl="admin/portal/bulk/ban"
+        deleteUrl="admin/portal/bulk/delete"
+        selectOptions={[
+          {
+            key: 'delete',
+            name: 'Bulk Delete Portal',
+          },
+          {
+            key: 'ban_users',
+            name: 'Bulk Ban Portal',
+          },
+        ]}
       />
       <Table
-        heading={PORTAL_HEADING}
+        heading={PORTAL_HEADING((e) => {
+          if (e.target.checked) {
+            setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+          } else {
+            setIds([]);
+          }
+        })}
         data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
