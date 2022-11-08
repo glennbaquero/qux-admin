@@ -30,6 +30,9 @@ export const FETCH_BANNED_USERS = async ({ queryKey }: QueryFunctionContext): Pr
 export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
   await getData<Portals>(`admin/portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_PORTALS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/portal/${queryKey[1]}/show`);
+
 export const FETCH_BANNED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
   await getData<Portals>(`admin/portal/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
 
@@ -58,6 +61,9 @@ export const FETCH_LIST = async ({ queryKey }: QueryFunctionContext): Promise<Pa
   const response = await axios.get(`${STAGING_URL}/admin/page/list?search=${queryKey[1]}&page=${queryKey[2]}`, options);
   return response.data.pages;
 };
+
+export const FETCH_ACCESS_RIGHTS = async (): Promise<any> => await getData<any>(`admin/access-right/list`);
+export const FETCH_SUB_CATEGORY = async (): Promise<any> => await getData<any>(`admin/subcategory`);
 
 export const FETCH_SELECTIONS = async ({ queryKey }: QueryFunctionContext): Promise<PageCreate> => {
   const response = await axios.get(

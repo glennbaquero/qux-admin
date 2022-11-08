@@ -2,18 +2,38 @@ import { Box, Button, Flex, Grid, Menu, MenuButton, MenuItem, MenuList, Stack, T
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
+import useBannedModal from '@store/useBannedModal';
 import useNavigation from '@store/useNavigation';
+import usePortalById from '@store/usePortalById';
 import useUpdateModal from '@store/useUpdateModal';
-import { accountStatus, PORTAL_REPORTS_DATA } from 'constants/mockData';
+import { FETCH_ACCESS_RIGHTS } from 'constants/api';
+import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
-import { FC } from 'react';
+import { FC, useState } from 'react';
+import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
 
-const PortalInfo: FC = () => {
+const PortalInfo: FC<{ data: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
     setVisible: e.setVisible,
   }));
+
+  const { setBanVisible, setBanTitleAndContent, setBannedUrl } = useBannedModal((e) => ({
+    setBanVisible: e.setVisible,
+    setBanTitleAndContent: e.setTitleAndContent,
+    setBannedUrl: e.setUrl,
+  }));
+
+  const portalId = usePortalById((e) => e.portalId);
+  const setUrl = useUpdateModal((e) => e.setUrl);
+  const [status, setStatus] = useState(data?.status || '');
+
+  const { data: accessRights } = useQuery('accessRights', FETCH_ACCESS_RIGHTS, errorHandler);
+
+  const defaultAccessRights = accessRights?.filter((q) => q.id === data?.access_right_id);
+
   return (
     <Box bg="gray.600" w="665px" h="788px" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="10rem">
@@ -25,8 +45,13 @@ const PortalInfo: FC = () => {
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               Status
             </Text>
-            <Text variant="simple" color="green.900" alignSelf="center" w="126px">
-              Active
+            <Text
+              variant="simple"
+              color={data?.status === 'Active' ? 'green.900' : 'orange.400'}
+              alignSelf="center"
+              w="126px"
+            >
+              {data?.status}
             </Text>
             <Box />
             <Flex justifySelf="flex-end">
@@ -41,7 +66,9 @@ const PortalInfo: FC = () => {
                 <MenuList color="black">
                   {accountStatus.map((type) => (
                     <>
-                      <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{type}</MenuItem>
+                      <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => setStatus(type)}>
+                        {type}
+                      </MenuItem>
                     </>
                   ))}
                 </MenuList>
@@ -50,19 +77,19 @@ const PortalInfo: FC = () => {
           </Grid>
 
           <FormContainer label="Category">
-            <TextField defaultValue="Podcast" type="text" />
+            <TextField defaultValue={data?.category?.name} type="text" isDisabled />
           </FormContainer>
 
           <FormContainer label="Sub Category">
-            <TextField defaultValue="Podcast" type="text" />
+            <TextField defaultValue={data?.sub_category ?? ''} type="text" isDisabled />
           </FormContainer>
 
           <FormContainer label="Ratings">
-            <TextField type="text" />
+            <TextField type="text" defaultValue={''} isDisabled />
           </FormContainer>
 
           <FormContainer label="Access Rights">
-            <TextField type="text" />
+            <TextField type="text" defaultValue={defaultAccessRights?.[0]?.name ?? ''} isDisabled />
           </FormContainer>
 
           <Flex mb="27px">
@@ -73,7 +100,7 @@ const PortalInfo: FC = () => {
               0
             </Text>
           </Flex>
-          <Reports data={PORTAL_REPORTS_DATA} title="Portal Reports" />
+          <Reports data={[]} title="Portal Reports" />
         </Box>
 
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
@@ -83,7 +110,15 @@ const PortalInfo: FC = () => {
           <Button borderRadius="5px" variant="danger">
             Delete Portal
           </Button>
-          <Button borderRadius="5px" variant="transparent">
+          <Button
+            borderRadius="5px"
+            variant="transparent"
+            onClick={(): void => {
+              setBanVisible(true);
+              setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+              setBannedUrl(`admin/portal/${+portalId}/ban`);
+            }}
+          >
             Ban Portal
           </Button>
           <Button
@@ -92,6 +127,7 @@ const PortalInfo: FC = () => {
             onClick={(): void => {
               setTitleAndContent(`Update portal's Info`, `Are you sure you want to update the portals's information`);
               setVisible(true);
+              setUrl(`admin/portal/${portalId}/update?status=${status}`);
             }}
           >
             Update Portal

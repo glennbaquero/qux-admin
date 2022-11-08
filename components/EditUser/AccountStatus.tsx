@@ -70,7 +70,7 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
                     <Text variant="simple" color="green.900" alignSelf="center" w="126px">
                       {startCase(value) ||
                         (data?.type_of_account &&
-                          Object.values(data.type_of_account).map((q?: string) => startCase(q)))}
+                          Object.values(data.type_of_account).map((q?: string) => `${startCase(q)}, `))}
                     </Text>
                     <Menu>
                       <MenuButton

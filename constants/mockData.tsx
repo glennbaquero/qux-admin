@@ -113,7 +113,7 @@ export const ADS_HEADING = [
 
 export const accountType = ['user', 'content_creator', 'merchant', 'advertiser'];
 
-export const accountStatus = ['Active', 'Inactive', 'Ban User', 'Ban Box'];
+export const accountStatus = ['Active', 'Inactive'];
 
 export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/05/2022', 'Nudity: 19/05/2022'];
 
