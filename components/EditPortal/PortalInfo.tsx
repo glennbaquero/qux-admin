@@ -3,6 +3,7 @@ import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useBannedModal from '@store/useBannedModal';
+import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import usePortalById from '@store/usePortalById';
 import useUpdateModal from '@store/useUpdateModal';
@@ -24,6 +25,13 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
     setBanVisible: e.setVisible,
     setBanTitleAndContent: e.setTitleAndContent,
     setBannedUrl: e.setUrl,
+  }));
+
+  const { setDeleteVisible, setDeleteTitleAndContent, setDeleteUrl, setNav } = useDeleteModal((e) => ({
+    setDeleteVisible: e.setVisible,
+    setDeleteTitleAndContent: e.setTitleAndContent,
+    setDeleteUrl: e.setUrl,
+    setNav: e.setNav,
   }));
 
   const portalId = usePortalById((e) => e.portalId);
@@ -81,11 +89,11 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
           </FormContainer>
 
           <FormContainer label="Sub Category">
-            <TextField defaultValue={data?.sub_category ?? ''} type="text" isDisabled />
+            <TextField defaultValue={data?.sub_category?.name ?? ''} type="text" isDisabled />
           </FormContainer>
 
           <FormContainer label="Ratings">
-            <TextField type="text" defaultValue={''} isDisabled />
+            <TextField type="text" defaultValue={data?.rating_name ?? ''} isDisabled />
           </FormContainer>
 
           <FormContainer label="Access Rights">
@@ -107,7 +115,16 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-portals')}>
             Cancel
           </Button>
-          <Button borderRadius="5px" variant="danger">
+          <Button
+            borderRadius="5px"
+            variant="danger"
+            onClick={(): void => {
+              setDeleteVisible(true);
+              setDeleteTitleAndContent(`Delete portal`, `Are you sure you want to delete the Portal?`);
+              setDeleteUrl(`admin/portal/${+portalId}/destroy`);
+              setNav('all-portals');
+            }}
+          >
             Delete Portal
           </Button>
           <Button
