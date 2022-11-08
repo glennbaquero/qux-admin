@@ -3,9 +3,9 @@ import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import usePortalById from '@store/usePortalById';
 import useUpdateModal from '@store/useUpdateModal';
 import { FETCH_ACCESS_RIGHTS } from 'constants/api';
 import { accountStatus } from 'constants/mockData';
@@ -16,9 +16,10 @@ import errorHandler from 'utils/errorHandler';
 
 const PortalInfo: FC<{ data: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
-  const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
+  const { setTitleAndContent, setVisible, setUpdateNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
     setVisible: e.setVisible,
+    setUpdateNav: e.setNav,
   }));
 
   const { setBanVisible, setBanTitleAndContent, setBannedUrl } = useBannedModal((e) => ({
@@ -34,7 +35,7 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
     setNav: e.setNav,
   }));
 
-  const portalId = usePortalById((e) => e.portalId);
+  const portalId = useById((e) => e.id);
   const setUrl = useUpdateModal((e) => e.setUrl);
   const [status, setStatus] = useState(data?.status || '');
 
@@ -55,11 +56,11 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
             </Text>
             <Text
               variant="simple"
-              color={data?.status === 'Active' ? 'green.900' : 'orange.400'}
+              color={status === 'Active' ? 'green.900' : 'orange.400'}
               alignSelf="center"
               w="126px"
             >
-              {data?.status}
+              {status ?? data?.status}
             </Text>
             <Box />
             <Flex justifySelf="flex-end">
@@ -145,6 +146,7 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
               setTitleAndContent(`Update portal's Info`, `Are you sure you want to update the portals's information`);
               setVisible(true);
               setUrl(`admin/portal/${portalId}/update?status=${status}`);
+              setUpdateNav('all-portals');
             }}
           >
             Update Portal

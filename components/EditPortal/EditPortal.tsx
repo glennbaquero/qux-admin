@@ -1,6 +1,6 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
-import usePortalById from '@store/usePortalById';
+import useById from '@store/useById';
 import { FETCH_PORTALS_ID } from 'constants/api';
 import { startCase } from 'lodash';
 import { FC } from 'react';
@@ -9,7 +9,7 @@ import errorHandler from 'utils/errorHandler';
 import PortalInfo from './PortalInfo';
 
 const EditPortal: FC = () => {
-  const portalId = usePortalById((e) => e.portalId);
+  const portalId = useById((e) => e.id);
   const { data } = useQuery(['portalById', portalId], FETCH_PORTALS_ID, errorHandler);
 
   return (

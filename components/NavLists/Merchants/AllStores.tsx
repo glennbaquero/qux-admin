@@ -3,6 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
@@ -29,6 +30,7 @@ const AllStores: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
+  const setMerchantId = useById((e) => e.setId);
 
   const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -82,7 +84,10 @@ const AllStores: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setCurrentNav('edit-merchant-store'),
+                  onClick: (): void => {
+                    setCurrentNav('edit-merchant-store');
+                    setMerchantId(+id);
+                  },
                 },
                 {
                   title: 'Delete Store',

@@ -1,5 +1,6 @@
 import { CommonModalProps } from 'types/modal';
 import create from 'zustand';
+import { Pages } from './useNavigation';
 
 type Props = CommonModalProps & {
   title: string;
@@ -7,6 +8,8 @@ type Props = CommonModalProps & {
   setTitleAndContent: (e: string, f: string) => void;
   url: string;
   setUrl: (e: string) => void;
+  nav: Pages;
+  setNav: (e: Pages) => void;
 };
 
 const useUpdateModal = create<Props>((set) => ({
@@ -27,6 +30,12 @@ const useUpdateModal = create<Props>((set) => ({
   setUrl: (url: string): void => {
     set(() => ({
       url,
+    }));
+  },
+  nav: 'all-users',
+  setNav: (nav: Pages): void => {
+    set(() => ({
+      nav,
     }));
   },
 }));

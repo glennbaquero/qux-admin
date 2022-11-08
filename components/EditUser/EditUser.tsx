@@ -1,8 +1,8 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import UpdateModal from '@components/Modals/UpdateModal';
 import PageContainer from '@components/PageContainer';
+import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
-import useUserById from '@store/useUserById';
 import axios from 'axios';
 import { FETCH_USERS_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
@@ -15,7 +15,7 @@ import AccountStatus from './AccountStatus';
 import PersonalInfo from './PersonalInfo';
 
 const EditUser: FC = () => {
-  const userId = useUserById((e) => e.userId);
+  const userId = useById((e) => e.id);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { data } = useQuery(['userById', userId], FETCH_USERS_ID, errorHandler);
   const { mutate, isLoading } = useMutation(

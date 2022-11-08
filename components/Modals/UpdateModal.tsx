@@ -9,19 +9,20 @@ import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
 
 const UpdateModal: FC<{ loading?: boolean }> = ({ loading }) => {
-  const { visible, setVisible, title, content, url } = useUpdateModal((e) => ({
+  const { visible, setVisible, title, content, url, nav } = useUpdateModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
     title: e.title,
     content: e.content,
     url: e.url,
+    nav: e.nav,
   }));
   const setCurrentNav = useNavigation((e) => e.setPage);
 
   const { mutate, isLoading } = useMutation((variable) => axios.patch(`${STAGING_URL}/${url}`, variable, options), {
     onSuccess: ({ data }) => {
       toast(`Successfully ${data.status.message}`);
-      setCurrentNav('all-portals');
+      setCurrentNav(nav);
       setVisible(false);
     },
     onError: () => {
