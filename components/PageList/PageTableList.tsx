@@ -1,10 +1,9 @@
-import React, { FC } from "react";
-import styled from "styled-components";
+import React, { FC } from 'react';
+import styled from 'styled-components';
 
-import useNavigation from "@store/useNavigation";
 import { FETCH_LIST } from 'constants/api';
 import { useQuery } from 'react-query';
-import Table from "./Table";
+import Table from './Table';
 
 const Styles = styled.div`
   padding: 1rem;
@@ -46,40 +45,29 @@ const PageTableList: FC = () => {
   const columns = React.useMemo(
     () => [
       {
-        Header: "Page Table",
+        Header: 'Page Table',
         columns: [
           {
-            Header: "Section name",
-            accessor: "name"
+            Header: 'Section name',
+            accessor: 'name',
           },
           {
-            Header: "Action",
-            accessor: ""
-          }
-        ]
+            Header: 'Action',
+            accessor: '',
+          },
+        ],
       },
     ],
     []
   );
-  const setNav = useNavigation((e) => e.setPage);
 
-  // const [data, setData] = React.useState(makeData(20));
-  let { data } = useQuery('fetchData', FETCH_LIST, {
-    onSuccess: (data) => {
-      // setNav('page-table-list');
-      // console.log('onSuccess', data)
-    }
-  });
-  // console.log('data', data);
-  const [datav1, setData] = React.useState(data);
-  // console.log('datav1', React.useState(makeData(2)));
-  // console.log('test', responseData, data)
+  const { data } = useQuery('fetchData', FETCH_LIST);
 
   return (
     <Styles>
-      <Table columns={columns} data={data} setData={setData} />
+      <Table columns={columns} data={data} />
     </Styles>
   );
-}
+};
 
 export default PageTableList;
