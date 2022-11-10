@@ -1,9 +1,9 @@
 import React, { FC } from 'react';
 import styled from 'styled-components';
 
+import Table from '@components/PageList/Table';
 import { FETCH_LIST } from 'constants/api';
 import { useQuery } from 'react-query';
-import Table from './Table';
 
 const Styles = styled.div`
   padding: 1rem;

@@ -18,9 +18,9 @@ import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
 
-import AddNewPage from '@components/AddNewPage';
 import EditPage from '@components/EditPage';
-import PageTableList from '@components/PageList';
+import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
+import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import { FC } from 'react';
 
 const Navigation: FC = () => {
@@ -49,10 +49,11 @@ const Navigation: FC = () => {
     'reported-ads': <ReportedAds />,
     'banned-ads': <BannedAds />,
     'qux-token-manager': <QuxTokenManager />,
+    'page-creates': <PageTableList />,
     'portal-home-page': <PageTableList />,
     'page-table-list': <PageTableList />,
     'page-create': <AddNewPage />,
-    'page-edit': <EditPage />,
+    'portal-edit': <EditPage />,
     'store-home-page': <PageTableList />,
   };
   return screen[currentNav];

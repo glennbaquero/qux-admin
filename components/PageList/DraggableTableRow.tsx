@@ -34,7 +34,7 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
 
   const handleEditPage = (row): void => {
     localStorage.setItem('pageEditData', JSON.stringify(row));
-    setNav('page-edit');
+    setNav('portal-edit');
   };
 
   const handleDeletePage = (row): void => {
