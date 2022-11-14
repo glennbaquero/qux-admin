@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import styled from 'styled-components';
 
 import Table from '@components/PageList/Table';
-import { FETCH_LIST } from 'constants/api';
+import { FETCH_PAGE_PORTAL_LIST } from 'constants/api';
 import { useQuery } from 'react-query';
 
 const Styles = styled.div`
@@ -61,11 +61,11 @@ const PageTableList: FC = () => {
     []
   );
 
-  const { data } = useQuery('fetchData', FETCH_LIST);
+  const { data } = useQuery('fetchData', FETCH_PAGE_PORTAL_LIST);
 
   return (
     <Styles>
-      <Table columns={columns} data={data} />
+      <Table columns={columns} data={data?.pages} />
     </Styles>
   );
 };

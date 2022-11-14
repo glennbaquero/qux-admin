@@ -1,3 +1,4 @@
+import { Box } from '@chakra-ui/react';
 import {
   closestCenter,
   DndContext,
@@ -85,27 +86,33 @@ const Table: FC<{ columns: any; data: any }> = ({ columns, data }) => {
       collisionDetection={closestCenter}
       modifiers={[restrictToVerticalAxis]}
     >
-      <table {...getTableProps()}>
-        <thead>
-          {headerGroups.map((headerGroup, i) => (
-            <tr {...headerGroup.getHeaderGroupProps()} key={i}>
-              {headerGroup.headers.map((column, index) => (
-                <th {...column.getHeaderProps()} key={index}>
-                  {column.render('Header')}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody {...getTableBodyProps()}>
-          <SortableContext items={temp} strategy={verticalListSortingStrategy}>
-            {rows.map((row) => {
-              prepareRow(row);
-              return <DraggableTableRow key={row.original.id} row={row} />;
-            })}
-          </SortableContext>
-        </tbody>
-      </table>
+      {data.length ? (
+        <table {...getTableProps()}>
+          <thead>
+            {headerGroups.map((headerGroup, i) => (
+              <tr {...headerGroup.getHeaderGroupProps()} key={i}>
+                {headerGroup.headers.map((column, index) => (
+                  <th {...column.getHeaderProps()} key={index}>
+                    {column.render('Header')}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody {...getTableBodyProps()}>
+            <SortableContext items={temp} strategy={verticalListSortingStrategy}>
+              {rows.map((row) => {
+                prepareRow(row);
+                return <DraggableTableRow key={row.original.id} row={row} />;
+              })}
+            </SortableContext>
+          </tbody>
+        </table>
+      ) : (
+        <Box textAlign="center" my="15rem" color="gray.200">
+          No Current Data!
+        </Box>
+      )}
       <DragOverlay>
         {activeId && (
           <table style={{ width: '100%' }}>
