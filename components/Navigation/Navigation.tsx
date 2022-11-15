@@ -22,6 +22,7 @@ import EditPage from '@components/EditPage';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
+import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
 import { FC } from 'react';
 
@@ -59,6 +60,7 @@ const Navigation: FC = () => {
     'store-home-page': <StorePageTableList />,
     'store-page-table-list': <StorePageTableList />,
     'store-page-create': <AddNewStorePage />,
+    'store-edit': <EditStorePage />,
   };
   return screen[currentNav];
 };
