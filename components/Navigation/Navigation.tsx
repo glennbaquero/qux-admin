@@ -21,6 +21,8 @@ import useNavigation from '@store/useNavigation';
 import EditPage from '@components/EditPage';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
+import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
+import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
 import { FC } from 'react';
 
 const Navigation: FC = () => {
@@ -54,7 +56,9 @@ const Navigation: FC = () => {
     'page-table-list': <PageTableList />,
     'page-create': <AddNewPage />,
     'portal-edit': <EditPage />,
-    'store-home-page': <PageTableList />,
+    'store-home-page': <StorePageTableList />,
+    'store-page-table-list': <StorePageTableList />,
+    'store-page-create': <AddNewStorePage />,
   };
   return screen[currentNav];
 };

@@ -28,7 +28,9 @@ export type Pages =
   | 'page-table-list'
   | 'page-create'
   | 'portal-edit'
-  | 'store-home-page';
+  | 'store-home-page'
+  | 'store-page-table-list'
+  | 'store-page-create';
 
 type UseNavigationProps = {
   page: Pages;

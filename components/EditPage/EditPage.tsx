@@ -33,7 +33,7 @@ const EditPage: FC = () => {
   const bannerImage = watch('banner_image');
 
   const { mutate, isLoading } = useMutation(
-    (variable) => axios.post(`${STAGING_URL}/admin/page/${pageData.id}/update`, variable, options),
+    (variable) => axios.post(`${STAGING_URL}/admin/portal-page/${pageData.id}/update`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
@@ -56,10 +56,10 @@ const EditPage: FC = () => {
       } as any);
     } else {
       const formData = new FormData();
-
       formData.append('type', val.type?.label ?? pageData.type);
       formData.append('name', val.name ?? pageData.name);
       formData.append('banner_image', bannerImage[0]);
+      formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));
       await mutate(formData as any);
     }
   };

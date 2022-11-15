@@ -31,7 +31,7 @@ const adminNavLinks: {
   },
   {
     link: 'store-home-page',
-    sublist: [],
+    sublist: [{ link: 'store-page-table-list' }, { link: 'store-page-create' }],
   },
 ];
 

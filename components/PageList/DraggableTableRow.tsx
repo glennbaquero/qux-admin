@@ -2,8 +2,8 @@ import { Button } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
 import axios from 'axios';
+import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
 import styled from 'styled-components';
@@ -29,8 +29,7 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
     transition: transition,
   };
 
-  const setNav = useNavigation((e) => e.setPage);
-  const user = useUser((e) => e.user);
+  const [setNav, nav] = useNavigation((e) => [e.setPage, e.page]);
 
   const handleEditPage = (row): void => {
     localStorage.setItem('pageEditData', JSON.stringify(row));
@@ -38,11 +37,11 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
   };
 
   const handleDeletePage = (row): void => {
-    void axios.delete(`${STAGING_URL}/admin/page/${row.id}/delete`, {
-      headers: {
-        Authorization: `Bearer ${user?.token}`,
-      },
-    });
+    if (nav !== 'store-page-table-list') {
+      void axios.delete(`${STAGING_URL}/admin/portal-page/${row.id}/delete`, options);
+    } else {
+      void axios.delete(`${STAGING_URL}/admin/store-page/${row.id}/delete`, options);
+    }
   };
 
   return (

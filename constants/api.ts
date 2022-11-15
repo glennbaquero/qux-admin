@@ -61,6 +61,7 @@ export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Pr
   await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
 
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> => await getData<any>('admin/portal-page/list');
+export const FETCH_PAGE_STORE_LIST = async (): Promise<any> => await getData<any>('admin/store-page/list');
 
 export const FETCH_ACCESS_RIGHTS = async (): Promise<any> => await getData<any>(`admin/access-right/list`);
 export const FETCH_SUB_CATEGORY = async (): Promise<any> => await getData<any>(`admin/subcategory`);
