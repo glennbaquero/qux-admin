@@ -99,7 +99,7 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'unban' && bulkUnbanMutation({ portal_ids: ids } as any);
     }
 
-    if (name === 'All Stores' || name === 'Reported Store') {
+    if (name === 'All Stores' || name === 'Reported Stores') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
     }
