@@ -78,11 +78,11 @@ const AllUsers: FC = () => {
               key={id}
               menus={[
                 {
-                  title: 'Edit',
+                  title: 'Edit account',
                   onClick: (): void => setCurrentNav('edit-user'),
                 },
                 {
-                  title: 'Delete',
+                  title: 'Delete account info',
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(
