@@ -8,27 +8,31 @@ const adminNavLinks: {
   parent?: boolean;
   title?: string;
 }[] = [
-    {
-      link: 'user-account-manager',
-      sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
-    },
-    {
-      link: 'portal-manager',
-      sublist: [{ link: 'all-portals' }, { link: 'reported-portals' }, { link: 'banned-portals' }],
-    },
-    {
-      link: 'merchant-manager',
-      sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
-    },
-    {
-      link: 'advertising-manager',
-      sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
-    },
-    { link: 'qux-token-manager' },
-    {
-      link: 'page-table-list',
-      sublist: [{ link: 'page-table-list' }, { link: 'page-create' }],
-    },
-  ];
+  {
+    link: 'user-account-manager',
+    sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
+  },
+  {
+    link: 'portal-manager',
+    sublist: [{ link: 'all-portals' }, { link: 'reported-portals' }, { link: 'banned-portals' }],
+  },
+  {
+    link: 'merchant-manager',
+    sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
+  },
+  {
+    link: 'advertising-manager',
+    sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
+  },
+  { link: 'qux-token-manager' },
+  {
+    link: 'portal-home-page',
+    sublist: [{ link: 'page-table-list' }, { link: 'page-create' }],
+  },
+  {
+    link: 'store-home-page',
+    sublist: [{ link: 'store-page-table-list' }, { link: 'store-page-create' }],
+  },
+];
 
 export default adminNavLinks;

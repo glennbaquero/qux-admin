@@ -1,14 +1,35 @@
 import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text } from '@chakra-ui/react';
+import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 const UpdateModal: FC<{ loading?: boolean }> = ({ loading }) => {
-  const { visible, setVisible, title, content } = useUpdateModal((e) => ({
+  const { visible, setVisible, title, content, url, nav } = useUpdateModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
     title: e.title,
     content: e.content,
+    url: e.url,
+    nav: e.nav,
   }));
+  const setCurrentNav = useNavigation((e) => e.setPage);
+
+  const { mutate, isLoading } = useMutation((variable) => axios.patch(`${STAGING_URL}/${url}`, variable, options), {
+    onSuccess: ({ data }) => {
+      toast(`Successfully ${data.status.message}`);
+      setCurrentNav(nav);
+      setVisible(false);
+    },
+    onError: () => {
+      toast(`Failed to update portal info`, { status: 'error' });
+    },
+  });
+
   return (
     <>
       <Modal isOpen={visible} onClose={(): void => setVisible(false)} isCentered closeOnOverlayClick={false}>
@@ -33,7 +54,14 @@ const UpdateModal: FC<{ loading?: boolean }> = ({ loading }) => {
             >
               Cancel
             </Button>
-            <Button bg="white" color="black" variant="simple" isLoading={loading} type="submit">
+            <Button
+              bg="white"
+              color="black"
+              variant="simple"
+              isLoading={loading || isLoading}
+              type="submit"
+              onClick={(): void => mutate()}
+            >
               Apply
             </Button>
           </ModalFooter>

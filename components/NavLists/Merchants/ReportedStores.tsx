@@ -44,7 +44,7 @@ const ReportedStores: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="Reported Store"
+        name="Reported Stores"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}

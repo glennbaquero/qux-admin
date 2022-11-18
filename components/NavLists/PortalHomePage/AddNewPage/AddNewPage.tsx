@@ -18,7 +18,7 @@ const AddNewPage: FC = () => {
   const bannerImage = watch('banner_image');
 
   const { mutate, isLoading } = useMutation(
-    (variable) => axios.post(`${STAGING_URL}/admin/page/create`, variable, options),
+    (variable) => axios.post(`${STAGING_URL}/admin/portal-page/create`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
@@ -35,16 +35,17 @@ const AddNewPage: FC = () => {
 
     if (watch('type')?.label !== 'Banner') {
       await mutate({
-        type: val.type?.label,
+        type: val.type?.value,
         name: val.name,
         content_ids: contentIds,
       } as any);
     } else {
       const formData = new FormData();
 
-      formData.append('type', val.type?.label);
+      formData.append('type', val.type?.value);
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);
+      formData.append('content_ids', contentIds);
       await mutate(formData as any);
     }
   };

@@ -3,6 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
@@ -43,6 +44,7 @@ const AllPortals: FC = () => {
   }, [currentNav, nextPrevPage]);
 
   const { data } = useQuery(['activePortal', searchText, page], FETCH_PORTALS, errorHandler);
+  const setId = useById((e) => e.setId);
 
   return (
     <PageContainer>
@@ -81,7 +83,10 @@ const AllPortals: FC = () => {
               menus={[
                 {
                   title: 'Edit Portal',
-                  onClick: (): void => setPage('edit-portal'),
+                  onClick: (): void => {
+                    setPage('edit-portal');
+                    setId(+id);
+                  },
                 },
                 {
                   title: 'Delete the portal',

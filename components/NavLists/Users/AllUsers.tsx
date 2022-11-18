@@ -3,11 +3,11 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModalStore from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import useUserById from '@store/useUserById';
 import { FETCH_USERS } from 'constants/api';
 import { HEADING } from 'constants/mockData';
 import { FC, ReactElement, useEffect } from 'react';
@@ -27,7 +27,7 @@ const AllUsers: FC = () => {
   }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const setUserId = useUserById((e) => e.setUserId);
+  const setId = useById((e) => e.setId);
   const setIds = useIdsList((e) => e.setIds);
 
   const { searchText, page, setPage } = useSearch((e) => ({
@@ -84,7 +84,7 @@ const AllUsers: FC = () => {
                     title: 'Edit account',
                     onClick: (): void => {
                       setCurrentNav('edit-user');
-                      setUserId(+id);
+                      setId(+id);
                     },
                   },
                   {

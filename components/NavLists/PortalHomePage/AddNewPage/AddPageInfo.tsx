@@ -15,6 +15,8 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
   const type = watch('type');
   const bannerImage = watch('banner_image');
 
+  const pageContent = ['Featured Portal Section', 'Content Portals Section', 'Easy Portal Section', 'Banners'];
+
   return (
     <Stack m="30px" spacing="5em">
       <Box>
@@ -33,58 +35,35 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
           control={control}
           name="type"
           rules={{ required: 'Type is required' }}
-          render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => {
-            return (
-              <FormContainer label="Type of Page" errorMessage={error?.message ?? ''}>
-                <Menu>
-                  <MenuButton
-                    as={Button}
-                    variant="transparent"
-                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                  >
-                    {value?.label ?? payloads.type}
-                  </MenuButton>
-                  <MenuList color="black">
-                    {Array.isArray(data)
-                      ? data.map((type) => (
-                          <>
-                            <MenuItem
-                              _hover={{ bg: 'blue.200', color: 'white' }}
-                              onClick={(): void => onChange(type, (payloads.type = type.value))}
-                            >
-                              {type.label}
-                            </MenuItem>
-                          </>
-                        ))
-                      : null}
-                  </MenuList>
-                </Menu>
-              </FormContainer>
-            );
-          }}
+          render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Type of Page" errorMessage={error?.message ?? ''}>
+              <Menu>
+                <MenuButton
+                  as={Button}
+                  w="15.5rem"
+                  variant="transparent"
+                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                >
+                  {value?.label ?? payloads.type}
+                </MenuButton>
+                <MenuList color="black">
+                  {data?.data?.selections?.portal?.map((type) => (
+                    <>
+                      <MenuItem
+                        _hover={{ bg: 'blue.200', color: 'white' }}
+                        onClick={(): void => onChange(type, (payloads.type = type.value))}
+                      >
+                        {type.label}
+                      </MenuItem>
+                    </>
+                  ))}
+                </MenuList>
+              </Menu>
+            </FormContainer>
+          )}
         />
 
-        {type?.label !== 'Banner' ? (
-          <Controller
-            control={control}
-            name="content_ids"
-            rules={{ required: 'Content is required' }}
-            render={({ field: { onChange }, fieldState: { error } }): ReactElement => {
-              return (
-                <FormContainer label=" Page content" errorMessage={error?.message ?? ''}>
-                  <Multiselect
-                    style={{ color: 'black' }}
-                    options={type?.selections}
-                    selectedValues={payloads.content_ids}
-                    onSelect={onChange}
-                    onRemove={onChange}
-                    displayValue="id_name"
-                  />
-                </FormContainer>
-              );
-            }}
-          />
-        ) : (
+        {type?.label === 'Banners' && (
           <FormContainer label=" Page content">
             <chakra.input
               type="file"
@@ -111,6 +90,31 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
               </Flex>
             </chakra.label>
           </FormContainer>
+        )}
+
+        {pageContent.map(
+          (q) =>
+            type?.label === q && (
+              <Controller
+                control={control}
+                name="content_ids"
+                rules={{ required: 'Content is required' }}
+                render={({ field: { onChange }, fieldState: { error } }): ReactElement => {
+                  return (
+                    <FormContainer label=" Page content" errorMessage={error?.message ?? ''}>
+                      <Multiselect
+                        style={{ color: 'black' }}
+                        options={type?.selections}
+                        selectedValues={payloads.content_ids}
+                        onSelect={onChange}
+                        onRemove={onChange}
+                        displayValue="id_name"
+                      />
+                    </FormContainer>
+                  );
+                }}
+              />
+            )
         )}
       </Box>
     </Stack>

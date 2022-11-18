@@ -23,9 +23,15 @@ export type Pages =
   | 'all-ads'
   | 'reported-ads'
   | 'banned-ads'
+  | 'page-creates'
+  | 'portal-home-page'
   | 'page-table-list'
   | 'page-create'
-  | 'page-edit';
+  | 'portal-edit'
+  | 'store-home-page'
+  | 'store-page-table-list'
+  | 'store-page-create'
+  | 'store-edit';
 
 type UseNavigationProps = {
   page: Pages;

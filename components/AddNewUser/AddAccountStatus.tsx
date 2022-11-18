@@ -12,6 +12,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { accountStatus, accountType } from 'constants/mockData';
+import { startCase } from 'lodash';
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -103,7 +104,7 @@ const AddAccountStatus: FC = () => {
                         {accountType.map((type) => (
                           <>
                             <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>
-                              {type}
+                              {startCase(type)}
                             </MenuItem>
                           </>
                         ))}

@@ -1,5 +1,6 @@
 import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text } from '@chakra-ui/react';
 import useDeleteModal from '@store/useDeleteModal';
+import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import axios from 'axios';
 import { options } from 'constants/api';
@@ -8,19 +9,22 @@ import { FC } from 'react';
 import { useMutation } from 'react-query';
 
 const DeleteModal: FC = () => {
-  const { visible, setVisible, title, content, url } = useDeleteModal((e) => ({
+  const { visible, setVisible, title, content, url, nav } = useDeleteModal((e) => ({
     visible: e.visible,
     setVisible: e.setVisible,
     title: e.title,
     content: e.content,
     url: e.url,
+    nav: e.nav,
   }));
   const setPage = useSearch((e) => e.setPage);
+  const setCurrentNav = useNavigation((e) => e.setPage);
 
   const { mutate, isLoading } = useMutation(() => axios.delete(`${STAGING_URL}/${url}`, options), {
     onSuccess: () => {
       setVisible(false);
       setPage(1);
+      setCurrentNav(nav);
     },
   });
 
