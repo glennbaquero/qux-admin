@@ -60,6 +60,7 @@ export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Prom
 export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
   await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
 
+export const FETCH_HOME_TABLE_LIST = async (): Promise<any> => await getData<any>('admin/page/list');
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> => await getData<any>('admin/portal-page/list');
 export const FETCH_PAGE_STORE_LIST = async (): Promise<any> => await getData<any>('admin/store-page/list');
 

@@ -18,8 +18,11 @@ import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
 
-import EditPage from '@components/EditPage';
+import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
+import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
+import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
+import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
@@ -61,6 +64,10 @@ const Navigation: FC = () => {
     'store-page-table-list': <StorePageTableList />,
     'store-page-create': <AddNewStorePage />,
     'store-edit': <EditStorePage />,
+    'home-page': <HomeTableList />,
+    'home-table-list': <HomeTableList />,
+    'home-create': <AddNewHomePage />,
+    'home-edit': <EditHomePage />,
   };
   return screen[currentNav];
 };

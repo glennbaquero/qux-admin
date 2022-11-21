@@ -31,7 +31,11 @@ export type Pages =
   | 'store-home-page'
   | 'store-page-table-list'
   | 'store-page-create'
-  | 'store-edit';
+  | 'store-edit'
+  | 'home-page'
+  | 'home-table-list'
+  | 'home-create'
+  | 'home-edit';
 
 type UseNavigationProps = {
   page: Pages;
