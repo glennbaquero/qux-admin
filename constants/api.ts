@@ -68,8 +68,14 @@ export const FETCH_ACCESS_RIGHTS = async (): Promise<any> => await getData<any>(
 export const FETCH_SUB_CATEGORY = async (): Promise<any> => await getData<any>(`admin/subcategory`);
 export const FETCH_SELECTIONS = async (): Promise<any> => await getData<any>(`admin/page/selections`);
 
-export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/qux-token/overall-amount-token-purchased?filter=${queryKey[1]}`);
+export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/qux-token/overall-amount-token-purchased?filter=${queryKey[1]}`);
 
-export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED_MADE = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/qux-token/overall-amount-purchases-made-with-tokens?filter=${queryKey[1]}`);
+export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED_MADE = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/qux-token/overall-amount-purchases-made-with-tokens?filter=${queryKey[1]}`);
+
+export const FETCH_TOKEN_BALANCE_PER_USER = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/qux-token/token-balance-per-user?filter=${queryKey[1]}`);
+
+export const FETCH_UNUSED_TOKEN = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/qux-token/unused-tokens?filter=${queryKey[1]}`);

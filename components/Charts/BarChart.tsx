@@ -35,6 +35,7 @@ const BarCharts: FC<Props> = ({ data, label, name, value }) => {
             </MenuButton>
             <MenuList color="black">
               {[
+                { label: 'yearly', value: 'year' },
                 { label: 'monthly', value: 'month' },
                 { label: 'daily', value: 'day' },
               ].map((type) => (
