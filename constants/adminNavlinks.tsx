@@ -26,6 +26,10 @@ const adminNavLinks: {
   },
   { link: 'qux-token-manager' },
   {
+    link: 'home-page',
+    sublist: [{ link: 'home-table-list' }, { link: 'home-create' }],
+  },
+  {
     link: 'portal-home-page',
     sublist: [{ link: 'page-table-list' }, { link: 'page-create' }],
   },

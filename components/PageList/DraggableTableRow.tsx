@@ -33,10 +33,16 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
 
   const handleEditPage = (row): void => {
     localStorage.setItem('pageEditData', JSON.stringify(row));
-    if (nav !== 'store-page-table-list' && nav !== 'store-home-page') {
-      setNav('portal-edit');
-    } else {
+    if (nav === 'store-page-table-list' || nav === 'store-home-page') {
       setNav('store-edit');
+    }
+
+    if (nav === 'portal-home-page' || nav === 'page-table-list') {
+      setNav('portal-edit');
+    }
+
+    if (nav === 'home-page' || nav === 'home-table-list') {
+      setNav('home-edit');
     }
   };
 
