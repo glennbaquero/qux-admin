@@ -4,9 +4,10 @@ import { startCase } from 'lodash';
 import Image from 'next/image';
 import { FC } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'recharts';
+import { ChartResponseType } from 'types/typing';
 
 interface Props {
-  data: any;
+  data: ChartResponseType;
   label: string;
   name: string;
   value: string;
