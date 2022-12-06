@@ -68,3 +68,37 @@ export type ChartResponseType =
   | TokenBalancePerUserProps[]
   | OverallAmountsOfPurchasesMadeWithTokensProps[]
   | OverallAmountsOfTokenPurchasedProps[];
+
+export type PortalInfoProps = {
+  id?: number;
+  name?: string;
+  access_right_id?: number;
+  rating_id?: number;
+  name_color?: string;
+  category_id?: number;
+  sub_category_id?: number;
+  user_id?: number;
+  description?: string;
+  description_color?: string;
+  trailer_type?: 'file' | 'url';
+  portal_availability_id?: number;
+  subscription_pricing?: number;
+  status?: string;
+  authorization_key?: string;
+  stream?: number;
+  popout_chat?: number;
+  category?: {
+    id: number;
+    name: string;
+    node_id: number;
+  };
+  sub_category?: {
+    id: number;
+    category_id: number;
+    name: string;
+  };
+  rating_name?: string;
+  is_easy_portal: boolean;
+  id_name: string;
+  vod_available: boolean;
+};

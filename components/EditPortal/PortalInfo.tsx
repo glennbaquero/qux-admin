@@ -12,9 +12,10 @@ import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
 import { FC, useState } from 'react';
 import { useQuery } from 'react-query';
+import { PortalInfoProps } from 'types/typing';
 import errorHandler from 'utils/errorHandler';
 
-const PortalInfo: FC<{ data: any }> = ({ data }) => {
+const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { setTitleAndContent, setVisible, setUpdateNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
@@ -60,7 +61,7 @@ const PortalInfo: FC<{ data: any }> = ({ data }) => {
               alignSelf="center"
               w="126px"
             >
-              {status ?? data?.status}
+              {status || data?.status}
             </Text>
             <Box />
             <Flex justifySelf="flex-end">
