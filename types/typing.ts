@@ -34,3 +34,37 @@ export interface UserInfoProps {
   reported_products: string[];
   stores: [];
 }
+
+export interface UnusedTokenProps {
+  month?: string;
+  day?: string;
+  year?: string;
+  unusedTokens: number;
+}
+
+export interface TokenBalancePerUserProps {
+  tokenBalancePerUser: number;
+  month?: string;
+  day?: string;
+  year?: string;
+}
+
+export interface OverallAmountsOfPurchasesMadeWithTokensProps {
+  overallAmountsOfPurchasesMadeWithTokens: number;
+  month?: string;
+  day?: string;
+  year?: string;
+}
+
+export interface OverallAmountsOfTokenPurchasedProps {
+  overallAmountsOfPurchasesMadeWithTokens: number;
+  month?: string;
+  day?: string;
+  year?: string;
+}
+
+export type ChartResponseType =
+  | UnusedTokenProps[]
+  | TokenBalancePerUserProps[]
+  | OverallAmountsOfPurchasesMadeWithTokensProps[]
+  | OverallAmountsOfTokenPurchasedProps[];
