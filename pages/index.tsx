@@ -14,6 +14,8 @@ import { toast } from 'utils/toast';
 import Admin from './admin';
 
 const Home: FC = () => {
+  // eslint-disable-next-line no-console
+  console.log(process.env.NODE_ENV);
   const { control, handleSubmit } = useForm();
   const router = useRouter();
   const setUser = useUser((e) => e.setUser);
