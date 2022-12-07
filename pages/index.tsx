@@ -14,8 +14,6 @@ import { toast } from 'utils/toast';
 import Admin from './admin';
 
 const Home: FC = () => {
-  // eslint-disable-next-line no-console
-  console.log(process.env.NODE_ENV);
   const { control, handleSubmit } = useForm();
   const router = useRouter();
   const setUser = useUser((e) => e.setUser);
@@ -73,7 +71,14 @@ const Home: FC = () => {
                     name="email"
                     render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
                       <FormContainer label="Email Address" errorMessage={error?.message ?? ''}>
-                        <TextField onChange={onChange} name="email" value={value ?? ''} onBlur={onBlur} type="email" />
+                        <TextField
+                          onChange={onChange}
+                          id="email"
+                          name="email"
+                          value={value ?? ''}
+                          onBlur={onBlur}
+                          type="email"
+                        />
                       </FormContainer>
                     )}
                   />
@@ -84,6 +89,7 @@ const Home: FC = () => {
                     render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
                       <FormContainer label="Password" errorMessage={error?.message ?? ''}>
                         <TextField
+                          id="password"
                           onChange={onChange}
                           name="password"
                           value={value ?? ''}
