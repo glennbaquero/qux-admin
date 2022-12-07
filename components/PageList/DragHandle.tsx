@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { FC } from 'react';
 import styled from 'styled-components';
 const HandleWrapper = styled.div`

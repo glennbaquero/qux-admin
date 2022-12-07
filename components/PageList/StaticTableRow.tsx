@@ -1,5 +1,6 @@
-import styled from "styled-components";
-import DragHandle from "./DragHandle";
+/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
+import styled from 'styled-components';
+import DragHandle from './DragHandle';
 
 const StyledStaticData = styled.td`
   background: white;
@@ -9,31 +10,28 @@ const StyledStaticData = styled.td`
 `;
 
 const StyledStaticTableRow = styled.tr`
-  box-shadow: rgb(0 0 0 / 10%) 0px 20px 25px -5px,
-    rgb(0 0 0 / 30%) 0px 10px 10px -5px;
+  box-shadow: rgb(0 0 0 / 10%) 0px 20px 25px -5px, rgb(0 0 0 / 30%) 0px 10px 10px -5px;
   outline: #3e1eb3 solid 1px;
 `;
 
+// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 const StaticTableRow = ({ row }) => {
-    return (
-        <StyledStaticTableRow {...row.getRowProps()}>
-            {row.cells.map((cell, i) => {
-                if (i === 0) {
-                    return (
-                        <StyledStaticData {...cell.getCellProps()}>
-                            <DragHandle />
-                            <span>{cell.render("Cell")}</span>
-                        </StyledStaticData>
-                    );
-                }
-                return (
-                    <StyledStaticData {...cell.getCellProps()}>
-                        {cell.render("Cell")}
-                    </StyledStaticData>
-                );
-            })}
-        </StyledStaticTableRow>
-    );
+  return (
+    <StyledStaticTableRow {...row.getRowProps()}>
+      {row.cells.map((cell, i) => {
+        if (i === 0) {
+          return (
+            <StyledStaticData {...cell.getCellProps()}>
+              <DragHandle />
+              <span>{cell.render('Cell')}</span>
+            </StyledStaticData>
+          );
+        }
+        // eslint-disable-next-line react/jsx-key
+        return <StyledStaticData {...cell.getCellProps()}>{cell.render('Cell')}</StyledStaticData>;
+      })}
+    </StyledStaticTableRow>
+  );
 };
 
 export default StaticTableRow;
