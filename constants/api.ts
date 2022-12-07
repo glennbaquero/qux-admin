@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
 import { Ads, Merchant, Portals, Users } from 'types/responses';

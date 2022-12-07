@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Checkbox, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
 import { FC, ReactElement } from 'react';
 import { ResponseTypes } from 'types/responses';

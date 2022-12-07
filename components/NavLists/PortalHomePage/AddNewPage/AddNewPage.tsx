@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Button, Flex, Stack, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useNavigation from '@store/useNavigation';
