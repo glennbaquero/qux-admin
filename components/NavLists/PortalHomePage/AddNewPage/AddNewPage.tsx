@@ -34,7 +34,7 @@ const AddNewPage: FC = () => {
     const contentIds = val.content_ids?.map((a) => a.id);
 
     if (watch('type')?.label !== 'Banner') {
-      await mutate({
+      mutate({
         type: val.type?.value,
         name: val.name,
         content_ids: contentIds,
@@ -46,7 +46,7 @@ const AddNewPage: FC = () => {
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);
       formData.append('content_ids', contentIds);
-      await mutate(formData as any);
+      mutate(formData as any);
     }
   };
 
