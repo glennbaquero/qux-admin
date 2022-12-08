@@ -47,10 +47,10 @@ const AddNewHomePage: FC = () => {
       } as any);
     } else {
       const formData = new FormData();
-
       formData.append('type', val.type?.value);
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);
+      formData.append('content_ids', contentIds);
       await mutate(formData as any);
     }
   };

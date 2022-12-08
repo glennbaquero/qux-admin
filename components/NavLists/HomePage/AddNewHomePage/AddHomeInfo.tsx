@@ -15,7 +15,17 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
   const type = watch('type');
   const bannerImage = watch('banner_image');
 
-  const pageContent = ['Store Banner', 'Product Banner', 'Easy Portal Banners', 'Portal Banners'];
+  const pageContent = [
+    'Featured Products',
+    'Featured Portals',
+    'Featured Stores',
+    'Store Banner',
+    'Product Banner',
+    'Easy Portal Banners',
+    'Portal Banners',
+  ];
+
+  const bannerContent = ['Store Banner', 'Product Banner', 'Easy Portal Banners', 'Portal Banners'];
 
   return (
     <Stack m="30px" spacing="5em">
@@ -63,7 +73,7 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
           )}
         />
 
-        {pageContent.map(
+        {bannerContent.map(
           (q) =>
             type?.label === q && (
               <FormContainer label=" Page content">
