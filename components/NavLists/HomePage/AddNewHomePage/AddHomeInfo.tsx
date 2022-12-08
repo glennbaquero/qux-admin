@@ -15,9 +15,17 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
   const type = watch('type');
   const bannerImage = watch('banner_image');
 
-  const pageContent = ['Portal', 'Content'];
+  const pageContent = [
+    'Featured Products',
+    'Featured Portals',
+    'Featured Stores',
+    'Store Banner',
+    'Product Banner',
+    'Easy Portal Banners',
+    'Portal Banners',
+  ];
 
-  const bannerContent = ['Portal Banners', 'Easy Portal Banners'];
+  const bannerContent = ['Store Banner', 'Product Banner', 'Easy Portal Banners', 'Portal Banners'];
 
   return (
     <Stack m="30px" spacing="5em">
