@@ -34,7 +34,12 @@ const AddNewHomePage: FC = () => {
   const onSubmit: SubmitHandler<FieldValues> = async (val): Promise<void> => {
     const contentIds = val.content_ids?.map((a) => a.id);
 
-    if (watch('type')?.label !== 'Portal Banners' && watch('type')?.label !== 'Easy Portal Banners') {
+    if (
+      watch('type')?.label !== 'Portal Banners' &&
+      watch('type')?.label !== 'Easy Portal Banners' &&
+      watch('type')?.label !== 'Store Banner' &&
+      watch('type')?.label !== 'Product Banner'
+    ) {
       await mutate({
         type: val.type?.value,
         name: val.name,
