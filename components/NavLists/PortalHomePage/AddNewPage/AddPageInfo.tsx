@@ -15,7 +15,15 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
   const type = watch('type');
   const bannerImage = watch('banner_image');
 
-  const pageContent = ['Featured Portal Section', 'Content Portals Section', 'Easy Portal Section', 'Banners'];
+  const pageContent = [
+    'Featured Portal Section',
+    'Content Portals Section',
+    'Easy Portal Section',
+    'Portal Banners',
+    'Easy Portal Banners',
+  ];
+
+  const bannerContent = ['Portal Banners', 'Easy Portal Banners'];
 
   return (
     <Stack m="30px" spacing="5em">
@@ -63,33 +71,36 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
           )}
         />
 
-        {type?.label === 'Banners' && (
-          <FormContainer label=" Page content">
-            <chakra.input
-              type="file"
-              id="file"
-              d="none"
-              onChange={(e): void => setValue('banner_image', e.target.files)}
-            />
-            <chakra.label htmlFor="file">
-              <Flex>
-                <Box
-                  px={3}
-                  py={1}
-                  placeContent="center"
-                  cursor="pointer"
-                  bg="white"
-                  color="black"
-                  fontSize="14px"
-                  transition="0.2s ease-in"
-                  borderRadius="0.5rem"
-                >
-                  Upload File
-                </Box>
-                {bannerImage && <Text ml={2}>{bannerImage[0]?.name}</Text>}
-              </Flex>
-            </chakra.label>
-          </FormContainer>
+        {bannerContent.map(
+          (q) =>
+            type?.label === q && (
+              <FormContainer label=" Page content">
+                <chakra.input
+                  type="file"
+                  id="file"
+                  d="none"
+                  onChange={(e): void => setValue('banner_image', e.target.files)}
+                />
+                <chakra.label htmlFor="file">
+                  <Flex>
+                    <Box
+                      px={3}
+                      py={1}
+                      placeContent="center"
+                      cursor="pointer"
+                      bg="white"
+                      color="black"
+                      fontSize="14px"
+                      transition="0.2s ease-in"
+                      borderRadius="0.5rem"
+                    >
+                      Upload File
+                    </Box>
+                    {bannerImage && <Text ml={2}>{bannerImage[0]?.name}</Text>}
+                  </Flex>
+                </chakra.label>
+              </FormContainer>
+            )
         )}
 
         {pageContent.map(

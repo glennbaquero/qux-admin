@@ -34,7 +34,7 @@ const AddNewPage: FC = () => {
   const onSubmit: SubmitHandler<FieldValues> = async (val): Promise<void> => {
     const contentIds = val.content_ids?.map((a) => a.id);
 
-    if (watch('type')?.label !== 'Banner') {
+    if (watch('type')?.label !== 'Portal Banners' && watch('type')?.label !== 'Easy Portal Banners') {
       mutate({
         type: val.type?.value,
         name: val.name,
