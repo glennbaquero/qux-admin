@@ -25,6 +25,8 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
 
   const bannerContent = ['Portal Banners', 'Easy Portal Banners'];
 
+  const bannerTypes = bannerContent.filter((q) => q === type?.label)[0];
+
   return (
     <Stack m="30px" spacing="5em">
       <Box>
@@ -120,6 +122,7 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
                         onSelect={onChange}
                         onRemove={onChange}
                         displayValue="id_name"
+                        singleSelect={bannerTypes !== type?.label ? false : true}
                       />
                     </FormContainer>
                   );

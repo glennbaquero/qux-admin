@@ -27,6 +27,8 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
 
   const bannerContent = ['Store Banner', 'Product Banner', 'Easy Portal Banners', 'Portal Banners'];
 
+  const bannerTypes = bannerContent.filter((q) => q === type?.label)[0];
+
   return (
     <Stack m="30px" spacing="5em">
       <Box>
@@ -122,6 +124,7 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
                         onSelect={onChange}
                         onRemove={onChange}
                         displayValue="id_name"
+                        singleSelect={bannerTypes !== type?.label ? false : true}
                       />
                     </FormContainer>
                   );
