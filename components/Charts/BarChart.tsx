@@ -59,7 +59,7 @@ const BarCharts: FC<Props> = ({ data, label, name, value }) => {
         <BarChart width={680} height={300} data={data} style={{ background: 'white' }}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey={value} />
-          <YAxis dataKey={label} domain={[0, 120000]} />
+          <YAxis dataKey={label} domain={[0, 'auto']} />
           <Tooltip />
           <Legend />
           <Bar dataKey={label} fill="#45a8f1" name={name} />

@@ -69,7 +69,7 @@ const AreaCharts: FC<Props> = ({ data, label, value }) => {
             </linearGradient>
           </defs>
           <XAxis dataKey={value} />
-          <YAxis dataKey={label} domain={[0, 120000]} />
+          <YAxis dataKey={label} domain={[0, 'auto']} />
           <CartesianGrid strokeDasharray="3 3" />
           <Tooltip />
           <Area
