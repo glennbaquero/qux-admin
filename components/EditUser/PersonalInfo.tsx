@@ -1,8 +1,9 @@
-import { Box, Button, Checkbox, Flex, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 // import useUpdateModal from '@store/useUpdateModal';
+import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { UserInfoProps } from 'types/typing';
@@ -98,9 +99,32 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
                 Portal Lists
               </Text>
-              <Button borderRadius="5px" variant="transparent">
+              {/* <Button borderRadius="5px" variant="transparent">
                 Show Portals List
-              </Button>
+              </Button> */}
+              <Menu>
+                <MenuButton
+                  as={Button}
+                  w="200px"
+                  variant="transparent"
+                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                >
+                  Show Portals List
+                </MenuButton>
+                <MenuList color="black">
+                  {data?.portals?.length ? (
+                    data.portals.map((q) => (
+                      <>
+                        <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{q.name}</MenuItem>
+                      </>
+                    ))
+                  ) : (
+                    <Button borderRadius="5px" variant="transparent" disabled>
+                      No Portals
+                    </Button>
+                  )}
+                </MenuList>
+              </Menu>
             </Flex>
           </Box>
           <Box mb="30px">
@@ -108,9 +132,31 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
                 Store
               </Text>
-              <Button borderRadius="5px" variant="transparent">
+              {/* <Button borderRadius="5px" variant="transparent">
                 Show Store
-              </Button>
+              </Button> */}
+              <Menu>
+                <MenuButton
+                  as={Button}
+                  variant="transparent"
+                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                >
+                  Show Store
+                </MenuButton>
+                <MenuList color="black">
+                  {data?.stores?.length ? (
+                    data.stores.map((q) => (
+                      <>
+                        <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{q.name}</MenuItem>
+                      </>
+                    ))
+                  ) : (
+                    <Button borderRadius="5px" variant="transparent" disabled>
+                      No Store
+                    </Button>
+                  )}
+                </MenuList>
+              </Menu>
             </Flex>
           </Box>
 

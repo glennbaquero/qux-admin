@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export type CreateUserProps = {
   firstname: string;
   lastname: string;
@@ -32,7 +33,46 @@ export interface UserInfoProps {
   roles: any;
   reported_portals: string[];
   reported_products: string[];
-  stores: [];
+  stores?: [
+    {
+      id: number;
+      name: string;
+      company_name: string;
+      store_category_id: number;
+      user_id: number;
+      description: null;
+      phone_number: string;
+      banned_at: null;
+      status: string;
+      products: [];
+    }
+  ];
+  portals?: [
+    {
+      id: 275;
+      name: string;
+      access_right_id: number;
+      rating_id: number;
+      name_color: any;
+      category_id: number;
+      sub_category_id: any;
+      user_id: number;
+      description: any;
+      description_color: any;
+      trailer_type: any;
+      portal_availability_id: any;
+      subscription_pricing: any;
+      status: string;
+      deleted_at: any;
+      banned_at: any;
+      authorization_key: string;
+      stream: number;
+      popout_chat: number;
+      is_easy_portal: boolean;
+      id_name: string;
+      vod_available: boolean;
+    }
+  ];
 }
 
 export interface UnusedTokenProps {
