@@ -37,12 +37,14 @@ const EditUser: FC = () => {
 
   const onSubmit = async (val): Promise<void> => {
     await mutate({
-      firstname: val.firstname ?? data?.firstname,
-      lastname: val.lastname ?? data?.lastname,
-      email: val.email ?? data?.email,
-      contact_number: val.contact_number ?? data?.contact_number,
+      // firstname: val.firstname ?? data?.firstname,
+      // lastname: val.lastname ?? data?.lastname,
+      // email: val.email ?? data?.email,
+      // contact_number: val.contact_number ?? data?.contact_number,
       status: val.status ?? data?.status,
-      roles: [val.roles],
+      roles: [val.roles ?? data?.roles[0]?.name],
+      password: val.password,
+      confirm_password: val.confirm_password,
     } as any);
   };
 
