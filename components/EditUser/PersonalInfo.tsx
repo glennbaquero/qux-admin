@@ -81,7 +81,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               control={control}
               name="password"
               render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                <TextField type="password" value={value} onChange={onChange} onBlur={onBlur} isPassword />
               )}
             />
           </FormContainer>
@@ -90,7 +90,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               control={control}
               name="confirm_password"
               render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                <TextField type="password" value={value} onChange={onChange} onBlur={onBlur} isPassword />
               )}
             />
           </FormContainer>
@@ -99,9 +99,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
                 Portal Lists
               </Text>
-              {/* <Button borderRadius="5px" variant="transparent">
-                Show Portals List
-              </Button> */}
+
               <Menu>
                 <MenuButton
                   as={Button}
