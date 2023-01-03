@@ -105,13 +105,13 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <Menu>
                 <MenuButton
                   as={Button}
-                  w="200px"
+                  w="180px"
                   variant="transparent"
                   rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                 >
                   Show Portals List
                 </MenuButton>
-                <MenuList color="black">
+                <MenuList color="black" textAlign="center">
                   {data?.portals?.length ? (
                     data.portals.map((q) => (
                       <>
@@ -138,12 +138,13 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <Menu>
                 <MenuButton
                   as={Button}
+                  w="180px"
                   variant="transparent"
                   rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                 >
                   Show Store
                 </MenuButton>
-                <MenuList color="black">
+                <MenuList color="black" textAlign="center">
                   {data?.stores?.length ? (
                     data.stores.map((q) => (
                       <>
