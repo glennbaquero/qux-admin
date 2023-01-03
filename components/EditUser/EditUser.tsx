@@ -44,7 +44,7 @@ const EditUser: FC = () => {
       status: val.status ?? data?.status,
       roles: [val.roles ?? data?.roles[0]?.name],
       password: val.password,
-      confirm_password: val.confirm_password,
+      password_confirmation: val.password_confirmation,
     } as any);
   };
 

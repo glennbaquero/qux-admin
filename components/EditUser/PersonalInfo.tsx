@@ -88,7 +88,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           <FormContainer label="Confirm Password">
             <Controller
               control={control}
-              name="confirm_password"
+              name="password_confirmation"
               render={({ field: { onChange, onBlur, value } }): ReactElement => (
                 <TextField type="password" value={value} onChange={onChange} onBlur={onBlur} isPassword />
               )}
