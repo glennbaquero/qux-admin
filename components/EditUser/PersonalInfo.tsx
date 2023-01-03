@@ -1,4 +1,4 @@
-import { Box, Button, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
@@ -15,9 +15,16 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   // }));
   const { control } = useFormContext();
 
+  const mockUsernames = [
+    { username: 'username 1' },
+    { username: 'username 2' },
+    { username: 'username 3' },
+    { username: 'username 4' },
+  ];
+
   return (
-    <Box bg="gray.600" w="540px" h="865px" mr="24px" borderRadius="10px">
-      <Stack m="30px" spacing="19rem">
+    <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
+      <Stack m="30px">
         <Box>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Name
@@ -65,16 +72,112 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           </FormContainer>
           <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
-              Contact Information
+              Password
             </Text>
           </Box>
-          <FormContainer label="Password Reset">
-            <Button borderRadius="5px" variant="transparent">
-              Send Reset Link
-            </Button>
+          <FormContainer label="New Password">
+            <Controller
+              control={control}
+              name="password"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Confirm Password">
+            <Controller
+              control={control}
+              name="confirm_password"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+          <Box mb="30px">
+            <Flex>
+              <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
+                Portal Lists
+              </Text>
+              <Button borderRadius="5px" variant="transparent">
+                Show Portals List
+              </Button>
+            </Flex>
+          </Box>
+          <Box mb="30px">
+            <Flex>
+              <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
+                Store
+              </Text>
+              <Button borderRadius="5px" variant="transparent">
+                Show Store
+              </Button>
+            </Flex>
+          </Box>
+
+          <Box mb="30px">
+            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
+              Profile Lists
+            </Text>
+          </Box>
+          <FormContainer label="Usernames">
+            {mockUsernames.map((q, i) => {
+              return (
+                <Controller
+                  key={i}
+                  control={control}
+                  name={`username_${i}`}
+                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                    <TextField type="text" mt="1rem" value={value ?? q.username} onChange={onChange} onBlur={onBlur} />
+                  )}
+                />
+              );
+            })}
+          </FormContainer>
+
+          <Box mb="30px">
+            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
+              Agreement
+            </Text>
+          </Box>
+
+          <FormContainer label="Content Creator">
+            <Controller
+              control={control}
+              name="content_creator"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Merchant">
+            <Controller
+              control={control}
+              name="merchant"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Advertiser">
+            <Controller
+              control={control}
+              name="advertiser"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
           </FormContainer>
         </Box>
-        <Stack direction="row" spacing="23px" justifyContent="flex-end">
+
+        <Stack direction="row" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
             Cancel
           </Button>
