@@ -1,10 +1,12 @@
 import AddNewUser from '@components/AddNewUser';
+import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
 import EditPortal from '@components/EditPortal';
 import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
 import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
 import ReportedStores from '@components/NavLists/Merchants/ReportedStores';
@@ -68,6 +70,8 @@ const Navigation: FC = () => {
     'home-table-list': <HomeTableList />,
     'home-create': <AddNewHomePage />,
     'home-edit': <EditHomePage />,
+    'all-dmca': <AllDMCA />,
+    'dmca-edit': <EditDMCA />,
   };
   return screen[currentNav];
 };
