@@ -1,13 +1,13 @@
 import create from 'zustand';
 
 type Props = {
-  ids?: number[];
-  setIds: (e: number[]) => void;
+  ids?: number[] | string[];
+  setIds: (e: number[] | string[]) => void;
 };
 
 const useIdsList = create<Props>((set) => ({
   ids: [],
-  setIds: (ids: number[]): void =>
+  setIds: (ids: number[] | string[]): void =>
     set(() => ({
       ids,
     })),
