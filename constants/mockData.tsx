@@ -148,4 +148,4 @@ export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/0
 export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Inappropriate: 19/05/2022'];
 
 export const typeOfPages = ['Portal', 'Content'];
-export const caseStatus = ['open', 'with_court_order_from_claimant', 'close'];
+export const caseStatus = ['investigation', 'investigation counter', 'court_removed', 'removed'];
