@@ -1,4 +1,4 @@
-import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text, Textarea } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
@@ -273,6 +273,17 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               />
             </FormContainer>
           ) : null}
+
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="50px"></Text>
+          <FormContainer label="Note">
+            <Controller
+              control={control}
+              name="note"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <Textarea value={value ?? data?.note} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
         </Box>
         <Stack direction="row" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>

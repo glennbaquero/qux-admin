@@ -39,6 +39,7 @@ const EditDMCA: FC = () => {
     await mutate({
       case_status: val.case_status ?? data?.data?.case_status,
       portal_id: val.portal_id.id ?? data?.data?.portal_id,
+      note: val.note.id ?? data?.data?.note,
     } as any);
   };
 
