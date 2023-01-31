@@ -112,6 +112,33 @@ export const ADS_HEADING = [
   },
 ];
 
+export const DMCA_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Case ID',
+    key: 'id',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Status',
+    key: 'case_status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const accountType = ['user', 'content_creator', 'merchant', 'advertiser'];
 
 export const accountStatus = ['Active', 'Inactive'];
@@ -121,3 +148,4 @@ export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/0
 export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Inappropriate: 19/05/2022'];
 
 export const typeOfPages = ['Portal', 'Content'];
+export const caseStatus = ['open', 'with_court_order_from_claimant', 'close'];
