@@ -3,7 +3,6 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useById from '@store/useById';
-import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_DMCA } from 'constants/api';
@@ -16,7 +15,6 @@ const AllDMCA: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setId = useById((e) => e.setId);
-  const setIds = useIdsList((e) => e.setIds);
 
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -43,13 +41,7 @@ const AllDMCA: FC = () => {
       />
       {response?.data && (
         <Table
-          heading={DMCA_HEADING((e) => {
-            if (e.target.checked) {
-              setIds(response.data.reduce((acc: string[], curr) => [...acc, curr.id], []) as string[]);
-            } else {
-              setIds([]);
-            }
-          })}
+          heading={DMCA_HEADING}
           data={response.data}
           actions={(id: string): ReactElement => {
             return (

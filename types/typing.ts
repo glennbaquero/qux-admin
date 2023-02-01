@@ -196,6 +196,7 @@ export interface DMCAInfoProps {
     email: string;
     phone_number: string;
     address: string;
+    file: string;
   };
   note?: string;
 }
