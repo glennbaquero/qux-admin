@@ -4,17 +4,13 @@ import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 import Image from 'next/image';
 // import useUpdateModal from '@store/useUpdateModal';
-import { FETCH_DMCA_SELECTIONS } from 'constants/api';
 import { caseStatus } from 'constants/mockData';
 import { startCase } from 'lodash';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useQuery } from 'react-query';
 import { DMCAInfoProps } from 'types/typing';
 
 const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
-  const fetchData = useQuery('fetchData', FETCH_DMCA_SELECTIONS);
-  const portalSelected = data?.portal;
   const isSelectedOtherReason = data?.retraction?.retraction_type === 'Other reason';
   const setCurrentNav = useNavigation((state) => state.setPage);
   // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
@@ -52,38 +48,6 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
                         <>
                           <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(status)}>
                             {startCase(status)}
-                          </MenuItem>
-                        </>
-                      ))}
-                    </MenuList>
-                  ) : null}
-                </Menu>
-              )}
-            />
-          </FormContainer>
-
-          <FormContainer label="Portal">
-            <Controller
-              control={control}
-              rules={{ required: 'Portal is required' }}
-              name="portal_id"
-              render={({ field: { onChange, value } }): ReactElement => (
-                <Menu>
-                  <MenuButton
-                    as={Button}
-                    w="250px"
-                    variant="transparent"
-                    textAlign="left"
-                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                  >
-                    {!value ? portalSelected?.name : value.portal_name}
-                  </MenuButton>
-                  {!portalSelected ? (
-                    <MenuList color="black" textAlign="left">
-                      {fetchData.data?.data?.portals?.map((portal) => (
-                        <>
-                          <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(portal)}>
-                            {portal.portal_name}
                           </MenuItem>
                         </>
                       ))}

@@ -46,7 +46,7 @@ const EditDMCA: FC = () => {
   return (
     <PageContainer>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
-        Case #{`${data?.data?.id}`}
+        Case No: {`${data?.data?.id}`}
       </Text>
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
