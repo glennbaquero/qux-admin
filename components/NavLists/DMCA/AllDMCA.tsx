@@ -14,7 +14,9 @@ import errorHandler from 'utils/errorHandler';
 const AllDMCA: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const setId = useById((e) => e.setId);
+  const [id, setId] = useById((e) => [e.id, e.setId]);
+  // eslint-disable-next-line no-console
+  console.log(id);
 
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -28,7 +30,7 @@ const AllDMCA: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const { data: response } = useQuery(['user', searchText, page], FETCH_DMCA, errorHandler);
+  const { data: response } = useQuery(['dmca_user', searchText, page], FETCH_DMCA, errorHandler);
 
   return (
     <PageContainer>
@@ -53,6 +55,13 @@ const AllDMCA: FC = () => {
                     onClick: (): void => {
                       setCurrentNav('dmca-edit');
                       setId(id);
+                    },
+                  },
+                  {
+                    title: 'Download',
+                    onClick: (): void => {
+                      setId(id);
+                      // mutate();
                     },
                   },
                 ]}
