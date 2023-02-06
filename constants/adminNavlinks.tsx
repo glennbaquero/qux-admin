@@ -39,7 +39,7 @@ const adminNavLinks: {
   },
   {
     link: 'all-dmca',
-    sublist: [{ link: 'all-dmca' }, { link: 'store-page-create' }],
+    sublist: [{ link: 'all-dmca' }],
   },
 ];
 

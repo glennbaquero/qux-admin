@@ -5,18 +5,18 @@ import TableControls from '@components/TableControls';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import { FETCH_DMCA } from 'constants/api';
+import axios from 'axios';
+import { FETCH_DMCA, options } from 'constants/api';
 import { DMCA_HEADING } from 'constants/mockData';
+import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement, useEffect } from 'react';
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllDMCA: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const [id, setId] = useById((e) => [e.id, e.setId]);
-  // eslint-disable-next-line no-console
-  console.log(id);
 
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -31,6 +31,8 @@ const AllDMCA: FC = () => {
   }, [currentNav, setPage]);
 
   const { data: response } = useQuery(['dmca_user', searchText, page], FETCH_DMCA, errorHandler);
+
+  const { mutate } = useMutation(() => axios.get(`${STAGING_URL}/admin/dmca/print/${id}?form=dmca`, options));
 
   return (
     <PageContainer>
@@ -61,7 +63,7 @@ const AllDMCA: FC = () => {
                     title: 'Download',
                     onClick: (): void => {
                       setId(id);
-                      // mutate();
+                      mutate();
                     },
                   },
                 ]}
