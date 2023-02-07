@@ -11,6 +11,7 @@ import { DMCA_HEADING } from 'constants/mockData';
 import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement, useEffect } from 'react';
 import { useMutation, useQuery } from 'react-query';
+import { keyBy, compact } from 'lodash';
 import errorHandler from 'utils/errorHandler';
 
 const AllDMCA: FC = () => {
@@ -47,9 +48,7 @@ const AllDMCA: FC = () => {
     }
   );
 
-  // const temp = response?.data.map((q) => q.retraction);
-
-  // console.log(temp);
+  const objectifiedResponse = keyBy(response?.data, 'id');
 
   return (
     <>
@@ -69,7 +68,7 @@ const AllDMCA: FC = () => {
               return (
                 <MenuBuilder
                   key={id}
-                  menus={[
+                  menus={compact([
                     {
                       title: 'Show DMCA',
                       onClick: (): void => {
@@ -84,28 +83,28 @@ const AllDMCA: FC = () => {
                         mutate('dmca');
                       },
                     },
-                    {
+                    objectifiedResponse[id].counter_notice && {
                       title: 'Download Counter Notice',
                       onClick: (): void => {
                         setId(id);
                         mutate('counter_notice');
                       },
                     },
-                    {
+                    objectifiedResponse[id].court_order && {
                       title: 'Download Court Order',
                       onClick: (): void => {
                         setId(id);
                         mutate('court_order');
                       },
                     },
-                    {
+                    objectifiedResponse[id].retraction && {
                       title: 'Download Retraction',
                       onClick: (): void => {
                         setId(id);
                         mutate('retraction');
                       },
                     },
-                  ]}
+                  ])}
                 />
               );
             }}
