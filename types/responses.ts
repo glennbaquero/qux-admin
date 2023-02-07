@@ -67,6 +67,42 @@ export interface PageData {
   updated_at: string;
 }
 
+export interface DMCAData {
+  id: string;
+  name: string;
+  email: string;
+  phone_number: string;
+  address: string;
+  title_copyrighted_work: string;
+  description_copyrighted_work: string;
+  url_copyrighted_work: string;
+  type_copyrighted_work: string;
+  name_copyright_owner: string;
+  address_copyright_owner: string;
+  title_infringing_material: string;
+  description_infringing_material: string;
+  url_infringing_material: string;
+  type_infringing_material: string;
+  infringer_name: string;
+  infringer_email: string;
+  infringer_phone_number: string;
+  infringer_address: string;
+  agreement_1: boolean;
+  agreement_2: boolean;
+  agreement_3: boolean;
+  section7_agreement_1: boolean;
+  section7_agreement_2: boolean;
+  declaration_1: boolean;
+  declaration_2: boolean;
+  declaration_3: boolean;
+  case_status: string;
+  portal_id: number;
+  portal: object;
+  counter_notice: any | null;
+  court_order: any | null;
+  retraction: any | null;
+}
+
 export interface PageCreateData {
   id: string;
   name: string;
@@ -102,10 +138,22 @@ export interface Page {
   meta: ResponseMeta;
 }
 
+export interface DMCA {
+  data: DMCAData[];
+  meta: ResponseMeta;
+}
+
 export interface PageCreate {
   forEach(arg0: (_data: any, key: any) => void): unknown;
   data: PageCreateData[];
   meta: ResponseMeta;
 }
 
-export type ResponseTypes = UserData[] | PortalData[] | MerchantData[] | PageData[] | PageCreateData[] | AdsData[];
+export type ResponseTypes =
+  | UserData[]
+  | PortalData[]
+  | MerchantData[]
+  | PageData[]
+  | PageCreateData[]
+  | AdsData[]
+  | DMCAData[];

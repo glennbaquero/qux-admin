@@ -100,7 +100,7 @@ const AddAccountStatus: FC = () => {
                       >
                         Select Type
                       </MenuButton>
-                      <MenuList color="black">
+                      <MenuList color="black" textAlign="center">
                         {accountType.map((type) => (
                           <>
                             <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>

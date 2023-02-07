@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { Ads, Merchant, Portals, Users } from 'types/responses';
+import { Ads, DMCA, Merchant, Portals, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -60,6 +60,14 @@ export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Prom
 
 export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
   await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
+
+export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DMCA> =>
+  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}`);
+
+export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/dmca/${queryKey[1]}/show`);
+
+export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
 
 export const FETCH_HOME_TABLE_LIST = async (): Promise<any> => await getData<any>('admin/page/list');
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> => await getData<any>('admin/portal-page/list');

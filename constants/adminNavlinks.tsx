@@ -37,6 +37,10 @@ const adminNavLinks: {
     link: 'store-home-page',
     sublist: [{ link: 'store-page-table-list' }, { link: 'store-page-create' }],
   },
+  {
+    link: 'all-dmca',
+    sublist: [{ link: 'all-dmca' }],
+  },
 ];
 
 export default adminNavLinks;

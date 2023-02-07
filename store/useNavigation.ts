@@ -35,7 +35,9 @@ export type Pages =
   | 'home-page'
   | 'home-table-list'
   | 'home-create'
-  | 'home-edit';
+  | 'home-edit'
+  | 'all-dmca'
+  | 'dmca-edit';
 
 type UseNavigationProps = {
   page: Pages;
