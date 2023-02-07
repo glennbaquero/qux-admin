@@ -98,6 +98,9 @@ export interface DMCAData {
   case_status: string;
   portal_id: number;
   portal: object;
+  counter_notice: any | null;
+  court_order: any | null;
+  retraction: any | null;
 }
 
 export interface PageCreateData {

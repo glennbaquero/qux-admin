@@ -32,47 +32,87 @@ const AllDMCA: FC = () => {
 
   const { data: response } = useQuery(['dmca_user', searchText, page], FETCH_DMCA, errorHandler);
 
-  const { mutate } = useMutation(() => axios.get(`${STAGING_URL}/admin/dmca/print/${id}?form=dmca`, options));
+  const { mutate } = useMutation(
+    (variable: string) =>
+      axios.get(`${STAGING_URL}/admin/dmca/print/${id}?form=${variable}`, { ...options, responseType: 'blob' }),
+    {
+      onSuccess: (data) => {
+        const url = window.URL.createObjectURL(data.data);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DMCA';
+        a.click();
+        a.remove();
+      },
+    }
+  );
+
+  // const temp = response?.data.map((q) => q.retraction);
+
+  // console.log(temp);
 
   return (
-    <PageContainer>
-      <TableControls
-        name="All DMCA"
-        currentPage={response?.meta.current_page || 0}
-        lastPage={response?.meta.last_page || 0}
-        onNext={(): void => setPage(page + 1)}
-        onPrev={(): void => setPage(page - 1)}
-      />
-      {response?.data && (
-        <Table
-          heading={DMCA_HEADING}
-          data={response.data}
-          actions={(id: string): ReactElement => {
-            return (
-              <MenuBuilder
-                key={id}
-                menus={[
-                  {
-                    title: 'Show DMCA',
-                    onClick: (): void => {
-                      setCurrentNav('dmca-edit');
-                      setId(id);
-                    },
-                  },
-                  {
-                    title: 'Download',
-                    onClick: (): void => {
-                      setId(id);
-                      mutate();
-                    },
-                  },
-                ]}
-              />
-            );
-          }}
+    <>
+      <PageContainer>
+        <TableControls
+          name="All DMCA"
+          currentPage={response?.meta.current_page || 0}
+          lastPage={response?.meta.last_page || 0}
+          onNext={(): void => setPage(page + 1)}
+          onPrev={(): void => setPage(page - 1)}
         />
-      )}
-    </PageContainer>
+        {response?.data && (
+          <Table
+            heading={DMCA_HEADING}
+            data={response.data}
+            actions={(id: string): ReactElement => {
+              return (
+                <MenuBuilder
+                  key={id}
+                  menus={[
+                    {
+                      title: 'Show DMCA',
+                      onClick: (): void => {
+                        setCurrentNav('dmca-edit');
+                        setId(id);
+                      },
+                    },
+                    {
+                      title: 'Download DMCA',
+                      onClick: (): void => {
+                        setId(id);
+                        mutate('dmca');
+                      },
+                    },
+                    {
+                      title: 'Download Counter Notice',
+                      onClick: (): void => {
+                        setId(id);
+                        mutate('counter_notice');
+                      },
+                    },
+                    {
+                      title: 'Download Court Order',
+                      onClick: (): void => {
+                        setId(id);
+                        mutate('court_order');
+                      },
+                    },
+                    {
+                      title: 'Download Retraction',
+                      onClick: (): void => {
+                        setId(id);
+                        mutate('retraction');
+                      },
+                    },
+                  ]}
+                />
+              );
+            }}
+          />
+        )}
+      </PageContainer>
+    </>
   );
 };
 
