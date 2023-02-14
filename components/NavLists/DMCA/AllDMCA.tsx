@@ -9,15 +9,16 @@ import axios from 'axios';
 import { FETCH_DMCA, options } from 'constants/api';
 import { DMCA_HEADING } from 'constants/mockData';
 import { STAGING_URL } from 'constants/url';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'react-query';
+import { keyBy, compact } from 'lodash';
 import errorHandler from 'utils/errorHandler';
 
 const AllDMCA: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const [id, setId] = useById((e) => [e.id, e.setId]);
-
+  const setTempId = useById((e) => e.setId);
+  const [filename, setFilename] = useState<string>('DMCA');
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
@@ -33,23 +34,24 @@ const AllDMCA: FC = () => {
   const { data: response } = useQuery(['dmca_user', searchText, page], FETCH_DMCA, errorHandler);
 
   const { mutate } = useMutation(
-    (variable: string) =>
-      axios.get(`${STAGING_URL}/admin/dmca/print/${id}?form=${variable}`, { ...options, responseType: 'blob' }),
+    (variable: { id: string; type: string }) =>
+      axios.get(`${STAGING_URL}/admin/dmca/print/${variable.id}?form=${variable.type}`, {
+        ...options,
+        responseType: 'blob',
+      }),
     {
       onSuccess: (data) => {
         const url = window.URL.createObjectURL(data.data);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'DMCA';
+        a.download = filename;
         a.click();
         a.remove();
       },
     }
   );
 
-  // const temp = response?.data.map((q) => q.retraction);
-
-  // console.log(temp);
+  const objectifiedResponse = keyBy(response?.data, 'id');
 
   return (
     <>
@@ -69,43 +71,43 @@ const AllDMCA: FC = () => {
               return (
                 <MenuBuilder
                   key={id}
-                  menus={[
+                  menus={compact([
                     {
                       title: 'Show DMCA',
                       onClick: (): void => {
                         setCurrentNav('dmca-edit');
-                        setId(id);
+                        setTempId(id);
                       },
                     },
                     {
                       title: 'Download DMCA',
                       onClick: (): void => {
-                        setId(id);
-                        mutate('dmca');
+                        setFilename('DMCA');
+                        setTimeout(() => mutate({ id, type: 'dmca' }), 500);
                       },
                     },
-                    {
+                    objectifiedResponse[id].counter_notice && {
                       title: 'Download Counter Notice',
                       onClick: (): void => {
-                        setId(id);
-                        mutate('counter_notice');
+                        setFilename('Counter Notice');
+                        setTimeout(() => mutate({ id, type: 'counter_notice' }), 500);
                       },
                     },
-                    {
+                    objectifiedResponse[id].court_order && {
                       title: 'Download Court Order',
                       onClick: (): void => {
-                        setId(id);
-                        mutate('court_order');
+                        setFilename('Court Order');
+                        setTimeout(() => mutate({ id, type: 'court_order' }), 500);
                       },
                     },
-                    {
+                    objectifiedResponse[id].retraction && {
                       title: 'Download Retraction',
                       onClick: (): void => {
-                        setId(id);
-                        mutate('retraction');
+                        setFilename('Retraction');
+                        setTimeout(() => mutate({ id, type: 'retraction' }), 500);
                       },
                     },
-                  ]}
+                  ])}
                 />
               );
             }}
