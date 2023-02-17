@@ -16,12 +16,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   // }));
   const { control } = useFormContext();
 
-  const mockUsernames = [
-    { username: 'username 1' },
-    { username: 'username 2' },
-    { username: 'username 3' },
-    { username: 'username 4' },
-  ];
+  const mockUsernames = data?.profiles;
 
   return (
     <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
@@ -165,14 +160,14 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
             </Text>
           </Box>
           <FormContainer label="Usernames">
-            {mockUsernames.map((q, i) => {
+            {mockUsernames?.map((q, i) => {
               return (
                 <Controller
                   key={i}
                   control={control}
                   name={`username_${i}`}
                   render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField type="text" mt="1rem" value={value ?? q.username} onChange={onChange} onBlur={onBlur} />
+                    <TextField type="text" mt="1rem" value={value ?? q.name} onChange={onChange} onBlur={onBlur} />
                   )}
                 />
               );

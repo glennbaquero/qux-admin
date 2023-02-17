@@ -73,6 +73,14 @@ export interface UserInfoProps {
       vod_available: boolean;
     }
   ];
+
+  profiles?: [
+    {
+      id: number;
+      name: string;
+      username: string;
+    }
+  ];
 }
 
 export interface UnusedTokenProps {
