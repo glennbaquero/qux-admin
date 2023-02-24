@@ -1,12 +1,18 @@
-import { Box, Button, Checkbox, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { DeleteIcon } from '@chakra-ui/icons';
+import { Box, Button, Checkbox, Flex, IconButton, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 // import useUpdateModal from '@store/useUpdateModal';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
 import Image from 'next/image';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import Select from 'react-select';
 import { UserInfoProps } from 'types/typing';
+import { toast } from 'utils/toast';
 
 const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
@@ -15,6 +21,28 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   //   setVisible: e.setVisible,
   // }));
   const { control } = useFormContext();
+  const [isClearable] = useState(true);
+  const [isSearchable] = useState(true);
+
+  const deleteProfile = (profileId) => {
+    axios.delete(`${STAGING_URL}/admin/users/profile/${profileId}/delete`, options),
+    {
+      onSuccess: () => {
+        toast('Profile deleted');
+      },
+      onError: () => toast('Failed to delete profile'),
+    }
+  };
+
+  const sendResetPasswordLink = () => {
+    axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
+    {
+      onSuccess: () => {
+        toast('Reset email link sent');
+      },
+      onError: () => toast('Failed to send the email reset link.'),
+    }
+  };
 
   const mockUsernames = data?.profiles;
 
@@ -90,12 +118,27 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
             />
           </FormContainer>
           <Box mb="30px">
+            <Flex align="end">
+              <Button borderRadius="5px" variant="solid" textColor="black" onClick={(): void => sendResetPasswordLink()}>
+                Send reset password email
+              </Button>
+            </Flex>
+          </Box>
+          <Box mb="30px">
             <Flex>
               <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
                 Portal Lists
               </Text>
+              <div style={{ width: '300px' }}>
 
-              <Menu>
+                <Select
+                  isClearable={isClearable}
+                  isSearchable={isSearchable}
+                  options={data?.formatted_portals}
+                />
+              </div>
+
+              {/* <Menu>
                 <MenuButton
                   as={Button}
                   w="180px"
@@ -117,7 +160,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                     </Button>
                   )}
                 </MenuList>
-              </Menu>
+              </Menu> */}
             </Flex>
           </Box>
           <Box mb="30px">
@@ -167,11 +210,34 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                   control={control}
                   name={`username_${i}`}
                   render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField type="text" mt="1rem" value={value ?? q.name} onChange={onChange} onBlur={onBlur} />
+                    <>
+                      <TextField type="text" mt="1rem" value={value ?? q.username} onChange={onChange} onBlur={onBlur} />
+                      <IconButton aria-label="delete" size="lg" color="red.600"
+                        variant="text"
+                        onClick={(): void => deleteProfile(q?.id)}>
+                        <DeleteIcon fontSize="inherit" />
+                      </IconButton>
+                    </>
                   )}
                 />
               );
             })}
+          </FormContainer>
+
+          <Box mb="30px">
+            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="50%" mt="0.5rem">
+              Box Information
+            </Text>
+          </Box>
+
+          <FormContainer label="Box ID">
+            <Controller
+              control={control}
+              name="box_id"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.contact_number} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
           </FormContainer>
 
           <Box mb="30px">
@@ -183,7 +249,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           <FormContainer label="Content Creator">
             <Controller
               control={control}
-              name="content_creator"
+              name="content_creator_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
                   <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
@@ -195,7 +261,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           <FormContainer label="Merchant">
             <Controller
               control={control}
-              name="merchant"
+              name="merchant_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
                   <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
@@ -207,7 +273,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           <FormContainer label="Advertiser">
             <Controller
               control={control}
-              name="advertiser"
+              name="advertiser_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
                   <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
@@ -230,7 +296,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
             // }}
             type="submit"
           >
-            Update Portal
+            Update User
           </Button>
         </Stack>
       </Stack>
