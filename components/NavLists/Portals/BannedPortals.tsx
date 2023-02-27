@@ -80,7 +80,7 @@ const BannedPortals: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setCurrentNav('edit-portal'),
+                  onClick: (): void => setCurrentNav('edit-user'),
                 },
                 {
                   title: 'Delete',
