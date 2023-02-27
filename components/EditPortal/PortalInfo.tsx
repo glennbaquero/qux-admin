@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Grid, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
@@ -10,12 +10,12 @@ import useUpdateModal from '@store/useUpdateModal';
 import { FETCH_ACCESS_RIGHTS } from 'constants/api';
 import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
-import { FC, useState } from 'react';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
-import { PortalInfoProps } from 'types/typing';
 import errorHandler from 'utils/errorHandler';
 
-const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
+const PortalInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { setTitleAndContent, setVisible, setUpdateNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
@@ -38,11 +38,11 @@ const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
 
   const portalId = useById((e) => e.id);
   const setUrl = useUpdateModal((e) => e.setUrl);
-  const [status, setStatus] = useState(data?.status || '');
 
   const { data: accessRights } = useQuery('accessRights', FETCH_ACCESS_RIGHTS, errorHandler);
 
   const defaultAccessRights = accessRights?.filter((q) => q.id === data?.access_right_id);
+  const { control } = useFormContext();
 
   return (
     <Box bg="gray.600" w="665px" h="788px" mr="24px" borderRadius="10px">
@@ -51,7 +51,39 @@ const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Portal Status
           </Text>
-          <Grid mb="27px" templateColumns="repeat(4, 1fr)">
+
+          <Controller
+            control={control}
+            name="status"
+            rules={{ required: 'Status is required' }}
+            render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+              <FormContainer label="Status" errorMessage={error?.message ?? ''}>
+                <Menu>
+                  <MenuButton
+                    as={Button}
+                    w="15.5rem"
+                    variant="transparent"
+                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                  >
+                    {value ?? data?.status}
+                  </MenuButton>
+                  <MenuList color="black">
+                    {accountStatus.map((type) => (
+                      <>
+                        <MenuItem
+                          _hover={{ bg: 'blue.200', color: 'white' }}
+                          onClick={(): void => onChange(type, (data.status = type))}
+                        >
+                          {type}
+                        </MenuItem>
+                      </>
+                    ))}
+                  </MenuList>
+                </Menu>
+              </FormContainer>
+            )}
+          />
+          {/* <Grid mb="27px" templateColumns="repeat(4, 1fr)">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               Status
             </Text>
@@ -84,7 +116,7 @@ const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
                 </MenuList>
               </Menu>
             </Flex>
-          </Grid>
+          </Grid> */}
 
           <FormContainer label="Category">
             <TextField defaultValue={data?.category?.name} type="text" isDisabled />
@@ -146,7 +178,7 @@ const PortalInfo: FC<{ data?: PortalInfoProps }> = ({ data }) => {
             onClick={(): void => {
               setTitleAndContent(`Update portal's Info`, `Are you sure you want to update the portals's information`);
               setVisible(true);
-              setUrl(`admin/portal/${portalId}/update?status=${status}`);
+              setUrl(`admin/portal/${portalId}/update?status=${data.status}`);
               setUpdateNav('all-portals');
             }}
           >
