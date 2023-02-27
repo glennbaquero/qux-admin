@@ -73,6 +73,26 @@ export interface UserInfoProps {
       vod_available: boolean;
     }
   ];
+
+  formatted_portals?: [
+    {
+      id: number;
+      label: string;
+      value: number;
+      name: number;
+    }
+  ];
+
+  profiles?: [
+    {
+      id: number;
+      name: string;
+      username: string;
+    }
+  ];
+  content_creator_aggreement: boolean;
+  merchant_aggreement: boolean;
+  advertiser_aggreement: boolean;
 }
 
 export interface UnusedTokenProps {
@@ -199,4 +219,5 @@ export interface DMCAInfoProps {
     file: string;
   };
   note?: string;
+  portal_id?: number;
 }

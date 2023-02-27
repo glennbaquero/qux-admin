@@ -1,12 +1,12 @@
-import { Box, Button, Link, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Link, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_DMCA_SELECTIONS } from 'constants/api';
 // import useUpdateModal from '@store/useUpdateModal';
-import Image from 'next/image';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
+import Select from 'react-select';
 import { DMCAInfoProps } from 'types/typing';
 
 const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
@@ -15,8 +15,10 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
   //   setVisible: e.setVisible,
   // }));
   const { control } = useFormContext();
-  const portalSelected = data?.portal;
   const fetchData = useQuery('fetchData', FETCH_DMCA_SELECTIONS);
+  const [isClearable] = useState(true);
+  const [isSearchable] = useState(true);
+  const [selectValue] = useState(data?.portal_id);
 
   return (
     <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
@@ -25,36 +27,25 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Portal Information
           </Text>
+
           <FormContainer label="Portal">
             <Controller
               control={control}
-              rules={{ required: 'Portal is required' }}
               name="portal_id"
-              render={({ field: { onChange, value } }): ReactElement => (
-                <Menu>
-                  <MenuButton
-                    as={Button}
-                    w="250px"
-                    variant="transparent"
-                    textAlign="left"
-                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                  >
-                    {!value ? portalSelected?.name : value.portal_name}
-                  </MenuButton>
-                  {!portalSelected ? (
-                    <MenuList color="black" textAlign="left">
-                      {fetchData.data?.data?.portals?.map((portal) => (
-                        <>
-                          <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(portal)}>
-                            {portal.portal_name}
-                          </MenuItem>
-                        </>
-                      ))}
-                    </MenuList>
-                  ) : null}
-                </Menu>
+              render={({ field: { onChange } }): ReactElement => (
+                <Select
+                  className="basic-single"
+                  isClearable={isClearable}
+                  isSearchable={isSearchable}
+                  defaultValue={selectValue}
+                  options={fetchData.data?.data?.portals}
+                  onChange={onChange}
+                />
               )}
             />
+            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
+              Selected Portal: {data?.portal?.name}
+            </Text>
           </FormContainer>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Infringing Material Information
@@ -294,7 +285,9 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
-          <Link href={data?.court_order?.file}>View Court Order File</Link>
+          {
+            data?.court_order ? (<Link href={data?.court_order?.file}>View Court Order File</Link>) : null
+          }
         </Box>
       </Stack>
     </Box>
