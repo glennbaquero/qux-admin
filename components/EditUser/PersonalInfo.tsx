@@ -53,14 +53,22 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
 
   // const sendResetPasswordLink = () => {
   //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
-  //     {
-  //       onSuccess: () => {
-  //         toast('Reset email link sent');
-  //       },
-  //       onError: () => toast('Failed to send the email reset link.'),
-  //     };
+  //   {
+  //     onSuccess: () => {
+  //       toast('Reset email link sent');
+  //     },
+  //     onError: () => toast('Failed to send the email reset link.'),
+  //   };
   // };
 
+  const sendResetPasswordLink = useMutation(
+    () => axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
+    {
+      onSuccess: () => {
+        toast('Reset email link sent');
+      },
+    }
+  );
   const mockUsernames = data?.profiles;
 
   return (
@@ -140,7 +148,8 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 borderRadius="5px"
                 variant="solid"
                 textColor="black"
-                // onClick={(): void => sendResetPasswordLink()}
+                onClick={(): any => sendResetPasswordLink}
+                // (): any => mutate({ id: q.id }) as any
               >
                 Send reset password email
               </Button>
