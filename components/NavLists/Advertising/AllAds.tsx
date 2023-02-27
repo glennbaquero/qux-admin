@@ -3,9 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
-import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
-import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
@@ -14,7 +12,6 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllAds: FC = () => {
-  const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((state) => ({
     setVisible: state.setVisible,
     setTitleAndContent: state.setTitleAndContent,
@@ -26,14 +23,8 @@ const AllAds: FC = () => {
     setBannedUrl: state.setUrl,
   }));
 
-  const { searchText } = useSearch((e) => ({
-    searchText: e.searchText,
-  }));
-
-  // const searchText = useSearch((e) => e.searchText);
+  const searchText = useSearch((e) => e.searchText);
   const { data: response } = useQuery(['ads', searchText], FETCH_ADS, errorHandler);
-  const setId = useById((e) => e.setId);
-
 
   return (
     <PageContainer>
@@ -66,8 +57,9 @@ const AllAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setPage('portal-edit');
-                      setId(+id);
+                      setBannedModalVisible(true);
+                      setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
+                      setBannedUrl(`admin/users/box/${+id}/ban`);
                     },
                   },
                   {

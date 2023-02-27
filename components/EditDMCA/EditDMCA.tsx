@@ -1,4 +1,5 @@
-import { Button, Flex, Stack, Text } from '@chakra-ui/react';
+import { Flex, Text } from '@chakra-ui/react';
+import UpdateModal from '@components/Modals/UpdateModal';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
@@ -17,7 +18,7 @@ const EditDMCA: FC = () => {
   const dmcaId = useById((e) => e.id);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { data } = useQuery(['dmcaById', dmcaId], FETCH_DMCA_ID, errorHandler);
-  const { mutate } = useMutation(
+  const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/dmca/${dmcaId}/update-case`, variable, options),
     {
       onSuccess: ({ data }) => {
@@ -37,8 +38,8 @@ const EditDMCA: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     await mutate({
       case_status: val.case_status ?? data?.data?.case_status,
-      portal_id: val.portal_id?.id ?? data?.data?.portal_id,
-      note: val.note ?? data?.data?.note,
+      portal_id: val.portal_id.id ?? data?.data?.portal_id,
+      note: val.note.id ?? data?.data?.note,
     } as any);
   };
 
@@ -52,23 +53,8 @@ const EditDMCA: FC = () => {
           <Flex>
             <DMCAInfo data={data?.data} />
             <InfringementInfo data={data?.data} />
+            <UpdateModal loading={isLoading} />
           </Flex>
-          <Stack direction="row" justifyContent="flex-end">
-            <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>
-              Cancel
-            </Button>
-            <Button
-              borderRadius="5px"
-              variant="success"
-              // onClick={(): void => {
-              //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
-              //   setVisible(true);
-              // }}
-              type="submit"
-            >
-              Update DMCA
-            </Button>
-          </Stack>
         </form>
       </FormProvider>
     </PageContainer>
