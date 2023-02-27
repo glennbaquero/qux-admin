@@ -1,20 +1,36 @@
 import { DeleteIcon } from '@chakra-ui/icons';
-import { Box, Button, Checkbox, Flex, IconButton, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Checkbox,
+  Flex,
+  IconButton,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+} from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 // import useUpdateModal from '@store/useUpdateModal';
+import useById from '@store/useById';
 import axios from 'axios';
-import { options } from 'constants/api';
+import { FETCH_USERS_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useMutation, useQuery } from 'react-query';
 import Select from 'react-select';
 import { UserInfoProps } from 'types/typing';
+import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
 
 const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
+  const userId = useById((e) => e.id);
   const setCurrentNav = useNavigation((state) => state.setPage);
   // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
   //   setTitleAndContent: e.setTitleAndContent,
@@ -23,26 +39,27 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   const { control } = useFormContext();
   const [isClearable] = useState(true);
   const [isSearchable] = useState(true);
+  const { refetch } = useQuery(['userById', userId], FETCH_USERS_ID, errorHandler);
 
-  const deleteProfile = (profileId) => {
-    axios.delete(`${STAGING_URL}/admin/users/profile/${profileId}/delete`, options),
+  const { mutate } = useMutation(
+    (variable: { id: number }) => axios.delete(`${STAGING_URL}/admin/users/profile/${variable.id}/delete`, options),
     {
       onSuccess: () => {
+        void refetch();
         toast('Profile deleted');
       },
-      onError: () => toast('Failed to delete profile'),
     }
-  };
+  );
 
-  const sendResetPasswordLink = () => {
-    axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
-    {
-      onSuccess: () => {
-        toast('Reset email link sent');
-      },
-      onError: () => toast('Failed to send the email reset link.'),
-    }
-  };
+  // const sendResetPasswordLink = () => {
+  //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
+  //     {
+  //       onSuccess: () => {
+  //         toast('Reset email link sent');
+  //       },
+  //       onError: () => toast('Failed to send the email reset link.'),
+  //     };
+  // };
 
   const mockUsernames = data?.profiles;
 
@@ -119,7 +136,12 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           </FormContainer>
           <Box mb="30px">
             <Flex align="end">
-              <Button borderRadius="5px" variant="solid" textColor="black" onClick={(): void => sendResetPasswordLink()}>
+              <Button
+                borderRadius="5px"
+                variant="solid"
+                textColor="black"
+                // onClick={(): void => sendResetPasswordLink()}
+              >
                 Send reset password email
               </Button>
             </Flex>
@@ -130,12 +152,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 Portal Lists
               </Text>
               <div style={{ width: '300px' }}>
-
-                <Select
-                  isClearable={isClearable}
-                  isSearchable={isSearchable}
-                  options={data?.formatted_portals}
-                />
+                <Select isClearable={isClearable} isSearchable={isSearchable} options={data?.formatted_portals} />
               </div>
 
               {/* <Menu>
@@ -211,10 +228,20 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                   name={`username_${i}`}
                   render={({ field: { onChange, onBlur, value } }): ReactElement => (
                     <>
-                      <TextField type="text" mt="1rem" value={value ?? q.username} onChange={onChange} onBlur={onBlur} />
-                      <IconButton aria-label="delete" size="lg" color="red.600"
+                      <TextField
+                        type="text"
+                        mt="1rem"
+                        value={value ?? q.username}
+                        onChange={onChange}
+                        onBlur={onBlur}
+                      />
+                      <IconButton
+                        aria-label="delete"
+                        size="lg"
+                        color="red.600"
                         variant="text"
-                        onClick={(): void => deleteProfile(q?.id)}>
+                        onClick={(): any => mutate({ id: q.id }) as any}
+                      >
                         <DeleteIcon fontSize="inherit" />
                       </IconButton>
                     </>
