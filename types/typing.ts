@@ -74,6 +74,15 @@ export interface UserInfoProps {
     }
   ];
 
+  formatted_portals?: [
+    {
+      id: number;
+      label: string;
+      value: number;
+      name: number;
+    }
+  ];
+
   profiles?: [
     {
       id: number;
@@ -81,6 +90,9 @@ export interface UserInfoProps {
       username: string;
     }
   ];
+  content_creator_aggreement: boolean;
+  merchant_aggreement: boolean;
+  advertiser_aggreement: boolean;
 }
 
 export interface UnusedTokenProps {
@@ -207,4 +219,5 @@ export interface DMCAInfoProps {
     file: string;
   };
   note?: string;
+  portal_id?: number;
 }
