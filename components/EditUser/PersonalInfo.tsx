@@ -53,26 +53,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
 
   // const sendResetPasswordLink = () => {
   //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
-  //     {
-  //       onSuccess: () => {
-  //         toast('Reset email link sent');
-  //       },
-  //       onError: () => toast('Failed to send the email reset link.'),
-  //     };
-  // };
-
-  const { mutate } = useMutation(
-    (variable: { id: number }) => axios.delete(`${STAGING_URL}/admin/users/profile/${variable.id}/delete`, options),
-    {
-      onSuccess: () => {
-        void refetch();
-        toast('Profile deleted');
-      },
-    }
-  );
-
-  // const sendResetPasswordLink = () => {
-  //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
   //   {
   //     onSuccess: () => {
   //       toast('Reset email link sent');
