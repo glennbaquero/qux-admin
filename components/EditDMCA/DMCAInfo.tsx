@@ -1,7 +1,6 @@
 import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text, Textarea } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import useNavigation from '@store/useNavigation';
 import Image from 'next/image';
 // import useUpdateModal from '@store/useUpdateModal';
 import { caseStatus } from 'constants/mockData';
@@ -12,7 +11,6 @@ import { DMCAInfoProps } from 'types/typing';
 
 const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
   const isSelectedOtherReason = data?.retraction?.retraction_type === 'Other reason';
-  const setCurrentNav = useNavigation((state) => state.setPage);
   // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
   //   setTitleAndContent: e.setTitleAndContent,
   //   setVisible: e.setVisible,
@@ -249,22 +247,6 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
             />
           </FormContainer>
         </Box>
-        <Stack direction="row" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>
-            Cancel
-          </Button>
-          <Button
-            borderRadius="5px"
-            variant="success"
-            // onClick={(): void => {
-            //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
-            //   setVisible(true);
-            // }}
-            type="submit"
-          >
-            Update DMCA
-          </Button>
-        </Stack>
       </Stack>
     </Box>
   );
