@@ -61,6 +61,34 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   //     };
   // };
 
+  const { mutate } = useMutation(
+    (variable: { id: number }) => axios.delete(`${STAGING_URL}/admin/users/profile/${variable.id}/delete`, options),
+    {
+      onSuccess: () => {
+        void refetch();
+        toast('Profile deleted');
+      },
+    }
+  );
+
+  // const sendResetPasswordLink = () => {
+  //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
+  //   {
+  //     onSuccess: () => {
+  //       toast('Reset email link sent');
+  //     },
+  //     onError: () => toast('Failed to send the email reset link.'),
+  //   };
+  // };
+
+  const { mutate: sendResetPasswordLink } = useMutation(
+    () => axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
+    {
+      onSuccess: () => {
+        toast('Reset email link sent');
+      },
+    }
+  );
   const mockUsernames = data?.profiles;
 
   return (
@@ -140,7 +168,10 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 borderRadius="5px"
                 variant="solid"
                 textColor="black"
-                // onClick={(): void => sendResetPasswordLink()}
+                // onClick={(): void => sendResetPasswordLink}
+                type="button"
+                onClick={(): any => sendResetPasswordLink() as any}
+                // (): any => mutate({ id: q.id }) as any
               >
                 Send reset password email
               </Button>
