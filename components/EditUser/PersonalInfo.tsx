@@ -148,7 +148,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 borderRadius="5px"
                 variant="solid"
                 textColor="black"
-                onClick={(): any => sendResetPasswordLink}
+                onClick={(): any => sendResetPasswordLink as any}
                 // (): any => mutate({ id: q.id }) as any
               >
                 Send reset password email
