@@ -61,7 +61,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
   //   };
   // };
 
-  const sendResetPasswordLink = useMutation(
+  const { mutate: sendResetPasswordLink } = useMutation(
     () => axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
     {
       onSuccess: () => {
@@ -148,7 +148,9 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 borderRadius="5px"
                 variant="solid"
                 textColor="black"
-                onClick={(): any => sendResetPasswordLink as any}
+                // onClick={(): void => sendResetPasswordLink}
+                type="button"
+                onClick={(): any => sendResetPasswordLink() as any}
                 // (): any => mutate({ id: q.id }) as any
               >
                 Send reset password email
