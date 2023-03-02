@@ -165,30 +165,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               <div style={{ width: '300px' }}>
                 <Select isClearable={isClearable} isSearchable={isSearchable} options={data?.formatted_portals} />
               </div>
-
-              {/* <Menu>
-                <MenuButton
-                  as={Button}
-                  w="180px"
-                  variant="transparent"
-                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                >
-                  Show Portals List
-                </MenuButton>
-                <MenuList color="black" textAlign="center">
-                  {data?.portals?.length ? (
-                    data.portals.map((q) => (
-                      <>
-                        <MenuItem _hover={{ bg: 'blue.200', color: 'white' }}>{q.name}</MenuItem>
-                      </>
-                    ))
-                  ) : (
-                    <Button borderRadius="5px" variant="transparent" disabled>
-                      No Portals
-                    </Button>
-                  )}
-                </MenuList>
-              </Menu> */}
             </Flex>
           </Box>
           <Box mb="30px">
@@ -236,7 +212,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 <Controller
                   key={i}
                   control={control}
-                  name={`username_${i}`}
+                  name={`profiles[${i}]`}
                   render={({ field: { onChange, onBlur, value } }): ReactElement => (
                     <>
                       <TextField
@@ -273,7 +249,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               control={control}
               name="box_id"
               render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value ?? data?.contact_number} onChange={onChange} onBlur={onBlur} />
+                <TextField type="text" value={value ?? data?.box_id} onChange={onChange} onBlur={onBlur} />
               )}
             />
           </FormContainer>
