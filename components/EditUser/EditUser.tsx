@@ -49,6 +49,7 @@ const EditUser: FC = () => {
       password: val.password,
       password_confirmation: val.password_confirmation,
       profiles: val.profiles ?? data?.profiles,
+      box_status: val.box_status ?? data?.box_status,
     } as any);
   };
 

@@ -49,7 +49,7 @@ const AllPortals: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Portals"
+        name="Reported Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}

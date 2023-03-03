@@ -94,6 +94,7 @@ export interface UserInfoProps {
   merchant_aggreement: boolean;
   advertiser_aggreement: boolean;
   box_id: string;
+  box_status: string;
 }
 
 export interface UnusedTokenProps {
