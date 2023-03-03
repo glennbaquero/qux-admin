@@ -51,16 +51,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
     }
   );
 
-  // const sendResetPasswordLink = () => {
-  //   axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
-  //   {
-  //     onSuccess: () => {
-  //       toast('Reset email link sent');
-  //     },
-  //     onError: () => toast('Failed to send the email reset link.'),
-  //   };
-  // };
-
   const { mutate: sendResetPasswordLink } = useMutation(
     () => axios.post(`${STAGING_URL}/web/forgot-password`, { email: data?.email }),
     {
@@ -69,6 +59,17 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
       },
     }
   );
+  const colourStyles = {
+    menuList: (styles) => ({
+      ...styles,
+      background: 'black',
+    }),
+    option: (styles, { isFocused, isSelected }) => ({
+      ...styles,
+      background: isFocused ? 'black' : isSelected ? 'black' : undefined,
+      zIndex: 1,
+    }),
+  };
   const mockUsernames = data?.profiles;
 
   return (
@@ -148,10 +149,8 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 borderRadius="5px"
                 variant="solid"
                 textColor="black"
-                // onClick={(): void => sendResetPasswordLink}
                 type="button"
                 onClick={(): any => sendResetPasswordLink() as any}
-                // (): any => mutate({ id: q.id }) as any
               >
                 Send reset password email
               </Button>
@@ -163,7 +162,12 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 Portal Lists
               </Text>
               <div style={{ width: '300px' }}>
-                <Select isClearable={isClearable} isSearchable={isSearchable} options={data?.formatted_portals} />
+                <Select
+                  styles={colourStyles}
+                  isClearable={isClearable}
+                  isSearchable={isSearchable}
+                  options={data?.formatted_portals}
+                />
               </div>
             </Flex>
           </Box>
@@ -244,16 +248,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
             </Text>
           </Box>
 
-          <FormContainer label="Box ID">
-            <Controller
-              control={control}
-              name="box_id"
-              render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value ?? data?.box_id} onChange={onChange} onBlur={onBlur} />
-              )}
-            />
-          </FormContainer>
-
           <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
               Agreement
@@ -266,7 +260,12 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               name="content_creator_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
-                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                  <Checkbox
+                    isChecked={value ?? data?.content_creator_aggreement}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
                 </Box>
               )}
             />
@@ -278,7 +277,12 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               name="merchant_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
-                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                  <Checkbox
+                    isChecked={value ?? data?.merchant_aggreement}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
                 </Box>
               )}
             />
@@ -290,7 +294,12 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               name="advertiser_aggreement"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
-                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                  <Checkbox
+                    isChecked={value ?? data?.advertiser_aggreement}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
                 </Box>
               )}
             />

@@ -20,6 +20,18 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
   const [isSearchable] = useState(true);
   const [selectValue] = useState(data?.portal_id);
 
+  const colourStyles = {
+    menuList: (styles) => ({
+      ...styles,
+      background: 'black',
+    }),
+    option: (styles, { isFocused, isSelected }) => ({
+      ...styles,
+      background: isFocused ? 'black' : isSelected ? 'black' : undefined,
+      zIndex: 1,
+    }),
+  };
+
   return (
     <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
       <Stack m="30px">
@@ -34,6 +46,7 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               name="portal_id"
               render={({ field: { onChange } }): ReactElement => (
                 <Select
+                  styles={colourStyles}
                   className="basic-single"
                   isClearable={isClearable}
                   isSearchable={isSearchable}
@@ -285,9 +298,7 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
-          {
-            data?.court_order ? (<Link href={data?.court_order?.file}>View Court Order File</Link>) : null
-          }
+          {data?.court_order ? <Link href={data.court_order.file}>View Court Order File</Link> : null}
         </Box>
       </Stack>
     </Box>

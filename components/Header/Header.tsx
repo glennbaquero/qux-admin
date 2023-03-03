@@ -63,9 +63,12 @@ const Header: FC = () => {
                 <MenuItem
                   key={uuid()}
                   onClick={(): void => {
+                    toast('Successfully Logout');
                     void router.push('/');
                     localStorage.removeItem(storage.QUX_USER_DETAILS);
-                    toast('Successfully Logout');
+                    setTimeout(() => {
+                      window.location.replace('/');
+                    }, 1000);
                   }}
                   _hover={{ bg: 'blue.200', color: 'white' }}
                 >

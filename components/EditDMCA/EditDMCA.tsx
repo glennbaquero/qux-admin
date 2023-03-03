@@ -1,4 +1,4 @@
-import { Button, Flex, Stack, Text } from '@chakra-ui/react';
+import { Flex, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
@@ -53,22 +53,6 @@ const EditDMCA: FC = () => {
             <DMCAInfo data={data?.data} />
             <InfringementInfo data={data?.data} />
           </Flex>
-          <Stack direction="row" justifyContent="flex-end">
-            <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>
-              Cancel
-            </Button>
-            <Button
-              borderRadius="5px"
-              variant="success"
-              // onClick={(): void => {
-              //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
-              //   setVisible(true);
-              // }}
-              type="submit"
-            >
-              Update DMCA
-            </Button>
-          </Stack>
         </form>
       </FormProvider>
     </PageContainer>
