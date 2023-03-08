@@ -19,6 +19,7 @@ const AddHomeInfo: FC<{ payloads }> = ({ payloads }) => {
     'Featured Products',
     'Featured Portals',
     'Featured Stores',
+    'Featured Store Categories',
     'Store Banner',
     'Product Banner',
     'Easy Portal Banners',
