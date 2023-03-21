@@ -8,7 +8,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import { PageProps } from './EditStorePage';
 
-const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
+const EditStorePage: FC<{ payloads: PageProps }> = ({ payloads }) => {
   const { control, watch, setValue } = useFormContext();
 
   const { data } = useQuery('fetchData', FETCH_SELECTIONS);
@@ -23,7 +23,6 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
         <Controller
           control={control}
           name="name"
-          rules={{ required: 'Name is required' }}
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Name" errorMessage={error?.message ?? ''}>
               <TextField onChange={onChange} name="name" value={value ?? payloads.name} onBlur={onBlur} />
@@ -34,7 +33,6 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
         <Controller
           control={control}
           name="type"
-          rules={{ required: 'Type is required' }}
           render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Type of Page" errorMessage={error?.message ?? ''}>
               <Menu>
@@ -98,7 +96,6 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
         <Controller
           control={control}
           name="content_ids"
-          rules={{ required: 'Content is required' }}
           render={({ field: { onChange }, fieldState: { error } }): ReactElement => {
             return (
               <FormContainer label=" Page content" errorMessage={error?.message ?? ''}>
@@ -119,4 +116,4 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
   );
 };
 
-export default AddPageInfo;
+export default EditStorePage;

@@ -57,14 +57,17 @@ const EditPage: FC = () => {
           mutate({
             type: val.type?.label ?? pageData.type,
             name: val.name ?? pageData.name,
-            content_ids: contentIds ?? pageData.content_ids?.map((a) => a.id),
+            content_ids: contentIds ?? pageData?.content_ids?.id ?? pageData.content_ids?.map((a) => a.id),
           } as any);
         } else {
           const formData = new FormData();
           formData.append('type', val.type?.label ?? pageData.type);
           formData.append('name', val.name ?? pageData.name);
           formData.append('banner_image', bannerImage[0]);
-          formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));
+          formData.append(
+            'content_ids',
+            contentIds ?? pageData?.content_ids?.id ?? pageData?.content_ids?.map((a) => a.id)
+          );
           mutate(formData as any);
         }
       }
