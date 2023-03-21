@@ -20,6 +20,7 @@ import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
 
+import EditAds from '@components/EditAds/EditAds';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -72,6 +73,7 @@ const Navigation: FC = () => {
     'home-edit': <EditHomePage />,
     'all-dmca': <AllDMCA />,
     'dmca-edit': <EditDMCA />,
+    'ads-edit': <EditAds />,
   };
   return screen[currentNav];
 };

@@ -34,7 +34,6 @@ const AllAds: FC = () => {
   const { data: response } = useQuery(['ads', searchText], FETCH_ADS, errorHandler);
   const setId = useById((e) => e.setId);
 
-
   return (
     <PageContainer>
       <TableControls
@@ -66,7 +65,7 @@ const AllAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setPage('portal-edit');
+                      setPage('ads-edit');
                       setId(+id);
                     },
                   },

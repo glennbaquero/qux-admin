@@ -36,7 +36,6 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   }));
 
   const merchantId = useById((e) => e.id);
-  // const [status, setStatus] = useState(data?.status || '');
 
   return (
     <Box bg="gray.600" w="665px" h="631px" mr="24px" borderRadius="10px">
