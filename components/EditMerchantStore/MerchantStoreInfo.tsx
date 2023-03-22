@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Grid, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
@@ -9,10 +9,12 @@ import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
 import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
-import { FC, useState } from 'react';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 
 const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
+  const { control } = useFormContext();
   const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
     setVisible: e.setVisible,
@@ -34,7 +36,6 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   }));
 
   const merchantId = useById((e) => e.id);
-  const [status, setStatus] = useState(data?.status || '');
 
   return (
     <Box bg="gray.600" w="665px" h="631px" mr="24px" borderRadius="10px">
@@ -43,40 +44,37 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Store Status
           </Text>
-          <Grid mb="27px" templateColumns="repeat(4, 1fr)">
-            <Text variant="simple" alignSelf="center" w="126px" mr="10px">
-              Status
-            </Text>
-            <Text
-              variant="simple"
-              color={status === 'Active' ? 'green.900' : 'orange.400'}
-              alignSelf="center"
-              w="126px"
-            >
-              {status ?? data?.status}
-            </Text>
-            <Box />
-            <Flex justifySelf="flex-end">
-              <Menu>
-                <MenuButton
-                  as={Button}
-                  variant="transparent"
-                  rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                >
-                  Change Status
-                </MenuButton>
-                <MenuList color="black">
-                  {accountStatus.map((type) => (
-                    <>
-                      <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => setStatus(type)}>
-                        {type}
-                      </MenuItem>
-                    </>
-                  ))}
-                </MenuList>
-              </Menu>
-            </Flex>
-          </Grid>
+          <Controller
+            control={control}
+            name="status"
+            rules={{ required: 'Status is required' }}
+            render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+              <FormContainer label="Status" errorMessage={error?.message ?? ''}>
+                <Menu>
+                  <MenuButton
+                    as={Button}
+                    w="15.5rem"
+                    variant="transparent"
+                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                  >
+                    {value ?? data?.status}
+                  </MenuButton>
+                  <MenuList color="black">
+                    {accountStatus.map((type) => (
+                      <>
+                        <MenuItem
+                          _hover={{ bg: 'blue.200', color: 'white' }}
+                          onClick={(): void => onChange(type, (data.status = type))}
+                        >
+                          {type}
+                        </MenuItem>
+                      </>
+                    ))}
+                  </MenuList>
+                </Menu>
+              </FormContainer>
+            )}
+          />
 
           <FormContainer label="Category">
             <TextField defaultValue={data?.category ?? ''} type="text" isDisabled />
@@ -98,7 +96,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
         </Box>
 
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-portals')}>
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-stores')}>
             Cancel
           </Button>
           <Button
@@ -133,7 +131,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                 `Are you sure you want to update the merchant's information`
               );
               setVisible(true);
-              setUrl(`admin/store/${merchantId}/update?status=${status}`);
+              setUrl(`admin/store/${merchantId}/update?status=${data.status}`);
               setNav('all-stores');
             }}
           >

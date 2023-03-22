@@ -1,9 +1,9 @@
 import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text, Textarea } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import useNavigation from '@store/useNavigation';
 import Image from 'next/image';
 // import useUpdateModal from '@store/useUpdateModal';
+import useNavigation from '@store/useNavigation';
 import { caseStatus } from 'constants/mockData';
 import { startCase } from 'lodash';
 import { FC, ReactElement } from 'react';
@@ -29,7 +29,7 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
           <FormContainer label="Status">
             <Controller
               control={control}
-              rules={{ required: 'Case Status is required' }}
+              // rules={{ required: 'Case Status is required' }}
               name="case_status"
               render={({ field: { onChange, value } }): ReactElement => (
                 <Menu>
@@ -248,23 +248,23 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
+          <Stack direction="row" justifyContent="flex-end">
+            <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>
+              Cancel
+            </Button>
+            <Button
+              borderRadius="5px"
+              variant="success"
+              // onClick={(): void => {
+              //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
+              //   setVisible(true);
+              // }}
+              type="submit"
+            >
+              Update DMCA
+            </Button>
+          </Stack>
         </Box>
-        <Stack direction="row" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-dmca')}>
-            Cancel
-          </Button>
-          <Button
-            borderRadius="5px"
-            variant="success"
-            // onClick={(): void => {
-            //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
-            //   setVisible(true);
-            // }}
-            type="submit"
-          >
-            Update DMCA
-          </Button>
-        </Stack>
       </Stack>
     </Box>
   );

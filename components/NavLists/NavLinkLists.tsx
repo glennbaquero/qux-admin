@@ -1,6 +1,7 @@
 import { Box, Image, ListItem, ListItemProps, Text } from '@chakra-ui/react';
 import useNavigation, { Pages } from '@store/useNavigation';
 import { startCase } from 'lodash';
+import { useRouter } from 'next/router';
 import { FC } from 'react';
 
 const NavLinkLists: FC<
@@ -15,6 +16,7 @@ const NavLinkLists: FC<
     setCurrentNav: state.setPage,
     currentNav: state.page,
   }));
+  const router = useRouter();
 
   return (
     <ListItem fontSize="1rem" {...props}>
@@ -24,6 +26,7 @@ const NavLinkLists: FC<
         py="1rem"
         onClick={(): void => {
           setCurrentNav(link);
+          void router.push(link);
         }}
       >
         <Text

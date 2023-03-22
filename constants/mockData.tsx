@@ -138,6 +138,7 @@ export const DMCA_HEADING = [
 export const accountType = ['user', 'content_creator', 'merchant', 'advertiser'];
 
 export const accountStatus = ['Active', 'Inactive'];
+export const boxStatus = ['Active', 'Ban'];
 
 export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/05/2022', 'Nudity: 19/05/2022'];
 

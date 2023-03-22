@@ -1,32 +1,50 @@
+import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
+import useDeleteModal from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_PORTALS } from 'constants/api';
 import { PORTAL_HEADING } from 'constants/mockData';
-import { FC, useEffect } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
-const ReportedPortals: FC = () => {
+const AllPortals: FC = () => {
+  const setPage = useNavigation((e) => e.setPage);
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+    setUrl: e.setUrl,
+  }));
+
+  const { setBanVisible, setBanTitleAndContent, setBannedUrl } = useBannedModal((e) => ({
+    setBanVisible: e.setVisible,
+    setBanTitleAndContent: e.setTitleAndContent,
+    setBannedUrl: e.setUrl,
+  }));
+  const setIds = useIdsList((e) => e.setIds);
+
   const currentNav = useNavigation((e) => e.page);
 
-  const { searchText, page, setPage } = useSearch((e) => ({
+  const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
-    setPage: e.setPage,
+    nextPrevPage: e.setPage,
   }));
 
   useEffect(() => {
     if (currentNav === 'reported-portals') {
-      setPage(1);
+      nextPrevPage(1);
     }
-  }, [currentNav, setPage]);
+  }, [currentNav, nextPrevPage]);
 
-  const setIds = useIdsList((e) => e.setIds);
   const { data } = useQuery(['reportedPortal', searchText, page], FETCH_REPORTED_PORTALS, errorHandler);
+  const setId = useById((e) => e.setId);
 
   return (
     <PageContainer>
@@ -34,8 +52,10 @@ const ReportedPortals: FC = () => {
         name="Reported Portals"
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
-        onNext={(): void => setPage(page + 1)}
-        onPrev={(): void => setPage(page - 1)}
+        onNext={(): void => nextPrevPage(page + 1)}
+        onPrev={(): void => nextPrevPage(page - 1)}
+        banUrl="admin/portal/bulk/ban"
+        deleteUrl="admin/portal/bulk/delete"
         selectOptions={[
           {
             key: 'delete',
@@ -56,9 +76,41 @@ const ReportedPortals: FC = () => {
           }
         })}
         data={data?.data ?? []}
+        actions={(id: string): ReactElement => {
+          return (
+            <MenuBuilder
+              key={id}
+              menus={[
+                {
+                  title: 'Edit Portal',
+                  onClick: (): void => {
+                    setPage('edit-portal');
+                    setId(+id);
+                  },
+                },
+                {
+                  title: 'Delete the portal',
+                  onClick: (): void => {
+                    setVisible(true);
+                    setTitleAndContent(`Delete store`, `Are you sure you want to delete the Portal?`);
+                    setUrl(`admin/portal/${+id}/destroy`);
+                  },
+                },
+                {
+                  title: 'Ban portal',
+                  onClick: (): void => {
+                    setBanVisible(true);
+                    setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
+                    setBannedUrl(`admin/portal/${+id}/ban`);
+                  },
+                },
+              ]}
+            />
+          );
+        }}
       />
     </PageContainer>
   );
 };
 
-export default ReportedPortals;
+export default AllPortals;

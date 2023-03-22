@@ -1,5 +1,7 @@
 import { Box, Button, Flex, FormControl, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
-import { accountStatus, accountType } from 'constants/mockData';
+import FormContainer from '@components/FormContainer';
+import TextField from '@components/TextField';
+import { accountStatus, accountType, boxStatus } from 'constants/mockData';
 import { startCase } from 'lodash';
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
@@ -11,7 +13,7 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
   const { control } = useFormContext();
 
   return (
-    <Box bg="gray.600" w="540px" h="664px" borderRadius="10px">
+    <Box bg="gray.600" w="540px" h="auto" borderRadius="10px">
       <Box p="30px">
         <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="36px">
           Account Status
@@ -48,6 +50,56 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
                               onClick={(): void => onChange(type)}
                             >
                               {type}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
+                    </Menu>
+                  </Stack>
+                </FormControl>
+              )}
+            />
+
+            <FormContainer label="Box ID">
+              <Controller
+                control={control}
+                name="box_id"
+                render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                  <TextField type="text" value={value ?? data?.box_id} onChange={onChange} onBlur={onBlur} />
+                )}
+              />
+            </FormContainer>
+
+            <Controller
+              control={control}
+              name="box_status"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <FormControl>
+                  <Stack direction="row">
+                    <Text variant="simple" alignSelf="center" w="126px" mr="12px">
+                      Box Status
+                    </Text>
+                    <Text variant="simple" color="green.900" alignSelf="center" w="126px">
+                      {value ?? data?.box_status}
+                    </Text>
+
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        variant="transparent"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        Select Status
+                      </MenuButton>
+                      <MenuList color="black">
+                        {boxStatus.map((status) => (
+                          <>
+                            <MenuItem
+                              _hover={{ bg: 'blue.200', color: 'white' }}
+                              value={status}
+                              onClick={(): void => onChange(status)}
+                            >
+                              {status}
                             </MenuItem>
                           </>
                         ))}

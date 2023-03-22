@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Checkbox, Table as ChakraTable, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
+import { Box, Table as ChakraTable, Checkbox, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
 import { FC, ReactElement } from 'react';
 import { ResponseTypes } from 'types/responses';
 
@@ -38,7 +38,20 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
               <Tr key={index}>
                 {keys.map((key) => {
                   return (
-                    <Td border="none" key={key} color={key === 'status' ? 'green.900' : 'white'} textAlign="center">
+                    <Td
+                      border="none"
+                      key={key}
+                      color={
+                        key === 'status'
+                          ? item.status === 'Active'
+                            ? 'green.900'
+                            : item.status === 'Banned'
+                            ? 'red'
+                            : 'orange'
+                          : 'white'
+                      }
+                      textAlign="center"
+                    >
                       {item[key] || (['actions', 'check_box'].includes(key) ? '' : '-')}
                       {key === 'actions' && actions?.(item['id'])}
                       {key === 'check_box' && <Checkbox bg="white" />}
