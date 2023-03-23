@@ -17,6 +17,8 @@ const EditStorePage: FC<{ payloads: PageProps }> = ({ payloads }) => {
 
   const pageContent = ['Store Banner', 'Product Banner'];
 
+  const bannerTypes = pageContent.filter((q) => q === type?.label)[0];
+
   return (
     <Stack m="30px" spacing="5em">
       <Box>
@@ -42,7 +44,7 @@ const EditStorePage: FC<{ payloads: PageProps }> = ({ payloads }) => {
                   variant="transparent"
                   rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                 >
-                  {value?.label ?? payloads.type}
+                  {value?.label}
                 </MenuButton>
                 <MenuList color="black">
                   {data?.data?.selections?.store?.map((type) => (
@@ -106,6 +108,7 @@ const EditStorePage: FC<{ payloads: PageProps }> = ({ payloads }) => {
                   onSelect={onChange}
                   onRemove={onChange}
                   displayValue="id_name"
+                  singleSelect={bannerTypes !== type?.label ? false : true}
                 />
               </FormContainer>
             );
