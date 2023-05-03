@@ -9,12 +9,15 @@ import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
 import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control } = useFormContext();
+
+  const [status, setStatus] = useState(data?.status);
+
   const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
     setVisible: e.setVisible,
@@ -48,7 +51,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
             control={control}
             name="status"
             rules={{ required: 'Status is required' }}
-            render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+            render={({ field: { value }, fieldState: { error } }): ReactElement => (
               <FormContainer label="Status" errorMessage={error?.message ?? ''}>
                 <Menu>
                   <MenuButton
@@ -57,15 +60,12 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                     variant="transparent"
                     rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                   >
-                    {value ?? data?.status}
+                    {value ?? status}
                   </MenuButton>
                   <MenuList color="black">
                     {accountStatus.map((type) => (
                       <>
-                        <MenuItem
-                          _hover={{ bg: 'blue.200', color: 'white' }}
-                          onClick={(): void => onChange(type, (data.status = type))}
-                        >
+                        <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => setStatus(type)}>
                           {type}
                         </MenuItem>
                       </>
@@ -131,7 +131,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                 `Are you sure you want to update the merchant's information`
               );
               setVisible(true);
-              setUrl(`admin/store/${merchantId}/update?status=${data.status}`);
+              setUrl(`admin/store/${merchantId}/update?status=${status}`);
               setNav('all-stores');
             }}
           >

@@ -7,7 +7,9 @@ import { Controller, useFormContext } from 'react-hook-form';
 const AddPersonalInfo: FC = () => {
   const { control, getValues } = useFormContext();
 
-  const [generate, setGenerate] = useState();
+  const [generate, setGenerate] = useState('');
+
+  const randomPassword = Math.random().toString(36).slice(2);
 
   return (
     <Stack m="30px" spacing="5em">
@@ -136,7 +138,12 @@ const AddPersonalInfo: FC = () => {
                       isPassword
                     />
                   </Box>
-                  <Button variant="transparent" width="4.5rem" ml="18px" onClick={() => setGenerate(Math.random().toString(36).slice(2))}>
+                  <Button
+                    variant="transparent"
+                    width="4.5rem"
+                    ml="18px"
+                    onClick={(): void => setGenerate(randomPassword)}
+                  >
                     Generate
                   </Button>
                 </Flex>
