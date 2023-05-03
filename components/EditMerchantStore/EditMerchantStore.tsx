@@ -22,7 +22,7 @@ const EditPortal: FC = () => {
 
       <FormProvider {...methods}>
         <Flex>
-          <MerchantStoreInfo data={data?.data} />
+          <MerchantStoreInfo data={data} />
           <Box bg="gray.600" w="442px" h="180px" borderRadius="10px">
             <Stack p="30px" direction="column" spacing="2rem">
               <Box>

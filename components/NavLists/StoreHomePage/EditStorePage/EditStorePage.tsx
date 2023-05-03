@@ -12,6 +12,7 @@ import { toast } from 'utils/toast';
 import EditPageInfo from './EditPageInfo';
 
 export type PageProps = {
+  type_of_page: string;
   type: string;
   name: string;
   content_ids: number[];
@@ -21,8 +22,9 @@ const EditPage: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const localStorageData = localStorage.getItem('pageEditData') ?? '';
   const pageData = JSON.parse(localStorageData);
-
+  // const { data } = useQuery('fetchData', FETCH_SELECTIONS);
   const payloads: PageProps = {
+    type_of_page: pageData.type_of_page,
     type: pageData.type,
     name: pageData.name,
     content_ids: pageData.content_ids,
@@ -55,12 +57,14 @@ const EditPage: FC = () => {
       if (q !== watch('type')?.value || q !== pageData.type) {
         if (!bannerImage) {
           mutate({
+            type_of_page: val.type?.type_of_page ?? pageData.type_of_page,
             type: val.type?.value ?? pageData.type,
             name: val.name ?? pageData.name,
             content_ids: contentIds ?? pageData?.content_ids?.id ?? pageData.content_ids?.map((a) => a.id),
           } as any);
         } else {
           const formData = new FormData();
+          formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
           formData.append('type', val.type?.value ?? pageData.type);
           formData.append('name', val.name ?? pageData.name);
           formData.append('banner_image', bannerImage[0]);
