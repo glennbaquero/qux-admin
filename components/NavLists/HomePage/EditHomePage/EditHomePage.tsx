@@ -12,6 +12,7 @@ import { toast } from 'utils/toast';
 import EditHomeInfo from './EditHomeInfo';
 
 export type PageProps = {
+  type_of_page: string;
   type: string;
   name: string;
   content_ids: number[];
@@ -23,6 +24,7 @@ const EditHomePage: FC = () => {
   const pageData = JSON.parse(localStorageData);
 
   const payloads: PageProps = {
+    type_of_page: pageData.type_of_page,
     type: pageData.type,
     name: pageData.name,
     content_ids: pageData.content_ids,
@@ -51,12 +53,14 @@ const EditHomePage: FC = () => {
 
     if (watch('type')?.label !== 'Banner') {
       await mutate({
+        type_of_page: val.type?.type_of_page ?? pageData.type_of_page,
         type: val.type?.label ?? pageData.type,
         name: val.name ?? pageData.name,
         content_ids: contentIds ?? pageData.content_ids?.map((a) => a.id),
       } as any);
     } else {
       const formData = new FormData();
+      formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
       formData.append('type', val.type?.label ?? pageData.type);
       formData.append('name', val.name ?? pageData.name);
       formData.append('banner_image', bannerImage[0]);

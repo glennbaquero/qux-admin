@@ -36,12 +36,14 @@ const AddNewPage: FC = () => {
 
     if (!bannerImage) {
       await mutate({
+        type_of_page: val.type?.type_of_page,
         type: val.type?.value,
         name: val.name,
         content_ids: contentIds,
       } as any);
     } else {
       const formData = new FormData();
+      formData.append('type_of_page', val.type?.type_of_page);
       formData.append('type', val.type?.value);
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);

@@ -36,6 +36,7 @@ const AddNewPage: FC = () => {
 
     if (watch('type')?.label !== 'Portal Banners' && watch('type')?.label !== 'Easy Portal Banners') {
       mutate({
+        type_of_page: val.type?.type_of_page,
         type: val.type?.value,
         name: val.name,
         content_ids: contentIds,
@@ -43,6 +44,7 @@ const AddNewPage: FC = () => {
     } else {
       const formData = new FormData();
 
+      formData.append('type_of_page', val.type?.type_of_page);
       formData.append('type', val.type?.value);
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);
