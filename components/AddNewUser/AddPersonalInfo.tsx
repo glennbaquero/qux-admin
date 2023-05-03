@@ -1,11 +1,13 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const AddPersonalInfo: FC = () => {
   const { control, getValues } = useFormContext();
+
+  const [generate, setGenerate] = useState();
 
   return (
     <Stack m="30px" spacing="5em">
@@ -128,13 +130,13 @@ const AddPersonalInfo: FC = () => {
                     <TextField
                       onChange={onChange}
                       name="password"
-                      value={value ?? ''}
+                      value={value ?? generate}
                       onBlur={onBlur}
                       type="password"
                       isPassword
                     />
                   </Box>
-                  <Button variant="transparent" width="4.5rem" ml="18px">
+                  <Button variant="transparent" width="4.5rem" ml="18px" onClick={() => setGenerate(Math.random().toString(36).slice(2))}>
                     Generate
                   </Button>
                 </Flex>
@@ -142,6 +144,7 @@ const AddPersonalInfo: FC = () => {
             )}
           />
         </Stack>
+
         <Controller
           control={control}
           rules={{
@@ -153,7 +156,7 @@ const AddPersonalInfo: FC = () => {
           name="password_confirmation"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Confirm Password" errorMessage={error?.message ?? ''}>
-              <TextField value={value ?? ''} onChange={onChange} onBlur={onBlur} isPassword />
+              <TextField value={value ?? generate} onChange={onChange} onBlur={onBlur} isPassword />
             </FormContainer>
           )}
         />
