@@ -35,6 +35,22 @@ const EditDMCA: FC = () => {
   const { handleSubmit } = methods;
 
   const onSubmit = async (val): Promise<void> => {
+    const counter_notice_form = data?.counter_notice ?? {
+      name: val.counter_notice_name ?? data?.counter_notice?.counter_notice_name,
+      date: val.counter_notice_date ?? data?.counter_notice?.counter_notice_date,
+      email: val.counter_notice_email ?? data?.counter_notice?.counter_notice_email,
+      phone_number: val.counter_notice_phone_number ?? data?.counter_notice?.counter_notice_phone_number,
+      address: val.counter_notice_address ?? data?.counter_notice?.counter_notice_address,
+    };
+
+    const counter_order_form = data?.court_order ?? {
+      name: val.court_order_name ?? data?.court_order?.court_order_name,
+      date: val.court_order_date ?? data?.court_order?.court_order_date,
+      email: val.court_order_email ?? data?.court_order?.court_order_email,
+      phone_number: val.court_order_phone_number ?? data?.court_order?.court_order_phone_number,
+      address: val.court_order_address ?? data?.court_order?.court_order_address,
+    };
+
     await mutate({
       case_status: val.case_status ?? data?.data?.case_status,
       portal_id: val.portal_id?.id ?? data?.data?.portal_id,
@@ -67,6 +83,13 @@ const EditDMCA: FC = () => {
       court_order_phone_number: val.court_order_phone_number ?? data?.data?.court_order_phone_number,
       court_order_address: val.court_order_address ?? data?.data?.court_order_address,
       court_order_date: val.court_order_date ?? data?.data?.court_order_date,
+      url_copyrighted_work: val.url_copyrighted_work ?? data?.data?.url_copyrighted_work,
+      name_copyright_owner: val.name_copyright_owner ?? data?.data?.name_copyright_owner,
+      retraction_name: val.retraction_name ?? data?.data?.retraction_name,
+      retraction_date: val.retraction_date ?? data?.data?.retraction_date,
+      retraction_type: val.retraction_type ?? data?.data?.retraction_type,
+      alleged_infringer_counter_notice: counter_notice_form,
+      court_order: counter_order_form,
     } as any);
   };
 

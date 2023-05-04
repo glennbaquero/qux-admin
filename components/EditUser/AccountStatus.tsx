@@ -1,8 +1,8 @@
 import { Box, Button, Flex, FormControl, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import { accountStatus, accountType, boxStatus } from 'constants/mockData';
-import { startCase } from 'lodash';
+import { accountStatus, boxStatus, newAccountType } from 'constants/mockData';
+import Multiselect from 'multiselect-react-dropdown';
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -113,38 +113,20 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
             <Controller
               control={control}
               name="roles"
-              render={({ field: { onChange, value } }): ReactElement => (
-                <FormControl>
-                  <Stack direction="row">
-                    <Text variant="simple" alignSelf="center" w="126px" mr="10px">
-                      Type of Account
-                    </Text>
-                    <Text variant="simple" color="green.900" alignSelf="center" w="126px">
-                      {startCase(value) ||
-                        (data?.type_of_account &&
-                          Object.values(data.type_of_account).map((q?: string) => `${startCase(q)}, `))}
-                    </Text>
-                    <Menu>
-                      <MenuButton
-                        as={Button}
-                        variant="transparent"
-                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                      >
-                        Select Type
-                      </MenuButton>
-                      <MenuList color="black">
-                        {accountType.map((type) => (
-                          <>
-                            <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>
-                              {startCase(type)}
-                            </MenuItem>
-                          </>
-                        ))}
-                      </MenuList>
-                    </Menu>
-                  </Stack>
-                </FormControl>
-              )}
+              render={({ field: { onChange } }): ReactElement => {
+                return (
+                  <FormContainer label="Type of Account">
+                    <Multiselect
+                      options={newAccountType}
+                      style={{ color: 'black' }}
+                      onSelect={onChange}
+                      onRemove={onChange}
+                      displayValue="name"
+                      selectedValues={data?.type_of_account}
+                    />
+                  </FormContainer>
+                );
+              }}
             />
           </Stack>
 

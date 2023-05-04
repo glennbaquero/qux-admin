@@ -135,7 +135,25 @@ export const DMCA_HEADING = [
   },
 ];
 
-export const accountType = ['user', 'content_creator', 'merchant', 'advertiser'];
+export const accountType = ['user', 'content_creator', 'merchant', 'advertiser', 'purchaser'];
+export const newAccountType = [
+  {
+    name: 'Content Creator',
+    id: 'content_creator',
+  },
+  {
+    name: 'Merchant',
+    id: 'merchant',
+  },
+  {
+    name: 'Advertiser',
+    id: 'advertiser',
+  },
+  {
+    name: 'Purchaser',
+    id: 'purchaser',
+  },
+];
 
 export const accountStatus = ['Active', 'Inactive'];
 export const boxStatus = ['Active', 'Ban'];

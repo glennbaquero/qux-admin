@@ -90,10 +90,10 @@ const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
               No. of Reports:
             </Text>
             <Text variant="simple" alignSelf="center" w="126px" ml="8px">
-              0
+              {data?.reports_count}
             </Text>
           </Flex>
-          <Reports data={[]} title="Merchant Reports" />
+          <Reports data={data?.reports} title="Merchant Reports" />
         </Box>
 
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
