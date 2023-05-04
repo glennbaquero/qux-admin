@@ -1,7 +1,7 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
-import { FETCH_MERCHANT_ID } from 'constants/api';
+import { FETCH_ADS_ID } from 'constants/api';
 import { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useQuery } from 'react-query';
@@ -11,7 +11,7 @@ import AdsStatusInfo from './AdsStatusInfo';
 
 const EditAds: FC = () => {
   const adsId = useById((e) => e.id);
-  const { data } = useQuery(['adsById', adsId], FETCH_MERCHANT_ID, errorHandler);
+  const { data } = useQuery(['adsById', adsId], FETCH_ADS_ID, errorHandler);
 
   const methods = useForm();
 
