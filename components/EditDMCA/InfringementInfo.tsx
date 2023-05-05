@@ -298,7 +298,11 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
-          {data?.court_order ? <Link href={data.court_order.file}>View Court Order File</Link> : null}
+          {data?.court_order?.file ? (
+            <Link href={data.court_order.file}>View Court Order File</Link>
+          ) : (
+            'No Court Order File Uploaded'
+          )}
         </Box>
       </Stack>
     </Box>

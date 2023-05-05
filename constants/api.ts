@@ -47,10 +47,10 @@ export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext):
   await getData<Merchant>(`admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_MERCHANT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/advertisers/${queryKey[1]}/show`);
+  await getData<any>(`admin/store/${queryKey[1]}/show`);
 
 export const FETCH_ADS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/store/${queryKey[1]}/show`);
+  await getData<any>(`admin/advertisers/${queryKey[1]}/show`);
 
 export const FETCH_REPORTED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(`admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);

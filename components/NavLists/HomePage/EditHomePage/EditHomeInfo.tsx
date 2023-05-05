@@ -43,7 +43,7 @@ const EditHomeInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
                     w="100%"
                     rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                   >
-                    {value?.label ?? payloads.type}
+                    {value?.label ?? payloads.type_of_page}
                   </MenuButton>
                   <MenuList color="black">
                     {data?.data?.selections?.home?.map((type) => (
