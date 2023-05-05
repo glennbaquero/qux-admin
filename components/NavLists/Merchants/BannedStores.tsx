@@ -3,6 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
@@ -41,6 +42,7 @@ const BannedStores: FC = () => {
   }, [currentNav, setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
+  const setTempId = useById((e) => e.setId);
 
   const { data } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
 
@@ -79,7 +81,10 @@ const BannedStores: FC = () => {
               menus={[
                 {
                   title: 'Edit',
-                  onClick: (): void => setCurrentNav('edit-merchant-store'),
+                  onClick: (): void => {
+                    setCurrentNav('edit-merchant-store');
+                    setTempId(id);
+                  },
                 },
                 {
                   title: 'Delete Store',

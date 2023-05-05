@@ -49,9 +49,9 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
 
   const handleDeletePage = (row): void => {
     if (nav !== 'store-page-table-list') {
-      void axios.delete(`${STAGING_URL}/admin/portal-page/${row.id}/delete`, options);
+      void axios.delete(`${STAGING_URL}/admin/portal-page/${row.original.id}/delete`, options);
     } else {
-      void axios.delete(`${STAGING_URL}/admin/store-page/${row.id}/delete`, options);
+      void axios.delete(`${STAGING_URL}/admin/store-page/${row.original.id}/delete`, options);
     }
   };
 
@@ -75,7 +75,7 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
                 Edit
               </Button>
               &nbsp;
-              <Button borderRadius="5px" variant="danger" onClick={(): void => handleDeletePage(cell.row.original)}>
+              <Button borderRadius="5px" variant="danger" onClick={(): void => handleDeletePage(cell.row)}>
                 Delete
               </Button>
             </TableData>

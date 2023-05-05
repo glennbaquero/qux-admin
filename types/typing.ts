@@ -93,6 +93,7 @@ export interface UserInfoProps {
   content_creator_aggreement: boolean;
   merchant_aggreement: boolean;
   advertiser_aggreement: boolean;
+  purchaser_aggreement: boolean;
   box_id: string;
   box_status: string;
 }
