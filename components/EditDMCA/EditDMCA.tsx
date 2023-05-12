@@ -85,9 +85,9 @@ const EditDMCA: FC = () => {
       court_order_date: val.court_order_date ?? data?.data?.court_order_date,
       url_copyrighted_work: val.url_copyrighted_work ?? data?.data?.url_copyrighted_work,
       name_copyright_owner: val.name_copyright_owner ?? data?.data?.name_copyright_owner,
-      retraction_name: val.retraction_name ?? data?.data?.retraction_name,
-      retraction_date: val.retraction_date ?? data?.data?.retraction_date,
-      retraction_type: val.retraction_type ?? data?.data?.retraction_type,
+      retraction_name: val.retraction_name ?? data?.data?.retraction?.name,
+      retraction_date: val.retraction_date ?? data?.data?.retraction?.date,
+      retraction_type: val.retraction_type ?? data?.data?.retraction?.retraction_type,
       alleged_infringer_counter_notice: counter_notice_form,
       court_order: counter_order_form,
     } as any);
