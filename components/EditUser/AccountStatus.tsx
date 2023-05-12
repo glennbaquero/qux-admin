@@ -60,6 +60,12 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
               )}
             />
 
+            <Box mb="30px">
+              <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="50%" mt="0.5rem">
+                Box Information
+              </Text>
+            </Box>
+
             <FormContainer label="Box ID">
               <Controller
                 control={control}

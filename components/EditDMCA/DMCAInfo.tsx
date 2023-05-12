@@ -11,7 +11,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { DMCAInfoProps } from 'types/typing';
 
 const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
-  const isSelectedOtherReason = data?.retraction?.retraction_type === 'Other reason';
+  // const isSelectedOtherReason = data?.retraction?.retraction_type === 'Other reason';
   const setCurrentNav = useNavigation((state) => state.setPage);
   // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
   //   setTitleAndContent: e.setTitleAndContent,
@@ -226,17 +226,17 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
             />
           </FormContainer>
 
-          {isSelectedOtherReason ? (
-            <FormContainer label="Reason">
-              <Controller
-                control={control}
-                name="retraction_reason"
-                render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                  <TextField type="text" value={value ?? data.retraction?.reason} onChange={onChange} onBlur={onBlur} />
-                )}
-              />
-            </FormContainer>
-          ) : null}
+          {/* {isSelectedOtherReason ? ( */}
+          <FormContainer label="Reason">
+            <Controller
+              control={control}
+              name="retraction_reason"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.retraction?.reason} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+          {/* // ) : null} */}
 
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="50px"></Text>
           <FormContainer label="Note">
