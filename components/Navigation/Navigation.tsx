@@ -14,6 +14,7 @@ import AllPortals from '@components/NavLists/Portals/AllPortals';
 import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
+import Setting from '@components/NavLists/Settings/Setting';
 import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
@@ -74,6 +75,7 @@ const Navigation: FC = () => {
     'all-dmca': <AllDMCA />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
+    setting: <Setting />,
   };
   return screen[currentNav];
 };
