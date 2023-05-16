@@ -38,7 +38,8 @@ export type Pages =
   | 'home-edit'
   | 'all-dmca'
   | 'dmca-edit'
-  | 'ads-edit';
+  | 'ads-edit'
+  | 'setting';
 
 type UseNavigationProps = {
   page: Pages;

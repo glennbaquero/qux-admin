@@ -226,7 +226,6 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
             />
           </FormContainer>
 
-          {/* {isSelectedOtherReason ? ( */}
           <FormContainer label="Reason">
             <Controller
               control={control}
@@ -236,7 +235,6 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
-          {/* // ) : null} */}
 
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="50px"></Text>
           <FormContainer label="Note">
