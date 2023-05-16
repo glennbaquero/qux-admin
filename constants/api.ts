@@ -72,6 +72,8 @@ export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
 
+export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
+
 export const FETCH_HOME_TABLE_LIST = async (): Promise<any> => await getData<any>('admin/page/list');
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> => await getData<any>('admin/portal-page/list');
 export const FETCH_PAGE_STORE_LIST = async (): Promise<any> => await getData<any>('admin/store-page/list');

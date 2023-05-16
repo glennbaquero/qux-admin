@@ -1,0 +1,153 @@
+import { Box, Button, FormControl, FormLabel, Stack, Switch, Text } from '@chakra-ui/react';
+import PageContainer from '@components/PageContainer';
+import useNavigation from '@store/useNavigation';
+import axios from 'axios';
+import { FETCH_SETTINGS, options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
+import _ from 'lodash';
+import { FC, useState } from 'react';
+import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
+import { useMutation, useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+import { toast } from 'utils/toast';
+
+const Setting: FC = () => {
+  const methods = useForm();
+  const setNav = useNavigation((e) => e.setPage);
+  const { handleSubmit } = methods;
+
+  const { data: response } = useQuery(['settings'], FETCH_SETTINGS, errorHandler);
+
+  const [videoPlayer, setVideoPlayer] = useState(response?.settings?.video_player === 'newpipe' ? true : false);
+  const [passwordOnPurchase, setPasswordOnPurchase] = useState(response?.settings?.required_password_onpurchase);
+  const [passwordOnProfile, setPasswordOnProfile] = useState(response?.settings?.required_password_onprofile);
+  const [showStore, setShowStore] = useState(response?.settings?.show_store);
+
+  const video_player = videoPlayer ? 'newpipe' : 'skytube';
+
+  const { mutate, isLoading } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/app/update/settings`, variable, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        setNav('setting');
+      },
+      onError: () => {
+        toast(`Failed to update user info`, { status: 'error' });
+      },
+    }
+  );
+
+  const onSubmit: SubmitHandler<FieldValues> = async (): Promise<void> => {
+    await mutate({
+      video_player: video_player,
+      required_password_onpurchase: passwordOnPurchase,
+      required_password_onprofile: passwordOnProfile,
+      show_store: showStore,
+    } as any);
+  };
+
+  return (
+    <PageContainer>
+      <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
+        Settings
+      </Text>
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          {_.isEmpty(response) ? (
+            'Loading'
+          ) : (
+            <Box w="540px" mb="2rem" mr="24px">
+              <Stack m="30px">
+                <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mt="5">
+                  Video Player
+                </Text>
+
+                <FormControl display="flex" alignItems="left">
+                  <FormLabel htmlFor="video_player" mb="0">
+                    Skytube
+                  </FormLabel>
+                  <Switch
+                    id="video_player"
+                    onChange={(): void => setVideoPlayer(!videoPlayer)}
+                    isChecked={videoPlayer}
+                    size="lg"
+                  />
+                  <FormLabel htmlFor="video_player" mb="0" ml="3">
+                    Newpipe
+                  </FormLabel>
+                </FormControl>
+
+                <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
+                  Required Password On Purchase
+                </Text>
+
+                <FormControl display="flex" alignItems="left">
+                  <FormLabel htmlFor="required_password_onpurchase" mb="0">
+                    No
+                  </FormLabel>
+                  <Switch
+                    id="required_password_onpurchase"
+                    onChange={(): void => setPasswordOnPurchase(!passwordOnPurchase)}
+                    isChecked={passwordOnPurchase}
+                    size="lg"
+                  />
+                  <FormLabel htmlFor="required_password_onpurchase" mb="0" ml="3">
+                    Yes
+                  </FormLabel>
+                </FormControl>
+
+                <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
+                  Required Password On Profile
+                </Text>
+
+                <FormControl display="flex" alignItems="left">
+                  <FormLabel htmlFor="required_password_onprofile" mb="0">
+                    No
+                  </FormLabel>
+                  <Switch
+                    id="required_password_onprofile"
+                    onChange={(): void => setPasswordOnProfile(!passwordOnProfile)}
+                    isChecked={passwordOnProfile}
+                    size="lg"
+                  />
+                  <FormLabel htmlFor="required_password_onprofile" mb="0" ml="3">
+                    Yes
+                  </FormLabel>
+                </FormControl>
+
+                <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
+                  Show Store
+                </Text>
+
+                <FormControl display="flex" alignItems="left">
+                  <FormLabel htmlFor="show_store" mb="0">
+                    No
+                  </FormLabel>
+                  <Switch
+                    id="show_store"
+                    onChange={(): void => setShowStore(!showStore)}
+                    isChecked={showStore}
+                    size="lg"
+                  />
+                  <FormLabel htmlFor="show_store" mb="0" ml="3">
+                    Yes
+                  </FormLabel>
+                </FormControl>
+              </Stack>
+            </Box>
+          )}
+          {_.isEmpty(response) ? (
+            ''
+          ) : (
+            <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading}>
+              Update Settings
+            </Button>
+          )}
+        </form>
+      </FormProvider>
+    </PageContainer>
+  );
+};
+
+export default Setting;

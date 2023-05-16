@@ -224,3 +224,16 @@ export interface DMCAInfoProps {
   note?: string;
   portal_id?: number;
 }
+
+export type CreateSettingsProps = {
+  settings?: {
+    video_player: string;
+    required_password_onpurchase: string;
+    required_password_onprofile: string;
+    show_store: string;
+  };
+  video_player?: string;
+  required_password_onpurchase?: string;
+  required_password_onprofile?: string;
+  show_store?: string;
+};
