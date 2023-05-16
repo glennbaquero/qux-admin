@@ -9,9 +9,9 @@ import axios from 'axios';
 import { FETCH_DMCA, options } from 'constants/api';
 import { DMCA_HEADING } from 'constants/mockData';
 import { STAGING_URL } from 'constants/url';
+import { compact, keyBy } from 'lodash';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'react-query';
-import { keyBy, compact } from 'lodash';
 import errorHandler from 'utils/errorHandler';
 
 const AllDMCA: FC = () => {

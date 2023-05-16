@@ -41,6 +41,9 @@ const adminNavLinks: {
     link: 'all-dmca',
     sublist: [{ link: 'all-dmca' }],
   },
+  {
+    link: 'setting',
+  },
 ];
 
 export default adminNavLinks;

@@ -243,12 +243,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
           </FormContainer>
 
           <Box mb="30px">
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="50%" mt="0.5rem">
-              Box Information
-            </Text>
-          </Box>
-
-          <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
               Agreement
             </Text>
