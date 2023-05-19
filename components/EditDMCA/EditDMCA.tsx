@@ -45,7 +45,7 @@ const EditDMCA: FC = () => {
       address: val.counter_notice_address ?? data?.counter_notice?.counter_notice_address,
     };
 
-    const counter_order_form = data?.court_order ?? {
+    const court_order_form = data?.court_order ?? {
       name: val.court_order_name ?? data?.court_order?.court_order_name,
       date: val.court_order_date ?? data?.court_order?.court_order_date,
       email: val.court_order_email ?? data?.court_order?.court_order_email,
