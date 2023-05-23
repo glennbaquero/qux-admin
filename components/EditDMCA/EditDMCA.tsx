@@ -102,7 +102,7 @@ const EditDMCA: FC = () => {
     formData.append('retraction_type', val.retraction_type ?? data?.data?.retraction?.retraction_type);
     formData.append('alleged_infringer_counter_notice', JSON.stringify(counter_notice_form));
     formData.append('court_order', JSON.stringify(court_order_form));
-    formData.append('court_order_file', val.court_order_file[0]);
+    formData.append('court_order_file', val.court_order_file ? val.court_order_file[0] : null);
     mutate(formData as any);
   };
 
