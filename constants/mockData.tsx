@@ -164,3 +164,11 @@ export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Ina
 
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
+
+export const dmcaRetractionTypes = [
+  'The material in question is not copyrighted',
+  'The use of the material is considered fair use',
+  'I am not the rights holder of the copyrighted material',
+  'I have come to an amicable resolution of the dispute with the individual I had filed the copyright infringement claim against',
+  'Other reason',
+];
