@@ -3,7 +3,9 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
+import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_BANNED_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
@@ -12,6 +14,8 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const BannedAds: FC = () => {
+  localStorage.setItem('adsPrevNavigation', 'banned-ads');
+  const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((state) => ({
     setVisible: state.setVisible,
     setTitleAndContent: state.setTitleAndContent,
@@ -25,6 +29,7 @@ const BannedAds: FC = () => {
 
   const searchText = useSearch((e) => e.searchText);
   const { data: response } = useQuery(['ads', searchText], FETCH_BANNED_ADS, errorHandler);
+  const setId = useById((e) => e.setId);
 
   return (
     <PageContainer>
@@ -57,9 +62,8 @@ const BannedAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setBannedModalVisible(true);
-                      setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
-                      setBannedUrl(`admin/users/box/${+id}/ban`);
+                      setPage('ads-edit');
+                      setId(+id);
                     },
                   },
                   {

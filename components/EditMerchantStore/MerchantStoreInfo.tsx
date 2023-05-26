@@ -17,6 +17,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const { control } = useFormContext();
 
   const [status, setStatus] = useState(data?.status);
+  const cancelUrl = (localStorage.getItem('storeNav') as any) ?? 'all-stores';
 
   const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
@@ -96,7 +97,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
         </Box>
 
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-stores')}>
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav(cancelUrl)}>
             Cancel
           </Button>
           <Button

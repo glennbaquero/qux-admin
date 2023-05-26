@@ -14,6 +14,7 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const ReportedStores: FC = () => {
+  localStorage.setItem('storeNav', 'reported-stores');
   const { setVisible, setTitleAndContent } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,

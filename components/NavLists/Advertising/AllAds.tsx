@@ -14,6 +14,7 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllAds: FC = () => {
+  localStorage.setItem('adsPrevNavigation', 'all-ads');
   const setPage = useNavigation((e) => e.setPage);
   const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((state) => ({
     setVisible: state.setVisible,
