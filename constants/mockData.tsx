@@ -172,3 +172,5 @@ export const dmcaRetractionTypes = [
   'I have come to an amicable resolution of the dispute with the individual I had filed the copyright infringement claim against',
   'Other reason',
 ];
+
+export const statisticFilters = ['day', 'monthly', 'yearly'];
