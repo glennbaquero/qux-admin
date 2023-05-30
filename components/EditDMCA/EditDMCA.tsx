@@ -37,20 +37,29 @@ const EditDMCA: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
 
-    const counter_notice_form = data?.data?.counter_notice ?? {
+    const counter_notice_form = {
       name: val.counter_notice_name ?? data?.data?.counter_notice?.name,
       date: val.counter_notice_date ?? data?.data?.counter_notice?.date,
       email: val.counter_notice_email ?? data?.data?.counter_notice?.email,
       phone_number: val.counter_notice_phone_number ?? data?.data?.counter_notice?.phone_number,
       address: val.counter_notice_address ?? data?.data?.counter_notice?.address,
+      agreement_1: data?.data?.counter_notice?.agreement_1 ?? false,
+      agreement_2: data?.data?.counter_notice?.agreement_2 ?? false,
+      declaration_1: data?.data?.counter_notice?.declaration_1 ?? false,
+      declaration_2: data?.data?.counter_notice?.declaration_2 ?? false,
+      declaration_3: data?.data?.counter_notice?.declaration_3 ?? false,
     };
 
-    const court_order_form = data?.data?.court_order ?? {
+    const court_order_form = {
       name: val.court_order_name ?? data?.data?.court_order?.name,
       date: val.court_order_date ?? data?.data?.court_order?.date,
       email: val.court_order_email ?? data?.data?.court_order?.email,
       phone_number: val.court_order_phone_number ?? data?.data?.court_order?.phone_number,
       address: val.court_order_address ?? data?.data?.court_order?.address,
+      declaration_1: data?.data?.court_order?.declaration_1 ?? false,
+      declaration_2: data?.data?.court_order?.declaration_2 ?? false,
+      declaration_3: data?.data?.court_order?.declaration_3 ?? false,
+      declaration_4: data?.data?.court_order?.declaration_4 ?? false,
     };
 
     formData.append('case_status', val.case_status ?? data?.data?.case_status);
