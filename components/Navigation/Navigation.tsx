@@ -1,6 +1,7 @@
 import AddNewUser from '@components/AddNewUser';
 import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
+import EditOrder from '@components/EditOrder/EditOrder';
 import EditPortal from '@components/EditPortal';
 import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
@@ -10,6 +11,7 @@ import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
 import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
 import ReportedStores from '@components/NavLists/Merchants/ReportedStores';
+import AllOrders from '@components/NavLists/Orders/AllOrders';
 import AllPortals from '@components/NavLists/Portals/AllPortals';
 import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
@@ -22,6 +24,7 @@ import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
 
 import EditAds from '@components/EditAds/EditAds';
+import EditProduct from '@components/EditProducts/EditProduct';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -41,6 +44,9 @@ const Navigation: FC = () => {
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
     'all-users': <AllUsers />,
+    'edit-order': <EditOrder />,
+    orders: <AllOrders />,
+    'all-orders': <AllOrders />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
@@ -53,6 +59,7 @@ const Navigation: FC = () => {
     'all-stores': <AllStores />,
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
+    'edit-product': <EditProduct />,
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,

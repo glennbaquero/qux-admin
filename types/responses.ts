@@ -46,6 +46,40 @@ export interface MerchantData {
   updated_at: string;
 }
 
+export interface ProductsData {
+  id: string;
+  name: string;
+  type: number;
+  description: object;
+  weight: string;
+  skus: object;
+  enable_free_shipping: boolean;
+  shipping_fixed: number;
+  taxable: boolean;
+  tax: string;
+  store_category_id: number;
+  product_counts: number;
+  video: string;
+  images: object;
+}
+
+export interface OrdersData {
+  id: string;
+  reference_number: string;
+  amount: number;
+  user: object;
+  username: string;
+  address: string;
+  products: object;
+  tracking_number: string;
+  tracking_number_service: string;
+  transaction_id: string;
+  status: string;
+  cancel_reason: string;
+  cancelled_at: string;
+  created_at: string;
+}
+
 export interface AdsData {
   id: number;
   email: string;
@@ -149,6 +183,16 @@ export interface PageCreate {
   meta: ResponseMeta;
 }
 
+export interface Orders {
+  data: OrdersData[];
+  meta: ResponseMeta;
+}
+
+export interface Products {
+  data: ProductsData[];
+  meta: ResponseMeta;
+}
+
 export type ResponseTypes =
   | UserData[]
   | PortalData[]
@@ -156,4 +200,6 @@ export type ResponseTypes =
   | PageData[]
   | PageCreateData[]
   | AdsData[]
+  | OrdersData[]
+  | ProductsData[]
   | DMCAData[];
