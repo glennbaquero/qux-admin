@@ -5,6 +5,7 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ADS } from 'constants/api';
@@ -26,6 +27,7 @@ const AllAds: FC = () => {
     setBannedModalTitleAndContent: state.setTitleAndContent,
     setBannedUrl: state.setUrl,
   }));
+  const setIds = useIdsList((e) => e.setIds);
 
   const { searchText } = useSearch((e) => ({
     searchText: e.searchText,
@@ -56,7 +58,13 @@ const AllAds: FC = () => {
       />
       {response?.data && (
         <Table
-          heading={ADS_HEADING}
+          heading={ADS_HEADING((e) => {
+            if (e.target.checked) {
+              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            } else {
+              setIds([]);
+            }
+          })}
           data={response.data}
           actions={(id: string): ReactElement => {
             return (

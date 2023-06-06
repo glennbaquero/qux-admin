@@ -7,6 +7,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import MerchantStoreInfo from './MerchantStoreInfo';
+import StoreProducts from './StoreProducts';
 
 const EditPortal: FC = () => {
   const merchantId = useById((e) => e.id);
@@ -41,6 +42,7 @@ const EditPortal: FC = () => {
             </Stack>
           </Box>
         </Flex>
+        <StoreProducts data={data} />
       </FormProvider>
     </PageContainer>
   );

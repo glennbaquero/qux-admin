@@ -85,22 +85,111 @@ export const MERCHANT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
 ];
 
-export const ADS_HEADING = [
+export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
-    name: <Checkbox bg="white" />,
+    name: <Checkbox bg="white" onChange={onClick} />,
     key: 'check_box',
   },
   {
-    name: 'Ads Name',
+    name: 'User',
+    key: 'fullname',
+  },
+  {
+    name: 'Reference #',
+    key: 'reference_number',
+  },
+  {
+    name: 'Amount',
+    key: 'amount',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Cancelled At',
+    key: 'cancelled_at',
+  },
+  {
+    name: 'Bank',
+    key: 'bank_name',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Weight',
+    key: 'weight',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Shipping Fee',
+    key: 'shipping_fixed',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'SKU',
+    key: 'sku',
+  },
+  {
+    name: 'Price',
+    key: 'price',
+  },
+  {
+    name: 'Stocks',
+    key: 'stocks',
+  },
+  {
+    name: 'Rating',
+    key: 'rating',
+  },
+];
+
+export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Campaign ID',
+    key: 'campaign_id',
+  },
+  {
+    name: 'Campaign Name',
     key: 'name',
   },
   {
     name: 'Email',
     key: 'email',
-  },
-  {
-    name: 'Type of account',
-    key: 'type_of_account',
   },
   {
     name: 'Status',
