@@ -76,7 +76,6 @@ const EditDMCA: FC = () => {
     );
     formData.append('type_copyrighted_work', val.type_copyrighted_work ?? data?.data?.type_copyrighted_work);
     formData.append('address_copyright_owner', val.address_copyright_owner ?? data?.data?.address_copyright_owner);
-    formData.append('retraction_reason', val.retraction_reason ?? data?.data?.retraction_reason);
     formData.append(
       'title_infringing_material',
       val.title_infringing_material ?? data?.data?.title_infringing_material
@@ -109,6 +108,7 @@ const EditDMCA: FC = () => {
     formData.append('retraction_name', val.retraction_name ?? data?.data?.retraction?.name);
     formData.append('retraction_date', val.retraction_date ?? data?.data?.retraction?.date);
     formData.append('retraction_type', val.retraction_type ?? data?.data?.retraction?.retraction_type);
+    formData.append('retraction_reason', val.retraction_reason ?? data?.data?.retraction?.reason);
     formData.append('alleged_infringer_counter_notice', JSON.stringify(counter_notice_form));
     formData.append('court_order', JSON.stringify(court_order_form));
     formData.append('court_order_file', val.court_order_file ? val.court_order_file[0] : null);

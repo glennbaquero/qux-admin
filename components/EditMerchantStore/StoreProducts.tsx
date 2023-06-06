@@ -1,0 +1,69 @@
+import { Box, Stack } from '@chakra-ui/react';
+import MenuBuilder from '@components/MenuBuilder';
+import Table from '@components/Table';
+import TableControls from '@components/TableControls';
+import useById from '@store/useById';
+import useIdsList from '@store/useIdsList';
+import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
+import { FETCH_PRODUCTS } from 'constants/api';
+import { PRODUCTS_HEADING } from 'constants/mockData';
+import { FC, ReactElement } from 'react';
+import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+
+const StoreProducts: FC<{ data?: any }> = ({ data }) => {
+  const setIds = useIdsList((e) => e.setIds);
+  const setProductId = useById((e) => e.setId);
+
+  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    nextPrevPage: e.setPage,
+  }));
+
+  const { data: response } = useQuery(['products', data?.id, searchText, page], FETCH_PRODUCTS, errorHandler);
+
+  const setPage = useNavigation((e) => e.setPage);
+  return (
+    <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
+      <Stack m="30px" spacing="5rem">
+        <TableControls
+          name="Store Products"
+          currentPage={response?.meta.current_page}
+          lastPage={response?.meta.last_page}
+          onNext={(): void => nextPrevPage(page + 1)}
+          onPrev={(): void => nextPrevPage(page - 1)}
+        />
+        <Table
+          heading={PRODUCTS_HEADING((e) => {
+            if (e.target.checked) {
+              setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            } else {
+              setIds([]);
+            }
+          })}
+          data={response?.data ?? []}
+          actions={(id: string): ReactElement => {
+            return (
+              <MenuBuilder
+                key={id}
+                menus={[
+                  {
+                    title: 'Edit',
+                    onClick: (): void => {
+                      setPage('edit-product');
+                      setProductId(+id);
+                    },
+                  },
+                ]}
+              />
+            );
+          }}
+        />
+      </Stack>
+    </Box>
+  );
+};
+
+export default StoreProducts;
