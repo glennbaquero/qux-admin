@@ -10,6 +10,7 @@ import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
 import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
 import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
+import ReportedProducts from '@components/NavLists/Merchants/ReportedProducts';
 import ReportedStores from '@components/NavLists/Merchants/ReportedStores';
 import AllOrders from '@components/NavLists/Orders/AllOrders';
 import AllPortals from '@components/NavLists/Portals/AllPortals';
@@ -57,6 +58,7 @@ const Navigation: FC = () => {
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
     'all-stores': <AllStores />,
+    'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,

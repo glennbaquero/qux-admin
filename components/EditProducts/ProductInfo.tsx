@@ -1,4 +1,5 @@
 import { Box, Stack } from '@chakra-ui/react';
+import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FC } from 'react';
@@ -23,6 +24,7 @@ const ProductInfo: FC<{ data?: any }> = ({ data }) => {
           <FormContainer label="Description">
             <TextField defaultValue={data?.description ?? ''} type="text" isDisabled />
           </FormContainer>
+          <Reports data={data?.reports} title="Product Reports" />
         </Box>
       </Stack>
     </Box>

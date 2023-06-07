@@ -22,6 +22,7 @@ export type Pages =
   | 'reported-stores'
   | 'banned-stores'
   | 'edit-product'
+  | 'reported-products'
   | 'edit-portal'
   | 'edit-merchant-store'
   | 'all-ads'
