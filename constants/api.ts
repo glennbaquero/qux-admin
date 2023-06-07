@@ -55,6 +55,9 @@ export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Prom
 export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`);
 
+export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`);
 

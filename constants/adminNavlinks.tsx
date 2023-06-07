@@ -22,7 +22,12 @@ const adminNavLinks: {
   },
   {
     link: 'merchant-manager',
-    sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
+    sublist: [
+      { link: 'all-stores' },
+      { link: 'reported-stores' },
+      { link: 'banned-stores' },
+      { link: 'reported-products' },
+    ],
   },
   {
     link: 'advertising-manager',
