@@ -22,10 +22,11 @@ const BannedPortals: FC = () => {
     nextPrevPage: e.setPage,
   }));
 
-  const { setVisible, setTitleAndContent, setDeleteUrl } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
-    setDeleteUrl: e.setUrl,
+    setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
 
   const { setUnbanVisible, setUnbanTitleAndContent, setUnbannedUrl } = useBannedModal((e) => ({
@@ -41,7 +42,7 @@ const BannedPortals: FC = () => {
   }, [currentNav, nextPrevPage]);
 
   const setIds = useIdsList((e) => e.setIds);
-  const { data } = useQuery(['banPortal', searchText, page], FETCH_BANNED_PORTALS, errorHandler);
+  const { data, refetch } = useQuery(['banPortal', searchText, page], FETCH_BANNED_PORTALS, errorHandler);
 
   return (
     <PageContainer>
@@ -87,7 +88,9 @@ const BannedPortals: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete the portal`, `Are you sure you want to delete the portal?`);
-                    setDeleteUrl(`admin/portal/${+id}/destroy`);
+                    setUrl(`admin/portal/${+id}/destroy`);
+                    setNav('banned-portals');
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
                 {
