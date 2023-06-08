@@ -7,9 +7,9 @@ type Props = CommonModalProps & {
   content: string;
   setTitleAndContent: (e: string, f: string) => void;
   url: string;
-  setUrl: (url: string) => void;
+  setUrl: (e: string) => void;
   nav: Pages;
-  setNav: (nav: Pages) => void;
+  setNav: (e: Pages) => void;
 };
 
 const useDeleteModal = create<Props>((set) => ({
@@ -33,9 +33,9 @@ const useDeleteModal = create<Props>((set) => ({
     }));
   },
   nav: 'all-users',
-  setNav: (url: string): void => {
+  setNav: (nav: Pages): void => {
     set(() => ({
-      url,
+      nav,
     }));
   },
 }));

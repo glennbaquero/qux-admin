@@ -16,10 +16,11 @@ import errorHandler from 'utils/errorHandler';
 
 const AllStores: FC = () => {
   localStorage.setItem('storeNav', 'all-stores');
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
     setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
 
   const { setBanVisible, setBanTitleAndContent, setBanUrl } = useBannedModal((e) => ({
@@ -45,7 +46,7 @@ const AllStores: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
+  const { data: response, refetch } = useQuery(['merchant', searchText, page], FETCH_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
@@ -96,6 +97,8 @@ const AllStores: FC = () => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
                     setUrl(`admin/store/${+id}/destroy`);
+                    setNav('all-stores');
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
                 {

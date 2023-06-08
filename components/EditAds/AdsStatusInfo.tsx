@@ -117,8 +117,8 @@ const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
             onClick={(): void => {
               setDeleteVisible(true);
               setDeleteTitleAndContent(`Delete Advertisers`, `Are you sure you want to delete the Advertisers?`);
-              setDeleteUrl(`admin/advertisers/${+adsId}/destroy`);
               setDeleteNav('all-ads');
+              setDeleteUrl(`admin/advertisers/${+adsId}/destroy`);
             }}
           >
             Delete Ads
