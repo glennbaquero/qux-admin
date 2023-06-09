@@ -1,3 +1,4 @@
+import { Spinner } from '@chakra-ui/react';
 import React, { FC } from 'react';
 import styled from 'styled-components';
 
@@ -63,11 +64,11 @@ const PageTableList: FC = () => {
     []
   );
 
-  const { data } = useQuery('fetchData', FETCH_PAGE_PORTAL_LIST);
+  const { isFetching, data, refetch } = useQuery('fetchData', FETCH_PAGE_PORTAL_LIST);
 
   return (
     <Styles>
-      <Table columns={columns} data={data?.pages} />
+      {isFetching ? <Spinner size="xl" /> : <Table columns={columns} data={data?.pages} refetch={refetch} />}
     </Styles>
   );
 };

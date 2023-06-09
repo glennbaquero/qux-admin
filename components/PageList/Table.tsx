@@ -20,7 +20,7 @@ import { useTable } from 'react-table';
 import DraggableTableRow from './DraggableTableRow';
 import StaticTableRow from './StaticTableRow';
 
-const Table: FC<{ columns: any; data: any }> = ({ columns, data }) => {
+const Table: FC<{ columns: any; data: any; refetch: any }> = ({ columns, data, refetch }) => {
   const user = useUser((e) => e.user);
 
   const [activeId, setActiveId] = useState<number | null>(0);
@@ -58,9 +58,9 @@ const Table: FC<{ columns: any; data: any }> = ({ columns, data }) => {
         }
       );
 
+      refetch();
       return setTemp(arrayMove(data, activeIndex, overIndex));
     }
-
     setActiveId(event.active.id);
   };
 
