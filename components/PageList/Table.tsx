@@ -104,7 +104,7 @@ const Table: FC<{ columns: any; data: any; refetch: any }> = ({ columns, data, r
             <SortableContext items={temp} strategy={verticalListSortingStrategy}>
               {rows.map((row) => {
                 prepareRow(row);
-                return <DraggableTableRow key={row.original.id} row={row} />;
+                return <DraggableTableRow key={row.original.id} row={row} refetch={refetch} />;
               })}
             </SortableContext>
           </tbody>
