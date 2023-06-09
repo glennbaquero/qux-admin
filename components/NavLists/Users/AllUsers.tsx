@@ -42,7 +42,7 @@ const AllUsers: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const { data: response } = useQuery(['user', searchText, page], FETCH_USERS, errorHandler);
+  const { data: response, refetch } = useQuery(['user', searchText, page], FETCH_USERS, errorHandler);
 
   return (
     <PageContainer>
@@ -96,6 +96,7 @@ const AllUsers: FC = () => {
                         `Are you sure you want to delete the account information?`
                       );
                       setUrl(`admin/users/${+id}/destroy`);
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                   {
@@ -104,6 +105,7 @@ const AllUsers: FC = () => {
                       setBannedModalVisible(true);
                       setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
                       setBannedUrl(`admin/users/${+id}/ban`);
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                   {
@@ -112,6 +114,7 @@ const AllUsers: FC = () => {
                       setBannedModalVisible(true);
                       setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
                       setBannedUrl(`admin/users/box/${+id}/ban`);
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                 ]}

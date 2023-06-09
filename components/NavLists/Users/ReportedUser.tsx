@@ -36,7 +36,7 @@ const ReportedUsers: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const { data } = useQuery(['reportedUser', searchText, page], FETCH_REPORTED_USERS, errorHandler);
+  const { data, refetch } = useQuery(['reportedUser', searchText, page], FETCH_REPORTED_USERS, errorHandler);
   return (
     <PageContainer>
       <TableControls
@@ -82,6 +82,7 @@ const ReportedUsers: FC = () => {
                       `Delete account info`,
                       `Are you sure you want to delete the account information?`
                     );
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
                 {
@@ -89,6 +90,7 @@ const ReportedUsers: FC = () => {
                   onClick: (): void => {
                     setBanVisible(true),
                       setBanTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
               ]}

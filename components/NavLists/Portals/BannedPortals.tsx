@@ -99,6 +99,7 @@ const BannedPortals: FC = () => {
                     setUnbanVisible(true);
                     setUnbanTitleAndContent('Unban the portal', 'Are you sure you want to unban the portal?');
                     setUnbannedUrl(`admin/portal/${+id}/unban`);
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
               ]}
