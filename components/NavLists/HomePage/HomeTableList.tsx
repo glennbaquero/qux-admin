@@ -8,6 +8,8 @@ import { useQuery } from 'react-query';
 const Styles = styled.div`
   padding: 1rem;
   width: 100%;
+  overflow: auto;
+  height: 80%;
 
   table {
     border-spacing: 0;
