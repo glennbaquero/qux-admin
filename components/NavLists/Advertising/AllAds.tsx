@@ -10,13 +10,13 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllAds: FC = () => {
   localStorage.setItem('adsPrevNavigation', 'all-ads');
-  const setPage = useNavigation((e) => e.setPage);
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
   const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
@@ -30,12 +30,20 @@ const AllAds: FC = () => {
   }));
   const setIds = useIdsList((e) => e.setIds);
 
-  const { searchText } = useSearch((e) => ({
+  const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
   }));
 
+  useEffect(() => {
+    if (currentNav === 'all-ads') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
+
   // const searchText = useSearch((e) => e.searchText);
-  const { data: response, refetch } = useQuery(['ads', searchText], FETCH_ADS, errorHandler);
+  const { data: response, refetch } = useQuery(['ads', searchText, page], FETCH_ADS, errorHandler);
   const setId = useById((e) => e.setId);
 
   return (
@@ -44,8 +52,8 @@ const AllAds: FC = () => {
         name="All Ads"
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
-        // onNext={(): void => setPage(page + 1)}
-        // onPrev={(): void => setPage(page - 1)}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
         selectOptions={[
           {
             key: 'delete',
@@ -75,7 +83,7 @@ const AllAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setPage('ads-edit');
+                      setCurrentNav('ads-edit');
                       setId(+id);
                     },
                   },

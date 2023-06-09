@@ -21,7 +21,7 @@ const Admin: VFC = () => {
         <>
           <Header />
           <Flex bg="#2e2e2e" h="100vh" color="white">
-            <Box minW="250px" overflow="auto" h="90%" textAlign="center" bg="gray.600" boxShadow="dark-lg">
+            <Box minW="250px" overflow="auto" h="85%" textAlign="center" bg="gray.600" boxShadow="dark-lg">
               <Text mt="23px" fontSize="1rem" lineHeight="18px" pt="23px" pb="27px">
                 Admin Page
               </Text>

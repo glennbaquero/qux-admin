@@ -77,13 +77,13 @@ export const FETCH_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads
   await getData<Ads>(`admin/advertisers/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}`);
+  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
+  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DMCA> =>
-  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}`);
+  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/dmca/${queryKey[1]}/show`);

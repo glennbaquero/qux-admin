@@ -201,7 +201,11 @@ export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   },
 ];
 
-export const DMCA_HEADING = [
+export const DMCA_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
   {
     name: 'Case ID',
     key: 'id',
