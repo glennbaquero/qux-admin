@@ -105,6 +105,7 @@ const AllPortals: FC = () => {
                     setBanVisible(true);
                     setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
                     setBannedUrl(`admin/portal/${+id}/ban`);
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
               ]}
