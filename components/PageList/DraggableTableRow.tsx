@@ -50,13 +50,19 @@ const DraggableTableRow: FC<{ row: any; refetch: any }> = ({ row, refetch }) => 
   const handleDeletePage = (row): void => {
     if (nav === 'portal-home-page') {
       void axios.delete(`${STAGING_URL}/admin/portal-page/${row.original.id}/delete`, options);
-      refetch();
+      setTimeout(() => {
+        refetch();
+      }, 1500);
     } else if (nav === 'home-page') {
       void axios.delete(`${STAGING_URL}/admin/page/${row.original.id}/delete`, options);
-      refetch();
+      setTimeout(() => {
+        refetch();
+      }, 1500);
     } else {
       void axios.delete(`${STAGING_URL}/admin/store-page/${row.original.id}/delete`, options);
-      refetch();
+      setTimeout(() => {
+        refetch();
+      }, 1500);
     }
   };
 
