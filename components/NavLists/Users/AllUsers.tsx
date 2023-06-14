@@ -15,10 +15,11 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllUsers: FC = () => {
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModalStore((state) => ({
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModalStore((state) => ({
     setVisible: state.setVisible,
     setTitleAndContent: state.setTitleAndContent,
     setUrl: state.setUrl,
+    setNav: state.setNav,
   }));
   const { setBannedModalVisible, setBannedModalTitleAndContent, setBannedUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
@@ -96,6 +97,7 @@ const AllUsers: FC = () => {
                         `Are you sure you want to delete the account information?`
                       );
                       setUrl(`admin/users/${+id}/destroy`);
+                      setNav('all-users');
                       setTimeout(() => refetch(), 2000);
                     },
                   },
