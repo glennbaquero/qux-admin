@@ -58,9 +58,6 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
                 />
               )}
             />
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
-              Selected Portal: {data?.portal?.name}
-            </Text>
           </FormContainer>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Infringing Material Information
