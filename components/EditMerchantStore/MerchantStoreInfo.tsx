@@ -78,11 +78,11 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
           />
 
           <FormContainer label="Category">
-            <TextField defaultValue={data?.category ?? ''} type="text" isDisabled />
+            <TextField defaultValue={data?.category?.name ?? ''} type="text" isDisabled />
           </FormContainer>
 
           <FormContainer label="Sub Category">
-            <TextField defaultValue={data?.sub_category ?? ''} type="text" isDisabled />
+            <TextField defaultValue={data?.sub_category?.name ?? ''} type="text" isDisabled />
           </FormContainer>
 
           <Flex mb="27px">
