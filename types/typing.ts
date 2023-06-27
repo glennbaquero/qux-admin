@@ -19,7 +19,7 @@ export type LoginProps = {
 export type ResetPasswordProps = {
   email: string;
   password: string;
-  confirmPassword: string;
+  password_confirmation: string;
   token: string;
 };
 

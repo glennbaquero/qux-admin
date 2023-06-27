@@ -16,17 +16,14 @@ const ResetPassword: FC = () => {
   const { control, handleSubmit } = useForm();
 
   const { isLoading, mutate } = useMutation(
-    async ({ email, password, confirmPassword, token }: ResetPasswordProps) => {
-      return axios.post(`${STAGING_URL}/admin/reset-password`, { email, password, confirmPassword, token });
+    async ({ email, password, password_confirmation, token }: ResetPasswordProps) => {
+      return axios.post(`${STAGING_URL}/admin/reset-password`, { email, password, password_confirmation, token });
     },
     {
       onSuccess: ({ data }) => {
         if (data.status.success) {
           void router.push('/admin');
           toast(`${data.status.message}`);
-          //   setUser(data.data);
-          //   localStorage.setItem(storage.QUX_USER_DETAILS, JSON.stringify(data.data));
-          //   localStorage.setItem(storage.QUX_USER_TOKEN, data.data.token);
         }
       },
       onError: (ex) => {
@@ -36,11 +33,16 @@ const ResetPassword: FC = () => {
     }
   );
 
-  const onSubmit: SubmitHandler<FieldValues> = async ({ email, password, confirmPassword, token }): Promise<void> => {
+  const onSubmit: SubmitHandler<FieldValues> = async ({
+    email,
+    password,
+    password_confirmation,
+    token,
+  }): Promise<void> => {
     mutate({
       email,
       password,
-      confirmPassword,
+      password_confirmation,
       token,
     });
   };
@@ -114,18 +116,17 @@ const ResetPassword: FC = () => {
 
                 <Controller
                   control={control}
-                  rules={{ required: 'Password Confirmation is required' }}
+                  rules={{ required: 'Token is required' }}
                   name="token"
                   render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
                     <FormContainer label="Token" errorMessage={error?.message ?? ''}>
                       <TextField
-                        id="token"
                         onChange={onChange}
+                        id="token"
                         name="token"
                         value={value ?? ''}
                         onBlur={onBlur}
                         type="text"
-                        isPassword
                       />
                     </FormContainer>
                   )}
