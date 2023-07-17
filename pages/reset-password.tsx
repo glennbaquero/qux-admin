@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Button, Flex, Heading, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import ForgotPasswordModal from '@components/Modals/ForgotPasswordModal';
@@ -27,9 +26,9 @@ const ResetPassword: FC = () => {
           toast(`${data.status.message}`);
         }
       },
-      onError: (ex: any) => {
+      onError: (ex) => {
         console.error(ex); // eslint-disable-line
-        toast(ex.errors.message, { status: 'error' });
+        toast('Failed to reset password', { status: 'error' });
       },
     }
   );
