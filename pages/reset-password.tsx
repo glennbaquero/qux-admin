@@ -22,7 +22,7 @@ const ResetPassword: FC = () => {
     {
       onSuccess: ({ data }) => {
         if (data.status.success) {
-          void router.push('/admin');
+          void router.push('/');
           toast(`${data.status.message}`);
         }
       },
