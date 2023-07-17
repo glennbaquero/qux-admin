@@ -24,6 +24,8 @@ const ResetPassword: FC = () => {
         if (data.status.success) {
           void router.push('/');
           toast(`${data.status.message}`);
+        } else {
+          toast(`${data.status.message}`, { status: 'error' });
         }
       },
       onError: (ex) => {
