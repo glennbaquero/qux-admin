@@ -29,7 +29,7 @@ const ResetPassword: FC = () => {
         }
       },
       onError: (ex) => {
-        console.error(ex); // eslint-disable-line
+        console.log(ex); // eslint-disable-line
         toast('Failed to reset password', { status: 'error' });
       },
     }
