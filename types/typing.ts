@@ -16,6 +16,13 @@ export type LoginProps = {
   password: string;
 };
 
+export type ResetPasswordProps = {
+  email: string;
+  password: string;
+  password_confirmation: string;
+  token: string;
+};
+
 export type CreatePageProps = {
   name: string;
   type: string;

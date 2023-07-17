@@ -16,10 +16,11 @@ import errorHandler from 'utils/errorHandler';
 
 const AllPortals: FC = () => {
   const setPage = useNavigation((e) => e.setPage);
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
     setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
 
   const { setBanVisible, setBanTitleAndContent, setBannedUrl } = useBannedModal((e) => ({
@@ -43,7 +44,7 @@ const AllPortals: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data } = useQuery(['activePortal', searchText, page], FETCH_PORTALS, errorHandler);
+  const { data, refetch } = useQuery(['activePortal', searchText, page], FETCH_PORTALS, errorHandler);
   const setId = useById((e) => e.setId);
 
   return (
@@ -94,6 +95,8 @@ const AllPortals: FC = () => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Portal?`);
                     setUrl(`admin/portal/${+id}/destroy`);
+                    setNav('all-portals');
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
                 {
@@ -102,6 +105,7 @@ const AllPortals: FC = () => {
                     setBanVisible(true);
                     setBanTitleAndContent('Ban this portal', 'Are you sure you want to ban this portal?');
                     setBannedUrl(`admin/portal/${+id}/ban`);
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
               ]}

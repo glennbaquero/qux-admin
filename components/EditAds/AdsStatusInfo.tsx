@@ -14,6 +14,9 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
+
+  const cancelUrl = (localStorage.getItem('adsPrevNavigation') as any) ?? 'all-ads';
+
   const { control } = useFormContext();
   const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
     setTitleAndContent: e.setTitleAndContent,
@@ -85,6 +88,14 @@ const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
             <TextField defaultValue={data?.sub_category ?? ''} type="text" isDisabled />
           </FormContainer>
 
+          <FormContainer label="Product">
+            <TextField defaultValue={data?.product ?? ''} type="text" isDisabled />
+          </FormContainer>
+
+          <FormContainer label="Store">
+            <TextField defaultValue={data?.product ?? ''} type="text" isDisabled />
+          </FormContainer>
+
           <Flex mb="27px">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               No. of Reports:
@@ -97,7 +108,7 @@ const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
         </Box>
 
         <Stack direction="row" spacing="23px" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-ads')}>
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav(cancelUrl)}>
             Cancel
           </Button>
           <Button
@@ -106,8 +117,8 @@ const AdsStatusInfo: FC<{ data?: any }> = ({ data }) => {
             onClick={(): void => {
               setDeleteVisible(true);
               setDeleteTitleAndContent(`Delete Advertisers`, `Are you sure you want to delete the Advertisers?`);
-              setDeleteUrl(`admin/advertisers/${+adsId}/destroy`);
               setDeleteNav('all-ads');
+              setDeleteUrl(`admin/advertisers/${+adsId}/destroy`);
             }}
           >
             Delete Ads

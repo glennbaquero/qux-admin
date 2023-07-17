@@ -13,12 +13,21 @@ const adminNavLinks: {
     sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
   },
   {
+    link: 'orders',
+    sublist: [{ link: 'all-orders' }],
+  },
+  {
     link: 'portal-manager',
     sublist: [{ link: 'all-portals' }, { link: 'reported-portals' }, { link: 'banned-portals' }],
   },
   {
     link: 'merchant-manager',
-    sublist: [{ link: 'all-stores' }, { link: 'reported-stores' }, { link: 'banned-stores' }],
+    sublist: [
+      { link: 'all-stores' },
+      { link: 'reported-stores' },
+      { link: 'banned-stores' },
+      { link: 'reported-products' },
+    ],
   },
   {
     link: 'advertising-manager',

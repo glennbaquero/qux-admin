@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { Ads, DMCA, Merchant, Portals, Users } from 'types/responses';
+import { Ads, DMCA, Merchant, Orders, Portals, Products, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -40,8 +40,26 @@ export const FETCH_BANNED_PORTALS = async ({ queryKey }: QueryFunctionContext): 
 export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
   await getData<Portals>(`admin/portal/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
+  await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/orders/${queryKey[1]}/show`);
+
 export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(`admin/store/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/products/${queryKey[1]}/show`);
+
+export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`);
+
+export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`);
 
 export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(`admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
@@ -59,13 +77,13 @@ export const FETCH_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads
   await getData<Ads>(`admin/advertisers/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}`);
+  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}`);
+  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DMCA> =>
-  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}`);
+  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/dmca/${queryKey[1]}/show`);

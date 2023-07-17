@@ -3,6 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useById from '@store/useById';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import axios from 'axios';
@@ -31,6 +32,7 @@ const AllDMCA: FC = () => {
     }
   }, [currentNav, setPage]);
 
+  const setIds = useIdsList((e) => e.setIds);
   const { data: response } = useQuery(['dmca_user', searchText, page], FETCH_DMCA, errorHandler);
 
   const { mutate } = useMutation(
@@ -65,7 +67,13 @@ const AllDMCA: FC = () => {
         />
         {response?.data && (
           <Table
-            heading={DMCA_HEADING}
+            heading={DMCA_HEADING((e) => {
+              if (e.target.checked) {
+                setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              } else {
+                setIds([]);
+              }
+            })}
             data={response.data}
             actions={(id: string): ReactElement => {
               return (

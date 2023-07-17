@@ -1,22 +1,29 @@
-import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text, Textarea } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  FormControl,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+  Textarea,
+} from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import Image from 'next/image';
 // import useUpdateModal from '@store/useUpdateModal';
 import useNavigation from '@store/useNavigation';
-import { caseStatus } from 'constants/mockData';
+import { caseStatus, dmcaRetractionTypes } from 'constants/mockData';
 import { startCase } from 'lodash';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { DMCAInfoProps } from 'types/typing';
 
 const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
-  // const isSelectedOtherReason = data?.retraction?.retraction_type === 'Other reason';
   const setCurrentNav = useNavigation((state) => state.setPage);
-  // const { setTitleAndContent, setVisible } = useUpdateModal((e) => ({
-  //   setTitleAndContent: e.setTitleAndContent,
-  //   setVisible: e.setVisible,
-  // }));
+
   const { control } = useFormContext();
 
   return (
@@ -211,20 +218,46 @@ const DMCAInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
-          <FormContainer label="Type">
-            <Controller
-              control={control}
-              name="retraction_type"
-              render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField
-                  type="text"
-                  value={value ?? data?.retraction?.retraction_type}
-                  onChange={onChange}
-                  onBlur={onBlur}
-                />
-              )}
-            />
-          </FormContainer>
+
+          <Controller
+            control={control}
+            name="retraction_type"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <FormControl>
+                <Stack direction="row">
+                  <Text variant="simple" alignSelf="center" w="126px" mr="12px">
+                    Retraction Type
+                  </Text>
+                  <Text variant="simple" color="green.900" alignSelf="center" w="126px">
+                    {value ?? data?.retraction?.retraction_type}
+                  </Text>
+
+                  <Menu>
+                    <MenuButton
+                      as={Button}
+                      variant="transparent"
+                      rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                    >
+                      Select Type
+                    </MenuButton>
+                    <MenuList color="black">
+                      {dmcaRetractionTypes.map((type) => (
+                        <>
+                          <MenuItem
+                            _hover={{ bg: 'blue.200', color: 'white' }}
+                            value={type}
+                            onClick={(): void => onChange(type)}
+                          >
+                            {type}
+                          </MenuItem>
+                        </>
+                      ))}
+                    </MenuList>
+                  </Menu>
+                </Stack>
+              </FormControl>
+            )}
+          />
 
           <FormContainer label="Reason">
             <Controller

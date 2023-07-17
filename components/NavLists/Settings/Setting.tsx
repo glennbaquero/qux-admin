@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Button, FormControl, FormLabel, Stack, Switch, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useNavigation from '@store/useNavigation';
@@ -54,7 +55,7 @@ const Setting: FC = () => {
       </Text>
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
-          {_.isEmpty(response) ? (
+          {_.isEmpty(response?.settings) ? (
             'Loading'
           ) : (
             <Box w="540px" mb="2rem" mr="24px">

@@ -5,33 +5,45 @@ import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
 import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const AllAds: FC = () => {
-  const setPage = useNavigation((e) => e.setPage);
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((state) => ({
-    setVisible: state.setVisible,
-    setTitleAndContent: state.setTitleAndContent,
-    setUrl: state.setUrl,
+  localStorage.setItem('adsPrevNavigation', 'all-ads');
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+    setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
   const { setBannedModalVisible, setBannedModalTitleAndContent, setBannedUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
     setBannedModalTitleAndContent: state.setTitleAndContent,
     setBannedUrl: state.setUrl,
   }));
+  const setIds = useIdsList((e) => e.setIds);
 
-  const { searchText } = useSearch((e) => ({
+  const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
   }));
 
+  useEffect(() => {
+    if (currentNav === 'all-ads') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
+
   // const searchText = useSearch((e) => e.searchText);
-  const { data: response } = useQuery(['ads', searchText], FETCH_ADS, errorHandler);
+  const { data: response, refetch } = useQuery(['ads', searchText, page], FETCH_ADS, errorHandler);
   const setId = useById((e) => e.setId);
 
   return (
@@ -40,8 +52,8 @@ const AllAds: FC = () => {
         name="All Ads"
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
-        // onNext={(): void => setPage(page + 1)}
-        // onPrev={(): void => setPage(page - 1)}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
         selectOptions={[
           {
             key: 'delete',
@@ -55,7 +67,13 @@ const AllAds: FC = () => {
       />
       {response?.data && (
         <Table
-          heading={ADS_HEADING}
+          heading={ADS_HEADING((e) => {
+            if (e.target.checked) {
+              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            } else {
+              setIds([]);
+            }
+          })}
           data={response.data}
           actions={(id: string): ReactElement => {
             return (
@@ -65,7 +83,7 @@ const AllAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setPage('ads-edit');
+                      setCurrentNav('ads-edit');
                       setId(+id);
                     },
                   },
@@ -75,6 +93,8 @@ const AllAds: FC = () => {
                       setVisible(true);
                       setTitleAndContent(`Delete account info`, `Are you sure you want to delete the Ads?`);
                       setUrl(`admin/advertisers/${+id}/destroy`);
+                      setNav('all-ads');
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                   {

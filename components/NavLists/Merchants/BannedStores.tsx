@@ -15,10 +15,12 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const BannedStores: FC = () => {
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((e) => ({
+  localStorage.setItem('storeNav', 'banned-stores');
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
     setVisible: e.setVisible,
     setTitleAndContent: e.setTitleAndContent,
     setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
 
   const { setBanVisible, setBanTitleAndContent, setBanUrl } = useBannedModal((e) => ({
@@ -44,7 +46,7 @@ const BannedStores: FC = () => {
   const setIds = useIdsList((e) => e.setIds);
   const setTempId = useById((e) => e.setId);
 
-  const { data } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
+  const { data, refetch } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
 
   return (
     <PageContainer>
@@ -92,6 +94,8 @@ const BannedStores: FC = () => {
                     setVisible(true);
                     setTitleAndContent(`Delete store`, `Are you sure you want to delete the Store?`);
                     setUrl(`admin/store/${+id}/destroy`);
+                    setNav('banned-stores');
+                    setTimeout(() => refetch(), 2000);
                   },
                 },
                 {

@@ -21,7 +21,7 @@ const TableData = styled.td`
   }
 `;
 
-const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
+const DraggableTableRow: FC<{ row: any; refetch: any }> = ({ row, refetch }) => {
   const { attributes, listeners, transform, transition, setNodeRef, isDragging } = useSortable({
     id: row.original.id,
   });
@@ -48,10 +48,21 @@ const DraggableTableRow: FC<{ row: any }> = ({ row }) => {
   };
 
   const handleDeletePage = (row): void => {
-    if (nav !== 'store-page-table-list') {
+    if (nav === 'portal-home-page') {
       void axios.delete(`${STAGING_URL}/admin/portal-page/${row.original.id}/delete`, options);
+      setTimeout(() => {
+        refetch();
+      }, 1500);
+    } else if (nav === 'home-page') {
+      void axios.delete(`${STAGING_URL}/admin/page/${row.original.id}/delete`, options);
+      setTimeout(() => {
+        refetch();
+      }, 1500);
     } else {
       void axios.delete(`${STAGING_URL}/admin/store-page/${row.original.id}/delete`, options);
+      setTimeout(() => {
+        refetch();
+      }, 1500);
     }
   };
 

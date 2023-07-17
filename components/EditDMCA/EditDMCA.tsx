@@ -35,62 +35,85 @@ const EditDMCA: FC = () => {
   const { handleSubmit } = methods;
 
   const onSubmit = async (val): Promise<void> => {
-    const counter_notice_form = data?.counter_notice ?? {
-      name: val.counter_notice_name ?? data?.counter_notice?.counter_notice_name,
-      date: val.counter_notice_date ?? data?.counter_notice?.counter_notice_date,
-      email: val.counter_notice_email ?? data?.counter_notice?.counter_notice_email,
-      phone_number: val.counter_notice_phone_number ?? data?.counter_notice?.counter_notice_phone_number,
-      address: val.counter_notice_address ?? data?.counter_notice?.counter_notice_address,
+    const formData = new FormData();
+
+    const counter_notice_form = {
+      name: val.counter_notice_name ?? data?.data?.counter_notice?.name,
+      date: val.counter_notice_date ?? data?.data?.counter_notice?.date,
+      email: val.counter_notice_email ?? data?.data?.counter_notice?.email,
+      phone_number: val.counter_notice_phone_number ?? data?.data?.counter_notice?.phone_number,
+      address: val.counter_notice_address ?? data?.data?.counter_notice?.address,
+      agreement_1: data?.data?.counter_notice?.agreement_1 ?? false,
+      agreement_2: data?.data?.counter_notice?.agreement_2 ?? false,
+      declaration_1: data?.data?.counter_notice?.declaration_1 ?? false,
+      declaration_2: data?.data?.counter_notice?.declaration_2 ?? false,
+      declaration_3: data?.data?.counter_notice?.declaration_3 ?? false,
     };
 
-    const counter_order_form = data?.court_order ?? {
-      name: val.court_order_name ?? data?.court_order?.court_order_name,
-      date: val.court_order_date ?? data?.court_order?.court_order_date,
-      email: val.court_order_email ?? data?.court_order?.court_order_email,
-      phone_number: val.court_order_phone_number ?? data?.court_order?.court_order_phone_number,
-      address: val.court_order_address ?? data?.court_order?.court_order_address,
+    const court_order_form = {
+      name: val.court_order_name ?? data?.data?.court_order?.name,
+      date: val.court_order_date ?? data?.data?.court_order?.date,
+      email: val.court_order_email ?? data?.data?.court_order?.email,
+      phone_number: val.court_order_phone_number ?? data?.data?.court_order?.phone_number,
+      address: val.court_order_address ?? data?.data?.court_order?.address,
+      declaration_1: data?.data?.court_order?.declaration_1 ?? false,
+      declaration_2: data?.data?.court_order?.declaration_2 ?? false,
+      declaration_3: data?.data?.court_order?.declaration_3 ?? false,
+      declaration_4: data?.data?.court_order?.declaration_4 ?? false,
     };
 
-    await mutate({
-      case_status: val.case_status ?? data?.data?.case_status,
-      portal_id: val.portal_id?.id ?? data?.data?.portal_id,
-      note: val.note ?? data?.data?.note,
-      name: val.name ?? data?.data?.name,
-      email: val.email ?? data?.data?.email,
-      phone_number: val.phone_number ?? data?.data?.phone_number,
-      address: val.address ?? data?.data?.address,
-      title_copyrighted_work: val.title_copyrighted_work ?? data?.data?.title_copyrighted_work,
-      description_copyrighted_work: val.description_copyrighted_work ?? data?.data?.description_copyrighted_work,
-      type_copyrighted_work: val.type_copyrighted_work ?? data?.data?.type_copyrighted_work,
-      address_copyright_owner: val.address_copyright_owner ?? data?.data?.address_copyright_owner,
-      retraction_reason: val.retraction_reason ?? data?.data?.retraction_reason,
-      title_infringing_material: val.title_infringing_material ?? data?.data?.title_infringing_material,
-      description_infringing_material:
-        val.description_infringing_material ?? data?.data?.description_infringing_material,
-      url_infringing_material: val.url_infringing_material ?? data?.data?.url_infringing_material,
-      type_infringing_material: val.type_infringing_material ?? data?.data?.type_infringing_material,
-      infringer_name: val.infringer_name ?? data?.data?.infringer_name,
-      infringer_email: val.infringer_email ?? data?.data?.infringer_email,
-      infringer_phone_number: val.infringer_phone_number ?? data?.data?.infringer_phone_number,
-      infringer_address: val.infringer_address ?? data?.data?.infringer_address,
-      counter_notice_name: val.counter_notice_name ?? data?.data?.counter_notice_name,
-      counter_notice_email: val.counter_notice_email ?? data?.data?.counter_notice_email,
-      counter_notice_phone_number: val.counter_notice_phone_number ?? data?.data?.counter_notice_phone_number,
-      counter_notice_address: val.counter_notice_address ?? data?.data?.counter_notice_address,
-      counter_notice_date: val.counter_notice_date ?? data?.data?.counter_notice_date,
-      court_order_name: val.court_order_name ?? data?.data?.court_order_name,
-      court_order_email: val.court_order_email ?? data?.data?.court_order_email,
-      court_order_phone_number: val.court_order_phone_number ?? data?.data?.court_order_phone_number,
-      court_order_address: val.court_order_address ?? data?.data?.court_order_address,
-      court_order_date: val.court_order_date ?? data?.data?.court_order_date,
-      url_copyrighted_work: val.url_copyrighted_work ?? data?.data?.url_copyrighted_work,
-      name_copyright_owner: val.name_copyright_owner ?? data?.data?.name_copyright_owner,
-      retraction_name: val.retraction_name ?? data?.data?.retraction?.name,
-      retraction_date: val.retraction_date ?? data?.data?.retraction?.date,
-      retraction_type: val.retraction_type ?? data?.data?.retraction?.retraction_type,
-      alleged_infringer_counter_notice: counter_notice_form,
-      court_order: counter_order_form,
-    } as any);
+    formData.append('case_status', val.case_status ?? data?.data?.case_status);
+    formData.append('portal_id', val.portal_id?.id ?? data?.data?.portal_id);
+    formData.append('note', val.note ?? data?.data?.note);
+    formData.append('name', val.name ?? data?.data?.name);
+    formData.append('email', val.email ?? data?.data?.email);
+    formData.append('phone_number', val.phone_number ?? data?.data?.phone_number);
+    formData.append('address', val.address ?? data?.data?.address);
+    formData.append('title_copyrighted_work', val.title_copyrighted_work ?? data?.data?.title_copyrighted_work);
+    formData.append(
+      'description_copyrighted_work',
+      val.description_copyrighted_work ?? data?.data?.description_copyrighted_work
+    );
+    formData.append('type_copyrighted_work', val.type_copyrighted_work ?? data?.data?.type_copyrighted_work);
+    formData.append('address_copyright_owner', val.address_copyright_owner ?? data?.data?.address_copyright_owner);
+    formData.append(
+      'title_infringing_material',
+      val.title_infringing_material ?? data?.data?.title_infringing_material
+    );
+    formData.append(
+      'description_infringing_material',
+      val.description_infringing_material ?? data?.data?.description_infringing_material
+    );
+    formData.append('url_infringing_material', val.url_infringing_material ?? data?.data?.url_infringing_material);
+    formData.append('type_infringing_material', val.type_infringing_material ?? data?.data?.type_infringing_material);
+    formData.append('infringer_name', val.infringer_name ?? data?.data?.infringer_name);
+    formData.append('infringer_email', val.infringer_email ?? data?.data?.infringer_email);
+    formData.append('infringer_phone_number', val.infringer_phone_number ?? data?.data?.infringer_phone_number);
+    formData.append('infringer_address', val.infringer_address ?? data?.data?.infringer_address);
+    formData.append('counter_notice_name', val.counter_notice_name ?? data?.data?.counter_notice_name);
+    formData.append('counter_notice_email', val.counter_notice_email ?? data?.data?.counter_notice_email);
+    formData.append(
+      'counter_notice_phone_number',
+      val.counter_notice_phone_number ?? data?.data?.counter_notice_phone_number
+    );
+    formData.append('counter_notice_address', val.counter_notice_address ?? data?.data?.counter_notice_address);
+    formData.append('counter_notice_date', val.counter_notice_date ?? data?.data?.counter_notice_date);
+    formData.append('court_order_name', val.court_order_name ?? data?.data?.court_order_name);
+    formData.append('court_order_email', val.court_order_email ?? data?.data?.court_order_email);
+    formData.append('court_order_phone_number', val.court_order_phone_number ?? data?.data?.court_order_phone_number);
+    formData.append('court_order_address', val.court_order_address ?? data?.data?.court_order_address);
+    formData.append('court_order_date', val.court_order_date ?? data?.data?.court_order_date);
+    formData.append('url_copyrighted_work', val.url_copyrighted_work ?? data?.data?.url_copyrighted_work);
+    formData.append('name_copyright_owner', val.name_copyright_owner ?? data?.data?.name_copyright_owner);
+    formData.append('retraction_name', val.retraction_name ?? data?.data?.retraction?.name);
+    formData.append('retraction_date', val.retraction_date ?? data?.data?.retraction?.date);
+    formData.append('retraction_type', val.retraction_type ?? data?.data?.retraction?.retraction_type);
+    formData.append('retraction_reason', val.retraction_reason ?? data?.data?.retraction?.reason);
+    formData.append('alleged_infringer_counter_notice', JSON.stringify(counter_notice_form));
+    formData.append('court_order', JSON.stringify(court_order_form));
+    formData.append('court_order_file', val.court_order_file ? val.court_order_file[0] : null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    mutate(formData as any);
   };
 
   return (

@@ -1,4 +1,4 @@
-import { Box, Link, Stack, Text } from '@chakra-ui/react';
+import { Box, Flex, Link, Stack, Text, chakra } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_DMCA_SELECTIONS } from 'constants/api';
@@ -14,11 +14,13 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
   //   setTitleAndContent: e.setTitleAndContent,
   //   setVisible: e.setVisible,
   // }));
-  const { control } = useFormContext();
+  const { control, setValue, watch } = useFormContext();
   const fetchData = useQuery('fetchData', FETCH_DMCA_SELECTIONS);
   const [isClearable] = useState(true);
   const [isSearchable] = useState(true);
   const [selectValue] = useState(data?.portal_id);
+
+  const courtOrderFile = watch('court_order_file');
 
   const colourStyles = {
     menuList: (styles) => ({
@@ -56,9 +58,6 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
                 />
               )}
             />
-            <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
-              Selected Portal: {data?.portal?.name}
-            </Text>
           </FormContainer>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Infringing Material Information
@@ -301,7 +300,32 @@ const InfringementInfo: FC<{ data?: DMCAInfoProps }> = ({ data }) => {
           {data?.court_order?.file ? (
             <Link href={data.court_order.file}>View Court Order File</Link>
           ) : (
-            'No Court Order File Uploaded'
+            <FormContainer label="Upload Court Order File">
+              <chakra.input
+                type="file"
+                id="file"
+                d="none"
+                onChange={(e): void => setValue('court_order_file', e.target.files)}
+              />
+              <chakra.label htmlFor="file">
+                <Flex>
+                  <Box
+                    px={3}
+                    py={1}
+                    placeContent="center"
+                    cursor="pointer"
+                    bg="white"
+                    color="black"
+                    fontSize="14px"
+                    transition="0.2s ease-in"
+                    borderRadius="0.5rem"
+                  >
+                    Upload File
+                  </Box>
+                  {courtOrderFile && <Text ml={2}>{courtOrderFile[0]?.name}</Text>}
+                </Flex>
+              </chakra.label>
+            </FormContainer>
           )}
         </Box>
       </Stack>

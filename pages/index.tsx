@@ -1,6 +1,8 @@
 import { Box, Button, Checkbox, Flex, Heading, Link, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
+import ForgotPasswordModal from '@components/Modals/ForgotPasswordModal';
 import TextField from '@components/TextField';
+import useForgotPasswordModal from '@store/useForgotPasswordModal';
 import useUser from '@store/useUser';
 import axios from 'axios';
 import storage from 'constants/storage';
@@ -18,6 +20,7 @@ const Home: FC = () => {
   const setUser = useUser((e) => e.setUser);
   const [isRememberMe, setIsRememberMe] = useState(false);
   const user = useUser((e) => e.user);
+  const setVisible = useForgotPasswordModal((e) => e.setVisible);
 
   const changeIsRememberMe = (): void => {
     setIsRememberMe(!isRememberMe);
@@ -108,7 +111,9 @@ const Home: FC = () => {
                   <Checkbox isChecked={isRememberMe} onChange={changeIsRememberMe}>
                     Remember me
                   </Checkbox>
-                  <Link color={'blue.400'}>Forgot password?</Link>
+                  <Link color={'blue.400'} onClick={(): void => setVisible(true)}>
+                    Forgot password?
+                  </Link>
                 </Stack>
                 <Button
                   bg={'blue.400'}
@@ -124,6 +129,7 @@ const Home: FC = () => {
               </Stack>
             </form>
           </Stack>
+          <ForgotPasswordModal />
         </Box>
       </Stack>
     </Flex>

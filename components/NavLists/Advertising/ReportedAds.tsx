@@ -3,37 +3,56 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useBannedModal from '@store/useBannedModal';
+import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
+import useIdsList from '@store/useIdsList';
+import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import { FETCH_BANNED_ADS } from 'constants/api';
+import { FETCH_REPORTED_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const ReportedAds: FC = () => {
-  const { setVisible, setTitleAndContent, setUrl } = useDeleteModal((state) => ({
-    setVisible: state.setVisible,
-    setTitleAndContent: state.setTitleAndContent,
-    setUrl: state.setUrl,
+  localStorage.setItem('adsPrevNavigation', 'reported-ads');
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
+    setVisible: e.setVisible,
+    setTitleAndContent: e.setTitleAndContent,
+    setUrl: e.setUrl,
+    setNav: e.setNav,
   }));
   const { setBannedModalVisible, setBannedModalTitleAndContent, setBannedUrl } = useBannedModal((state) => ({
     setBannedModalVisible: state.setVisible,
     setBannedModalTitleAndContent: state.setTitleAndContent,
     setBannedUrl: state.setUrl,
   }));
+  const setIds = useIdsList((e) => e.setIds);
 
-  const searchText = useSearch((e) => e.searchText);
-  const { data: response } = useQuery(['ads', searchText], FETCH_BANNED_ADS, errorHandler);
+  const { searchText, page, setPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
+  }));
 
+  useEffect(() => {
+    if (currentNav === 'reported-ads') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
+
+  const { data: response, refetch } = useQuery(['ads', searchText, page], FETCH_REPORTED_ADS, errorHandler);
+
+  const setId = useById((e) => e.setId);
   return (
     <PageContainer>
       <TableControls
         name="Reported Ads"
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
-        // onNext={(): void => setPage(page + 1)}
-        // onPrev={(): void => setPage(page - 1)}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
         selectOptions={[
           {
             key: 'delete',
@@ -47,7 +66,13 @@ const ReportedAds: FC = () => {
       />
       {response?.data && (
         <Table
-          heading={ADS_HEADING}
+          heading={ADS_HEADING((e) => {
+            if (e.target.checked) {
+              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            } else {
+              setIds([]);
+            }
+          })}
           data={response.data}
           actions={(id: string): ReactElement => {
             return (
@@ -57,9 +82,8 @@ const ReportedAds: FC = () => {
                   {
                     title: 'Edit Ads',
                     onClick: (): void => {
-                      setBannedModalVisible(true);
-                      setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
-                      setBannedUrl(`admin/users/box/${+id}/ban`);
+                      setCurrentNav('ads-edit');
+                      setId(+id);
                     },
                   },
                   {
@@ -68,6 +92,8 @@ const ReportedAds: FC = () => {
                       setVisible(true);
                       setTitleAndContent(`Delete account info`, `Are you sure you want to delete the Ads?`);
                       setUrl(`admin/advertisers/${+id}/destroy`);
+                      setNav('reported-ads');
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                   {

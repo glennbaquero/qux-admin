@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import styled from 'styled-components';
 
+import { Spinner } from '@chakra-ui/react';
 import Table from '@components/PageList/Table';
 import { FETCH_HOME_TABLE_LIST } from 'constants/api';
 import { useQuery } from 'react-query';
@@ -8,6 +9,8 @@ import { useQuery } from 'react-query';
 const Styles = styled.div`
   padding: 1rem;
   width: 100%;
+  overflow: auto;
+  height: 80%;
 
   table {
     border-spacing: 0;
@@ -61,11 +64,11 @@ const HomeTableList: FC = () => {
     []
   );
 
-  const { data } = useQuery('fetchData', FETCH_HOME_TABLE_LIST);
+  const { isFetching, data, refetch } = useQuery('fetchData', FETCH_HOME_TABLE_LIST);
 
   return (
     <Styles>
-      <Table columns={columns} data={data?.pages} />
+      {isFetching ? <Spinner size="xl" /> : <Table columns={columns} data={data?.pages} refetch={refetch} />}
     </Styles>
   );
 };
