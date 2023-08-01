@@ -228,7 +228,7 @@ export const DMCA_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =
   },
 ];
 
-export const accountType = ['user', 'content_creator', 'merchant', 'advertiser', 'purchaser'];
+export const accountType = ['user', 'content_creator', 'merchant', 'advertiser', 'purchaser', 'partners'];
 export const newAccountType = [
   {
     name: 'Content Creator',
@@ -245,6 +245,10 @@ export const newAccountType = [
   {
     name: 'Purchaser',
     id: 'purchaser',
+  },
+  {
+    name: 'Partners',
+    id: 'partners',
   },
 ];
 
