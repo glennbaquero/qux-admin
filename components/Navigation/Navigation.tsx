@@ -24,8 +24,10 @@ import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import useNavigation from '@store/useNavigation';
 
+import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditProduct from '@components/EditProducts/EditProduct';
+import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -84,6 +86,8 @@ const Navigation: FC = () => {
     'all-dmca': <AllDMCA />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
+    'all-ach': <AllAchFiles />,
+    'ach-edit': <EditACHFile />,
     setting: <Setting />,
   };
   return screen[currentNav];

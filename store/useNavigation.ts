@@ -41,6 +41,8 @@ export type Pages =
   | 'home-table-list'
   | 'home-create'
   | 'home-edit'
+  | 'all-ach'
+  | 'ach-edit'
   | 'all-dmca'
   | 'dmca-edit'
   | 'ads-edit'

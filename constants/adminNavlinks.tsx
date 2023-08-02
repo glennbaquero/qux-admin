@@ -33,7 +33,10 @@ const adminNavLinks: {
     link: 'advertising-manager',
     sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
   },
-  { link: 'qux-token-manager' },
+  {
+    link: 'qux-token-manager',
+    sublist: [{ link: 'all-ach' }],
+  },
   {
     link: 'home-page',
     sublist: [{ link: 'home-table-list' }, { link: 'home-create' }],

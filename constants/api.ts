@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { Ads, DMCA, Merchant, Orders, Portals, Products, Users } from 'types/responses';
+import { ACH, Ads, DMCA, Merchant, Orders, Portals, Products, Users } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -87,6 +87,12 @@ export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DM
 
 export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/dmca/${queryKey[1]}/show`);
+
+export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
+  await getData<ACH>(`admin/ach?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/ach/${queryKey[1]}`);
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
 
