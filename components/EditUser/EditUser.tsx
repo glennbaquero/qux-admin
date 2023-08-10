@@ -43,6 +43,7 @@ const EditUser: FC = () => {
       merchant_aggreement: val.merchant_aggreement ?? data?.merchant_aggreement,
       advertiser_aggreement: val.advertiser_aggreement ?? data?.advertiser_aggreement,
       purchaser_aggreement: val.purchaser_aggreement ?? data?.purchaser_aggreement,
+      organization_agreement: val.organization_agreement ?? data?.organization_agreement,
       // email: val.email ?? data?.email,
       status: val.status ?? data?.status,
       roles: val.roles ?? data?.roles,
@@ -51,6 +52,7 @@ const EditUser: FC = () => {
       password_confirmation: val.password_confirmation,
       profiles: val.profiles ?? data?.profiles,
       box_status: val.box_status ?? data?.box_status,
+      special_token: val.special_token ?? data?.special_token,
     } as any);
   };
 

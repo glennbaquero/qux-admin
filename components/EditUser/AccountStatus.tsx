@@ -145,10 +145,19 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 <Image src="/images/qux-token-icon.png" alt="token-icon" height="14px" width="14px" />
               </Box>
               <Text variant="simple" alignSelf="center" w="126px" fontWeight={600}>
-                0
+                {data?.qux_token}
               </Text>
             </Flex>
           </Flex>
+          <FormContainer label="Special Tokens">
+            <Controller
+              control={control}
+              name="special_token"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="number" value={value ?? data?.special_token} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
           <Flex>
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               No. of Reports:

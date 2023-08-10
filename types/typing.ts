@@ -35,7 +35,10 @@ export interface UserInfoProps {
   lastname?: string;
   email?: string;
   status?: string;
-  contact_number?: number;
+  qux_token?: string;
+  contact_number?: string;
+  special_token?: string;
+  organization_agreement?: boolean;
   type_of_account?: any;
   roles: any;
   reported_portals: string[];

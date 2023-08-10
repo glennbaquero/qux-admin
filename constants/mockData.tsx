@@ -269,6 +269,10 @@ export const newAccountType = [
     name: 'Partners',
     id: 'partners',
   },
+  {
+    name: 'Organization',
+    id: 'organization',
+  },
 ];
 
 export const accountStatus = ['Active', 'Inactive'];

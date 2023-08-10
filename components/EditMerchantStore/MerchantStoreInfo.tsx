@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
@@ -17,6 +17,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const { control } = useFormContext();
 
   const [status, setStatus] = useState(data?.status);
+  const [bonusEnabled] = useState(data?.bonus_enabled);
   const cancelUrl = (localStorage.getItem('storeNav') as any) ?? 'all-stores';
 
   const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
@@ -85,6 +86,18 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
             <TextField defaultValue={data?.sub_category?.name ?? ''} type="text" isDisabled />
           </FormContainer>
 
+          <FormContainer label="Enabled Bonus">
+            <Controller
+              control={control}
+              name="bonus_enabled"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value ?? bonusEnabled} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
           <Flex mb="27px">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               No. of Reports:
@@ -132,7 +145,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                 `Are you sure you want to update the merchant's information`
               );
               setVisible(true);
-              setUrl(`admin/store/${merchantId}/update?status=${status}`);
+              setUrl(`admin/store/${merchantId}/update?status=${status}&enable_bonus=${bonusEnabled}`);
               setNav('all-stores');
             }}
           >
