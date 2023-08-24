@@ -22,6 +22,7 @@ import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
+import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
 
 import EditACHFile from '@components/EditACH/EditACHFile';
@@ -50,6 +51,7 @@ const Navigation: FC = () => {
     'edit-order': <EditOrder />,
     orders: <AllOrders />,
     'all-orders': <AllOrders />,
+    'all-withdraw': <AllWithdraws />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,

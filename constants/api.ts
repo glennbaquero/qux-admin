@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { ACH, Ads, DMCA, Merchant, Orders, Portals, Products, Users } from 'types/responses';
+import { ACH, Ads, DMCA, Merchant, Orders, Portals, Products, Users, Withdraws } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -42,6 +42,9 @@ export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext)
 
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
+  await getData<Withdraws>(`admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/orders/${queryKey[1]}/show`);

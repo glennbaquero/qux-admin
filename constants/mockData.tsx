@@ -120,6 +120,29 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'User',
+    key: 'user',
+  },
+  {
+    name: 'Amount',
+    key: 'amount',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

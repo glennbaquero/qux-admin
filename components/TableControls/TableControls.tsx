@@ -24,6 +24,7 @@ type TableControllerProps = {
   banUrl?: string;
   deleteUrl?: string;
   unbanUrl?: string;
+  updateUrl?: string;
 };
 
 const TableController: FC<TableControllerProps> = ({
@@ -36,6 +37,7 @@ const TableController: FC<TableControllerProps> = ({
   deleteUrl,
   banUrl,
   unbanUrl,
+  updateUrl,
 }) => {
   const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
@@ -82,6 +84,19 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
+  const { mutate: bulkUpdateMutation } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/${updateUrl}`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successful update the selected data');
+        name === 'All Withdraw' && setCurrentNav('all-withdraw');
+        name === 'All Withdraw' && setCurrentNav('all-withdraw');
+        setIds([]);
+      },
+      onError: () => toast('Failed to update data'),
+    }
+  );
+
   const bulkActionButton = (): void => {
     if (name === 'All Users') {
       bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
@@ -108,6 +123,10 @@ const TableController: FC<TableControllerProps> = ({
     if (name === 'Banned Store') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
+    }
+
+    if (name === 'All Withdraw') {
+      bulkValue === 'approve' && bulkUpdateMutation({ withdrawal_ids: ids } as any);
     }
   };
 

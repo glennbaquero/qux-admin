@@ -42,6 +42,7 @@ export type Pages =
   | 'home-create'
   | 'home-edit'
   | 'all-ach'
+  | 'all-withdraw'
   | 'ach-edit'
   | 'all-dmca'
   | 'dmca-edit'
