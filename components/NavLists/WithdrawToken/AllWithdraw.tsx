@@ -2,7 +2,6 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
-import useById from '@store/useById';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
@@ -19,19 +18,6 @@ const AllWithdraw: FC = () => {
   const [currentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
-  const setWithdrawId = useById((e) => e.setId);
-  const withdrawId = useById((e) => e.id);
-  const { mutate } = useMutation(
-    () => axios.post(`${STAGING_URL}/admin/token-withdraw/${withdrawId}/approve?status=approved`, null, options),
-    {
-      onSuccess: ({ data }) => {
-        toast(`Successfully ${data.status.message}`);
-      },
-      onError: () => {
-        toast(`Failed to update `, { status: 'error' });
-      },
-    }
-  );
 
   const { searchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -45,7 +31,20 @@ const AllWithdraw: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response } = useQuery(['withdraw', searchText, page], FETCH_WITHDRAWS, errorHandler);
+  const { data: response, refetch } = useQuery(['withdraw', searchText, page], FETCH_WITHDRAWS, errorHandler);
+  const { mutate } = useMutation(
+    (id: any) => axios.post(`${STAGING_URL}/admin/token-withdraw/${id}/approve?status=approved`, null, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        refetch();
+      },
+      onError: () => {
+        toast(`Failed to update `, { status: 'error' });
+        refetch();
+      },
+    }
+  );
 
   return (
     <PageContainer>
@@ -80,8 +79,7 @@ const AllWithdraw: FC = () => {
                 {
                   title: 'Approve',
                   onClick: (): void => {
-                    setWithdrawId(+id);
-                    mutate();
+                    mutate(id);
                   },
                 },
               ]}
