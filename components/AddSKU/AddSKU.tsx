@@ -1,0 +1,73 @@
+import { Flex, Text } from '@chakra-ui/react';
+import PageContainer from '@components/PageContainer';
+import useById from '@store/useById';
+import useNavigation from '@store/useNavigation';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
+import { FC } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
+import ImageInfo from './ImageInfo';
+import SKUInfo from './SKUInfo';
+
+const EditSKU: FC = () => {
+  const productId = useById((e) => e.id);
+  const setCurrentNav = useNavigation((e) => e.setPage);
+  const { mutate } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/products/${productId}/sku/create`, variable, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        setCurrentNav('qux-product');
+      },
+      onError: () => {
+        toast(`Failed to update Product `, { status: 'error' });
+      },
+    }
+  );
+
+  const methods = useForm();
+  const { handleSubmit } = methods;
+  const onSubmit = async (val): Promise<void> => {
+    const formData = new FormData();
+
+    if (val.name) {
+      formData.append('name', val.name ?? null);
+    }
+
+    formData.append('stocks', val.stocks ?? 0);
+    formData.append('price', val.price ?? 0);
+
+    if (val.sku_image) {
+      formData.append('sku_image', val.sku_image ? val.sku_image[0] : null);
+    }
+
+    mutate(formData as any);
+  };
+
+  return (
+    <PageContainer>
+      <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+        Add Product Variant
+      </Text>
+
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Flex>
+            <SKUInfo />
+            <ImageInfo />
+            {/* <Box d="flex" justifyContent="flex-end">
+            <Button borderRadius="5px" variant="transparent" type="submit">
+              Accept Change
+            </Button>
+          </Box> */}
+          </Flex>
+        </form>
+      </FormProvider>
+    </PageContainer>
+  );
+};
+
+export default EditSKU;

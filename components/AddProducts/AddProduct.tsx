@@ -1,0 +1,68 @@
+import { Flex, Text } from '@chakra-ui/react';
+import PageContainer from '@components/PageContainer';
+import useNavigation from '@store/useNavigation';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
+import { FC } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
+import ImageInfo from './ImageInfo';
+import ProductInfo from './ProductInfo';
+
+const AddProduct: FC = () => {
+  const setCurrentNav = useNavigation((e) => e.setPage);
+  const { mutate } = useMutation((variable) => axios.post(`${STAGING_URL}/admin/products/store`, variable, options), {
+    onSuccess: ({ data }) => {
+      toast(`Successfully ${data.status.message}`);
+      setCurrentNav('qux-product');
+    },
+    onError: () => {
+      toast(`Failed to add product `, { status: 'error' });
+    },
+  });
+
+  const methods = useForm();
+  const { handleSubmit } = methods;
+  const onSubmit = async (val): Promise<void> => {
+    const formData = new FormData();
+
+    formData.append('name', val.name);
+    formData.append('description', val.description);
+    formData.append('shipping_fixed', val.shipping_fixed);
+    formData.append('weight', val.weight);
+    formData.append('main_image', val.main_image ? val.main_image[0] : null);
+    formData.append('image_2', val.image_2 ? val.image_2[0] : null);
+    formData.append('image_3', val.image_3 ? val.image_3[0] : null);
+    formData.append('image_4', val.image_4 ? val.image_4[0] : null);
+    formData.append('image_5', val.image_5 ? val.image_5[0] : null);
+    formData.append('recurring_monthly', val.recurring_monthly);
+    formData.append('recurring_yearly', val.recurring_yearly);
+    mutate(formData as any);
+  };
+
+  return (
+    <PageContainer>
+      <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+        Add Product
+      </Text>
+
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Flex>
+            <ProductInfo />
+            <ImageInfo />
+            {/* <Box d="flex" justifyContent="flex-end">
+            <Button borderRadius="5px" variant="transparent" type="submit">
+              Accept Change
+            </Button>
+          </Box> */}
+          </Flex>
+        </form>
+      </FormProvider>
+    </PageContainer>
+  );
+};
+
+export default AddProduct;
