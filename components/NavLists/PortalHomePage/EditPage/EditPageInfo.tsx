@@ -3,7 +3,7 @@ import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_SELECTIONS } from 'constants/api';
 import Multiselect from 'multiselect-react-dropdown';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import { PageProps } from './EditPage';
@@ -12,8 +12,11 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
   const { control, watch, setValue } = useFormContext();
 
   const { data } = useQuery('fetchData', FETCH_SELECTIONS);
-  const type = watch('type');
   const bannerImage = watch('banner_image');
+  const [defaultValue] = useState(payloads.selected_type_of_page);
+
+  // const type = watch('type', defaultValue);
+  const [type, setType] = useState(defaultValue);
 
   const pageContent = ['Featured Portal Section', 'Content Portals Section', 'Easy Portal Section', 'Banners'];
 
@@ -46,13 +49,13 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
                     {value?.label ?? payloads.type_of_page}
                   </MenuButton>
                   <MenuList color="black">
-                    {data?.data?.selections?.portal?.map((type) => (
+                    {data?.data?.selections?.portal?.map((asd) => (
                       <>
                         <MenuItem
                           _hover={{ bg: 'blue.200', color: 'white' }}
-                          onClick={(): void => onChange(type, (payloads.type = type.value))}
+                          onClick={(): void => onChange(asd, (payloads.type = asd.value), setType(asd))}
                         >
-                          {type.label}
+                          {asd.label}
                         </MenuItem>
                       </>
                     ))}

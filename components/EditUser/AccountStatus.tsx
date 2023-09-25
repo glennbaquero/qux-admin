@@ -60,6 +60,45 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
               )}
             />
 
+            <Controller
+              control={control}
+              name="active_livestream"
+              render={({ field: { value } }): ReactElement => (
+                <FormControl>
+                  <Stack direction="row">
+                    <Text variant="simple" alignSelf="center" w="126px" mr="12px">
+                      Livestream Status
+                    </Text>
+                    <Text
+                      variant="simple"
+                      color={data?.active_livestream === 'Active' ? 'green.900' : 'red.500'}
+                      alignSelf="center"
+                      w="126px"
+                    >
+                      {value ?? data?.active_livestream}
+                    </Text>
+                  </Stack>
+                </FormControl>
+              )}
+            />
+
+            <Controller
+              control={control}
+              name="livestream_key"
+              render={({ field: { value } }): ReactElement => (
+                <FormControl>
+                  <Stack direction="row">
+                    <Text variant="simple" alignSelf="center" w="126px" mr="12px">
+                      Livestream Key
+                    </Text>
+                    <Text variant="simple" alignSelf="center" w="126px">
+                      {value ?? data?.livestream_key}
+                    </Text>
+                  </Stack>
+                </FormControl>
+              )}
+            />
+
             <Box mb="30px">
               <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="50%" mt="0.5rem">
                 Box Information
@@ -145,10 +184,19 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
                 <Image src="/images/qux-token-icon.png" alt="token-icon" height="14px" width="14px" />
               </Box>
               <Text variant="simple" alignSelf="center" w="126px" fontWeight={600}>
-                0
+                {data?.qux_token}
               </Text>
             </Flex>
           </Flex>
+          <FormContainer label="Special Tokens">
+            <Controller
+              control={control}
+              name="special_token"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="number" value={value ?? data?.special_token} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
           <Flex>
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               No. of Reports:

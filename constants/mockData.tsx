@@ -120,6 +120,29 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'User',
+    key: 'user',
+  },
+  {
+    name: 'Amount',
+    key: 'amount',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -132,10 +155,6 @@ export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   {
     name: 'Weight',
     key: 'weight',
-  },
-  {
-    name: 'Type',
-    key: 'type',
   },
   {
     name: 'Shipping Fee',
@@ -172,6 +191,10 @@ export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
     name: 'Rating',
     key: 'rating',
   },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
 ];
 
 export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
@@ -190,6 +213,25 @@ export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   {
     name: 'Email',
     key: 'email',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Fullname',
+    key: 'name',
   },
   {
     name: 'Status',
@@ -250,9 +292,14 @@ export const newAccountType = [
     name: 'Partners',
     id: 'partners',
   },
+  {
+    name: 'Organization',
+    id: 'organization',
+  },
 ];
 
 export const accountStatus = ['Active', 'Inactive'];
+export const affiliateStatus = ['Approve', 'Reject'];
 export const boxStatus = ['Active', 'Ban'];
 
 export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/05/2022', 'Nudity: 19/05/2022'];

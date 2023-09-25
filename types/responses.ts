@@ -80,6 +80,13 @@ export interface OrdersData {
   created_at: string;
 }
 
+export interface WithdrawsData {
+  id: string;
+  status: string;
+  fullname: string;
+  amount: number;
+}
+
 export interface AdsData {
   id: number;
   email: string;
@@ -147,6 +154,14 @@ export interface PageCreateData {
   data: any;
 }
 
+export interface ACHData {
+  id: string;
+  name: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -177,6 +192,11 @@ export interface DMCA {
   meta: ResponseMeta;
 }
 
+export interface ACH {
+  data: ACHData[];
+  meta: ResponseMeta;
+}
+
 export interface PageCreate {
   forEach(arg0: (_data: any, key: any) => void): unknown;
   data: PageCreateData[];
@@ -185,6 +205,11 @@ export interface PageCreate {
 
 export interface Orders {
   data: OrdersData[];
+  meta: ResponseMeta;
+}
+
+export interface Withdraws {
+  data: WithdrawsData[];
   meta: ResponseMeta;
 }
 
@@ -201,5 +226,7 @@ export type ResponseTypes =
   | PageCreateData[]
   | AdsData[]
   | OrdersData[]
+  | WithdrawsData[]
   | ProductsData[]
+  | ACHData[]
   | DMCAData[];

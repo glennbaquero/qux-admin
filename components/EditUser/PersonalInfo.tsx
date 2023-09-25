@@ -315,6 +315,23 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
               )}
             />
           </FormContainer>
+
+          <FormContainer label="Organization">
+            <Controller
+              control={control}
+              name="organization_agreement"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? data?.organization_agreement}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
         </Box>
 
         <Stack direction="row" justifyContent="flex-end">

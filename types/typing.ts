@@ -35,7 +35,10 @@ export interface UserInfoProps {
   lastname?: string;
   email?: string;
   status?: string;
-  contact_number?: number;
+  qux_token?: string;
+  contact_number?: string;
+  special_token?: string;
+  organization_agreement?: boolean;
   type_of_account?: any;
   roles: any;
   reported_portals: string[];
@@ -103,6 +106,11 @@ export interface UserInfoProps {
   purchaser_aggreement: boolean;
   box_id: string;
   box_status: string;
+  link_products: [];
+  affiliates_discount: any;
+  affiliates_code: string;
+  livestream_key: string;
+  active_livestream: string;
 }
 
 export interface UnusedTokenProps {

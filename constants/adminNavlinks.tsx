@@ -10,7 +10,13 @@ const adminNavLinks: {
 }[] = [
   {
     link: 'user-account-manager',
-    sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
+    sublist: [
+      { link: 'all-users' },
+      { link: 'all-affiliates' },
+      { link: 'add-new-user' },
+      { link: 'reported-user' },
+      { link: 'banned-box' },
+    ],
   },
   {
     link: 'orders',
@@ -33,7 +39,14 @@ const adminNavLinks: {
     link: 'advertising-manager',
     sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
   },
-  { link: 'qux-token-manager' },
+  {
+    link: 'qux-token-manager',
+    sublist: [{ link: 'all-ach' }, { link: 'all-withdraw' }],
+  },
+  {
+    link: 'qux-product',
+    sublist: [{ link: 'all-qux-product' }],
+  },
   {
     link: 'home-page',
     sublist: [{ link: 'home-table-list' }, { link: 'home-create' }],

@@ -1,4 +1,5 @@
 import AddNewUser from '@components/AddNewUser';
+import EditAffiliate from '@components/EditAffiliate';
 import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
 import EditOrder from '@components/EditOrder/EditOrder';
@@ -18,20 +19,28 @@ import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import Setting from '@components/NavLists/Settings/Setting';
+import AllAffiliates from '@components/NavLists/Users/AllAffiliates';
 import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
+import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
 
+import AddProduct from '@components/AddProducts/AddProduct';
+import AddSKU from '@components/AddSKU/AddSKU';
+import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditProduct from '@components/EditProducts/EditProduct';
+import EditSKU from '@components/EditSKU/EditSKU';
+import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
+import AllProducts from '@components/NavLists/Products/AllProducts';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
@@ -45,9 +54,11 @@ const Navigation: FC = () => {
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
     'all-users': <AllUsers />,
+    'all-affiliates': <AllAffiliates />,
     'edit-order': <EditOrder />,
     orders: <AllOrders />,
     'all-orders': <AllOrders />,
+    'all-withdraw': <AllWithdraws />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
@@ -57,6 +68,7 @@ const Navigation: FC = () => {
     'merchant-manager': <AllStores />,
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
+    'edit-affiliate': <EditAffiliate />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,
@@ -84,7 +96,14 @@ const Navigation: FC = () => {
     'all-dmca': <AllDMCA />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
+    'all-ach': <AllAchFiles />,
+    'ach-edit': <EditACHFile />,
     setting: <Setting />,
+    'all-qux-product': <AllProducts />,
+    'qux-product': <AllProducts />,
+    'add-new-product': <AddProduct />,
+    'edit-sku': <EditSKU />,
+    'add-sku': <AddSKU />,
   };
   return screen[currentNav];
 };

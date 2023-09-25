@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { Ads, DMCA, Merchant, Orders, Portals, Products, Users } from 'types/responses';
+import { ACH, Ads, DMCA, Merchant, Orders, Portals, Products, Users, Withdraws } from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -19,8 +19,14 @@ const getData = async <T>(url: string): Promise<T> => {
 export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
+  await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`);
+
 export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/users/${queryKey[1]}/show`);
+
+export const FETCH_AFFILIATE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/users/${queryKey[1]}/show?role=affiliate`);
 
 export const FETCH_REPORTED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
@@ -43,6 +49,9 @@ export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext)
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
+  await getData<Withdraws>(`admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/orders/${queryKey[1]}/show`);
 
@@ -52,8 +61,14 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`);
 
+export const FETCH_SKU_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/products/sku/${queryKey[1]}/show`);
+
 export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`);
+
+export const FETCH_QUX_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/products/qux/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`);
@@ -88,6 +103,12 @@ export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DM
 export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/dmca/${queryKey[1]}/show`);
 
+export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
+  await getData<ACH>(`admin/ach?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/ach/${queryKey[1]}`);
+
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
 
 export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
@@ -99,6 +120,7 @@ export const FETCH_PAGE_STORE_LIST = async (): Promise<any> => await getData<any
 export const FETCH_ACCESS_RIGHTS = async (): Promise<any> => await getData<any>(`admin/access-right/list`);
 export const FETCH_SUB_CATEGORY = async (): Promise<any> => await getData<any>(`admin/subcategory`);
 export const FETCH_SELECTIONS = async (): Promise<any> => await getData<any>(`admin/page/selections`);
+export const FETCH_PRODUCTS_SELECTION = async (): Promise<any> => await getData<any>(`admin/products/selection`);
 
 export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/qux-token/overall-amount-token-purchased?filter=${queryKey[1]}`);
