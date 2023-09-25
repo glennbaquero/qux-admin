@@ -46,6 +46,8 @@ const AllWithdraw: FC = () => {
     }
   );
 
+  // const [checkedAll, setCheckedAll] = useState(false);
+
   return (
     <PageContainer>
       <TableControls
@@ -65,9 +67,11 @@ const AllWithdraw: FC = () => {
       <Table
         heading={WITHDRAWS_HEADING((e) => {
           if (e.target.checked) {
+            // setCheckedAll(true);
             setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
           } else {
             setIds([]);
+            // setCheckedAll(false);
           }
         })}
         data={response?.data ?? []}
@@ -86,6 +90,7 @@ const AllWithdraw: FC = () => {
             />
           );
         }}
+        // checkedAll={checkedAll}
       />
     </PageContainer>
   );

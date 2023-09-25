@@ -1,24 +1,36 @@
 import { Box, Stack } from '@chakra-ui/react';
+import MenuBuilder from '@components/MenuBuilder';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
+import useById from '@store/useById';
 import useIdsList from '@store/useIdsList';
+import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_SKUS } from 'constants/api';
 import { SKU_HEADING } from 'constants/mockData';
-import { FC } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
   const setIds = useIdsList((e) => e.setIds);
+  const setId = useById((e) => e.setId);
 
-  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
-    nextPrevPage: e.setPage,
+    setPage: e.setPage,
   }));
 
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+
   const { data: response } = useQuery(['products', data?.id, searchText, page], FETCH_SKUS, errorHandler);
+
+  useEffect(() => {
+    if (currentNav === 'user-account-manager') {
+      setPage(1);
+    }
+  }, [currentNav, setPage]);
 
   return (
     <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
@@ -27,8 +39,8 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
           name="SKU"
           currentPage={response?.meta.current_page}
           lastPage={response?.meta.last_page}
-          onNext={(): void => nextPrevPage(page + 1)}
-          onPrev={(): void => nextPrevPage(page - 1)}
+          onNext={(): void => setPage(page + 1)}
+          onPrev={(): void => setPage(page - 1)}
         />
         <Table
           heading={SKU_HEADING((e) => {
@@ -39,6 +51,22 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
             }
           })}
           data={response?.data ?? []}
+          actions={(id: string): ReactElement => {
+            return (
+              <MenuBuilder
+                key={id}
+                menus={[
+                  {
+                    title: 'Edit SKU',
+                    onClick: (): void => {
+                      setCurrentNav('edit-sku');
+                      setId(+id);
+                    },
+                  },
+                ]}
+              />
+            );
+          }}
         />
       </Stack>
     </Box>

@@ -188,6 +188,11 @@ const TableController: FC<TableControllerProps> = ({
                 Add User
               </Button>
             )}
+            {name === 'All Qux Products' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-new-product')}>
+                Add Product
+              </Button>
+            )}
           </Flex>
 
           {lastPage !== 1 && (

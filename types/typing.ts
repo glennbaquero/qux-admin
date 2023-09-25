@@ -106,6 +106,11 @@ export interface UserInfoProps {
   purchaser_aggreement: boolean;
   box_id: string;
   box_status: string;
+  link_products: [];
+  affiliates_discount: any;
+  affiliates_code: string;
+  livestream_key: string;
+  active_livestream: string;
 }
 
 export interface UnusedTokenProps {

@@ -14,10 +14,19 @@ type TableProps = {
   heading: HeadingProps[];
   data: ResponseTypes;
   actions?: (id: string) => ReactElement;
+  // checkedAll: Boolean;
 };
-
+// , checkedAll = false
 const Table: FC<TableProps> = ({ heading, data, actions }) => {
   const keys = heading.map((head) => head.key);
+
+  // const checkboxCheck = (e) => {
+  //   console.log(e.target.value)
+
+  //   // if (e.target.checked) {
+  //   //   e.target.checked = false;
+  //   // }
+  // }
 
   return (
     <TableContainer bg="gray.600" mt="15px" h="calc(100vh - 300px)" overflowY="auto" className="custom-scroll">
@@ -43,7 +52,7 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
                       key={key}
                       color={
                         key === 'status'
-                          ? item.status === 'Active'
+                          ? item.status === 'Active' || item.status === 'Approved'
                             ? 'green.900'
                             : item.status === 'Banned'
                             ? 'red'
@@ -54,7 +63,8 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
                     >
                       {item[key] || (['actions', 'check_box'].includes(key) ? '' : '-')}
                       {key === 'actions' && actions?.(item['id'])}
-                      {key === 'check_box' && <Checkbox bg="white" />}
+                      {/* isChecked={checkedAll}  onChange={checkboxCheck}*/}
+                      {key === 'check_box' && <Checkbox bg="white" value={item.id} />}
                     </Td>
                   );
                 })}

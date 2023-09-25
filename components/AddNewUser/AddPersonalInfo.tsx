@@ -117,6 +117,30 @@ const AddPersonalInfo: FC = () => {
 
         <Box mb="30px">
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
+            Affiliate
+          </Text>
+        </Box>
+        <Controller
+          control={control}
+          name="affiliates_code"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Code" errorMessage={error?.message ?? ''}>
+              <TextField onChange={onChange} name="affiliates_code" value={value ?? ''} onBlur={onBlur} />
+            </FormContainer>
+          )}
+        />
+        <Controller
+          control={control}
+          name="affiliates_discount"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Discount" errorMessage={error?.message ?? ''}>
+              <TextField onChange={onChange} name="affiliates_discount" value={value ?? ''} onBlur={onBlur} />
+            </FormContainer>
+          )}
+        />
+
+        <Box mb="30px">
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
             Password
           </Text>
         </Box>
