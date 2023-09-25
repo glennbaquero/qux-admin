@@ -16,6 +16,7 @@ export type PageProps = {
   type: string;
   name: string;
   content_ids: number[];
+  selected_type_of_page: any;
 };
 
 const EditPage: FC = () => {
@@ -28,6 +29,7 @@ const EditPage: FC = () => {
     type: pageData.type,
     name: pageData.name,
     content_ids: pageData.content_ids,
+    selected_type_of_page: pageData.selected_type_of_page,
   };
 
   const methods = useForm();
@@ -54,14 +56,14 @@ const EditPage: FC = () => {
     if (watch('type')?.label !== 'Banner') {
       await mutate({
         type_of_page: val.type?.label ?? pageData.type_of_page,
-        type: val.type?.label ?? pageData.type,
+        type: val.type?.value ?? pageData.type,
         name: val.name ?? pageData.name,
         content_ids: contentIds ?? pageData.content_ids?.map((a) => a.id),
       } as any);
     } else {
       const formData = new FormData();
       formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
-      formData.append('type', val.type?.label ?? pageData.type);
+      formData.append('type', val.type?.value ?? pageData.type);
       formData.append('name', val.name ?? pageData.name);
       formData.append('banner_image', bannerImage[0]);
       formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));

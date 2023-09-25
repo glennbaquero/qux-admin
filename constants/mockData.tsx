@@ -157,10 +157,6 @@ export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
     key: 'weight',
   },
   {
-    name: 'Type',
-    key: 'type',
-  },
-  {
     name: 'Shipping Fee',
     key: 'shipping_fixed',
   },
@@ -194,6 +190,10 @@ export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   {
     name: 'Rating',
     key: 'rating',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
   },
 ];
 
@@ -299,6 +299,7 @@ export const newAccountType = [
 ];
 
 export const accountStatus = ['Active', 'Inactive'];
+export const affiliateStatus = ['Approve', 'Reject'];
 export const boxStatus = ['Active', 'Ban'];
 
 export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/05/2022', 'Nudity: 19/05/2022'];

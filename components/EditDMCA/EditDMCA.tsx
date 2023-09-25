@@ -17,18 +17,15 @@ const EditDMCA: FC = () => {
   const dmcaId = useById((e) => e.id);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { data } = useQuery(['dmcaById', dmcaId], FETCH_DMCA_ID, errorHandler);
-  const { mutate } = useMutation(
-    (variable) => axios.post(`${STAGING_URL}/admin/dmca/${dmcaId}/update-case`, variable, options),
-    {
-      onSuccess: ({ data }) => {
-        toast(`Successfully ${data.status.message}`);
-        setCurrentNav('all-dmca');
-      },
-      onError: () => {
-        toast(`Failed to update DMCA `, { status: 'error' });
-      },
-    }
-  );
+  const { mutate } = useMutation((variable) => axios.post(`${STAGING_URL}/admin/upload/Portal/1`, variable, options), {
+    onSuccess: ({ data }) => {
+      toast(`Successfully ${data.status.message}`);
+      setCurrentNav('all-dmca');
+    },
+    onError: () => {
+      toast(`Failed to update DMCA `, { status: 'error' });
+    },
+  });
 
   const methods = useForm();
 
@@ -111,7 +108,7 @@ const EditDMCA: FC = () => {
     formData.append('retraction_reason', val.retraction_reason ?? data?.data?.retraction?.reason);
     formData.append('alleged_infringer_counter_notice', JSON.stringify(counter_notice_form));
     formData.append('court_order', JSON.stringify(court_order_form));
-    formData.append('court_order_file', val.court_order_file ? val.court_order_file[0] : null);
+    formData.append('file', val.court_order_file ? val.court_order_file[0] : null);
     mutate(formData as any);
   };
 
