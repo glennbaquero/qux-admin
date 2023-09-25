@@ -109,6 +109,8 @@ export interface UserInfoProps {
   link_products: [];
   affiliates_discount: any;
   affiliates_code: string;
+  livestream_key: string;
+  active_livestream: string;
 }
 
 export interface UnusedTokenProps {
