@@ -23,8 +23,12 @@ const Setting: FC = () => {
   const [passwordOnPurchase, setPasswordOnPurchase] = useState(response?.settings?.required_password_onpurchase);
   const [passwordOnProfile, setPasswordOnProfile] = useState(response?.settings?.required_password_onprofile);
   const [showStore, setShowStore] = useState(response?.settings?.show_store);
+  const [checkoutPayment, setCheckoutPayment] = useState(
+    response?.settings?.checkout_payment === 'quxpayment' ? true : false
+  );
 
   const video_player = videoPlayer ? 'newpipe' : 'skytube';
+  const checkout_payment = checkoutPayment ? 'quxpayment' : 'authorizenet';
 
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/app/update/settings`, variable, options),
@@ -45,6 +49,7 @@ const Setting: FC = () => {
       required_password_onpurchase: passwordOnPurchase,
       required_password_onprofile: passwordOnProfile,
       show_store: showStore,
+      checkout_payment: checkout_payment,
     } as any);
   };
 
@@ -133,6 +138,25 @@ const Setting: FC = () => {
                   />
                   <FormLabel htmlFor="show_store" mb="0" ml="3">
                     Yes
+                  </FormLabel>
+                </FormControl>
+
+                <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
+                  Qux Web Store Checkout Payment
+                </Text>
+
+                <FormControl display="flex" alignItems="left">
+                  <FormLabel htmlFor="checkout_payment" mb="0">
+                    AuthorizeNet
+                  </FormLabel>
+                  <Switch
+                    id="checkout_payment"
+                    onChange={(): void => setCheckoutPayment(!checkoutPayment)}
+                    isChecked={checkoutPayment}
+                    size="lg"
+                  />
+                  <FormLabel htmlFor="checkout_payment" mb="0" ml="3">
+                    Qux Payment
                   </FormLabel>
                 </FormControl>
               </Stack>
