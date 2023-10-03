@@ -1,13 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Button, FormControl, FormLabel, Stack, Switch, Text } from '@chakra-ui/react';
+import FormContainer from '@components/FormContainer';
 import PageContainer from '@components/PageContainer';
+import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_SETTINGS, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import _ from 'lodash';
-import { FC, useState } from 'react';
-import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
+import { FC, ReactElement, useState } from 'react';
+import { Controller, FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
@@ -24,11 +26,13 @@ const Setting: FC = () => {
   const [passwordOnProfile, setPasswordOnProfile] = useState(response?.settings?.required_password_onprofile);
   const [showStore, setShowStore] = useState(response?.settings?.show_store);
   const [checkoutPayment, setCheckoutPayment] = useState(
-    response?.settings?.checkout_payment === 'quxpayment' ? true : false
+    response?.settings?.checkout_payment === 'authorize_quxpayment' ? true : false
   );
+  const [apiKey, setApiKey] = useState(response?.settings?.api_key);
+  const [secretKey, setSecretKey] = useState(response?.settings?.secret_key);
 
   const video_player = videoPlayer ? 'newpipe' : 'skytube';
-  const checkout_payment = checkoutPayment ? 'quxpayment' : 'authorizenet';
+  const checkout_payment = checkoutPayment ? 'authorize_quxpayment' : 'authorizenet';
 
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/app/update/settings`, variable, options),
@@ -50,6 +54,8 @@ const Setting: FC = () => {
       required_password_onprofile: passwordOnProfile,
       show_store: showStore,
       checkout_payment: checkout_payment,
+      api_key: apiKey,
+      secret_key: secretKey,
     } as any);
   };
 
@@ -156,9 +162,38 @@ const Setting: FC = () => {
                     size="lg"
                   />
                   <FormLabel htmlFor="checkout_payment" mb="0" ml="3">
-                    Qux Payment
+                    AuthorizeNet & Qux Payment
                   </FormLabel>
                 </FormControl>
+                <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
+                  AuthorizeNet Keys
+                </Text>
+                <FormContainer label="API Key">
+                  <Controller
+                    name="api_key"
+                    render={({ field: { onBlur, value } }): ReactElement => (
+                      <TextField
+                        type="text"
+                        value={value ?? response?.settings?.api_key}
+                        onChange={(e): void => setApiKey(e.target.value)}
+                        onBlur={onBlur}
+                      />
+                    )}
+                  />
+                </FormContainer>
+                <FormContainer label="Secret Key">
+                  <Controller
+                    name="secret_key"
+                    render={({ field: { onBlur, value } }): ReactElement => (
+                      <TextField
+                        type="text"
+                        value={value ?? response?.settings?.secret_key}
+                        onChange={(e): void => setSecretKey(e.target.value)}
+                        onBlur={onBlur}
+                      />
+                    )}
+                  />
+                </FormContainer>
               </Stack>
             </Box>
           )}
