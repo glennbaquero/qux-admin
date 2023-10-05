@@ -58,6 +58,47 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const AFFILIATE_HEADING = (): any => [
+  {
+    name: 'User',
+    key: 'user',
+  },
+  {
+    name: 'Code',
+    key: 'code',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const AFFILIATE_CODE_ORDER_HEADING = (): any => [
+  {
+    name: 'Date',
+    key: 'order_created_date',
+  },
+  {
+    name: 'Order',
+    key: 'reference_number',
+  },
+  {
+    name: 'Total',
+    key: 'original_total_amount',
+  },
+  {
+    name: 'Customer',
+    key: 'customer',
+  },
+  {
+    name: 'Commission',
+    key: 'commission',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
 export const MERCHANT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

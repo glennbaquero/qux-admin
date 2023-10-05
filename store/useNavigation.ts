@@ -54,6 +54,9 @@ export type Pages =
   | 'ads-edit'
   | 'all-qux-product'
   | 'qux-product'
+  | 'all-affiliate-codes'
+  | 'affiliate-codes'
+  | 'edit-affiliate-code'
   | 'setting';
 
 type UseNavigationProps = {

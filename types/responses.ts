@@ -87,6 +87,27 @@ export interface WithdrawsData {
   amount: number;
 }
 
+export interface AffiliateCodeOrderData {
+  id: number;
+  reference_number: string;
+  original_total_amount: number;
+  customer: string;
+  order_created_date: number;
+  commission: number;
+}
+
+export interface AffiliateCodesData {
+  id: string;
+  code: string;
+  user: string;
+  visitor_count: number;
+  purchase_count: number;
+  conversion: number;
+  net: number;
+  revenue: number;
+  gross: number;
+}
+
 export interface AdsData {
   id: number;
   email: string;
@@ -218,6 +239,16 @@ export interface Products {
   meta: ResponseMeta;
 }
 
+export interface Affiliates {
+  data: AffiliateCodesData[];
+  meta: ResponseMeta;
+}
+
+export interface AffiliateCodeOrders {
+  data: AffiliateCodeOrderData[];
+  meta: ResponseMeta;
+}
+
 export type ResponseTypes =
   | UserData[]
   | PortalData[]
@@ -229,4 +260,6 @@ export type ResponseTypes =
   | WithdrawsData[]
   | ProductsData[]
   | ACHData[]
-  | DMCAData[];
+  | DMCAData[]
+  | AffiliateCodesData[]
+  | AffiliateCodeOrderData[];

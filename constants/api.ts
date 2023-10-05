@@ -1,7 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import { QueryFunctionContext } from 'react-query';
-import { ACH, Ads, DMCA, Merchant, Orders, Portals, Products, Users, Withdraws } from 'types/responses';
+import {
+  ACH,
+  Ads,
+  AffiliateCodeOrders,
+  Affiliates,
+  DMCA,
+  Merchant,
+  Orders,
+  Portals,
+  Products,
+  Users,
+  Withdraws,
+} from 'types/responses';
 import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
@@ -37,6 +49,12 @@ export const FETCH_BANNED_USERS = async ({ queryKey }: QueryFunctionContext): Pr
 export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
   await getData<Portals>(`admin/portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_AFFILIATE_CODES = async ({ queryKey }: QueryFunctionContext): Promise<Affiliates> =>
+  await getData<Affiliates>(`admin/affiliates/codes?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_AFFILIATE_CODE_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<AffiliateCodeOrders> =>
+  await getData<AffiliateCodeOrders>(`admin/affiliates/code/${queryKey[1]}/orders?page=${queryKey[2]}`);
+
 export const FETCH_PORTALS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/portal/${queryKey[1]}/show`);
 
@@ -63,6 +81,9 @@ export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Prom
 
 export const FETCH_SKU_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/sku/${queryKey[1]}/show`);
+
+export const FETCH_AFFILIATE_CODE = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/affiliates/code/${queryKey[1]}/show`);
 
 export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`);

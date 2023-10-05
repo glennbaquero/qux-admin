@@ -148,7 +148,7 @@ const Setting: FC = () => {
                 </FormControl>
 
                 <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
-                  Qux Web Store Checkout Payment
+                  Checkout Payment
                 </Text>
 
                 <FormControl display="flex" alignItems="left">

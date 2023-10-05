@@ -1,5 +1,6 @@
 import AddNewUser from '@components/AddNewUser';
 import EditAffiliate from '@components/EditAffiliate';
+import EditAffiliateCode from '@components/EditAffiliateCode';
 import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
 import EditOrder from '@components/EditOrder/EditOrder';
@@ -34,6 +35,7 @@ import EditAds from '@components/EditAds/EditAds';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
+import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -104,6 +106,9 @@ const Navigation: FC = () => {
     'add-new-product': <AddProduct />,
     'edit-sku': <EditSKU />,
     'add-sku': <AddSKU />,
+    'all-affiliate-codes': <AffiliateCodeList />,
+    'affiliate-codes': <AffiliateCodeList />,
+    'edit-affiliate-code': <EditAffiliateCode />,
   };
   return screen[currentNav];
 };

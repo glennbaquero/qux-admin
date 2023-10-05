@@ -138,51 +138,56 @@ const TableController: FC<TableControllerProps> = ({
       <Box>
         <Flex mt="14px" justifyContent="space-between">
           <Flex>
-            <Box mr="3">
-              <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
-                <InputLeftElement pointerEvents="none">
-                  <SearchIcon color="#FFFFFF" />
-                </InputLeftElement>
-                <Input
-                  type="text"
-                  placeholder="Search..."
-                  color="#FFFFFF"
-                  _placeholder={{
-                    color: '#FFFFFF',
-                  }}
-                  fontSize="14px"
-                  fontWeight="400"
-                  lineHeight="16px"
-                  onChange={(e): void => {
-                    setSearchText(e.target.value);
-                  }}
-                />
-              </InputGroup>
-            </Box>
+            {name != '' && (
+              <>
+                <Box mr="3">
+                  <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
+                    <InputLeftElement pointerEvents="none">
+                      <SearchIcon color="#FFFFFF" />
+                    </InputLeftElement>
+                    <Input
+                      type="text"
+                      placeholder="Search..."
+                      color="#FFFFFF"
+                      _placeholder={{
+                        color: '#FFFFFF',
+                      }}
+                      fontSize="14px"
+                      fontWeight="400"
+                      lineHeight="16px"
+                      onChange={(e): void => {
+                        setSearchText(e.target.value);
+                      }}
+                    />
+                  </InputGroup>
+                </Box>
 
-            <Box>
-              <Select
-                fontWeight={500}
-                fontSize="14px"
-                lineHeight="1rem"
-                placeholder="Bulk Actions"
-                bg="white"
-                color="black"
-                mr="3rem"
-                onChange={(e): void => setBulkValue(e.target.value)}
-              >
-                {selectOptions?.map((option) => (
-                  <>
-                    <option value={option.key}>{option.name}</option>
-                  </>
-                ))}
-              </Select>
-            </Box>
-            <Box mx="3">
-              <Button variant="simple" onClick={bulkActionButton}>
-                Apply
-              </Button>
-            </Box>
+                <Box>
+                  <Select
+                    fontWeight={500}
+                    fontSize="14px"
+                    lineHeight="1rem"
+                    placeholder="Bulk Actions"
+                    bg="white"
+                    color="black"
+                    mr="3rem"
+                    onChange={(e): void => setBulkValue(e.target.value)}
+                  >
+                    {selectOptions?.map((option) => (
+                      <>
+                        <option value={option.key}>{option.name}</option>
+                      </>
+                    ))}
+                  </Select>
+                </Box>
+                <Box mx="3">
+                  <Button variant="simple" onClick={bulkActionButton}>
+                    Apply
+                  </Button>
+                </Box>
+              </>
+            )}
+
             {name === 'All Users' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>
                 Add User
