@@ -47,11 +47,7 @@ const EditAffiliateCode: FC = () => {
             </Text>
             <Text fontSize="24px" align="center" mt="29px" mb="30px" mr="30px">
               ${data?.data?.gross}
-              <Text fontSize="10px">Gross</Text>
-            </Text>
-            <Text fontSize="24px" align="center" mt="29px" mb="30px">
-              ${data?.data?.net}
-              <Text fontSize="10px">Net</Text>
+              <Text fontSize="10px">Commission</Text>
             </Text>
           </Flex>
         </Box>
