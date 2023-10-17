@@ -25,8 +25,11 @@ import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
+import WebStoreAllOrders from '@components/NavLists/WebStoreOrders/WebStoreAllOrders';
 import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
+
+import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
@@ -58,8 +61,9 @@ const Navigation: FC = () => {
     'all-users': <AllUsers />,
     'all-affiliates': <AllAffiliates />,
     'edit-order': <EditOrder />,
-    orders: <AllOrders />,
+    'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
+    orders: <WebStoreAllOrders />,
     'all-withdraw': <AllWithdraws />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
@@ -76,6 +80,7 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
+    'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
@@ -101,12 +106,12 @@ const Navigation: FC = () => {
     'all-ach': <AllAchFiles />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
-    'all-qux-product': <AllProducts />,
-    'qux-product': <AllProducts />,
+    products: <AllProducts />,
+    'qux-webstore': <AllProducts />,
     'add-new-product': <AddProduct />,
     'edit-sku': <EditSKU />,
     'add-sku': <AddSKU />,
-    'all-affiliate-codes': <AffiliateCodeList />,
+    affiliates: <AffiliateCodeList />,
     'affiliate-codes': <AffiliateCodeList />,
     'edit-affiliate-code': <EditAffiliateCode />,
   };

@@ -64,6 +64,11 @@ export const FETCH_BANNED_PORTALS = async ({ queryKey }: QueryFunctionContext): 
 export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
   await getData<Portals>(`admin/portal/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
+  await getData<Orders>(
+    `admin/orders?from_webstore=1&search=${queryKey[1]}&page=${queryKey[2]}&recurring_payment_type=${queryKey[3]}&paid_recurring=${queryKey[4]}`
+  );
+
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
 

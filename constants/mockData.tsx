@@ -161,6 +161,41 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'User',
+    key: 'fullname',
+  },
+  {
+    name: 'Reference #',
+    key: 'reference_number',
+  },
+  {
+    name: 'Amount',
+    key: 'amount',
+  },
+  {
+    name: 'Cycle',
+    key: 'recurring_type',
+  },
+  {
+    name: 'Status',
+    key: 'recurring_payment_status',
+  },
+  {
+    name: 'Payment Date',
+    key: 'next_recurring_payment',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -359,3 +394,37 @@ export const dmcaRetractionTypes = [
 ];
 
 export const statisticFilters = ['day', 'monthly', 'yearly'];
+
+export const quxProductTypes = [
+  {
+    name: 'Physical',
+    categories: [
+      {
+        name: 'Hardware',
+      },
+      {
+        name: 'Remote',
+      },
+      {
+        name: 'TV',
+      },
+    ],
+    has_weight: true,
+    has_shipping_fee: true,
+    recurring: false,
+  },
+  {
+    name: 'Digital',
+    categories: [
+      {
+        name: 'TV',
+      },
+      {
+        name: 'Subscription',
+      },
+    ],
+    has_weight: false,
+    has_shipping_fee: false,
+    recurring: true,
+  },
+];
