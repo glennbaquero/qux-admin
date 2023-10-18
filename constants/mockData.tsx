@@ -175,6 +175,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'reference_number',
   },
   {
+    name: 'Product',
+    key: 'product_name',
+  },
+  {
     name: 'Amount',
     key: 'amount',
   },
