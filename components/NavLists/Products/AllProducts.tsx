@@ -34,7 +34,7 @@ const AllProducts: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'products') {
+    if (currentNav === 'all-qux-product') {
       nextPrevPage(1);
     }
   }, [currentNav, nextPrevPage]);
@@ -73,7 +73,7 @@ const AllProducts: FC = () => {
                 {
                   title: 'Edit Product',
                   onClick: (): void => {
-                    setPage('edit-qux-product');
+                    setPage('edit-product');
                     setProductId(+id);
                     nextPrevPage(1);
                   },

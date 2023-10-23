@@ -35,7 +35,7 @@ const AllOrders: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Orders from QuxBox"
+        name="All Orders"
         currentPage={response?.meta.current_page}
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}

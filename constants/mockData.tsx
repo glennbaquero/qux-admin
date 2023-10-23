@@ -58,47 +58,6 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
-export const AFFILIATE_HEADING = (): any => [
-  {
-    name: 'User',
-    key: 'user',
-  },
-  {
-    name: 'Code',
-    key: 'code',
-  },
-  {
-    name: 'Action',
-    key: 'actions',
-  },
-];
-
-export const AFFILIATE_CODE_ORDER_HEADING = (): any => [
-  {
-    name: 'Date',
-    key: 'order_created_date',
-  },
-  {
-    name: 'Order',
-    key: 'reference_number',
-  },
-  {
-    name: 'Total',
-    key: 'original_total_amount',
-  },
-  {
-    name: 'Customer',
-    key: 'customer',
-  },
-  {
-    name: 'Commission',
-    key: 'commission',
-  },
-  {
-    name: 'Action',
-    key: 'actions',
-  },
-];
 export const MERCHANT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -154,45 +113,6 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   {
     name: 'Bank',
     key: 'bank_name',
-  },
-  {
-    name: 'Action',
-    key: 'actions',
-  },
-];
-
-export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
-  {
-    name: <Checkbox bg="white" onChange={onClick} />,
-    key: 'check_box',
-  },
-  {
-    name: 'User',
-    key: 'fullname',
-  },
-  {
-    name: 'Reference #',
-    key: 'reference_number',
-  },
-  {
-    name: 'Product',
-    key: 'product_name',
-  },
-  {
-    name: 'Amount',
-    key: 'amount',
-  },
-  {
-    name: 'Cycle',
-    key: 'recurring_type',
-  },
-  {
-    name: 'Status',
-    key: 'recurring_payment_status',
-  },
-  {
-    name: 'Payment Date',
-    key: 'next_recurring_payment',
   },
   {
     name: 'Action',
@@ -398,37 +318,3 @@ export const dmcaRetractionTypes = [
 ];
 
 export const statisticFilters = ['day', 'monthly', 'yearly'];
-
-export const quxProductTypes = [
-  {
-    name: 'Physical',
-    categories: [
-      {
-        name: 'Hardware',
-      },
-      {
-        name: 'Remote',
-      },
-      {
-        name: 'TV',
-      },
-    ],
-    has_weight: true,
-    has_shipping_fee: true,
-    recurring: false,
-  },
-  {
-    name: 'Digital',
-    categories: [
-      {
-        name: 'TV',
-      },
-      {
-        name: 'Subscription',
-      },
-    ],
-    has_weight: false,
-    has_shipping_fee: false,
-    recurring: true,
-  },
-];

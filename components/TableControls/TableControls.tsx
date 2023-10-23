@@ -21,19 +21,10 @@ type TableControllerProps = {
     key: string;
     name: string;
   }[];
-  filterOptions1?: {
-    key: string;
-    name: string;
-  }[];
   banUrl?: string;
   deleteUrl?: string;
   unbanUrl?: string;
   updateUrl?: string;
-  exportUrl?: string;
-  setFilterType0?: any;
-  setFilterType1?: any;
-  filterType0?: any;
-  filterType1?: any;
 };
 
 const TableController: FC<TableControllerProps> = ({
@@ -41,26 +32,18 @@ const TableController: FC<TableControllerProps> = ({
   currentPage,
   lastPage,
   selectOptions,
-  filterOptions1,
   onNext,
   onPrev,
   deleteUrl,
   banUrl,
   unbanUrl,
   updateUrl,
-  exportUrl,
-  setFilterType0,
-  setFilterType1,
-  filterType0,
-  filterType1,
 }) => {
   const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
 
   const [bulkValue, setBulkValue] = useState('');
-  // const [filterType0, setFilterType0] = useState('');
-  // const [filterType1, setFilterType1] = useState('');
 
   const { mutate: bulkDeleteMutation } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/${deleteUrl}`, variable, options),
@@ -114,26 +97,6 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
-  const { mutate: exportMutation } = useMutation(
-    () =>
-      axios.get(`${STAGING_URL}/${exportUrl}&recurring_type=${filterType0}&paid_recurring=${filterType1}`, {
-        ...options,
-        responseType: 'blob',
-      }),
-    {
-      onSuccess: (data) => {
-        const url = window.URL.createObjectURL(data.data);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Exported Orders';
-        a.click();
-        a.remove();
-        toast('Successful exporting data');
-      },
-      onError: () => toast('Failed to exporting data'),
-    }
-  );
-
   const bulkActionButton = (): void => {
     if (name === 'All Users') {
       bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
@@ -175,98 +138,51 @@ const TableController: FC<TableControllerProps> = ({
       <Box>
         <Flex mt="14px" justifyContent="space-between">
           <Flex>
-            {name != '' && (
-              <>
-                <Box mr="3">
-                  <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
-                    <InputLeftElement pointerEvents="none">
-                      <SearchIcon color="#FFFFFF" />
-                    </InputLeftElement>
-                    <Input
-                      type="text"
-                      placeholder="Search..."
-                      color="#FFFFFF"
-                      _placeholder={{
-                        color: '#FFFFFF',
-                      }}
-                      fontSize="14px"
-                      fontWeight="400"
-                      lineHeight="16px"
-                      onChange={(e): void => {
-                        setSearchText(e.target.value);
-                      }}
-                    />
-                  </InputGroup>
-                </Box>
-                {name != 'All Orders' ? (
-                  <>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Bulk Actions"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setBulkValue(e.target.value)}
-                      >
-                        {selectOptions?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
-                    <Box mx="3">
-                      <Button variant="simple" onClick={bulkActionButton}>
-                        Apply
-                      </Button>
-                    </Box>
-                  </>
-                ) : (
-                  <>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by recurring type"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType0(e.target.value)}
-                      >
-                        {selectOptions?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by payment status"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType1(e.target.value)}
-                      >
-                        {filterOptions1?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
-                  </>
-                )}
-              </>
-            )}
+            <Box mr="3">
+              <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
+                <InputLeftElement pointerEvents="none">
+                  <SearchIcon color="#FFFFFF" />
+                </InputLeftElement>
+                <Input
+                  type="text"
+                  placeholder="Search..."
+                  color="#FFFFFF"
+                  _placeholder={{
+                    color: '#FFFFFF',
+                  }}
+                  fontSize="14px"
+                  fontWeight="400"
+                  lineHeight="16px"
+                  onChange={(e): void => {
+                    setSearchText(e.target.value);
+                  }}
+                />
+              </InputGroup>
+            </Box>
 
+            <Box>
+              <Select
+                fontWeight={500}
+                fontSize="14px"
+                lineHeight="1rem"
+                placeholder="Bulk Actions"
+                bg="white"
+                color="black"
+                mr="3rem"
+                onChange={(e): void => setBulkValue(e.target.value)}
+              >
+                {selectOptions?.map((option) => (
+                  <>
+                    <option value={option.key}>{option.name}</option>
+                  </>
+                ))}
+              </Select>
+            </Box>
+            <Box mx="3">
+              <Button variant="simple" onClick={bulkActionButton}>
+                Apply
+              </Button>
+            </Box>
             {name === 'All Users' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>
                 Add User
@@ -275,11 +191,6 @@ const TableController: FC<TableControllerProps> = ({
             {name === 'All Qux Products' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-product')}>
                 Add Product
-              </Button>
-            )}
-            {name === 'All Orders' && (
-              <Button variant="add" onClick={(): void => exportMutation()}>
-                Export
               </Button>
             )}
           </Flex>
