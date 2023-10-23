@@ -13,6 +13,7 @@ const ProductInfo: FC<{ data?: any }> = ({ data }) => {
   const setProductId = useById((e) => e.setId);
   const [recurringMonthly] = useState(data?.recurring_monthly);
   const [recurringYearly] = useState(data?.recurring_yearly);
+  localStorage.setItem('product', JSON.stringify(data));
   return (
     <Box bg="gray.600" w="auto" h="auto" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="5rem">
@@ -97,7 +98,7 @@ const ProductInfo: FC<{ data?: any }> = ({ data }) => {
           <Reports data={data?.reports} title="Product Reports" />
         </Box>
         <Stack direction="row" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('qux-product')}>
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('qux-webstore')}>
             Cancel
           </Button>
 

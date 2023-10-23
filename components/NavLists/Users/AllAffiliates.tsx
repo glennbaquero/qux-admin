@@ -32,7 +32,7 @@ const AllUsers: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'user-account-manager') {
+    if (currentNav === 'affiliate-codes') {
       setPage(1);
     }
   }, [currentNav, setPage]);

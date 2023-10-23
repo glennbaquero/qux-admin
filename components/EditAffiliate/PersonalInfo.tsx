@@ -179,7 +179,7 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
         </Box>
 
         <Stack direction="row" justifyContent="flex-end">
-          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
+          <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('affiliate-codes')}>
             Cancel
           </Button>
           <Button
