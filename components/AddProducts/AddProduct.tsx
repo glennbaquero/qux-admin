@@ -16,7 +16,7 @@ const AddProduct: FC = () => {
   const { mutate } = useMutation((variable) => axios.post(`${STAGING_URL}/admin/products/store`, variable, options), {
     onSuccess: ({ data }) => {
       toast(`Successfully ${data.status.message}`);
-      setCurrentNav('qux-product');
+      setCurrentNav('qux-webstore');
     },
     onError: () => {
       toast(`Failed to add product `, { status: 'error' });
@@ -30,15 +30,22 @@ const AddProduct: FC = () => {
 
     formData.append('name', val.name);
     formData.append('description', val.description);
-    formData.append('shipping_fixed', val.shipping_fixed);
-    formData.append('weight', val.weight);
     formData.append('main_image', val.main_image ? val.main_image[0] : null);
     formData.append('image_2', val.image_2 ? val.image_2[0] : null);
     formData.append('image_3', val.image_3 ? val.image_3[0] : null);
     formData.append('image_4', val.image_4 ? val.image_4[0] : null);
     formData.append('image_5', val.image_5 ? val.image_5[0] : null);
-    formData.append('recurring_monthly', val.recurring_monthly);
-    formData.append('recurring_yearly', val.recurring_yearly);
+    formData.append('webstore_type', val.type?.name);
+    formData.append('webstore_category', val.category?.name);
+
+    if (val.type?.name === 'Digital') {
+      formData.append('recurring_monthly', val.recurring_monthly ?? false);
+      formData.append('recurring_yearly', val.recurring_yearly ?? false);
+    } else {
+      formData.append('shipping_fixed', val.shipping_fixed);
+      formData.append('weight', val.weight);
+    }
+
     mutate(formData as any);
   };
 
