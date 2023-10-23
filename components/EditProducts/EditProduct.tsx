@@ -23,7 +23,7 @@ const EditProduct: FC = () => {
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
-        setCurrentNav('products');
+        setCurrentNav('qux-product');
       },
       onError: () => {
         toast(`Failed to update Product `, { status: 'error' });

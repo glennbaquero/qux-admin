@@ -20,7 +20,7 @@ const EditSKU: FC = () => {
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
-        setCurrentNav('qux-webstore');
+        setCurrentNav('qux-product');
       },
       onError: () => {
         toast(`Failed to update Product `, { status: 'error' });
@@ -33,15 +33,12 @@ const EditSKU: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
 
-    formData.append('sku', val.sku ?? null);
     if (val.name) {
       formData.append('name', val.name ?? null);
     }
 
     formData.append('stocks', val.stocks ?? 0);
     formData.append('price', val.price ?? 0);
-    formData.append('monthly_price', val.monthly_price ?? 0);
-    formData.append('yearly_price', val.yearly_price ?? 0);
 
     if (val.sku_image) {
       formData.append('sku_image', val.sku_image ? val.sku_image[0] : null);

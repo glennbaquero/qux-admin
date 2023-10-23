@@ -1,6 +1,5 @@
 import AddNewUser from '@components/AddNewUser';
 import EditAffiliate from '@components/EditAffiliate';
-import EditAffiliateCode from '@components/EditAffiliateCode';
 import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
 import EditOrder from '@components/EditOrder/EditOrder';
@@ -25,11 +24,8 @@ import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
-import WebStoreAllOrders from '@components/NavLists/WebStoreOrders/WebStoreAllOrders';
 import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
-
-import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
@@ -38,7 +34,6 @@ import EditAds from '@components/EditAds/EditAds';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
-import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -61,9 +56,8 @@ const Navigation: FC = () => {
     'all-users': <AllUsers />,
     'all-affiliates': <AllAffiliates />,
     'edit-order': <EditOrder />,
-    'merchant-orders': <AllOrders />,
+    orders: <AllOrders />,
     'all-orders': <AllOrders />,
-    orders: <WebStoreAllOrders />,
     'all-withdraw': <AllWithdraws />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
@@ -80,7 +74,6 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
-    'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
@@ -106,14 +99,11 @@ const Navigation: FC = () => {
     'all-ach': <AllAchFiles />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
-    products: <AllProducts />,
-    'qux-webstore': <AllProducts />,
+    'all-qux-product': <AllProducts />,
+    'qux-product': <AllProducts />,
     'add-new-product': <AddProduct />,
     'edit-sku': <EditSKU />,
     'add-sku': <AddSKU />,
-    affiliates: <AffiliateCodeList />,
-    'affiliate-codes': <AffiliateCodeList />,
-    'edit-affiliate-code': <EditAffiliateCode />,
   };
   return screen[currentNav];
 };

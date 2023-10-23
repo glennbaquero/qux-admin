@@ -6,9 +6,8 @@ export type Pages =
   | 'add-new-user'
   | 'all-users'
   | 'all-affiliates'
-  | 'merchant-orders'
-  | 'all-orders'
   | 'orders'
+  | 'all-orders'
   | 'edit-order'
   | 'banned-box'
   | 'reported-user'
@@ -25,7 +24,6 @@ export type Pages =
   | 'reported-stores'
   | 'banned-stores'
   | 'edit-product'
-  | 'edit-qux-product'
   | 'edit-sku'
   | 'add-new-product'
   | 'add-sku'
@@ -54,11 +52,8 @@ export type Pages =
   | 'all-dmca'
   | 'dmca-edit'
   | 'ads-edit'
-  | 'products'
-  | 'qux-webstore'
-  | 'affiliates'
-  | 'affiliate-codes'
-  | 'edit-affiliate-code'
+  | 'all-qux-product'
+  | 'qux-product'
   | 'setting';
 
 type UseNavigationProps = {

@@ -5,7 +5,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
@@ -17,13 +17,6 @@ const AddNewPage: FC = () => {
   const { handleSubmit, watch } = methods;
   const setNav = useNavigation((e) => e.setPage);
   const bannerImage = watch('banner_image');
-  const [carouselContents, setCarouselContents] = useState([
-    {
-      type: '',
-      image: '',
-      content_id: '',
-    },
-  ]);
 
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/store-page/create`, variable, options),
@@ -47,30 +40,14 @@ const AddNewPage: FC = () => {
         type: val.type?.value,
         name: val.name,
         content_ids: contentIds,
-        section_types: val.section_types,
-        carousel_data: carouselContents,
       } as any);
-    } else if (val.type?.type_of_page === 'Banner') {
-      const formData = new FormData();
-      formData.append('type_of_page', val.type?.type_of_page);
-      formData.append('type', val.type?.value);
-      formData.append('name', val.name);
-      formData.append('banner_image', bannerImage[0]);
-
-      carouselContents.forEach((carouselData, key) => {
-        formData.append('image[' + key + ']', carouselData.image);
-        formData.append('section_types[' + key + ']', carouselData.type);
-        formData.append('content_id[' + key + ']', carouselData.content_id);
-      });
-
-      await mutate(formData as any);
     } else {
       const formData = new FormData();
       formData.append('type_of_page', val.type?.type_of_page);
       formData.append('type', val.type?.value);
       formData.append('name', val.name);
       formData.append('banner_image', bannerImage[0]);
-
+      formData.append('content_ids', contentIds);
       await mutate(formData as any);
     }
   };
@@ -90,11 +67,7 @@ const AddNewPage: FC = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
             <Stack bg="gray.600" w="540px" h="auto" mr="24px" borderRadius="10px" spacing="2rem">
-              <AddPageInfo
-                payloads={payloads}
-                carouselContents={carouselContents}
-                setCarouselContents={setCarouselContents}
-              />
+              <AddPageInfo payloads={payloads} />
               <Stack direction="row" spacing="23px" justifyContent="flex-end" px="30px" pb="2rem">
                 <Button
                   borderRadius="5px"
