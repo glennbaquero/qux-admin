@@ -38,15 +38,20 @@ const EditQuxProduct: FC = () => {
 
     formData.append('name', val.name ?? data?.data?.name);
     formData.append('description', val.description ?? data?.data?.description);
-    formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
-    formData.append('weight', val.weight ?? data?.data?.weight);
+
+    if (val.type?.name === 'Digital') {
+      formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
+      formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
+    } else {
+      formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
+      formData.append('weight', val.weight ?? data?.data?.weight);
+    }
+
     formData.append('main_image', val.main_image ? val.main_image[0] : null);
     formData.append('image_2', val.image_2 ? val.image_2[0] : null);
     formData.append('image_3', val.image_3 ? val.image_3[0] : null);
     formData.append('image_4', val.image_4 ? val.image_4[0] : null);
     formData.append('image_5', val.image_5 ? val.image_5[0] : null);
-    formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
-    formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
     mutate(formData as any);
   };
 
