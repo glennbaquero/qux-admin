@@ -1,0 +1,82 @@
+import { Flex, Text } from '@chakra-ui/react';
+import PageContainer from '@components/PageContainer';
+import useById from '@store/useById';
+import useNavigation from '@store/useNavigation';
+import axios from 'axios';
+import { FETCH_PRODUCT_ID, options } from 'constants/api';
+import { STAGING_URL } from 'constants/url';
+import { FC } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMutation, useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+import { toast } from 'utils/toast';
+import ImageInfo from './ImageInfo';
+import ProductInfo from './ProductInfo';
+import SKUListInfo from './SKUListInfo';
+
+const EditQuxProduct: FC = () => {
+  const productId = useById((e) => e.id);
+  const { data } = useQuery(['productId', productId], FETCH_PRODUCT_ID, errorHandler);
+  const setCurrentNav = useNavigation((e) => e.setPage);
+  const { mutate } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/products/${productId}/update/`, variable, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        setCurrentNav('products');
+      },
+      onError: () => {
+        toast(`Failed to update Product `, { status: 'error' });
+      },
+    }
+  );
+
+  const methods = useForm();
+  const { handleSubmit } = methods;
+  const onSubmit = async (val): Promise<void> => {
+    const formData = new FormData();
+
+    formData.append('name', val.name ?? data?.data?.name);
+    formData.append('description', val.description ?? data?.data?.description);
+
+    if (val.type?.name === 'Digital') {
+      formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
+      formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
+    } else {
+      formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
+      formData.append('weight', val.weight ?? data?.data?.weight);
+    }
+
+    formData.append('main_image', val.main_image ? val.main_image[0] : null);
+    formData.append('image_2', val.image_2 ? val.image_2[0] : null);
+    formData.append('image_3', val.image_3 ? val.image_3[0] : null);
+    formData.append('image_4', val.image_4 ? val.image_4[0] : null);
+    formData.append('image_5', val.image_5 ? val.image_5[0] : null);
+    mutate(formData as any);
+  };
+
+  return (
+    <PageContainer>
+      <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+        {data?.data?.name}
+      </Text>
+
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Flex>
+            <ProductInfo data={data?.data} />
+            <ImageInfo data={data?.data} />
+            {/* <Box d="flex" justifyContent="flex-end">
+            <Button borderRadius="5px" variant="transparent" type="submit">
+              Accept Change
+            </Button>
+          </Box> */}
+          </Flex>
+        </form>
+        <SKUListInfo data={data?.data} />
+      </FormProvider>
+    </PageContainer>
+  );
+};
+
+export default EditQuxProduct;
