@@ -5,7 +5,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_SKU_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -30,6 +30,13 @@ const EditSKU: FC = () => {
     }
   );
 
+  const [channel, setChannel] = useState([
+    {
+      name: '',
+      image: '',
+    },
+  ]);
+
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -44,6 +51,16 @@ const EditSKU: FC = () => {
     formData.append('image_3', val.image_3 ? val.image_3[0] : null);
     formData.append('image_4', val.image_4 ? val.image_4[0] : null);
     formData.append('image_5', val.image_5 ? val.image_5[0] : null);
+
+    formData.append('monthly_price', val.monthly_price ?? data?.data?.monthly_price);
+    formData.append('yearly_price', val.yearly_price ?? data?.data?.yearly_price);
+    formData.append('is_option', val.is_option ?? data?.data?.is_option);
+
+    channel.forEach((channelData, key) => {
+      formData.append('channel_name[' + key + ']', val.channel_name[key] ? val.channel_name[key] : channelData.name);
+      formData.append('channel_image[' + key + ']', channelData.image);
+    });
+
     mutate(formData as any);
   };
 
@@ -56,7 +73,7 @@ const EditSKU: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <SKUInfo data={data?.data} />
+            <SKUInfo data={data?.data} channel={channel} setChannel={setChannel} />
             <ImageInfo data={data?.data} />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">
