@@ -16,6 +16,7 @@ import SKUInfo from './SKUInfo';
 const EditSKU: FC = () => {
   const productId = useById((e) => e.id);
   const setCurrentNav = useNavigation((e) => e.setPage);
+  const product = JSON.parse(localStorage.getItem('product') || '{}');
   const { mutate } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/products/${productId}/sku/create`, variable, options),
     {
@@ -52,7 +53,7 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? 0);
     formData.append('is_option', val.is_option ?? 0);
 
-    if (!_.isEmpty(channel)) {
+    if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {
         formData.append('channel_name[' + key + ']', val.channel_name[key]);
         formData.append('channel_image[' + key + ']', channelData.image);

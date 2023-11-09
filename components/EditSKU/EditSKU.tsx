@@ -18,6 +18,7 @@ const EditSKU: FC = () => {
   const skuId = useById((e) => e.id);
   const { data } = useQuery(['skuId', skuId], FETCH_SKU_ID, errorHandler);
   const setCurrentNav = useNavigation((e) => e.setPage);
+  const product = JSON.parse(localStorage.getItem('product') || '{}');
   const { mutate } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/products/sku/${skuId}/update/`, variable, options),
     {
@@ -57,7 +58,7 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? data?.data?.yearly_price);
     formData.append('is_option', val.is_option ?? data?.data?.is_option);
 
-    if (!_.isEmpty(channel)) {
+    if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {
         formData.append('channel_name[' + key + ']', val.channel_name[key] ? val.channel_name[key] : channelData.name);
         formData.append('channel_image[' + key + ']', channelData.image);
