@@ -5,6 +5,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
+import _ from 'lodash';
 import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
@@ -51,10 +52,12 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? 0);
     formData.append('is_option', val.is_option ?? 0);
 
-    channel.forEach((channelData, key) => {
-      formData.append('channel_name[' + key + ']', val.channel_name[key]);
-      formData.append('channel_image[' + key + ']', channelData.image);
-    });
+    if (!_.isEmpty(channel)) {
+      channel.forEach((channelData, key) => {
+        formData.append('channel_name[' + key + ']', val.channel_name[key]);
+        formData.append('channel_image[' + key + ']', channelData.image);
+      });
+    }
 
     if (val.sku_image) {
       formData.append('sku_image', val.sku_image ? val.sku_image[0] : null);
