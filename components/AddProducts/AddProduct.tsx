@@ -4,7 +4,8 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import { FC } from 'react';
+import _ from 'lodash';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
@@ -25,11 +26,18 @@ const AddProduct: FC = () => {
 
   const methods = useForm();
   const { handleSubmit } = methods;
+  const [editorState, setEditorState] = useState<any | null>(null);
+
+  const [channel, setChannel] = useState([
+    {
+      name: '',
+      image: '',
+    },
+  ]);
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
-
     formData.append('name', val.name);
-    formData.append('description', val.description);
+    formData.append('description', editorState);
     formData.append('main_image', val.main_image ? val.main_image[0] : null);
     formData.append('image_2', val.image_2 ? val.image_2[0] : null);
     formData.append('image_3', val.image_3 ? val.image_3[0] : null);
@@ -41,6 +49,13 @@ const AddProduct: FC = () => {
     if (val.type?.name === 'Digital') {
       formData.append('recurring_monthly', val.recurring_monthly ?? false);
       formData.append('recurring_yearly', val.recurring_yearly ?? false);
+
+      if (!_.isEmpty(channel)) {
+        channel.forEach((channelData, key) => {
+          formData.append('channel_name[' + key + ']', val.channel_name[key]);
+          formData.append('channel_image[' + key + ']', channelData.image);
+        });
+      }
     } else {
       formData.append('shipping_fixed', val.shipping_fixed);
       formData.append('weight', val.weight);
@@ -58,7 +73,7 @@ const AddProduct: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <ProductInfo />
+            <ProductInfo channel={channel} setChannel={setChannel} setEditorState={setEditorState} />
             <ImageInfo />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">

@@ -1,17 +1,54 @@
-import { Box, Button, Checkbox, Image, Menu, MenuButton, MenuItem, MenuList, Stack, Textarea } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Checkbox,
+  Flex,
+  Image,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+  chakra,
+} from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
 import { quxProductTypes } from 'constants/mockData';
+import { convertToRaw } from 'draft-js';
+import draftToHtml from 'draftjs-to-html';
 import { FC, ReactElement, useEffect, useState } from 'react';
+import { Editor } from 'react-draft-wysiwyg';
+import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
 
-const ProductInfo: FC<{ data?: any }> = ({}) => {
+const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }> = ({
+  channel,
+  setChannel,
+  setEditorState,
+}) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
-  const { control } = useFormContext();
+  const { control, watch, setValue } = useFormContext();
 
   const [type, setType] = useState<any | null>(null);
   const [category, setCategory] = useState<any | null>(null);
+  const channelImage = watch('channel_image');
+
+  const onEditorStateChange = (editorState): void => {
+    setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
+  };
+
+  const removeChannel = (index): void => {
+    const temp = [...channel];
+    temp.splice(index, 1);
+
+    setChannel(temp);
+  };
+
+  const addNewChannel = (): void => {
+    setChannel((data) => [...data, { name: '', image: '' }]);
+  };
 
   useEffect(() => {
     setCategory('');
@@ -143,7 +180,7 @@ const ProductInfo: FC<{ data?: any }> = ({}) => {
               </FormContainer>
             </>
           ) : null}
-          <FormContainer label="Description">
+          {/* <FormContainer label="Description">
             <Controller
               control={control}
               name="description"
@@ -151,7 +188,87 @@ const ProductInfo: FC<{ data?: any }> = ({}) => {
                 <Textarea value={value} onChange={onChange} onBlur={onBlur} background="white" color="black" />
               )}
             />
+          </FormContainer> */}
+
+          <FormContainer label="Description">
+            <Editor
+              toolbarClassName="toolbarClassName"
+              wrapperClassName="wrapperClassName"
+              editorClassName="editor"
+              background="white"
+              onEditorStateChange={onEditorStateChange}
+            />
           </FormContainer>
+          {type?.name === 'Digital' ? (
+            <>
+              {channel?.map((content, index) => {
+                return (
+                  <>
+                    <FormContainer label="Channel Name">
+                      <Controller
+                        control={control}
+                        name={'channel_name[' + index + ']'}
+                        render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                          <TextField type="text" value={value ?? content?.name} onChange={onChange} onBlur={onBlur} />
+                        )}
+                      />
+                    </FormContainer>
+
+                    <FormContainer label=" Channel Image">
+                      <chakra.input
+                        name={'channel_image[' + index + ']'}
+                        type="file"
+                        id={'channel_image[' + index + ']'}
+                        d="none"
+                        onChange={(e): void => {
+                          setValue('channel_image', e.target.files);
+                          content.image = e.target.files ? e.target.files[0] : null;
+                        }}
+                      />
+                      <chakra.label htmlFor={'channel_image[' + index + ']'}>
+                        <Flex>
+                          <Box
+                            px={3}
+                            py={1}
+                            placeContent="center"
+                            cursor="pointer"
+                            bg="white"
+                            color="black"
+                            fontSize="14px"
+                            transition="0.2s ease-in"
+                            borderRadius="0.5rem"
+                          >
+                            Upload File
+                          </Box>
+                          {channelImage && <Text ml={2}>{content.image?.name}</Text>}
+                        </Flex>
+                      </chakra.label>
+                      {index > 0 ? (
+                        <>
+                          <Button
+                            borderRadius="5px"
+                            variant="danger"
+                            type="button"
+                            width="auto"
+                            onClick={(): void => {
+                              removeChannel(index);
+                            }}
+                          >
+                            x
+                          </Button>
+                        </>
+                      ) : null}
+                    </FormContainer>
+                  </>
+                );
+              })}
+              <Button borderRadius="5px" variant="success" type="button" width="auto" onClick={addNewChannel}>
+                Add new channel
+              </Button>{' '}
+            </>
+          ) : (
+            ''
+          )}
         </Box>
         <Stack direction="row" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('products')}>
