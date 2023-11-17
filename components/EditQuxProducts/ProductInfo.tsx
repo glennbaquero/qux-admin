@@ -48,7 +48,11 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
   useEffect(() => {
     setTimeout(() => {
       setChannel(data?.channels);
-      setEditor(EditorState.createWithContent(ContentState.createFromBlockArray(convertFromHTML(data?.description))));
+      setEditor(
+        EditorState.createWithContent(
+          ContentState.createFromBlockArray(convertFromHTML(data?.description ?? '<p></p>'))
+        )
+      );
     }, 500);
   }, channel);
 
