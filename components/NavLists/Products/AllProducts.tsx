@@ -83,8 +83,8 @@ const AllProducts: FC = () => {
                   onClick: (): void => {
                     setVisible(true);
                     setTitleAndContent(`Delete product`, `Are you sure you want to delete the product?`);
-                    setUrl(`admin/portal/${+id}/destroy`);
-                    setNav('all-portals');
+                    setUrl(`admin/products/${+id}/destroy`);
+                    setNav('products');
                     setTimeout(() => refetch(), 2000);
                   },
                 },
