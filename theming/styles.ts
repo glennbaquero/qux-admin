@@ -21,6 +21,15 @@ const DEFAULT_STYLES = {
     '.multiSelectContainer ul': {
       color: 'black',
     },
+
+    '.editor': {
+      backgroundColor: '#fff',
+      color: 'black',
+    },
+
+    '.wrapperClassName': {
+      color: 'black',
+    },
   },
 };
 

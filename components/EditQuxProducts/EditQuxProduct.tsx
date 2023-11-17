@@ -5,7 +5,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_PRODUCT_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -13,6 +13,8 @@ import { toast } from 'utils/toast';
 import ImageInfo from './ImageInfo';
 import ProductInfo from './ProductInfo';
 import SKUListInfo from './SKUListInfo';
+
+import _ from 'lodash';
 
 const EditQuxProduct: FC = () => {
   const productId = useById((e) => e.id);
@@ -31,17 +33,36 @@ const EditQuxProduct: FC = () => {
     }
   );
 
+  const [channel, setChannel] = useState([
+    {
+      name: '',
+      image: '',
+    },
+  ]);
+
+  const [editorState, setEditorState] = useState<any | null>(null);
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
 
     formData.append('name', val.name ?? data?.data?.name);
-    formData.append('description', val.description ?? data?.data?.description);
+    // formData.append('description', val.description ?? data?.data?.description);
+    formData.append('description', editorState ?? data?.data?.description);
 
     if (val.type?.name === 'Digital') {
       formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
       formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
+
+      if (!_.isEmpty(channel)) {
+        channel.forEach((channelData, key) => {
+          formData.append(
+            'channel_name[' + key + ']',
+            val.channel_name[key] ? val.channel_name[key] : channelData.name
+          );
+          formData.append('channel_image[' + key + ']', channelData.image);
+        });
+      }
     } else {
       formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
       formData.append('weight', val.weight ?? data?.data?.weight);
@@ -64,7 +85,7 @@ const EditQuxProduct: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <ProductInfo data={data?.data} />
+            <ProductInfo data={data?.data} channel={channel} setChannel={setChannel} setEditorState={setEditorState} />
             <ImageInfo data={data?.data} />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">
