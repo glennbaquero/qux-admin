@@ -18,10 +18,12 @@ import useNavigation from '@store/useNavigation';
 import { quxProductTypes } from 'constants/mockData';
 import { convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
+import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { Editor } from 'react-draft-wysiwyg';
+import { EditorProps } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
+const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
 const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }> = ({
   channel,
@@ -195,7 +197,6 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
               toolbarClassName="toolbarClassName"
               wrapperClassName="wrapperClassName"
               editorClassName="editor"
-              background="white"
               onEditorStateChange={onEditorStateChange}
             />
           </FormContainer>

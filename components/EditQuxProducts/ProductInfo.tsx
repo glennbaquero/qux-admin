@@ -20,10 +20,12 @@ import useNavigation from '@store/useNavigation';
 import { quxProductTypes } from 'constants/mockData';
 import { ContentState, EditorState, convertFromHTML, convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
+import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { Editor } from 'react-draft-wysiwyg';
+import { EditorProps } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
+const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
 const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }> = ({
   data,
@@ -37,7 +39,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
   const [recurringMonthly] = useState(data?.recurring_monthly);
   const [recurringYearly] = useState(data?.recurring_yearly);
   const [type, setType] = useState(data?.type);
-  const [editor, setEditor] = useState();
+  const [editor, setEditor] = useState<any>(EditorState.createEmpty());
 
   const channelImage = watch('channel_image');
 
@@ -48,11 +50,11 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
   useEffect(() => {
     setTimeout(() => {
       setChannel(data?.channels);
-      setEditor(
-        EditorState.createWithContent(
-          ContentState.createFromBlockArray(convertFromHTML(data?.description ?? '<p></p>'))
-        )
-      );
+      const textToConvert = data?.description ?? '<p></p>';
+      const blocksFromHTML = convertFromHTML(textToConvert);
+      const contentState = ContentState.createFromBlockArray(blocksFromHTML.contentBlocks, blocksFromHTML.entityMap);
+      const newState = EditorState.createWithContent(contentState);
+      setEditor(newState);
     }, 500);
   }, channel);
 
@@ -240,7 +242,6 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
               toolbarClassName="toolbarClassName"
               wrapperClassName="wrapperClassName"
               editorClassName="editor"
-              background="white"
               onEditorStateChange={onEditorStateChange}
             />
           </FormContainer>
