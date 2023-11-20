@@ -214,6 +214,10 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'amount',
   },
   {
+    name: 'Type',
+    key: 'type',
+  },
+  {
     name: 'Status',
     key: 'status',
   },
