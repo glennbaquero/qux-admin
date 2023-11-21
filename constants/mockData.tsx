@@ -218,6 +218,10 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'type',
   },
   {
+    name: 'ACH File',
+    key: 'ach_file_name',
+  },
+  {
     name: 'Status',
     key: 'status',
   },

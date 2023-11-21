@@ -106,8 +106,8 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successful update the selected data');
-        name === 'All Withdraw' && setCurrentNav('all-withdraw');
-        name === 'All Withdraw' && setCurrentNav('all-withdraw');
+        name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
+        name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         setIds([]);
       },
       onError: () => toast('Failed to update data'),
@@ -162,7 +162,7 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'All Withdraw') {
+    if (name === 'All Token Transactions') {
       bulkValue === 'approve' && bulkUpdateMutation({ withdrawal_ids: ids } as any);
     }
   };

@@ -64,7 +64,7 @@ const Navigation: FC = () => {
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
     orders: <WebStoreAllOrders />,
-    'all-withdraw': <AllWithdraws />,
+    'all-token-transactions': <AllWithdraws />,
     'banned-box': <BannedBox />,
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,

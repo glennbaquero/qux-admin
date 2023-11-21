@@ -26,7 +26,7 @@ const AllWithdraw: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'all-withdraw') {
+    if (currentNav === 'all-token-transactions') {
       nextPrevPage(1);
     }
   }, [currentNav, nextPrevPage]);
@@ -51,7 +51,7 @@ const AllWithdraw: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Withdraw"
+        name="All Token Transactions"
         currentPage={response?.meta.current_page}
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}

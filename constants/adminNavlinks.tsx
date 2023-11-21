@@ -35,7 +35,7 @@ const adminNavLinks: {
   },
   {
     link: 'qux-token-manager',
-    sublist: [{ link: 'all-ach' }, { link: 'all-withdraw' }],
+    sublist: [{ link: 'all-ach' }, { link: 'all-token-transactions' }],
   },
   {
     link: 'qux-webstore',
