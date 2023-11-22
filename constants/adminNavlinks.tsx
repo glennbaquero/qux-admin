@@ -4,9 +4,13 @@ const adminNavLinks: {
   link: Pages;
   sublist?: {
     link: Pages;
+    show?: boolean;
+    role?: any;
   }[];
   parent?: boolean;
   title?: string;
+  show?: boolean;
+  role?: any;
 }[] = [
   {
     link: 'user-account-manager',
@@ -18,7 +22,7 @@ const adminNavLinks: {
   },
   {
     link: 'portal-manager',
-    sublist: [{ link: 'all-portals' }, { link: 'reported-portals' }, { link: 'banned-portals' }],
+    sublist: [{ link: 'all-portals' }],
   },
   {
     link: 'merchant-manager',
@@ -35,11 +39,16 @@ const adminNavLinks: {
   },
   {
     link: 'qux-token-manager',
-    sublist: [{ link: 'all-ach' }, { link: 'all-token-transactions' }],
+    sublist: [
+      { link: 'all-ach', role: 'accountant' },
+      { link: 'all-token-transactions', role: 'accountant' },
+    ],
+    role: 'investor',
   },
   {
     link: 'qux-webstore',
-    sublist: [{ link: 'orders' }, { link: 'products' }, { link: 'affiliates' }],
+    sublist: [{ link: 'orders', role: 'order_manager' }, { link: 'products' }, { link: 'affiliates' }],
+    role: 'order_manager',
   },
   // {
   //   link: 'affiliate-codes',
