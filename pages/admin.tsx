@@ -15,6 +15,8 @@ const Admin: VFC = () => {
   }));
   const user = useUser((e) => e.user);
 
+  const userRoles = user?.roles;
+
   return (
     <>
       {user && (
@@ -30,10 +32,21 @@ const Admin: VFC = () => {
                   const links = [q.link, ...(q.sublist || []).map((r) => r.link)];
                   return (
                     <Box key={q.link} textAlign="center" transition="0.5s ease-in">
-                      <NavLinkLists link={q.link} parent={q.parent ?? false} title={q.title}>
+                      <NavLinkLists
+                        link={q.link}
+                        parent={q.parent ?? false}
+                        title={q.title}
+                        show={userRoles?.includes(q.role) || userRoles?.includes('super_admin')}
+                      >
                         {q.sublist?.map((r, s) => {
                           return (
-                            <Box key={s} transition="0.5 ease-in">
+                            <Box
+                              key={s}
+                              transition="0.5 ease-in"
+                              display={
+                                userRoles?.includes(r.role) || userRoles?.includes('super_admin') ? 'block' : 'none'
+                              }
+                            >
                               {links.includes(page) && (
                                 <Box pos="relative">
                                   {page === r.link && <Box pos="absolute" h="3rem" w="4px" bg="white" />}
