@@ -10,8 +10,9 @@ const NavLinkLists: FC<
     readOnly?: boolean;
     title?: string;
     parent?: boolean;
+    show?: boolean;
   }
-> = ({ link, readOnly, children, title, parent, ...props }) => {
+> = ({ link, readOnly, children, title, parent, show, ...props }) => {
   const { currentNav, setCurrentNav } = useNavigation((state) => ({
     setCurrentNav: state.setPage,
     currentNav: state.page,
@@ -28,6 +29,7 @@ const NavLinkLists: FC<
           setCurrentNav(link);
           void router.push(link);
         }}
+        display={show ? 'block' : 'none'}
       >
         <Text
           justifyContent="center"

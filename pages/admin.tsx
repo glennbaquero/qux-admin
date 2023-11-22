@@ -32,37 +32,46 @@ const Admin: VFC = () => {
                   const links = [q.link, ...(q.sublist || []).map((r) => r.link)];
                   return (
                     <Box key={q.link} textAlign="center" transition="0.5s ease-in">
-                      <NavLinkLists link={q.link} parent={q.parent ?? false} title={q.title}>
+                      <NavLinkLists
+                        link={q.link}
+                        parent={q.parent ?? false}
+                        title={q.title}
+                        show={userRoles?.includes(q.role) || userRoles?.includes('super_admin')}
+                      >
                         {q.sublist?.map((r, s) => {
                           return (
-                            <Box key={s} transition="0.5 ease-in">
-                              {
-                                  links.includes(page) && (
-                                  <Box pos="relative">
-                                    {page === r.link && <Box pos="absolute" h="3rem" w="4px" bg="white" />}
-                                    <Box
-                                      bg={q.parent ? 'gray.600' : page === r.link ? 'gray.500' : 'gray.600'}
-                                      color={q.parent ? 'gray.800' : page === r.link ? 'blue.200' : 'gray.800'}
-                                      h="3rem"
-                                      py="1rem"
-                                      onClick={(): void => {
-                                        setCurrentNav(r.link);
+                            <Box
+                              key={s}
+                              transition="0.5 ease-in"
+                              display={
+                                userRoles?.includes(r.role) || userRoles?.includes('super_admin') ? 'block' : 'none'
+                              }
+                            >
+                              {links.includes(page) && (
+                                <Box pos="relative">
+                                  {page === r.link && <Box pos="absolute" h="3rem" w="4px" bg="white" />}
+                                  <Box
+                                    bg={q.parent ? 'gray.600' : page === r.link ? 'gray.500' : 'gray.600'}
+                                    color={q.parent ? 'gray.800' : page === r.link ? 'blue.200' : 'gray.800'}
+                                    h="3rem"
+                                    py="1rem"
+                                    onClick={(): void => {
+                                      setCurrentNav(r.link);
+                                    }}
+                                  >
+                                    <Text
+                                      d="flex"
+                                      justifyContent="center"
+                                      variant="semi-simple"
+                                      _hover={{
+                                        cursor: 'pointer',
                                       }}
                                     >
-                                      <Text
-                                        d="flex"
-                                        justifyContent="center"
-                                        variant="semi-simple"
-                                        _hover={{
-                                          cursor: 'pointer',
-                                        }}
-                                      >
-                                        {startCase(r.link)}
-                                      </Text>
-                                    </Box>
+                                      {startCase(r.link)}
+                                    </Text>
                                   </Box>
-                                )
-                              }
+                                </Box>
+                              )}
                             </Box>
                           );
                         })}

@@ -1,33 +1,28 @@
 import { Pages } from '@store/useNavigation';
 
-const userRoles = ['account'];
-
 const adminNavLinks: {
   link: Pages;
   sublist?: {
     link: Pages;
-    roles?: any;
+    show?: boolean;
+    role?: any;
   }[];
   parent?: boolean;
   title?: string;
-  roles?: any;
+  show?: boolean;
+  role?: any;
 }[] = [
   {
     link: 'user-account-manager',
-    roles: [{'name': 'super_admin'}, {'name': 'user_account_manager'}],
-    sublist: [
-      userRoles?.includes('super_admin') || userRoles?.includes('user_account_manager') ? { link: 'all-users'} : {},
-      userRoles?.includes('super_admin') || userRoles?.includes('user_account_manager')  ? { link: 'add-new-user'} : {},
-      userRoles?.includes('super_admin') || userRoles?.includes('user_account_manager')  ? { link: 'reported-user'} : {},
-      userRoles?.includes('super_admin') || userRoles?.includes('user_account_manager')  ? { link: 'banned-box'} : {}],
+    sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
   },
   {
     link: 'merchant-orders',
-    sublist: [{ link: 'all-orders'}],
+    sublist: [{ link: 'all-orders' }],
   },
   {
     link: 'portal-manager',
-    sublist: [{ link: 'all-portals'}],
+    sublist: [{ link: 'all-portals' }],
   },
   {
     link: 'merchant-manager',
@@ -44,11 +39,16 @@ const adminNavLinks: {
   },
   {
     link: 'qux-token-manager',
-    sublist: [{ link: 'all-ach'}],
+    sublist: [
+      { link: 'all-ach', role: 'accountant' },
+      { link: 'all-token-transactions', role: 'accountant' },
+    ],
+    role: 'investor',
   },
   {
     link: 'qux-webstore',
-    sublist: [{ link: 'orders' }, { link: 'products' }, { link: 'affiliates' }],
+    sublist: [{ link: 'orders', role: 'order_manager' }, { link: 'products' }, { link: 'affiliates' }],
+    role: 'order_manager',
   },
   // {
   //   link: 'affiliate-codes',
