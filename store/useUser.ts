@@ -7,7 +7,7 @@ type Me = Maybe<{
   firstname: string;
   lastname: string;
   profile_picture?: string;
-  role: string[];
+  roles: string[];
   token: string;
   password: string;
   password_confirmation: string;
