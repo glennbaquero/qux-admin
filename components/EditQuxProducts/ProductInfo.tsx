@@ -40,6 +40,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
   const [recurringYearly] = useState(data?.recurring_yearly);
   const [type, setType] = useState(data?.type);
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
+  localStorage.setItem('product', JSON.stringify(data));
 
   const channelImage = watch('channel_image');
 
