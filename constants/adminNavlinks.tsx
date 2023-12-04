@@ -14,7 +14,13 @@ const adminNavLinks: {
 }[] = [
   {
     link: 'user-account-manager',
-    sublist: [{ link: 'all-users' }, { link: 'add-new-user' }, { link: 'reported-user' }, { link: 'banned-box' }],
+    sublist: [
+      { link: 'all-users' },
+      { link: 'add-new-user' },
+      { link: 'reported-user' },
+      { link: 'banned-box' },
+      { link: 'all-affiliates' },
+    ],
   },
   {
     link: 'merchant-orders',
