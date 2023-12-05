@@ -111,6 +111,13 @@ export interface UserInfoProps {
   affiliates_code: string;
   livestream_key: string;
   active_livestream: string;
+  el_number: string;
+  corporation_name: string;
+  business_license: string;
+  contact_person_firstname: string;
+  contact_person_lastname: string;
+  contact_person_email: string;
+  contact_person_phone: string;
 }
 
 export interface UnusedTokenProps {

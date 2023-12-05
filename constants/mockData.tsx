@@ -31,6 +31,33 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
   },
 ];
 
+export const CORPORATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Fullname',
+    key: 'fullname',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Corporation Name',
+    key: 'corporation_name',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
