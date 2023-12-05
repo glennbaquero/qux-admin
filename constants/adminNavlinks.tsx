@@ -20,6 +20,7 @@ const adminNavLinks: {
       { link: 'reported-user' },
       { link: 'banned-box' },
       { link: 'all-affiliates' },
+      { link: 'all-corporates' },
     ],
   },
   {

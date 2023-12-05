@@ -34,8 +34,14 @@ export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<U
 export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`);
 
+export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
+  await getData<Users>(`admin/corporates/user?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/users/${queryKey[1]}/show`);
+
+export const FETCH_CORPORATE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/corporates/${queryKey[1]}/show`);
 
 export const FETCH_AFFILIATE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/users/${queryKey[1]}/show?role=affiliate`);

@@ -1,6 +1,7 @@
 import AddNewUser from '@components/AddNewUser';
 import EditAffiliate from '@components/EditAffiliate';
 import EditAffiliateCode from '@components/EditAffiliateCode';
+import EditCorporate from '@components/EditCorporate';
 import EditDMCA from '@components/EditDMCA';
 import EditMerchantStore from '@components/EditMerchantStore';
 import EditOrder from '@components/EditOrder/EditOrder';
@@ -21,6 +22,7 @@ import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import Setting from '@components/NavLists/Settings/Setting';
 import AllAffiliates from '@components/NavLists/Users/AllAffiliates';
+import AllCorporates from '@components/NavLists/Users/AllCorporates';
 import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
@@ -60,6 +62,7 @@ const Navigation: FC = () => {
     'add-new-user': <AddNewUser />,
     'all-users': <AllUsers />,
     'all-affiliates': <AllAffiliates />,
+    'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
@@ -75,6 +78,7 @@ const Navigation: FC = () => {
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
     'edit-affiliate': <EditAffiliate />,
+    'edit-corporate': <EditCorporate />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,
