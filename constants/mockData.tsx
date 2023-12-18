@@ -411,6 +411,18 @@ export const newAccountType = [
     name: 'Organization',
     id: 'organization',
   },
+  {
+    name: 'Qux Merchant',
+    id: 'qux-merchant',
+  },
+  {
+    name: 'QUX Corporate',
+    id: 'qux-corporate',
+  },
+  {
+    name: 'QUX Merchant Plus',
+    id: 'qux-merchant-plus',
+  },
 ];
 
 export const accountStatus = ['Active', 'Inactive'];
