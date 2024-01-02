@@ -1,8 +1,9 @@
-import { Box, Flex, Stack, Text } from '@chakra-ui/react';
+import { Box, Flex, Link, Stack, Text } from '@chakra-ui/react';
 import UpdateModal from '@components/Modals/UpdateModal';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
+import useUser from '@store/useUser';
 import axios from 'axios';
 import { FETCH_CORPORATE_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
@@ -40,6 +41,10 @@ const EditCorporate: FC = () => {
     } as any);
   };
 
+  const user = useUser((e) => e.user);
+
+  const userRoles = user?.roles;
+
   return (
     <PageContainer>
       <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="14px">
@@ -50,9 +55,22 @@ const EditCorporate: FC = () => {
           <Flex>
             <PersonalInfo data={data?.data} />
             <UpdateModal loading={isLoading} />
-            <Box bg="gray.600" w="540px" h="auto" mb="2rem" mr="24px" borderRadius="10px">
-              <Stack m="30px"></Stack>
-            </Box>
+            {userRoles?.includes('auditor') || userRoles?.includes('super_admin') ? (
+              <>
+                <Box bg="gray.600" w="540px" h="auto" mb="2rem" mr="24px" borderRadius="10px">
+                  <Stack m="30px">
+                    {data?.data?.passport ? <Link href={data?.data?.passport}>View Passport</Link> : ''}
+                    {data?.data?.driver_license ? (
+                      <Link href={data?.data?.driver_license}>View Driver License</Link>
+                    ) : (
+                      ''
+                    )}
+                  </Stack>
+                </Box>
+              </>
+            ) : (
+              ''
+            )}
           </Flex>
         </form>
       </FormProvider>

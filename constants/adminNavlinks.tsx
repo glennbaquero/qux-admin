@@ -15,17 +15,19 @@ const adminNavLinks: {
   {
     link: 'user-account-manager',
     sublist: [
-      { link: 'all-users' },
-      { link: 'add-new-user' },
-      { link: 'reported-user' },
-      { link: 'banned-box' },
-      { link: 'all-affiliates' },
-      { link: 'all-corporates' },
+      { link: 'all-users', role: 'auditor' },
+      { link: 'add-new-user', role: 'auditor' },
+      { link: 'reported-user', role: 'auditor' },
+      { link: 'banned-box', role: 'auditor' },
+      { link: 'all-affiliates', role: 'auditor' },
+      { link: 'all-corporates', role: 'auditor' },
     ],
+    role: 'auditor',
   },
   {
     link: 'merchant-orders',
-    sublist: [{ link: 'all-orders' }],
+    sublist: [{ link: 'all-orders', role: 'auditor' }],
+    role: 'auditor',
   },
   {
     link: 'portal-manager',
@@ -34,11 +36,12 @@ const adminNavLinks: {
   {
     link: 'merchant-manager',
     sublist: [
-      { link: 'all-stores' },
-      { link: 'reported-stores' },
-      { link: 'banned-stores' },
-      { link: 'reported-products' },
+      { link: 'all-stores', role: 'auditor' },
+      { link: 'reported-stores', role: 'auditor' },
+      { link: 'banned-stores', role: 'auditor' },
+      { link: 'reported-products', role: 'auditor' },
     ],
+    role: 'auditor',
   },
   {
     link: 'advertising-manager',
