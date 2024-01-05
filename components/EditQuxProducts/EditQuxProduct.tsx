@@ -5,6 +5,8 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_PRODUCT_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
+import { convertToRaw } from 'draft-js';
+import draftToHtml from 'draftjs-to-html';
 import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
@@ -40,7 +42,7 @@ const EditQuxProduct: FC = () => {
     },
   ]);
 
-  const [editorState, setEditorState] = useState<any | null>(null);
+  const [, setEditorState] = useState<any | null>(null);
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -48,24 +50,28 @@ const EditQuxProduct: FC = () => {
 
     formData.append('name', val.name ?? data?.data?.name);
     // formData.append('description', val.description ?? data?.data?.description);
-    formData.append('description', editorState ?? data?.data?.description);
+    formData.append(
+      'description',
+      val.description ? draftToHtml(convertToRaw(val.description.getCurrentContent())) : data?.data?.description
+    );
+    if (val.type?.name !== undefined) {
+      if (val.type?.name === 'Digital') {
+        formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
+        formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
 
-    if (val.type?.name === 'Digital') {
-      formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
-      formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
-
-      if (!_.isEmpty(channel)) {
-        channel.forEach((channelData, key) => {
-          formData.append(
-            'channel_name[' + key + ']',
-            val.channel_name[key] ? val.channel_name[key] : channelData.name
-          );
-          formData.append('channel_image[' + key + ']', channelData.image);
-        });
+        if (!_.isEmpty(channel)) {
+          channel.forEach((channelData, key) => {
+            formData.append(
+              'channel_name[' + key + ']',
+              val.channel_name[key] ? val.channel_name[key] : channelData.name
+            );
+            formData.append('channel_image[' + key + ']', channelData.image);
+          });
+        }
+      } else {
+        formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
+        formData.append('weight', val.weight ?? data?.data?.weight);
       }
-    } else {
-      formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
-      formData.append('weight', val.weight ?? data?.data?.weight);
     }
 
     formData.append('main_image', val.main_image ? val.main_image[0] : null);

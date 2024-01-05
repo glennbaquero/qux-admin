@@ -100,7 +100,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
           <Controller
             control={control}
             name="type"
-            rules={{ required: 'Type is required' }}
+            // rules={{ required: 'Type is required' }}
             render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
               <FormContainer label="Type" errorMessage={error?.message ?? ''}>
                 <Menu>
@@ -132,7 +132,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
             <Controller
               control={control}
               name="category"
-              rules={{ required: 'Category is required' }}
+              // rules={{ required: 'Category is required' }}
               render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
                 <FormContainer label="Category" errorMessage={error?.message ?? ''}>
                   <Menu>
@@ -238,12 +238,18 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
           </FormContainer> */}
 
           <FormContainer label="Description">
-            <Editor
-              editorState={editor}
-              toolbarClassName="toolbarClassName"
-              wrapperClassName="wrapperClassName"
-              editorClassName="editor"
-              onEditorStateChange={onEditorStateChange}
+            <Controller
+              control={control}
+              name="description"
+              render={({ field }): ReactElement => (
+                <Editor
+                  editorState={field.value ?? editor}
+                  toolbarClassName="toolbarClassName"
+                  wrapperClassName="wrapperClassName"
+                  editorClassName="editor"
+                  onEditorStateChange={onEditorStateChange}
+                />
+              )}
             />
           </FormContainer>
 
