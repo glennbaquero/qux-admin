@@ -19,7 +19,6 @@ import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
 import { quxProductTypes } from 'constants/mockData';
 import { ContentState, EditorState, convertFromHTML, convertToRaw } from 'draft-js';
-import draftToHtml from 'draftjs-to-html';
 import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { EditorProps } from 'react-draft-wysiwyg';
@@ -27,12 +26,7 @@ import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
 const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
-const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }> = ({
-  data,
-  channel,
-  setChannel,
-  setEditorState,
-}) => {
+const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, channel, setChannel }) => {
   const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const setProductId = useById((e) => e.setId);
@@ -44,9 +38,9 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
 
   const channelImage = watch('channel_image');
 
-  const onEditorStateChange = (editorState): void => {
-    setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
-  };
+  // const onEditorStateChange = (editorState): void => {
+  //   setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
+  // };
 
   useEffect(() => {
     setTimeout(() => {
@@ -247,7 +241,10 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
                   toolbarClassName="toolbarClassName"
                   wrapperClassName="wrapperClassName"
                   editorClassName="editor"
-                  onEditorStateChange={onEditorStateChange}
+                  onEditorStateChange={(editorState: any): void => {
+                    convertToRaw(editorState?.getCurrentContent());
+                    field.onChange(editorState);
+                  }}
                 />
               )}
             />

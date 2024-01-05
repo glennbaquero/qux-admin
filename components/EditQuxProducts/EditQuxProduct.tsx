@@ -42,7 +42,7 @@ const EditQuxProduct: FC = () => {
     },
   ]);
 
-  const [, setEditorState] = useState<any | null>(null);
+  // const [, setEditorState] = useState<any | null>(null);
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -91,7 +91,7 @@ const EditQuxProduct: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <ProductInfo data={data?.data} channel={channel} setChannel={setChannel} setEditorState={setEditorState} />
+            <ProductInfo data={data?.data} channel={channel} setChannel={setChannel} />
             <ImageInfo data={data?.data} />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">
