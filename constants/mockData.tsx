@@ -408,8 +408,24 @@ export const newAccountType = [
     id: 'partners',
   },
   {
+    name: 'Qux Pay',
+    id: 'qux-pay',
+  },
+  {
     name: 'Organization',
     id: 'organization',
+  },
+  {
+    name: 'Qux Merchant',
+    id: 'qux-merchant',
+  },
+  {
+    name: 'QUX Corporate',
+    id: 'corporate',
+  },
+  {
+    name: 'QUX Merchant Plus',
+    id: 'qux-merchant-plus',
   },
 ];
 
