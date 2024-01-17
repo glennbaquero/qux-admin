@@ -9,6 +9,7 @@ export type CreateUserProps = {
   username: string;
   role: string;
   status: string;
+  roles: string[];
 };
 
 export type LoginProps = {

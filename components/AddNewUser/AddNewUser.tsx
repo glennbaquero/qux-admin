@@ -1,14 +1,12 @@
 import { Button, Flex, Stack, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useNavigation from '@store/useNavigation';
-import useUser from '@store/useUser';
 import axios from 'axios';
+import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import qs from 'query-string';
 import { FC } from 'react';
-import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { CreateUserProps } from 'types/typing';
 import { toast } from 'utils/toast';
 import AddAccountStatus from './AddAccountStatus';
 import AddPersonalInfo from './AddPersonalInfo';
@@ -17,66 +15,101 @@ const AddNewUser: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const methods = useForm();
   const { handleSubmit } = methods;
-  const user = useUser((e) => e.user);
-  const setNav = useNavigation((e) => e.setPage);
+  // const user = useUser((e) => e.user);
+  // const setNav = useNavigation((e) => e.setPage);
 
-  const { isLoading, mutate } = useMutation(
-    async ({
-      firstname,
-      lastname,
-      email,
-      password,
-      password_confirmation,
-      contact_number,
-      username,
-      role,
-      status,
-    }: CreateUserProps) => {
-      const params = qs.stringify({
-        firstname,
-        lastname,
-        email,
-        password,
-        password_confirmation,
-        contact_number,
-        username,
-        role,
-        status,
-      });
-
-      return axios.post(`${STAGING_URL}/admin/users/create?${params}`, null, {
-        headers: {
-          Authorization: `Bearer ${user?.token}`,
-        },
-      });
-    },
+  const { mutate, isLoading } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/users/create`, variable, options),
     {
       onSuccess: ({ data }) => {
-        if (data.status.success) {
-          setNav('all-users');
-          toast(`${data?.status.message}`);
-        }
+        toast(`Successfully ${data.status.message}`);
+        setCurrentNav('all-users');
       },
-      onError: (ex: XMLHttpRequest) => {
-        console.error(ex); // eslint-disable-line
-        toast(`${ex.response.data.error}`, { status: 'error' });
+      onError: () => {
+        toast(`Failed to update user info`, { status: 'error' });
       },
     }
   );
 
-  const onSubmit: SubmitHandler<FieldValues> = async ({
-    firstname,
-    lastname,
-    email,
-    password,
-    password_confirmation,
-    contact_number,
-    username,
-    role,
-    status,
-  }): Promise<void> => {
-    mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username, role, status });
+  const onSubmit = async (val): Promise<void> => {
+    await mutate({
+      firstname: val.firstname,
+      lastname: val.lastname,
+      content_creator_aggreement: val.content_creator_aggreement ?? false,
+      merchant_aggreement: val.merchant_aggreement ?? false,
+      advertiser_aggreement: val.advertiser_aggreement ?? false,
+      purchaser_aggreement: val.purchaser_aggreement ?? false,
+      organization_agreement: val.organization_agreement ?? false,
+      email: val.email,
+      username: val.username,
+      status: val.status,
+      roles: val.roles,
+      contact_number: val.contact_number,
+      password: val.password,
+      password_confirmation: val.password_confirmation,
+    } as any);
   };
+  // const { isLoading, mutate } = useMutation(
+  //   async ({
+  //     firstname,
+  //     lastname,
+  //     email,
+  //     password,
+  //     password_confirmation,
+  //     contact_number,
+  //     username,
+  //     // role,
+  //     status,
+  //     roles
+  //   }: CreateUserProps) => {
+  //     const params = qs.stringify({
+  //       firstname,
+  //       lastname,
+  //       email,
+  //       password,
+  //       password_confirmation,
+  //       contact_number,
+  //       username,
+  //       // role,
+  //       status,
+  //       roles
+  //     });
+
+  //     return axios.post(`${STAGING_URL}/admin/users/create?${params}`, null, {
+  //       headers: {
+  //         Authorization: `Bearer ${user?.token}`,
+  //       },
+  //     });
+  //   },
+  //   {
+  //     onSuccess: ({ data }) => {
+  //       if (data.status.success) {
+  //         setNav('all-users');
+  //         toast(`${data?.status.message}`);
+  //       }
+  //     },
+  //     onError: (ex: XMLHttpRequest) => {
+  //       console.error(ex); // eslint-disable-line
+  //       toast(`${ex.response.data.error}`, { status: 'error' });
+  //     },
+  //   }
+  // );
+
+  // const onSubmit: SubmitHandler<FieldValues> = async ({
+  //   firstname,
+  //   lastname,
+  //   email,
+  //   password,
+  //   password_confirmation,
+  //   contact_number,
+  //   username,
+  //   // role,
+  //   status,
+  //   roles,
+
+  // }): Promise<void> => {
+  //   mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username,  status, roles }); //role,
+  // };
 
   return (
     <PageContainer>

@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FC, ReactElement, useState } from 'react';
@@ -191,6 +191,72 @@ const AddPersonalInfo: FC = () => {
             </FormContainer>
           )}
         />
+
+        <Box mb="30px">
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" w="25%" mt="0.5rem">
+            Agreement
+          </Text>
+        </Box>
+
+        <FormContainer label="Content Creator">
+          <Controller
+            control={control}
+            name="content_creator_aggreement"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <Box my="0.45rem">
+                <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+              </Box>
+            )}
+          />
+        </FormContainer>
+
+        <FormContainer label="Merchant">
+          <Controller
+            control={control}
+            name="merchant_aggreement"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <Box my="0.45rem">
+                <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+              </Box>
+            )}
+          />
+        </FormContainer>
+
+        <FormContainer label="Advertiser">
+          <Controller
+            control={control}
+            name="advertiser_aggreement"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <Box my="0.45rem">
+                <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+              </Box>
+            )}
+          />
+        </FormContainer>
+
+        <FormContainer label="Purchaser">
+          <Controller
+            control={control}
+            name="purchaser_aggreement"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <Box my="0.45rem">
+                <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+              </Box>
+            )}
+          />
+        </FormContainer>
+
+        <FormContainer label="Organization">
+          <Controller
+            control={control}
+            name="organization_agreement"
+            render={({ field: { onChange, value } }): ReactElement => (
+              <Box my="0.45rem">
+                <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+              </Box>
+            )}
+          />
+        </FormContainer>
       </Box>
     </Stack>
   );

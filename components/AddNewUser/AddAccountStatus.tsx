@@ -11,8 +11,9 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
-import { accountStatus, accountType } from 'constants/mockData';
-import { startCase } from 'lodash';
+import FormContainer from '@components/FormContainer';
+import { accountStatus, newAccountType } from 'constants/mockData';
+import Multiselect from 'multiselect-react-dropdown';
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -74,13 +75,13 @@ const AddAccountStatus: FC = () => {
               )}
             />
 
-            <Controller
+            {/* <Controller
               control={control}
               rules={{ required: 'Role is required' }}
-              name="role"
+              name="roles"
               render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
-                <FormControl isInvalid={Boolean(error)}>
-                  <Stack direction="row">
+                <FormControl isInvalid={Boolean(error)}> */}
+            {/* <Stack direction="row">
                     <Text variant="simple" alignSelf="center" w="126px" mr="10px">
                       Type of Account
                     </Text>
@@ -109,11 +110,28 @@ const AddAccountStatus: FC = () => {
                           </>
                         ))}
                       </MenuList>
-                    </Menu>
-                  </Stack>
-                </FormControl>
-              )}
+                    </Menu> */}
+            <Controller
+              control={control}
+              name="roles"
+              render={({ field: { onChange } }): ReactElement => {
+                return (
+                  <FormContainer label="Type of Account">
+                    <Multiselect
+                      options={newAccountType}
+                      style={{ color: 'black' }}
+                      onSelect={onChange}
+                      onRemove={onChange}
+                      displayValue="name"
+                    />
+                  </FormContainer>
+                );
+              }}
             />
+            {/* </Stack> */}
+            {/* </FormControl>
+              )}
+            /> */}
           </Stack>
           <Flex mt="27px">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
