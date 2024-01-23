@@ -1,9 +1,30 @@
-import { Box, Stack, Text } from '@chakra-ui/react';
+import { CopyIcon } from '@chakra-ui/icons';
+import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import { FC } from 'react';
+import axios from 'axios';
+import { options } from 'constants/api';
+import { orderStatus } from 'constants/mockData';
+import { STAGING_URL } from 'constants/url';
+import { startCase } from 'lodash';
+import Image from 'next/image';
+import { FC, ReactElement } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 const OrderInfo: FC<{ data?: any }> = ({ data }) => {
+  const { control } = useFormContext();
+  const { mutate: updateStatus } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/orders/${data?.id}/update-status`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successful status update!');
+      },
+      onError: () => toast('Failed to update data', { status: 'error' }),
+    }
+  );
+
   return (
     <Box bg="gray.600" w="auto" h="auto" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="5rem">
@@ -11,15 +32,60 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Order Info
           </Text>
-
           <FormContainer label="Status">
-            <TextField defaultValue={data?.status ?? ''} type="text" isDisabled />
+            <Controller
+              control={control}
+              // rules={{ required: 'Case Status is required' }}
+              name="status"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Menu>
+                  <MenuButton
+                    as={Button}
+                    w="250px"
+                    variant="transparent"
+                    textAlign="left"
+                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                  >
+                    {!value ? startCase(data?.status) : startCase(value)}
+                  </MenuButton>
+                  {data?.status !== 'cancelled' || data?.status !== 'completed' ? (
+                    <MenuList color="black" textAlign="left">
+                      {orderStatus.map((status) => (
+                        <>
+                          <MenuItem
+                            _hover={{ bg: 'blue.200', color: 'white' }}
+                            onClick={(): void => {
+                              onChange(status);
+                              updateStatus({ status: startCase(status) } as any);
+                            }}
+                          >
+                            {startCase(status)}
+                          </MenuItem>
+                        </>
+                      ))}
+                    </MenuList>
+                  ) : null}
+                </Menu>
+              )}
+            />
           </FormContainer>
           <FormContainer label="Bank name">
-            <TextField defaultValue={data?.bank_name ?? ''} type="text" isDisabled />
+            <TextField defaultValue={data?.bank_name ?? ''} type="text" isDisabled canCopy copyData={data?.bank_name} />
+          </FormContainer>
+          <FormContainer label="Coupon">
+            <TextField defaultValue={data?.coupon ?? ''} type="text" isDisabled canCopy copyData={data?.coupon} />
+          </FormContainer>
+          <FormContainer label="Coupon Discount">
+            <TextField
+              defaultValue={data?.coupon_discount ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.coupon_discount}
+            />
           </FormContainer>
           <FormContainer label="Total Amount">
-            <TextField defaultValue={data?.amount ?? ''} type="text" isDisabled />
+            <TextField defaultValue={data?.amount ?? ''} type="text" isDisabled canCopy copyData={data?.amount} />
           </FormContainer>
         </Box>
         <Box>
@@ -31,13 +97,49 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                 return (
                   <>
                     __________________________________________
-                    <Text fontSize="15px">Store: {product.store}</Text>
-                    <Text fontSize="15px">Product: {product.product_name}</Text>
-                    <Text fontSize="15px">SKU: {product.sku_model.name}</Text>
+                    <Text fontSize="15px">
+                      Store: {product.store}
+                      <Button
+                        variant="ghost"
+                        colorScheme="black"
+                        height="24px"
+                        onClick={(): void => {
+                          navigator.clipboard.writeText(product.store);
+                        }}
+                      >
+                        <CopyIcon />
+                      </Button>
+                    </Text>
+                    <Text fontSize="15px">
+                      Product: {product.product_name}
+                      <Button
+                        variant="ghost"
+                        colorScheme="black"
+                        height="24px"
+                        onClick={(): void => {
+                          navigator.clipboard.writeText(product.product_name);
+                        }}
+                      >
+                        <CopyIcon />
+                      </Button>
+                    </Text>
+                    <Text fontSize="15px">
+                      SKU: {product.sku_model.name}
+                      <Button
+                        variant="ghost"
+                        colorScheme="black"
+                        height="24px"
+                        onClick={(): void => {
+                          navigator.clipboard.writeText(product.sku_model.name);
+                        }}
+                      >
+                        <CopyIcon />
+                      </Button>
+                    </Text>
                     <Text fontSize="15px">Quantity: {product.quantity}</Text>
                     <Text fontSize="15px">Amount: {product.amount}</Text>
                     <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
-                    <Text fontSize="15px">Total Amount: {product.total_amount}</Text>
+                    <Text fontSize="15px">Total Amount: {product.amount}</Text>
                     __________________________________________
                   </>
                 );

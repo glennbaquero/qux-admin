@@ -1,4 +1,5 @@
-import { Box, Stack, Text } from '@chakra-ui/react';
+import { CopyIcon } from '@chakra-ui/icons';
+import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FC } from 'react';
@@ -10,6 +11,16 @@ const BillingAddressInfo: FC<{ data?: any }> = ({ data }) => {
         <Box>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Billing Info
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              height="24px"
+              onClick={(): void => {
+                navigator.clipboard.writeText(data?.full_billing_address);
+              }}
+            >
+              <CopyIcon />
+            </Button>
           </Text>
 
           <FormContainer label="Full Name">
@@ -30,6 +41,16 @@ const BillingAddressInfo: FC<{ data?: any }> = ({ data }) => {
 
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
             Shipping Info
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              height="24px"
+              onClick={(): void => {
+                navigator.clipboard.writeText(data?.full_shipping_address);
+              }}
+            >
+              <CopyIcon />
+            </Button>
           </Text>
 
           <FormContainer label="Full Name">

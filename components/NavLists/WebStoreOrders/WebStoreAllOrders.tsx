@@ -17,6 +17,7 @@ const WebStoreAllOrders: FC = () => {
 
   const [filterType0, setFilterType0] = useState('');
   const [filterType1, setFilterType1] = useState('');
+  const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
 
   const setIds = useIdsList((e) => e.setIds);
   const setOrderId = useById((e) => e.setId);
@@ -34,7 +35,7 @@ const WebStoreAllOrders: FC = () => {
   }, [currentNav, nextPrevPage]);
 
   const { data: response } = useQuery(
-    ['orders', searchText, page, filterType0, filterType1],
+    ['orders', searchText, page, filterType0, filterType1, dateFilter.start_date, dateFilter.end_date],
     FETCH_WEBSTORE_ORDERS,
     errorHandler
   );
@@ -46,6 +47,8 @@ const WebStoreAllOrders: FC = () => {
         setFilterType1={setFilterType1}
         filterType0={filterType0}
         filterType1={filterType1}
+        dateFilter={dateFilter}
+        setDateFilter={setDateFilter}
         name="All Orders"
         currentPage={response?.meta.current_page}
         lastPage={response?.meta.last_page}
