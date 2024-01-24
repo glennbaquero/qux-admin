@@ -7,7 +7,7 @@ import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_WEBSTORE_ORDERS } from 'constants/api';
-import { WEBSTORE_ORDERS_HEADING } from 'constants/mockData';
+import { WEBSTORE_ORDERS_HEADING, orderTableStatus } from 'constants/mockData';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -65,16 +65,7 @@ const WebStoreAllOrders: FC = () => {
             name: 'Yearly',
           },
         ]}
-        filterOptions1={[
-          {
-            key: '1',
-            name: 'Paid',
-          },
-          {
-            key: '0',
-            name: 'Unpaid',
-          },
-        ]}
+        filterOptions1={orderTableStatus}
       />
 
       <Table
