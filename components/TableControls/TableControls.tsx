@@ -7,7 +7,10 @@ import useSearch from '@store/useSearch';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
+import moment from 'moment';
 import { FC, useState } from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
 
@@ -34,6 +37,8 @@ type TableControllerProps = {
   setFilterType1?: any;
   filterType0?: any;
   filterType1?: any;
+  dateFilter?: any;
+  setDateFilter?: any;
 };
 
 const TableController: FC<TableControllerProps> = ({
@@ -53,10 +58,24 @@ const TableController: FC<TableControllerProps> = ({
   setFilterType1,
   filterType0,
   filterType1,
+  setDateFilter,
 }) => {
   const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
+
+  const [startDate, setStartDate] = useState();
+  const [endDate, setEndDate] = useState(null);
+  const datePickerOnChange = (dates): void => {
+    const [start, end] = dates;
+    setStartDate(start);
+    setEndDate(end);
+
+    setDateFilter({
+      start_date: start ? moment(start).format('YYYY-MM-DD') : '',
+      end_date: end ? moment(end).format('YYYY-MM-DD') : '',
+    });
+  };
 
   const [bulkValue, setBulkValue] = useState('');
   // const [filterType0, setFilterType0] = useState('');
@@ -116,10 +135,15 @@ const TableController: FC<TableControllerProps> = ({
 
   const { mutate: exportMutation } = useMutation(
     () =>
-      axios.get(`${STAGING_URL}/${exportUrl}&recurring_type=${filterType0}&paid_recurring=${filterType1}`, {
-        ...options,
-        responseType: 'blob',
-      }),
+      axios.get(
+        `${STAGING_URL}/${exportUrl}&recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
+          startDate
+        ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}`,
+        {
+          ...options,
+          responseType: 'blob',
+        }
+      ),
     {
       onSuccess: (data) => {
         const url = window.URL.createObjectURL(data.data);
@@ -261,6 +285,18 @@ const TableController: FC<TableControllerProps> = ({
                           </>
                         ))}
                       </Select>
+                    </Box>
+                    <Box>
+                      <DatePicker
+                        selected={startDate}
+                        onChange={datePickerOnChange}
+                        startDate={startDate}
+                        endDate={endDate}
+                        selectsRange
+                        isClearable
+                        placeholderText="Select dates"
+                        className="css-1tgr2pe css-mwvbup"
+                      />
                     </Box>
                   </>
                 )}

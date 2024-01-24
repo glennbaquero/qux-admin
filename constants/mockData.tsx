@@ -439,6 +439,7 @@ export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Ina
 
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
+export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];
 
 export const dmcaRetractionTypes = [
   'The material in question is not copyrighted',
