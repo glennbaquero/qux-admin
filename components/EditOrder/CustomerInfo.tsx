@@ -13,13 +13,32 @@ const CustomerInfo: FC<{ data?: any }> = ({ data }) => {
           </Text>
 
           <FormContainer label="Full Name">
-            <TextField defaultValue={data?.fullname ?? ''} type="text" isDisabled />
+            <TextField
+              defaultValue={data?.fullname ?? ''}
+              type="text"
+              isDisabled
+              w="50%"
+              canCopy
+              copyData={data?.fullname}
+            />
           </FormContainer>
           <FormContainer label="Email">
-            <TextField defaultValue={data?.user?.email ?? ''} type="text" isDisabled />
+            <TextField
+              defaultValue={data?.user?.email ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.user?.email}
+            />
           </FormContainer>
           <FormContainer label="Account Status">
-            <TextField defaultValue={data?.user?.status ?? ''} type="text" isDisabled />
+            <TextField
+              defaultValue={data?.user?.status ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.user?.status}
+            />
           </FormContainer>
         </Box>
       </Stack>

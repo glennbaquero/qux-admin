@@ -1,13 +1,10 @@
-import { ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
-import { Box, Input, InputGroup, InputProps, InputRightElement, Spinner } from '@chakra-ui/react';
+import { CopyIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
+import { Box, Button, Input, InputGroup, InputProps, InputRightElement, Spinner } from '@chakra-ui/react';
 import { FC, useState } from 'react';
 
-const TextField: FC<InputProps & { isPassword?: boolean; loading?: boolean; placeholder?: string }> = ({
-  isPassword,
-  loading,
-  placeholder,
-  ...restProp
-}) => {
+const TextField: FC<
+  InputProps & { isPassword?: boolean; loading?: boolean; placeholder?: string; canCopy?: boolean; copyData?: any }
+> = ({ isPassword, loading, placeholder, canCopy, copyData, ...restProp }) => {
   const [hidePassword, setHidePassword] = useState(true);
 
   return (
@@ -31,7 +28,22 @@ const TextField: FC<InputProps & { isPassword?: boolean; loading?: boolean; plac
         lineHeight="1rem"
         fontWeight={400}
       />
-
+      {canCopy ? (
+        <>
+          <Button
+            variant="ghost"
+            colorScheme="black"
+            height="24px"
+            onClick={(): void => {
+              navigator.clipboard.writeText(copyData);
+            }}
+          >
+            <CopyIcon />
+          </Button>
+        </>
+      ) : (
+        ''
+      )}
       {isPassword && (
         <InputRightElement>
           <Box
