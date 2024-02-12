@@ -80,6 +80,11 @@ export interface OrdersData {
   created_at: string;
 }
 
+export interface StoreCategoriesData {
+  id: string;
+  name: string;
+}
+
 export interface WithdrawsData {
   id: string;
   status: string;
@@ -229,6 +234,11 @@ export interface Orders {
   meta: ResponseMeta;
 }
 
+export interface StoreCategories {
+  data: OrdersData[];
+  meta: ResponseMeta;
+}
+
 export interface Withdraws {
   data: WithdrawsData[];
   meta: ResponseMeta;
@@ -257,6 +267,7 @@ export type ResponseTypes =
   | PageCreateData[]
   | AdsData[]
   | OrdersData[]
+  | StoreCategoriesData[]
   | WithdrawsData[]
   | ProductsData[]
   | ACHData[]

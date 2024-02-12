@@ -308,6 +308,12 @@ const TableController: FC<TableControllerProps> = ({
                 Add User
               </Button>
             )}
+
+            {name === 'All Store Categories' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-new-category')}>
+                Add New Category
+              </Button>
+            )}
             {name === 'All Qux Products' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-product')}>
                 Add Product

@@ -81,6 +81,10 @@ const adminNavLinks: {
     sublist: [{ link: 'all-dmca' }],
   },
   {
+    link: 'all-store-categories',
+    sublist: [{ link: 'add-new-category' }],
+  },
+  {
     link: 'setting',
   },
 ];
