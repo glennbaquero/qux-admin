@@ -227,6 +227,21 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
   },
 ];
 
+export const STORE_CATEGORIES_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

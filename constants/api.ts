@@ -11,6 +11,7 @@ import {
   Orders,
   Portals,
   Products,
+  StoreCategories,
   Users,
   Withdraws,
 } from 'types/responses';
@@ -78,6 +79,9 @@ export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext):
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
 
+export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
+  await getData<StoreCategories>(`admin/store-categories?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
   await getData<Withdraws>(`admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`);
 
@@ -89,6 +93,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`);
+
+export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store-categories/${queryKey[1]}/show`);
 
 export const FETCH_SKU_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/sku/${queryKey[1]}/show`);

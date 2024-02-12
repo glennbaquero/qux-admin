@@ -1,3 +1,4 @@
+import AddNewCategory from '@components/AddNewCategory';
 import AddNewUser from '@components/AddNewUser';
 import EditAffiliate from '@components/EditAffiliate';
 import EditAffiliateCode from '@components/EditAffiliateCode';
@@ -21,6 +22,7 @@ import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import Setting from '@components/NavLists/Settings/Setting';
+import AllStoreCategories from '@components/NavLists/StoreCategories/AllStoreCategories';
 import AllAffiliates from '@components/NavLists/Users/AllAffiliates';
 import AllCorporates from '@components/NavLists/Users/AllCorporates';
 import AllUsers from '@components/NavLists/Users/AllUsers';
@@ -37,6 +39,7 @@ import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
+import EditCategory from '@components/EditCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
@@ -60,6 +63,7 @@ const Navigation: FC = () => {
     'admin-page': <UserAccountManger />,
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
+    'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
@@ -84,6 +88,7 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
+    'edit-category': <EditCategory />,
     'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
@@ -105,6 +110,7 @@ const Navigation: FC = () => {
     'home-create': <AddNewHomePage />,
     'home-edit': <EditHomePage />,
     'all-dmca': <AllDMCA />,
+    'all-store-categories': <AllStoreCategories />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
