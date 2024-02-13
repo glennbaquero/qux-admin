@@ -237,6 +237,10 @@ export const STORE_CATEGORIES_HEADING = (onClick: (e: React.ChangeEvent<HTMLInpu
     key: 'name',
   },
   {
+    name: 'Display',
+    key: 'display',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },

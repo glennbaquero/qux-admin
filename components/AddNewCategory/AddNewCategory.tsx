@@ -33,6 +33,7 @@ const AddNewCategory: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
     formData.append('name', val.name);
+    formData.append('hide', val.watchHide);
     formData.append('image', val.image ? val.image[0] : null);
     mutate(formData as any);
   };

@@ -1,5 +1,5 @@
-import { Box, Button, Flex, Image, Stack, Text, chakra } from '@chakra-ui/react';
-import { FC, ReactElement } from 'react';
+import { Box, Button, Flex, FormControl, FormLabel, Image, Stack, Switch, Text, chakra } from '@chakra-ui/react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import FormContainer from '@components/FormContainer';
@@ -10,6 +10,7 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, setValue, watch } = useFormContext();
   const image = watch('image');
+  const [hide, setHide] = useState(data?.hide);
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   return (
@@ -25,6 +26,20 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+          <FormControl display="flex" alignItems="left" mb="15px">
+            <FormLabel htmlFor="hide" mb="0">
+              Hide
+            </FormLabel>
+            <Switch
+              id="hide"
+              onChange={(): void => {
+                setHide(!hide);
+                setValue('watchHide', !hide);
+              }}
+              isChecked={hide}
+              size="lg"
+            />
+          </FormControl>
           <FormContainer label="Image">
             <chakra.input type="file" id="image" d="none" onChange={(e): void => setValue('image', e.target.files)} />
             <chakra.label htmlFor="image">
