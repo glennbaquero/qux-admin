@@ -25,8 +25,8 @@ const EditProduct: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setCurrentNav('products');
       },
-      onError: () => {
-        toast(`Failed to update Product `, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

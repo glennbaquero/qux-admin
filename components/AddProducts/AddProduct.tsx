@@ -19,8 +19,8 @@ const AddProduct: FC = () => {
       toast(`Successfully ${data.status.message}`);
       setCurrentNav('qux-webstore');
     },
-    onError: () => {
-      toast(`Failed to add product `, { status: 'error' });
+    onError: ({ response }: any) => {
+      toast(response?.data?.message, { status: 'error' });
     },
   });
 
@@ -36,13 +36,13 @@ const AddProduct: FC = () => {
   ]);
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
-    formData.append('name', val.name);
-    formData.append('description', editorState);
-    formData.append('main_image', val.main_image ? val.main_image[0] : null);
-    formData.append('image_2', val.image_2 ? val.image_2[0] : null);
-    formData.append('image_3', val.image_3 ? val.image_3[0] : null);
-    formData.append('image_4', val.image_4 ? val.image_4[0] : null);
-    formData.append('image_5', val.image_5 ? val.image_5[0] : null);
+    formData.append('name', val.name ?? '');
+    formData.append('description', editorState ?? '');
+    formData.append('main_image', val.main_image ? val.main_image[0] : '');
+    formData.append('image_2', val.image_2 ? val.image_2[0] : '');
+    formData.append('image_3', val.image_3 ? val.image_3[0] : '');
+    formData.append('image_4', val.image_4 ? val.image_4[0] : '');
+    formData.append('image_5', val.image_5 ? val.image_5[0] : '');
     formData.append('webstore_type', val.type?.name);
     formData.append('webstore_category', val.category?.name);
 
@@ -57,8 +57,8 @@ const AddProduct: FC = () => {
         });
       }
     } else {
-      formData.append('shipping_fixed', val.shipping_fixed);
-      formData.append('weight', val.weight);
+      formData.append('shipping_fixed', val.shipping_fixed ?? '');
+      formData.append('weight', val.weight ?? '');
     }
 
     mutate(formData as any);

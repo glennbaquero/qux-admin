@@ -29,8 +29,8 @@ const EditQuxProduct: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setCurrentNav('products');
       },
-      onError: () => {
-        toast(`Failed to update Product `, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -74,11 +74,11 @@ const EditQuxProduct: FC = () => {
       }
     }
 
-    formData.append('main_image', val.main_image ? val.main_image[0] : null);
-    formData.append('image_2', val.image_2 ? val.image_2[0] : null);
-    formData.append('image_3', val.image_3 ? val.image_3[0] : null);
-    formData.append('image_4', val.image_4 ? val.image_4[0] : null);
-    formData.append('image_5', val.image_5 ? val.image_5[0] : null);
+    formData.append('main_image', val.main_image ? val.main_image[0] : '');
+    formData.append('image_2', val.image_2 ? val.image_2[0] : '');
+    formData.append('image_3', val.image_3 ? val.image_3[0] : '');
+    formData.append('image_4', val.image_4 ? val.image_4[0] : '');
+    formData.append('image_5', val.image_5 ? val.image_5[0] : '');
     mutate(formData as any);
   };
 

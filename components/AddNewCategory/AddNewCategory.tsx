@@ -21,8 +21,8 @@ const AddNewCategory: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setCurrentNav('all-store-categories');
       },
-      onError: () => {
-        toast(`Failed to add category `, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -32,9 +32,9 @@ const AddNewCategory: FC = () => {
 
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
-    formData.append('name', val.name);
-    formData.append('hide', val.watchHide);
-    formData.append('image', val.image ? val.image[0] : null);
+    formData.append('name', val.name ?? '');
+    formData.append('hide', val.watchHide ?? '');
+    formData.append('image', val.image ? val.image[0] : '');
     mutate(formData as any);
   };
 

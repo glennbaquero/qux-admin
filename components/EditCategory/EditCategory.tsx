@@ -23,8 +23,8 @@ const EditCategory: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setCurrentNav('all-store-categories');
       },
-      onError: () => {
-        toast(`Failed to update Product `, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -36,7 +36,7 @@ const EditCategory: FC = () => {
 
     formData.append('name', val.name ?? data?.data?.name);
     formData.append('hide', val.watchHide ?? data?.data?.hide);
-    formData.append('image', val.image ? val.image[0] : null);
+    formData.append('image', val.image ? val.image[0] : '');
     mutate(formData as any);
   };
 
