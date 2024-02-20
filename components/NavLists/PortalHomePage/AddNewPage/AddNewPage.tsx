@@ -25,8 +25,8 @@ const AddNewPage: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('page-table-list');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -36,18 +36,18 @@ const AddNewPage: FC = () => {
 
     if (watch('type')?.label !== 'Portal Banners' && watch('type')?.label !== 'Easy Portal Banners') {
       mutate({
-        type_of_page: val.type?.type_of_page,
-        type: val.type?.value,
-        name: val.name,
+        type_of_page: val.type?.type_of_page ?? '',
+        type: val.type?.value ?? '',
+        name: val.name ?? '',
         content_ids: contentIds,
       } as any);
     } else {
       const formData = new FormData();
 
-      formData.append('type_of_page', val.type?.type_of_page);
-      formData.append('type', val.type?.value);
-      formData.append('name', val.name);
-      formData.append('banner_image', bannerImage[0]);
+      formData.append('type_of_page', val.type?.type_of_page ?? '');
+      formData.append('type', val.type?.value ?? '');
+      formData.append('name', val.name ?? '');
+      formData.append('banner_image', bannerImage ? bannerImage[0] : '');
       formData.append('content_ids', contentIds);
       mutate(formData as any);
     }

@@ -44,8 +44,8 @@ const EditPage: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('page-table-list');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -58,15 +58,15 @@ const EditPage: FC = () => {
         type_of_page: val.type?.label ?? pageData.type_of_page,
         type: val.type?.value ?? pageData.type,
         name: val.name ?? pageData.name,
-        content_ids: contentIds ?? pageData.content_ids?.map((a) => a.id),
+        content_ids: contentIds ?? pageData?.content_ids?.id ?? pageData.content_ids?.map((a) => a.id),
       } as any);
     } else {
       const formData = new FormData();
       formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
       formData.append('type', val.type?.value ?? pageData.type);
       formData.append('name', val.name ?? pageData.name);
-      formData.append('banner_image', bannerImage[0]);
-      formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));
+      formData.append('banner_image', bannerImage ? bannerImage[0] : '');
+      formData.append('content_ids', contentIds ?? pageData?.content_ids?.id ?? pageData.content_ids?.map((a) => a.id));
       await mutate(formData as any);
     }
   };

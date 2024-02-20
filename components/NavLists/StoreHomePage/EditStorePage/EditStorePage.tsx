@@ -62,8 +62,8 @@ const EditPage: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('store-page-table-list');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );
@@ -71,7 +71,7 @@ const EditPage: FC = () => {
   const onSubmit: SubmitHandler<FieldValues> = async (val) => {
     pageContent.map((q) => {
       if (q !== watch('type')?.value || q !== pageData.type) {
-        if (!bannerImage) {
+        if (val.type?.type_of_page !== 'Banner') {
           const contentIds = val.content_ids?.map((a) => a.id);
           mutate({
             type_of_page: val.type?.type_of_page ?? pageData.type_of_page,
@@ -84,7 +84,7 @@ const EditPage: FC = () => {
           formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
           formData.append('type', val.type?.value ?? pageData.type);
           formData.append('name', val.name ?? pageData.name);
-          formData.append('banner_image', bannerImage[0]);
+          formData.append('banner_image', bannerImage ? bannerImage[0] : '');
 
           carouselContents.forEach((carouselData, key) => {
             formData.append('image[' + key + ']', carouselData.image);
@@ -93,16 +93,17 @@ const EditPage: FC = () => {
           });
 
           mutate(formData as any);
-        } else {
-          const contentIds = val.content_ids?.map((a) => a.id);
-          const formData = new FormData();
-          formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
-          formData.append('type', val.type?.value ?? pageData.type);
-          formData.append('name', val.name ?? pageData.name);
-          formData.append('banner_image', bannerImage[0]);
-          formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));
-          mutate(formData as any);
         }
+        //  else {
+        //   const contentIds = val.content_ids?.map((a) => a.id);
+        //   const formData = new FormData();
+        //   formData.append('type_of_page', val.type?.type_of_page ?? pageData.type_of_page);
+        //   formData.append('type', val.type?.value ?? pageData.type);
+        //   formData.append('name', val.name ?? pageData.name);
+        //   formData.append('banner_image', bannerImage ? bannerImage[0] : '');
+        //   formData.append('content_ids', contentIds ?? pageData.content_ids?.map((a) => a.id));
+        //   mutate(formData as any);
+        // }
       }
     });
   };

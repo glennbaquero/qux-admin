@@ -142,7 +142,6 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
               <Controller
                 control={control}
                 name="content_ids"
-                rules={{ required: 'Content is required' }}
                 render={({ field: { onChange }, fieldState: { error } }): ReactElement => {
                   return (
                     <FormContainer label=" Page content" errorMessage={error?.message ?? ''}>
