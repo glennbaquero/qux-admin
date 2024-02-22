@@ -30,7 +30,6 @@ const ResetPassword: FC = () => {
         }
       },
       onError: ({ response }: any) => {
-        console.log(response.data.message); // eslint-disable-line
         toast(response.data.message, { status: 'error' });
       },
     }

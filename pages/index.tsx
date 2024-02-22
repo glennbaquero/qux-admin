@@ -40,9 +40,8 @@ const Home: FC = () => {
           localStorage.setItem(storage.QUX_USER_TOKEN, data.data.token);
         }
       },
-      onError: (ex) => {
-        console.error(ex); // eslint-disable-line
-        toast('Invalid Credentials', { status: 'error' }, 'Email or Password is invalid');
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

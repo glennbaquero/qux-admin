@@ -25,8 +25,8 @@ const UpdateModal: FC<{ loading?: boolean }> = ({ loading }) => {
       setCurrentNav(nav);
       setVisible(false);
     },
-    onError: () => {
-      toast(`Failed to update portal info`, { status: 'error' });
+    onError: ({ response }: any) => {
+      toast(response?.data?.message, { status: 'error' });
     },
   });
 

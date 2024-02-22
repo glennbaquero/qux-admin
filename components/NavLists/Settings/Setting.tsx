@@ -41,8 +41,8 @@ const Setting: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('setting');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

@@ -42,8 +42,8 @@ const EditHomePage: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('page-table-list');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

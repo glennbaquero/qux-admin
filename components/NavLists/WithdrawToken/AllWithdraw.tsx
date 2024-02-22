@@ -39,8 +39,8 @@ const AllWithdraw: FC = () => {
         toast(`Successfully ${data.status.message}`);
         refetch();
       },
-      onError: () => {
-        toast(`Failed to update `, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
         refetch();
       },
     }

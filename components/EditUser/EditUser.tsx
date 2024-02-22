@@ -25,8 +25,8 @@ const EditUser: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setCurrentNav('all-users');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

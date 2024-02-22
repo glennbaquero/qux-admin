@@ -25,8 +25,8 @@ const AddNewHomePage: FC = () => {
         toast(`Successfully ${data.status.message}`);
         setNav('home-table-list');
       },
-      onError: () => {
-        toast(`Failed to update user info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

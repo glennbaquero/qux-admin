@@ -23,8 +23,8 @@ const ForgotPasswordModal: FC<{ loading?: boolean }> = ({ loading }) => {
         toast(`Successfully ${data.status.message}`);
         setVisible(false);
       },
-      onError: () => {
-        toast(`Failed to update portal info`, { status: 'error' });
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
       },
     }
   );

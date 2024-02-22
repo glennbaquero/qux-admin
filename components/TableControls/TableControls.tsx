@@ -90,7 +90,9 @@ const TableController: FC<TableControllerProps> = ({
         name === 'All Portals' && setCurrentNav('all-portals');
         setIds([]);
       },
-      onError: () => toast('Failed to delete users'),
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 
@@ -103,7 +105,9 @@ const TableController: FC<TableControllerProps> = ({
         name === 'All Portals' && setCurrentNav('banned-portals');
         setIds([]);
       },
-      onError: () => toast('Failed to ban users'),
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 
@@ -116,7 +120,9 @@ const TableController: FC<TableControllerProps> = ({
         name === 'Banned Portals' && setCurrentNav('all-portals');
         setIds([]);
       },
-      onError: () => toast('Failed to Unban users'),
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 
@@ -129,7 +135,9 @@ const TableController: FC<TableControllerProps> = ({
         name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         setIds([]);
       },
-      onError: () => toast('Failed to update data'),
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 
@@ -154,7 +162,9 @@ const TableController: FC<TableControllerProps> = ({
         a.remove();
         toast('Successful exporting data');
       },
-      onError: () => toast('Failed to exporting data'),
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 

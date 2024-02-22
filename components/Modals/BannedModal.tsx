@@ -24,9 +24,9 @@ const BannedModal: FC = () => {
       setPage(1);
       toast(`Successfully ${data.status.message}`);
     },
-    onError: () => {
+    onError: ({ response }: any) => {
       setVisible(false);
-      toast(`Failed to ${title}`, { status: 'error' });
+      toast(response?.data?.message, { status: 'error' });
     },
   });
 
