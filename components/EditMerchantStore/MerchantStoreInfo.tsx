@@ -12,6 +12,8 @@ import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
+import { isEmpty } from 'lodash';
+
 const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control } = useFormContext();
@@ -137,6 +139,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
             Ban Merchant
           </Button>
           <Button
+            disabled={isEmpty(data)}
             borderRadius="5px"
             variant="success"
             onClick={(): void => {

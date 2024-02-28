@@ -2,6 +2,7 @@ import { Flex, Text } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import { FETCH_MERCHANT_ID } from 'constants/api';
+import { isEmpty } from 'lodash';
 import { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useQuery } from 'react-query';
@@ -24,8 +25,14 @@ const EditPortal: FC = () => {
 
       <FormProvider {...methods}>
         <Flex>
-          <MerchantStoreInfo data={data} />
-          <RatingInfo data={data} />
+          {!isEmpty(data) ? (
+            <>
+              <MerchantStoreInfo data={data} />
+              <RatingInfo data={data} />
+            </>
+          ) : (
+            ''
+          )}
         </Flex>
         <StoreProducts data={data} />
       </FormProvider>
