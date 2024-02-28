@@ -19,15 +19,17 @@ const AllWithdraw: FC = () => {
 
   const setIds = useIdsList((e) => e.setIds);
 
-  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     nextPrevPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   useEffect(() => {
     if (currentNav === 'all-token-transactions') {
       nextPrevPage(1);
+      setSearchText('');
     }
   }, [currentNav, nextPrevPage]);
 

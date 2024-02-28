@@ -25,15 +25,17 @@ const AllCorporates: FC = () => {
   const setId = useById((e) => e.setId);
   const setIds = useIdsList((e) => e.setIds);
 
-  const { searchText, page, setPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     setPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   useEffect(() => {
     if (currentNav === 'affiliate-codes') {
       setPage(1);
+      setSearchText('');
     }
   }, [currentNav, setPage]);
 
