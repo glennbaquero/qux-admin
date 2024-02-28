@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_PRODUCTS } from 'constants/api';
 import { PRODUCTS_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -16,12 +16,21 @@ const ReportedProducts: FC = () => {
   localStorage.setItem('storeNav', 'reported-products');
   const setIds = useIdsList((e) => e.setIds);
   const setProductId = useById((e) => e.setId);
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     nextPrevPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
+
+  useEffect(() => {
+    if (currentNav === 'reported-products') {
+      nextPrevPage(1);
+      setSearchText('');
+    }
+  }, [currentNav, nextPrevPage]);
 
   const { data: response } = useQuery(['products', searchText, page], FETCH_REPORTED_PRODUCTS, errorHandler);
 
@@ -53,6 +62,7 @@ const ReportedProducts: FC = () => {
                   title: 'Edit',
                   onClick: (): void => {
                     setPage('edit-product');
+                    setCurrentNav('edit-product');
                     setProductId(+id);
                   },
                 },

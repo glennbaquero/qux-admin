@@ -17,15 +17,17 @@ const AllStoreCategories: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setTempId = useById((e) => e.setId);
-  const { searchText, page, setPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     setPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   useEffect(() => {
     if (currentNav === 'all-store-categories') {
       setPage(1);
+      setSearchText('');
     }
   }, [currentNav, setPage]);
 

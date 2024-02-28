@@ -16,10 +16,11 @@ import errorHandler from 'utils/errorHandler';
 const BannedPortals: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     nextPrevPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModal((e) => ({
@@ -38,6 +39,7 @@ const BannedPortals: FC = () => {
   useEffect(() => {
     if (currentNav === 'portal-manager') {
       nextPrevPage(1);
+      setSearchText('');
     }
   }, [currentNav, nextPrevPage]);
 
