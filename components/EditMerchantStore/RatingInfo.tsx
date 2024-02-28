@@ -17,11 +17,7 @@ const RatingInfo: FC<{ data?: any }> = ({ data }) => {
   const merchantId = useById((e) => e.id);
 
   const updateRating = (rating_id): void => {
-    axios.patch(
-      `${STAGING_URL}/admin/store/${merchantId}/update`,
-      { status: data?.status, enable_bonus: data?.has_bonus, rating_id: rating_id },
-      options
-    ),
+    axios.patch(`${STAGING_URL}/admin/store/${merchantId}/update`, { rating_id: rating_id }, options),
       {
         onSuccess: (): void => {
           toast(`Successfully rating update`);

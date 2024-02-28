@@ -145,9 +145,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                 `Are you sure you want to update the merchant's information`
               );
               setVisible(true);
-              setUrl(
-                `admin/store/${merchantId}/update?status=${status}&enable_bonus=${bonusEnabled}&rating_id=${data?.rating_id}`
-              );
+              setUrl(`admin/store/${merchantId}/update?status=${status}&enable_bonus=${bonusEnabled}`);
               setNav('all-stores');
             }}
           >
