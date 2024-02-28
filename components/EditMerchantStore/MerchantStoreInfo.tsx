@@ -53,7 +53,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
             control={control}
             name="status"
             rules={{ required: 'Status is required' }}
-            render={({ field: { value }, fieldState: { error } }): ReactElement => (
+            render={({ field: {}, fieldState: { error } }): ReactElement => (
               <FormContainer label="Status" errorMessage={error?.message ?? ''}>
                 <Menu>
                   <MenuButton
@@ -62,7 +62,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                     variant="transparent"
                     rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                   >
-                    {value ?? status}
+                    {status ?? data?.status}
                   </MenuButton>
                   <MenuList color="black">
                     {accountStatus.map((type) => (
@@ -145,7 +145,9 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
                 `Are you sure you want to update the merchant's information`
               );
               setVisible(true);
-              setUrl(`admin/store/${merchantId}/update?status=${status}&enable_bonus=${bonusEnabled}`);
+              setUrl(
+                `admin/store/${merchantId}/update?status=${status}&enable_bonus=${bonusEnabled}&rating_id=${data?.rating_id}`
+              );
               setNav('all-stores');
             }}
           >

@@ -144,6 +144,10 @@ export const MERCHANT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
     key: 'category',
   },
   {
+    name: 'Rating',
+    key: 'rating',
+  },
+  {
     name: 'Status',
     key: 'status',
   },
@@ -239,6 +243,10 @@ export const STORE_CATEGORIES_HEADING = (onClick: (e: React.ChangeEvent<HTMLInpu
   {
     name: 'Display',
     key: 'display',
+  },
+  {
+    name: 'Image',
+    key: 'has_image',
   },
   {
     name: 'Action',
@@ -527,5 +535,44 @@ export const quxProductTypes = [
     has_weight: false,
     has_shipping_fee: false,
     recurring: true,
+  },
+];
+
+export const ratings = [
+  {
+    name: 'Y',
+    key: 1,
+  },
+  {
+    name: 'Y7',
+    key: 2,
+  },
+  {
+    name: 'G',
+    key: 3,
+  },
+  {
+    name: 'PG',
+    key: 4,
+  },
+  {
+    name: 'PG14',
+    key: 5,
+  },
+  {
+    name: 'MA',
+    key: 6,
+  },
+  {
+    name: 'FS',
+    key: 7,
+  },
+  {
+    name: '?',
+    key: 8,
+  },
+  {
+    name: 'X',
+    key: 9,
   },
 ];

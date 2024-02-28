@@ -20,15 +20,18 @@ const AllDMCA: FC = () => {
 
   const setTempId = useById((e) => e.setId);
   const [filename, setFilename] = useState<string>('DMCA');
-  const { searchText, page, setPage } = useSearch((e) => ({
+
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     setPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   useEffect(() => {
     if (currentNav === 'all-dmca') {
       setPage(1);
+      setSearchText('');
     }
   }, [currentNav, setPage]);
 

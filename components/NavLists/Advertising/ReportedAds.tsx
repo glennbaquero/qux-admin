@@ -30,15 +30,17 @@ const ReportedAds: FC = () => {
   }));
   const setIds = useIdsList((e) => e.setIds);
 
-  const { searchText, page, setPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     setPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   useEffect(() => {
     if (currentNav === 'reported-ads') {
       setPage(1);
+      setSearchText('');
     }
   }, [currentNav, setPage]);
 
