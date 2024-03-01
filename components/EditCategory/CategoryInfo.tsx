@@ -4,6 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
+import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
 
 const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
@@ -11,6 +12,7 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
   const { control, setValue, watch } = useFormContext();
   const image = watch('image');
   const [hide, setHide] = useState(data?.hide);
+  const setMainCategoryId = useById((e) => e.setId);
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   return (
@@ -77,6 +79,17 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
           type="submit"
         >
           Save Category
+        </Button>
+        <Button
+          borderRadius="5px"
+          variant="transparent"
+          type="button"
+          onClick={(): void => {
+            setCurrentNav('add-sub-category');
+            setMainCategoryId(data?.id);
+          }}
+        >
+          Add new sub category
         </Button>
       </Stack>
     </Box>
