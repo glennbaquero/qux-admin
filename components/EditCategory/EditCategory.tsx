@@ -3,7 +3,7 @@ import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
 import axios from 'axios';
-import { FETCH_STORE_CATEGORY_ID, options } from 'constants/api';
+import { FETCH_CATEGORY_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -11,13 +11,15 @@ import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
 import CategoyInfo from './CategoryInfo';
+import SubCategoryTable from './SubCategoryTable';
 
 const EditCategory: FC = () => {
-  const storeCategoryId = useById((e) => e.id);
-  const { data } = useQuery(['storeCategoryId', storeCategoryId], FETCH_STORE_CATEGORY_ID, errorHandler);
+  const categoryId = useById((e) => e.id);
+  const { data } = useQuery(['categoryId', categoryId], FETCH_CATEGORY_ID, errorHandler);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { mutate } = useMutation(
-    (variable) => axios.post(`${STAGING_URL}/admin/store-categories/${storeCategoryId}/update`, variable, options),
+    (variable) =>
+      axios.post(`${STAGING_URL}/admin/store-categories/categories/${categoryId}/update`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
@@ -58,6 +60,7 @@ const EditCategory: FC = () => {
           </Flex>
         </form>
       </FormProvider>
+      <SubCategoryTable data={data?.data} />
     </PageContainer>
   );
 };
