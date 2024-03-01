@@ -62,7 +62,7 @@ const AllStoreCategories: FC = () => {
                     {
                       title: 'Show store category',
                       onClick: (): void => {
-                        setCurrentNav('edit-category');
+                        setCurrentNav('edit-main-category');
                         setTempId(id);
                       },
                     },

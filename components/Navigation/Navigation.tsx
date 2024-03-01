@@ -1,4 +1,4 @@
-import AddNewCategory from '@components/AddNewCategory';
+import AddNewCategory from '@components/AddMainCategory';
 import AddNewUser from '@components/AddNewUser';
 import EditAffiliate from '@components/EditAffiliate';
 import EditAffiliateCode from '@components/EditAffiliateCode';
@@ -35,13 +35,17 @@ import useNavigation from '@store/useNavigation';
 
 import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
+import AddCategory from '@components/AddCategory/AddCategory';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
+import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditCategory from '@components/EditCategory/EditCategory';
+import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
+import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
@@ -88,7 +92,9 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
+    'edit-main-category': <EditMainCategory />,
     'edit-category': <EditCategory />,
+    'edit-sub-category': <EditSubCategory />,
     'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
@@ -121,6 +127,8 @@ const Navigation: FC = () => {
     'add-new-product': <AddProduct />,
     'edit-sku': <EditSKU />,
     'add-sku': <AddSKU />,
+    'add-category': <AddCategory />,
+    'add-sub-category': <AddSubCategory />,
     affiliates: <AffiliateCodeList />,
     'affiliate-codes': <AffiliateCodeList />,
     'edit-affiliate-code': <EditAffiliateCode />,

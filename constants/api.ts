@@ -97,6 +97,12 @@ export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Prom
 export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/${queryKey[1]}/show`);
 
+export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`);
+
+export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`);
+
 export const FETCH_SKU_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/sku/${queryKey[1]}/show`);
 
@@ -111,6 +117,16 @@ export const FETCH_QUX_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Pr
 
 export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
+  await getData<StoreCategories>(
+    `admin/store-categories/categories/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`
+  );
+
+export const FETCH_SUB_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
+  await getData<StoreCategories>(
+    `admin/store-categories/categories/sub/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`
+  );
 
 export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(`admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`);
