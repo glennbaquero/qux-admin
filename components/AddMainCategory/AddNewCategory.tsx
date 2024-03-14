@@ -35,6 +35,7 @@ const AddNewCategory: FC = () => {
     formData.append('name', val.name ?? '');
     formData.append('hide', val.watchHide ?? '');
     formData.append('image', val.image ? val.image[0] : '');
+    formData.append('banner_image', val.banner_image ? val.banner_image[0] : '');
     mutate(formData as any);
   };
 

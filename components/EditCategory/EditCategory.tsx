@@ -39,6 +39,7 @@ const EditCategory: FC = () => {
     formData.append('name', val.name ?? data?.data?.name);
     formData.append('hide', val.watchHide ?? data?.data?.hide);
     formData.append('image', val.image ? val.image[0] : '');
+    formData.append('banner_image', val.banner_image ? val.banner_image[0] : '');
     mutate(formData as any);
   };
 

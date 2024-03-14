@@ -10,6 +10,7 @@ const CategoyInfo: FC = () => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, setValue, watch } = useFormContext();
   const image = watch('image');
+  const bannerImage = watch('banner_image');
   const [hide, setHide] = useState(false);
 
   return (
@@ -55,6 +56,31 @@ const CategoyInfo: FC = () => {
                   borderRadius="0.5rem"
                 >
                   {(image && <Text ml={2}>{image[0]?.name}</Text>) ?? 'Upload image'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+          <FormContainer label="Banner Image">
+            <chakra.input
+              type="file"
+              id="banner_image"
+              d="none"
+              onChange={(e): void => setValue('banner_image', e.target.files)}
+            />
+            <chakra.label htmlFor="banner_image">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(bannerImage && <Text ml={2}>{bannerImage[0]?.name}</Text>) ?? 'Upload banner image'}
                 </Box>
               </Flex>
             </chakra.label>

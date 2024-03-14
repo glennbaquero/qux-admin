@@ -11,6 +11,7 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, setValue, watch } = useFormContext();
   const image = watch('image');
+  const bannerImage = watch('banner_image');
   const [hide, setHide] = useState(data?.hide);
   const setMainCategoryId = useById((e) => e.setId);
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
@@ -63,6 +64,32 @@ const CategoyInfo: FC<{ data?: any }> = ({ data }) => {
             </chakra.label>
           </FormContainer>
           <Image src={data?.image} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+          <FormContainer label="Banner Image">
+            <chakra.input
+              type="file"
+              id="banner_image"
+              d="none"
+              onChange={(e): void => setValue('banner_image', e.target.files)}
+            />
+            <chakra.label htmlFor="banner_image">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(bannerImage && <Text ml={2}>{bannerImage[0]?.name}</Text>) ?? 'Upload banner image'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+          <Image src={data?.banner_image} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         </Box>
       </Stack>
       <Stack m="30px" direction="row" justifyContent="flex-end">
