@@ -13,24 +13,25 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const StoreProducts: FC<{ data?: any }> = ({ data }) => {
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
   const setIds = useIdsList((e) => e.setIds);
   const setProductId = useById((e) => e.setId);
 
-  const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
-    nextPrevPage: e.setPage,
+    setPage: e.setPage,
     setSearchText: e.setSearchText,
   }));
 
   const { data: response } = useQuery(['products', data?.id, searchText, page], FETCH_PRODUCTS, errorHandler);
 
-  const setPage = useNavigation((e) => e.setPage);
+  // const setPage = useNavigation((e) => e.setPage);
 
   useEffect(() => {
-    nextPrevPage(1);
+    setPage(1);
     setSearchText('');
-  });
+  }, [currentNav, setPage]);
 
   return (
     <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
@@ -39,8 +40,8 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
           name="Store Products"
           currentPage={response?.meta.current_page}
           lastPage={response?.meta.last_page}
-          onNext={(): void => nextPrevPage(page + 1)}
-          onPrev={(): void => nextPrevPage(page - 1)}
+          onNext={(): void => setPage(page + 1)}
+          onPrev={(): void => setPage(page - 1)}
         />
         <Table
           heading={PRODUCTS_HEADING((e) => {
@@ -59,7 +60,8 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
                   {
                     title: 'Edit',
                     onClick: (): void => {
-                      setPage('edit-product');
+                      // setPage('edit-product');
+                      setCurrentNav('edit-product');
                       setProductId(+id);
                     },
                   },
