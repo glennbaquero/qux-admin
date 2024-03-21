@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_PRODUCTS } from 'constants/api';
 import { PRODUCTS_HEADING } from 'constants/mockData';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -16,15 +16,22 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
   const setIds = useIdsList((e) => e.setIds);
   const setProductId = useById((e) => e.setId);
 
-  const { searchText, page, nextPrevPage } = useSearch((e) => ({
+  const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,
     nextPrevPage: e.setPage,
+    setSearchText: e.setSearchText,
   }));
 
   const { data: response } = useQuery(['products', data?.id, searchText, page], FETCH_PRODUCTS, errorHandler);
 
   const setPage = useNavigation((e) => e.setPage);
+
+  useEffect(() => {
+    nextPrevPage(1);
+    setSearchText('');
+  });
+
   return (
     <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="5rem">
