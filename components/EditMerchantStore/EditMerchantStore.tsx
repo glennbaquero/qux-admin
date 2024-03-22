@@ -19,7 +19,7 @@ const EditPortal: FC = () => {
   const { data } = useQuery(['merchantById', merchantId], FETCH_MERCHANT_ID, errorHandler);
 
   const { mutate } = useMutation(
-    (variable) => axios.patch(`${STAGING_URL}/admin/store/${merchantId}/update`, variable, options),
+    (variable) => axios.post(`${STAGING_URL}/admin/store/${merchantId}/update`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
