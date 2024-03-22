@@ -39,7 +39,7 @@ const RatingInfo: FC<{ data?: any }> = ({ data }) => {
           <Controller
             control={control}
             name="rating_id"
-            rules={{ required: 'Rating is required' }}
+            // rules={{ required: 'Rating is required' }}
             render={({ field: {}, fieldState: { error } }): ReactElement => (
               <FormContainer label="Rating" errorMessage={error?.message ?? ''}>
                 <Menu>
