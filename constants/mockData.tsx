@@ -85,7 +85,11 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
-export const AFFILIATE_HEADING = (): any => [
+export const AFFILIATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
   {
     name: 'User',
     key: 'user',
