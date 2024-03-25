@@ -10,7 +10,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -36,6 +36,12 @@ const AllAds: FC = () => {
     setPage: e.setPage,
     setSearchText: e.setSearchText,
   }));
+
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
 
   useEffect(() => {
     if (currentNav === 'all-ads') {
@@ -71,9 +77,11 @@ const AllAds: FC = () => {
         <Table
           heading={ADS_HEADING((e) => {
             if (e.target.checked) {
-              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              // setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
             } else {
               setIds([]);
+              setCheckedAll(false);
             }
           })}
           data={response.data}
@@ -111,6 +119,8 @@ const AllAds: FC = () => {
               />
             );
           }}
+          checkedAll={checkedAll}
+          setIdHandler={setIdHandler}
         />
       )}
     </PageContainer>

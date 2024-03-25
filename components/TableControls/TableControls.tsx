@@ -63,6 +63,7 @@ const TableController: FC<TableControllerProps> = ({
   const setSearchText = useSearch((state) => state.setSearchText);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
+  const [optionStatus, setOptionStatus] = useState('Approved');
 
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState(null);
@@ -131,8 +132,8 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successful update the selected data');
-        name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
-        name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
+        // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
+        // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -196,8 +197,9 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'All Token Transactions') {
-      bulkValue === 'approve' && bulkUpdateMutation({ withdrawal_ids: ids } as any);
+    if (name === 'All Token Transactions' || name === 'All ACH') {
+      bulkValue === 'approve' ||
+        (bulkValue === 'Approved' && bulkUpdateMutation({ ids: ids, status: optionStatus } as any));
     }
   };
 
@@ -243,7 +245,10 @@ const TableController: FC<TableControllerProps> = ({
                         bg="white"
                         color="black"
                         mr="3rem"
-                        onChange={(e): void => setBulkValue(e.target.value)}
+                        onChange={(e): void => {
+                          setBulkValue(e.target.value);
+                          setOptionStatus(e.target.value);
+                        }}
                       >
                         {selectOptions?.map((option) => (
                           <>

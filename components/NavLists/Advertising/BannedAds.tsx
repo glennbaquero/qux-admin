@@ -10,7 +10,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_BANNED_ADS } from 'constants/api';
 import { ADS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -47,6 +47,11 @@ const BannedAds: FC = () => {
 
   const { data: response, refetch } = useQuery(['ads', searchText, page], FETCH_BANNED_ADS, errorHandler);
   const setId = useById((e) => e.setId);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -71,9 +76,11 @@ const BannedAds: FC = () => {
         <Table
           heading={ADS_HEADING((e) => {
             if (e.target.checked) {
-              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              // setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
             } else {
               setIds([]);
+              setCheckedAll(false);
             }
           })}
           data={response.data}
@@ -111,6 +118,8 @@ const BannedAds: FC = () => {
               />
             );
           }}
+          checkedAll={checkedAll}
+          setIdHandler={setIdHandler}
         />
       )}
     </PageContainer>

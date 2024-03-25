@@ -10,7 +10,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_BANNED_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -49,6 +49,10 @@ const BannedStores: FC = () => {
   const setTempId = useById((e) => e.setId);
 
   const { data, refetch } = useQuery(['bannedMerchant', searchText, page], FETCH_BANNED_MERCHANT, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -73,8 +77,10 @@ const BannedStores: FC = () => {
         heading={MERCHANT_HEADING((e) => {
           if (e.target.checked) {
             setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={data?.data ?? []}
@@ -120,6 +126,8 @@ const BannedStores: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

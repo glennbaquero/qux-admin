@@ -10,7 +10,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_MERCHANT } from 'constants/api';
 import { MERCHANT_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -47,6 +47,10 @@ const ReportedStores: FC = () => {
   }, [currentNav, setPage]);
 
   const { data, refetch } = useQuery(['reportedMerchant', searchText, page], FETCH_REPORTED_MERCHANT, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -71,8 +75,10 @@ const ReportedStores: FC = () => {
         heading={MERCHANT_HEADING((e) => {
           if (e.target.checked) {
             setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={data?.data ?? []}
@@ -109,6 +115,8 @@ const ReportedStores: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

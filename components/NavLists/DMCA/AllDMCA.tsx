@@ -57,6 +57,11 @@ const AllDMCA: FC = () => {
   );
 
   const objectifiedResponse = keyBy(response?.data, 'id');
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <>
@@ -73,8 +78,10 @@ const AllDMCA: FC = () => {
             heading={DMCA_HEADING((e) => {
               if (e.target.checked) {
                 setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+                setCheckedAll(true);
               } else {
                 setIds([]);
+                setCheckedAll(false);
               }
             })}
             data={response.data}
@@ -122,6 +129,8 @@ const AllDMCA: FC = () => {
                 />
               );
             }}
+            checkedAll={checkedAll}
+            setIdHandler={setIdHandler}
           />
         )}
       </PageContainer>

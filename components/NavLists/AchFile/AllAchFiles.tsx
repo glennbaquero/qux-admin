@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ACH } from 'constants/api';
 import { ACH_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -16,6 +16,10 @@ const AllAchFiles: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
+
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
 
   const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -34,6 +38,7 @@ const AllAchFiles: FC = () => {
   const { data: response } = useQuery(['ach', searchText, page], FETCH_ACH, errorHandler);
   const setId = useById((e) => e.setId);
 
+  const [checkedAll, setCheckedAll] = useState(false);
   return (
     <PageContainer>
       <TableControls
@@ -42,20 +47,24 @@ const AllAchFiles: FC = () => {
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        updateUrl="admin/ach/bulk-update"
         selectOptions={[
           {
-            key: 'delete',
-            name: 'Bulk Delete',
+            key: 'Approved',
+            name: 'Bulk Approved ACH',
           },
         ]}
       />
       {response?.data && (
         <Table
+          setIdHandler={setIdHandler}
           heading={ACH_HEADING((e) => {
             if (e.target.checked) {
-              setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
+              // // setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
             } else {
               setIds([]);
+              setCheckedAll(false);
             }
           })}
           data={response.data}
@@ -75,6 +84,7 @@ const AllAchFiles: FC = () => {
               />
             );
           }}
+          checkedAll={checkedAll}
         />
       )}
     </PageContainer>

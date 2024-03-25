@@ -41,6 +41,10 @@ const WebStoreAllOrders: FC = () => {
     FETCH_WEBSTORE_ORDERS,
     errorHandler
   );
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -74,8 +78,10 @@ const WebStoreAllOrders: FC = () => {
         heading={WEBSTORE_ORDERS_HEADING((e) => {
           if (e.target.checked) {
             setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={response?.data ?? []}
@@ -95,6 +101,8 @@ const WebStoreAllOrders: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

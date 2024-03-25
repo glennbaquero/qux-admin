@@ -87,9 +87,11 @@ export interface StoreCategoriesData {
 
 export interface WithdrawsData {
   id: string;
+  ach_file_name: string;
   status: string;
-  fullname: string;
-  amount: number;
+  user: string;
+  type: string;
+  amount: number | string;
 }
 
 export interface AffiliateCodeOrderData {

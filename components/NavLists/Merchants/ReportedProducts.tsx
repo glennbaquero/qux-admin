@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_REPORTED_PRODUCTS } from 'constants/api';
 import { PRODUCTS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -35,6 +35,10 @@ const ReportedProducts: FC = () => {
   const { data: response } = useQuery(['products', searchText, page], FETCH_REPORTED_PRODUCTS, errorHandler);
 
   const setPage = useNavigation((e) => e.setPage);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
   return (
     <PageContainer>
       <TableControls
@@ -48,8 +52,10 @@ const ReportedProducts: FC = () => {
         heading={PRODUCTS_HEADING((e) => {
           if (e.target.checked) {
             setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={response?.data ?? []}
@@ -70,6 +76,8 @@ const ReportedProducts: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

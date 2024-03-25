@@ -9,7 +9,7 @@ import axios from 'axios';
 import { FETCH_WITHDRAWS, options } from 'constants/api';
 import { WITHDRAWS_HEADING } from 'constants/mockData';
 import { STAGING_URL } from 'constants/url';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
@@ -47,15 +47,17 @@ const AllWithdraw: FC = () => {
       },
     }
   );
-
-  // const [checkedAll, setCheckedAll] = useState(false);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
       <TableControls
         name="All Token Transactions"
-        currentPage={response?.meta.current_page}
-        lastPage={response?.meta.last_page}
+        currentPage={response?.meta.current_page || 0}
+        lastPage={response?.meta.last_page || 0}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
         updateUrl="admin/token-withdraw/bulk-approve"
@@ -66,34 +68,37 @@ const AllWithdraw: FC = () => {
           },
         ]}
       />
-      <Table
-        heading={WITHDRAWS_HEADING((e) => {
-          if (e.target.checked) {
-            // setCheckedAll(true);
-            setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
-          } else {
-            setIds([]);
-            // setCheckedAll(false);
-          }
-        })}
-        data={response?.data ?? []}
-        actions={(id: string): ReactElement => {
-          return (
-            <MenuBuilder
-              key={id}
-              menus={[
-                {
-                  title: 'Approve',
-                  onClick: (): void => {
-                    mutate(id);
+      {response?.data && (
+        <Table
+          heading={WITHDRAWS_HEADING((e) => {
+            if (e.target.checked) {
+              // setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
+            } else {
+              setIds([]);
+              setCheckedAll(false);
+            }
+          })}
+          data={response.data}
+          actions={(id: string): ReactElement => {
+            return (
+              <MenuBuilder
+                key={id}
+                menus={[
+                  {
+                    title: 'Approve',
+                    onClick: (): void => {
+                      mutate(id);
+                    },
                   },
-                },
-              ]}
-            />
-          );
-        }}
-        // checkedAll={checkedAll}
-      />
+                ]}
+              />
+            );
+          }}
+          setIdHandler={setIdHandler}
+          checkedAll={checkedAll}
+        />
+      )}
     </PageContainer>
   );
 };

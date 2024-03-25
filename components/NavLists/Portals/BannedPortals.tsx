@@ -9,7 +9,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_BANNED_PORTALS } from 'constants/api';
 import { PORTAL_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -45,6 +45,10 @@ const BannedPortals: FC = () => {
 
   const setIds = useIdsList((e) => e.setIds);
   const { data, refetch } = useQuery(['banPortal', searchText, page], FETCH_BANNED_PORTALS, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -71,8 +75,10 @@ const BannedPortals: FC = () => {
         heading={PORTAL_HEADING((e) => {
           if (e.target.checked) {
             setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={data?.data ?? []}
@@ -108,6 +114,8 @@ const BannedPortals: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

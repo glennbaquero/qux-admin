@@ -9,7 +9,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_QUX_PRODUCTS } from 'constants/api';
 import { PRODUCTS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -42,8 +42,10 @@ const AllProducts: FC = () => {
   }, [currentNav, nextPrevPage]);
 
   const { data, refetch } = useQuery(['all_products', searchText, page], FETCH_QUX_PRODUCTS, errorHandler);
-
-  // const [checkedAll, setCheckedAll] = useState(false);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -58,14 +60,13 @@ const AllProducts: FC = () => {
       <Table
         heading={PRODUCTS_HEADING((e) => {
           if (e.target.checked) {
-            // setCheckedAll(true);
             setIds(data?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
-            // setCheckedAll(false);
+            setCheckedAll(false);
           }
         })}
-        // checkedAll={checkedAll}
         data={data?.data ?? []}
         actions={(id: string): ReactElement => {
           return (
@@ -94,6 +95,8 @@ const AllProducts: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

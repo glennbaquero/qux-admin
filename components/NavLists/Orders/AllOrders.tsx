@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ORDERS } from 'constants/api';
 import { ORDERS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -33,6 +33,10 @@ const AllOrders: FC = () => {
   }, [currentNav, nextPrevPage]);
 
   const { data: response } = useQuery(['orders', searchText, page], FETCH_ORDERS, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -57,8 +61,10 @@ const AllOrders: FC = () => {
         heading={ORDERS_HEADING((e) => {
           if (e.target.checked) {
             setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+            setCheckedAll(true);
           } else {
             setIds([]);
+            setCheckedAll(false);
           }
         })}
         data={response?.data ?? []}
@@ -78,6 +84,8 @@ const AllOrders: FC = () => {
             />
           );
         }}
+        checkedAll={checkedAll}
+        setIdHandler={setIdHandler}
       />
     </PageContainer>
   );

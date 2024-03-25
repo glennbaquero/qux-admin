@@ -9,7 +9,7 @@ import useSearch from '@store/useSearch';
 import { FETCH_STORE_CATEGORIES } from 'constants/api';
 import { STORE_CATEGORIES_HEADING } from 'constants/mockData';
 import { compact } from 'lodash';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -33,6 +33,10 @@ const AllStoreCategories: FC = () => {
 
   const setIds = useIdsList((e) => e.setIds);
   const { data: response } = useQuery(['category', searchText, page], FETCH_STORE_CATEGORIES, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <>
@@ -49,8 +53,10 @@ const AllStoreCategories: FC = () => {
             heading={STORE_CATEGORIES_HEADING((e) => {
               if (e.target.checked) {
                 setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+                setCheckedAll(true);
               } else {
                 setIds([]);
+                setCheckedAll(false);
               }
             })}
             data={response.data}
@@ -70,6 +76,8 @@ const AllStoreCategories: FC = () => {
                 />
               );
             }}
+            checkedAll={checkedAll}
+            setIdHandler={setIdHandler}
           />
         )}
       </PageContainer>

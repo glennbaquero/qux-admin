@@ -9,7 +9,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_USER_CORPORATES } from 'constants/api';
 import { CORPORATE_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -33,13 +33,17 @@ const AllCorporates: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'affiliate-codes') {
+    if (currentNav === 'all-corporates') {
       setPage(1);
       setSearchText('');
     }
   }, [currentNav, setPage]);
 
   const { data: response, refetch } = useQuery(['user', searchText, page], FETCH_USER_CORPORATES, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <PageContainer>
@@ -67,8 +71,10 @@ const AllCorporates: FC = () => {
           heading={CORPORATE_HEADING((e) => {
             if (e.target.checked) {
               setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
             } else {
               setIds([]);
+              setCheckedAll(false);
             }
           })}
           data={response.data}
@@ -101,6 +107,8 @@ const AllCorporates: FC = () => {
               />
             );
           }}
+          checkedAll={checkedAll}
+          setIdHandler={setIdHandler}
         />
       )}
     </PageContainer>

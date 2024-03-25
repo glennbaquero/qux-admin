@@ -8,7 +8,7 @@ import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_PRODUCTS } from 'constants/api';
 import { PRODUCTS_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -32,6 +32,11 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
     setPage(1);
     setSearchText('');
   }, [currentNav, setPage]);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
@@ -47,8 +52,10 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
           heading={PRODUCTS_HEADING((e) => {
             if (e.target.checked) {
               setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
             } else {
               setIds([]);
+              setCheckedAll(false);
             }
           })}
           data={response?.data ?? []}
@@ -69,6 +76,8 @@ const StoreProducts: FC<{ data?: any }> = ({ data }) => {
               />
             );
           }}
+          checkedAll={checkedAll}
+          setIdHandler={setIdHandler}
         />
       </Stack>
     </Box>

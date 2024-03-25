@@ -9,7 +9,7 @@ import useSearch from '@store/useSearch';
 import { FETCH_SUB_CATEGORIES } from 'constants/api';
 import { STORE_CATEGORIES_HEADING } from 'constants/mockData';
 import { compact } from 'lodash';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -31,6 +31,11 @@ const SubCategoryTable: FC<{ data?: any }> = ({ data }) => {
 
   const setIds = useIdsList((e) => e.setIds);
   const { data: response } = useQuery(['subCategory', data?.id, searchText, page], FETCH_SUB_CATEGORIES, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
 
   return (
     <>
@@ -48,8 +53,10 @@ const SubCategoryTable: FC<{ data?: any }> = ({ data }) => {
               heading={STORE_CATEGORIES_HEADING((e) => {
                 if (e.target.checked) {
                   setIds(response.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+                  setCheckedAll(true);
                 } else {
                   setIds([]);
+                  setCheckedAll(false);
                 }
               })}
               data={response.data}
@@ -69,6 +76,8 @@ const SubCategoryTable: FC<{ data?: any }> = ({ data }) => {
                   />
                 );
               }}
+              checkedAll={checkedAll}
+              setIdHandler={setIdHandler}
             />
           )}
         </Stack>

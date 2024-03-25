@@ -1,6 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Table as ChakraTable, Checkbox, TableContainer, Tbody, Td, Thead, Tr } from '@chakra-ui/react';
-import { FC, ReactElement } from 'react';
+import {
+  Box,
+  Table as ChakraTable,
+  Checkbox,
+  CheckboxGroup,
+  TableContainer,
+  Tbody,
+  Td,
+  Thead,
+  Tr,
+} from '@chakra-ui/react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { ResponseTypes } from 'types/responses';
 
 type HeadingProps = {
@@ -14,19 +24,49 @@ type TableProps = {
   heading: HeadingProps[];
   data: ResponseTypes;
   actions?: (id: string) => ReactElement;
-  // checkedAll: Boolean;
+  checkedAll?: boolean;
+  setIdHandler: any;
 };
-// , checkedAll = false
-const Table: FC<TableProps> = ({ heading, data, actions }) => {
+
+const Table: FC<TableProps> = ({ heading, data, actions, checkedAll, setIdHandler }) => {
   const keys = heading.map((head) => head.key);
+  const [selectedValue, setSelectedValue]: any[] = useState();
 
-  // const checkboxCheck = (e) => {
-  //   console.log(e.target.value)
+  const checkboxCheck = (id): void => {
+    let selected = selectedValue;
+    const checkIfExistInSelected = selected.includes(id);
 
-  //   // if (e.target.checked) {
-  //   //   e.target.checked = false;
-  //   // }
-  // }
+    if (checkIfExistInSelected) {
+      selected = selectedValue.filter((item) => {
+        return item != id;
+      });
+      setSelectedValue(selected);
+      setIdHandler(selected);
+    } else {
+      selected = selectedValue;
+      selected.push(id);
+      setSelectedValue(selected);
+      setIdHandler(selected);
+    }
+  };
+
+  useEffect(() => {
+    if (checkedAll) {
+      setSelectedValue(
+        data.map((item) => {
+          return item.id;
+        })
+      );
+      setIdHandler(
+        data.map((item) => {
+          return item.id;
+        })
+      );
+    } else {
+      setSelectedValue([]);
+      setIdHandler([]);
+    }
+  }, [checkedAll]);
 
   return (
     <TableContainer bg="gray.600" mt="15px" h="calc(100vh - 300px)" overflowY="auto" className="custom-scroll">
@@ -64,7 +104,13 @@ const Table: FC<TableProps> = ({ heading, data, actions }) => {
                       {item[key] || (['actions', 'check_box'].includes(key) ? '' : '-')}
                       {key === 'actions' && actions?.(item['id'])}
                       {/* isChecked={checkedAll}  onChange={checkboxCheck}*/}
-                      {key === 'check_box' && <Checkbox bg="white" value={item.id} />}
+                      {key === 'check_box' && (
+                        <>
+                          <CheckboxGroup value={selectedValue}>
+                            <Checkbox bg="white" value={item.id} onChange={(): void => checkboxCheck(item.id)} />
+                          </CheckboxGroup>
+                        </>
+                      )}
                     </Td>
                   );
                 })}

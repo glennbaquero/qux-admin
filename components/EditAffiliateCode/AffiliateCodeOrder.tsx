@@ -2,11 +2,12 @@ import MenuBuilder from '@components/MenuBuilder';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useById from '@store/useById';
+import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_AFFILIATE_CODE_ORDERS } from 'constants/api';
 import { AFFILIATE_CODE_ORDER_HEADING } from 'constants/mockData';
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
@@ -27,6 +28,11 @@ const AffiliateCodeOrder: FC<{ data?: any }> = ({ data }) => {
       setPage(1);
     }
   }, [currentNav, setPage]);
+  const setIds = useIdsList((e) => e.setIds);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+  const [checkedAll] = useState(false);
 
   return (
     <>
@@ -56,6 +62,8 @@ const AffiliateCodeOrder: FC<{ data?: any }> = ({ data }) => {
             />
           );
         }}
+        setIdHandler={setIdHandler}
+        checkedAll={checkedAll}
       />
     </>
   );
