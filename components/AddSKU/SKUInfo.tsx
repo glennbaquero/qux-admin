@@ -74,6 +74,17 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ channel, setCh
                   )}
                 />
               </FormContainer>
+              <FormContainer label="Default">
+                <Controller
+                  control={control}
+                  name="default"
+                  render={({ field: { onChange, value } }): ReactElement => (
+                    <Box my="0.45rem">
+                      <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                    </Box>
+                  )}
+                />
+              </FormContainer>
               {channel.map((content, index) => {
                 return (
                   <>
