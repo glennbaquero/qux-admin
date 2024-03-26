@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  Cards,
   DMCA,
   Merchant,
   Orders,
@@ -75,6 +76,9 @@ export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext):
   await getData<Orders>(
     `admin/orders?from_webstore=1&search=${queryKey[1]}&page=${queryKey[2]}&recurring_payment_type=${queryKey[3]}&paid_recurring=${queryKey[4]}&start_date=${queryKey[5]}&end_date=${queryKey[6]}`
   );
+
+export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
+  await getData<Cards>(`admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}`);
 
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);

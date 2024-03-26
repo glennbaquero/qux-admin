@@ -52,6 +52,7 @@ const adminNavLinks: {
     sublist: [
       { link: 'all-ach', role: 'accountant' },
       { link: 'all-token-transactions', role: 'accountant' },
+      { link: 'card-manager', role: 'accountant' },
     ],
     role: 'investor',
   },

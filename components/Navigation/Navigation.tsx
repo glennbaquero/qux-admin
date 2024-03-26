@@ -11,6 +11,7 @@ import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import CardManager from '@components/NavLists/CardManager/CardList';
 import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
 import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
@@ -74,6 +75,7 @@ const Navigation: FC = () => {
     'edit-order': <EditOrder />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
+    'card-manager': <CardManager />,
     orders: <WebStoreAllOrders />,
     'all-token-transactions': <AllWithdraws />,
     'banned-box': <BannedBox />,

@@ -57,6 +57,7 @@ export type Pages =
   | 'home-create'
   | 'home-edit'
   | 'all-ach'
+  | 'card-manager'
   | 'all-token-transactions'
   | 'ach-edit'
   | 'all-dmca'
