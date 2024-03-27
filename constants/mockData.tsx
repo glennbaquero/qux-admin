@@ -239,6 +239,33 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
   },
 ];
 
+export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Value',
+    key: 'value',
+  },
+  {
+    name: 'Creator',
+    key: 'creator',
+  },
+  {
+    name: 'Date Created',
+    key: 'date_created',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const STORE_CATEGORIES_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

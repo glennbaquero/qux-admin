@@ -145,7 +145,7 @@ const TableController: FC<TableControllerProps> = ({
   const { mutate: exportMutation } = useMutation(
     () =>
       axios.get(
-        `${STAGING_URL}/${exportUrl}&recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
+        `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
           startDate
         ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}`,
         {
@@ -158,7 +158,7 @@ const TableController: FC<TableControllerProps> = ({
         const url = window.URL.createObjectURL(data.data);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Exported Orders';
+        a.download = name;
         a.click();
         a.remove();
         toast('Successful exporting data');
@@ -211,30 +211,42 @@ const TableController: FC<TableControllerProps> = ({
       <Box>
         <Flex mt="14px" justifyContent="space-between">
           <Flex>
+            {name === 'Card Manager' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-gift-card')}>
+                Add Gift Card
+              </Button>
+            )}
+
             {name != '' && (
               <>
-                <Box mr="3">
-                  <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
-                    <InputLeftElement pointerEvents="none">
-                      <SearchIcon color="#FFFFFF" />
-                    </InputLeftElement>
-                    <Input
-                      type="text"
-                      placeholder="Search..."
-                      color="#FFFFFF"
-                      _placeholder={{
-                        color: '#FFFFFF',
-                      }}
-                      fontSize="14px"
-                      fontWeight="400"
-                      lineHeight="16px"
-                      onChange={(e): void => {
-                        setSearchText(e.target.value);
-                      }}
-                    />
-                  </InputGroup>
-                </Box>
-                {name != 'All Orders' ? (
+                {name != 'Card Manager' ? (
+                  <>
+                    <Box mr="3">
+                      <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
+                        <InputLeftElement pointerEvents="none">
+                          <SearchIcon color="#FFFFFF" />
+                        </InputLeftElement>
+                        <Input
+                          type="text"
+                          placeholder="Search..."
+                          color="#FFFFFF"
+                          _placeholder={{
+                            color: '#FFFFFF',
+                          }}
+                          fontSize="14px"
+                          fontWeight="400"
+                          lineHeight="16px"
+                          onChange={(e): void => {
+                            setSearchText(e.target.value);
+                          }}
+                        />
+                      </InputGroup>
+                    </Box>
+                  </>
+                ) : (
+                  ''
+                )}
+                {name != 'All Orders' && name != 'Card Manager' ? (
                   <>
                     <Box>
                       <Select
@@ -265,42 +277,48 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 ) : (
                   <>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by recurring type"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType0(e.target.value)}
-                      >
-                        {selectOptions?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by payment status"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType1(e.target.value)}
-                      >
-                        {filterOptions1?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
+                    {name != 'Card Manager' ? (
+                      <>
+                        <Box>
+                          <Select
+                            fontWeight={500}
+                            fontSize="14px"
+                            lineHeight="1rem"
+                            placeholder="Filter by recurring type"
+                            bg="white"
+                            color="black"
+                            mr="3rem"
+                            onChange={(e): void => setFilterType0(e.target.value)}
+                          >
+                            {selectOptions?.map((option) => (
+                              <>
+                                <option value={option.key}>{option.name}</option>
+                              </>
+                            ))}
+                          </Select>
+                        </Box>
+                        <Box>
+                          <Select
+                            fontWeight={500}
+                            fontSize="14px"
+                            lineHeight="1rem"
+                            placeholder="Filter by payment status"
+                            bg="white"
+                            color="black"
+                            mr="3rem"
+                            onChange={(e): void => setFilterType1(e.target.value)}
+                          >
+                            {filterOptions1?.map((option) => (
+                              <>
+                                <option value={option.key}>{option.name}</option>
+                              </>
+                            ))}
+                          </Select>
+                        </Box>
+                      </>
+                    ) : (
+                      ''
+                    )}
                     <Box>
                       <DatePicker
                         selected={startDate}
@@ -334,7 +352,7 @@ const TableController: FC<TableControllerProps> = ({
                 Add Product
               </Button>
             )}
-            {name === 'All Orders' && (
+            {(name === 'All Orders' || name === 'Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()}>
                 Export
               </Button>
