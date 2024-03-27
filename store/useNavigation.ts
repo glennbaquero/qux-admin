@@ -57,6 +57,8 @@ export type Pages =
   | 'home-create'
   | 'home-edit'
   | 'all-ach'
+  | 'card-manager'
+  | 'add-gift-card'
   | 'all-token-transactions'
   | 'ach-edit'
   | 'all-dmca'
@@ -68,6 +70,7 @@ export type Pages =
   | 'affiliates'
   | 'affiliate-codes'
   | 'edit-affiliate-code'
+  | 'edit-gift-card'
   | 'setting';
 
 type UseNavigationProps = {
