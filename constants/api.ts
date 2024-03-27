@@ -104,6 +104,9 @@ export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext
 export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`);
 
+export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`);
+
 export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`);
 
@@ -169,6 +172,7 @@ export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<
   await getData<any>(`admin/ach/${queryKey[1]}`);
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
+export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> => await getData<any>('admin/selections');
 
 export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
 

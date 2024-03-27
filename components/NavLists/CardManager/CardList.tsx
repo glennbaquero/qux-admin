@@ -78,7 +78,7 @@ const CardList: FC = () => {
                 {
                   title: 'Edit',
                   onClick: (): void => {
-                    setCurrentNav('edit-order');
+                    setCurrentNav('edit-gift-card');
                     setOrderId(+id);
                   },
                 },

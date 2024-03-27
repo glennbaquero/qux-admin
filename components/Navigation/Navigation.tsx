@@ -37,12 +37,14 @@ import useNavigation from '@store/useNavigation';
 import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
 import AddCategory from '@components/AddCategory/AddCategory';
+import AddGiftCard from '@components/AddGiftCard';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditCategory from '@components/EditCategory/EditCategory';
+import EditGiftCard from '@components/EditGiftCard';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
@@ -68,6 +70,7 @@ const Navigation: FC = () => {
     'admin-page': <UserAccountManger />,
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
+    'add-gift-card': <AddGiftCard />,
     'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
     'all-affiliates': <AllAffiliates />,
@@ -88,6 +91,7 @@ const Navigation: FC = () => {
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
     'edit-affiliate': <EditAffiliate />,
+    'edit-gift-card': <EditGiftCard />,
     'edit-corporate': <EditCorporate />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
