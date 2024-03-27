@@ -26,6 +26,16 @@ const AddGiftCardInfo: FC<{ setExpirationDate; expirationDate }> = ({ setExpirat
       <Box>
         <Controller
           control={control}
+          name="total_count"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Total Count" errorMessage={error?.message ?? ''}>
+              <TextField onChange={onChange} name="total_count" value={value ?? ''} onBlur={onBlur} />
+            </FormContainer>
+          )}
+        />
+
+        <Controller
+          control={control}
           name="amount"
           render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
             <FormContainer label="Amount" errorMessage={error?.message ?? ''}>

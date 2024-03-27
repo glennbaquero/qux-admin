@@ -16,23 +16,48 @@ const AddGiftCard: FC = () => {
   const methods = useForm();
   const { handleSubmit } = methods;
 
+  const { mutate: downloadGiftCards } = useMutation(
+    (val: any) =>
+      axios.get(`${STAGING_URL}/admin/card-manager/gift-card/generated-card/export?ids=${JSON.stringify(val?.ids)}`, {
+        ...options,
+        responseType: 'blob',
+      }),
+    {
+      onSuccess: (data) => {
+        const url = window.URL.createObjectURL(data.data);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Exported Gift Cards.csv';
+        a.click();
+        a.remove();
+        toast('Successful exporting data');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/card-manager/gift-card/create`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
-        setCurrentNav('card-manager');
+        downloadGiftCards({ ids: data?.data?.ids } as any);
+        // setCurrentNav('card-manager');
       },
       onError: () => {
         toast(`Failed to create gift card`, { status: 'error' });
       },
     }
   );
+
   const [expirationDate, setExpirationDate] = useState();
 
   const onSubmit = async (val): Promise<void> => {
     await mutate({
       amount: val.amount,
+      total_count: val.total_count,
       product_assign_ids: val.product_assign_ids,
       store_assign_ids: val.store_assign_ids,
       category_assign_ids: val.category_assign_ids,
@@ -54,8 +79,8 @@ const AddGiftCard: FC = () => {
                 <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
                   Cancel
                 </Button>
-                <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading}>
-                  Add New Gift Card
+                <Button borderRadius="5px" variant="success" type="submit" isLoading={isLoading} w="auto">
+                  Add New Gift Card and Download CSV
                 </Button>
               </Stack>
             </Stack>

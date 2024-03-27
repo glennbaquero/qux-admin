@@ -1,4 +1,4 @@
-import { Box, Stack } from '@chakra-ui/react';
+import { Box, Image, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_PRODUCTSTORECATEGORY_SELECTIONS } from 'constants/api';
@@ -20,6 +20,7 @@ const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = 
   const products = fetchData.data?.data?.products;
   const stores = fetchData.data?.data?.stores;
   const categories = fetchData.data?.data?.categories;
+  const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   const datePickerOnChange = (dates): void => {
     setExpirationDate(dates);
@@ -128,6 +129,7 @@ const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = 
             );
           }}
         />
+        <Image src={data?.qr_image} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
       </Box>
     </Stack>
   );

@@ -25,6 +25,8 @@ const CardList: FC = () => {
     setSearchText: e.setSearchText,
   }));
 
+  const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
+
   useEffect(() => {
     if (currentNav === 'all-orders') {
       nextPrevPage(1);
@@ -32,7 +34,11 @@ const CardList: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response } = useQuery(['orders', searchText, page], FETCH_CARDS, errorHandler);
+  const { data: response } = useQuery(
+    ['orders', searchText, page, dateFilter.start_date, dateFilter.end_date],
+    FETCH_CARDS,
+    errorHandler
+  );
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
   };
@@ -42,21 +48,13 @@ const CardList: FC = () => {
     <PageContainer>
       <TableControls
         name="Card Manager"
+        dateFilter={dateFilter}
+        setDateFilter={setDateFilter}
         currentPage={response?.meta.current_page}
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
-        exportUrl="admin/orders/export?from_webstore=1"
-        selectOptions={[
-          {
-            key: 'Monthly',
-            name: 'Monthly',
-          },
-          {
-            key: 'Yearly',
-            name: 'Yearly',
-          },
-        ]}
+        exportUrl="admin/card-manager/gift-card/generated-card/export"
       />
 
       <Table

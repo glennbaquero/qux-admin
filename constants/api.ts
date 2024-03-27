@@ -78,7 +78,9 @@ export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext):
   );
 
 export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
-  await getData<Cards>(`admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Cards>(
+    `admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}&start_date=${queryKey[3]}&end_date=${queryKey[4]}`
+  );
 
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
