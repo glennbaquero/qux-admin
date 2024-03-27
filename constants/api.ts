@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  Cards,
   DMCA,
   Merchant,
   Orders,
@@ -76,6 +77,9 @@ export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext):
     `admin/orders?from_webstore=1&search=${queryKey[1]}&page=${queryKey[2]}&recurring_payment_type=${queryKey[3]}&paid_recurring=${queryKey[4]}&start_date=${queryKey[5]}&end_date=${queryKey[6]}`
   );
 
+export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
+  await getData<Cards>(`admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
 
@@ -99,6 +103,9 @@ export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext
 
 export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`);
+
+export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`);
 
 export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`);
@@ -165,6 +172,7 @@ export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<
   await getData<any>(`admin/ach/${queryKey[1]}`);
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
+export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> => await getData<any>('admin/selections');
 
 export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
 

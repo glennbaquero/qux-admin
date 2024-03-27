@@ -35,6 +35,14 @@ export interface PortalData {
   updated_at: string;
 }
 
+export interface CardData {
+  id: string;
+  type: string;
+  value: number;
+  date_created: string;
+  creator: string;
+}
+
 export interface MerchantData {
   id: string;
   store_name: string;
@@ -200,6 +208,11 @@ export interface Portals {
   meta: ResponseMeta;
 }
 
+export interface Cards {
+  data: CardData[];
+  meta: ResponseMeta;
+}
+
 export interface Merchant {
   data: MerchantData[];
   meta: ResponseMeta;
@@ -275,4 +288,5 @@ export type ResponseTypes =
   | ACHData[]
   | DMCAData[]
   | AffiliateCodesData[]
+  | CardData[]
   | AffiliateCodeOrderData[];
