@@ -6,7 +6,7 @@ import axios from 'axios';
 import { FETCH_GIFT_CARD_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import moment from 'moment';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -32,7 +32,13 @@ const EditGiftCard: FC = () => {
       },
     }
   );
-  const [expirationDate, setExpirationDate] = useState(moment(data?.data?.expiration_date, 'YYYY-MM-DD').toDate());
+  const [expirationDate, setExpirationDate]: any = useState();
+
+  useEffect(() => {
+    if (moment(data?.data?.expiration_date, 'YYYY-MM-DD').isValid()) {
+      setExpirationDate(moment(data?.data?.expiration_date, 'YYYY-MM-DD').toDate());
+    }
+  }, [data?.data?.expiration_date]);
 
   const onSubmit = async (val): Promise<void> => {
     await mutate({
