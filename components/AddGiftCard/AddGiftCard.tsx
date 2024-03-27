@@ -53,6 +53,7 @@ const AddGiftCard: FC = () => {
   );
 
   const [expirationDate, setExpirationDate] = useState();
+  const [activeOn, setActiveOn] = useState();
 
   const onSubmit = async (val): Promise<void> => {
     await mutate({
@@ -62,6 +63,7 @@ const AddGiftCard: FC = () => {
       store_assign_ids: val.store_assign_ids,
       category_assign_ids: val.category_assign_ids,
       expiration_date: moment(expirationDate).format('YYYY-MM-DD'),
+      active_on: moment(activeOn).format('YYYY-MM-DD'),
     } as any);
   };
 
@@ -74,7 +76,12 @@ const AddGiftCard: FC = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
             <Stack bg="gray.600" w="540px" h="auto" mr="24px" borderRadius="10px" spacing="2rem">
-              <AddGiftCardInfo setExpirationDate={setExpirationDate} expirationDate={expirationDate} />
+              <AddGiftCardInfo
+                setExpirationDate={setExpirationDate}
+                expirationDate={expirationDate}
+                setActiveOn={setActiveOn}
+                activeOn={activeOn}
+              />
               <Stack direction="row" spacing="23px" justifyContent="flex-end" px="30px" pb="2rem">
                 <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-users')}>
                   Cancel

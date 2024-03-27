@@ -9,10 +9,12 @@ import 'react-datepicker/dist/react-datepicker.css';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
 
-const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = ({
+const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate; setActiveOn; activeOn }> = ({
   data,
   setExpirationDate,
   expirationDate,
+  setActiveOn,
+  activeOn,
 }) => {
   const fetchData = useQuery('fetchData', FETCH_PRODUCTSTORECATEGORY_SELECTIONS);
   const { control } = useFormContext();
@@ -24,6 +26,10 @@ const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = 
 
   const datePickerOnChange = (dates): void => {
     setExpirationDate(dates);
+  };
+
+  const activeOnDatePickerOnChange = (dates): void => {
+    setActiveOn(dates);
   };
 
   return (
@@ -114,6 +120,24 @@ const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = 
 
         <Controller
           control={control}
+          name="active_on"
+          render={({ field: {} }): ReactElement => {
+            return (
+              <FormContainer label="Active On">
+                <DatePicker
+                  selected={activeOn}
+                  onChange={activeOnDatePickerOnChange}
+                  isClearable
+                  placeholderText="Select date"
+                  className="css-1tgr2pe css-mwvbup"
+                />
+              </FormContainer>
+            );
+          }}
+        />
+
+        <Controller
+          control={control}
           name="expiration_date"
           render={({ field: {} }): ReactElement => {
             return (
@@ -122,7 +146,7 @@ const EditGiftCardInfo: FC<{ data?: any; setExpirationDate; expirationDate }> = 
                   selected={expirationDate}
                   onChange={datePickerOnChange}
                   isClearable
-                  placeholderText="Select dates"
+                  placeholderText="Select date"
                   className="css-1tgr2pe css-mwvbup"
                 />
               </FormContainer>
