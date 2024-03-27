@@ -261,6 +261,10 @@ export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) 
     key: 'date_created',
   },
   {
+    name: 'Active Status',
+    key: 'active',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
