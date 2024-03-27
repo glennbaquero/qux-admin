@@ -80,6 +80,10 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
     key: 'status',
   },
   {
+    name: 'Youtube Link',
+    key: 'youtube_link',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },

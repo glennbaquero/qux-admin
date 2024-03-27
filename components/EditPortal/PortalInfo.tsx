@@ -45,7 +45,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
   const { control } = useFormContext();
 
   return (
-    <Box bg="gray.600" w="665px" h="788px" mr="24px" borderRadius="10px">
+    <Box bg="gray.600" w="665px" h="auto" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="10rem">
         <Box>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
@@ -133,6 +133,21 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
           <FormContainer label="Access Rights">
             <TextField type="text" defaultValue={defaultAccessRights?.[0]?.name ?? ''} isDisabled />
           </FormContainer>
+          {data?.youtube_link ? (
+            <>
+              <FormContainer label="Youtube Link">
+                <TextField
+                  defaultValue={data?.youtube_link}
+                  type="text"
+                  isDisabled
+                  canCopy
+                  copyData={data?.youtube_link}
+                />
+              </FormContainer>
+            </>
+          ) : (
+            ''
+          )}
 
           <Flex mb="27px">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
@@ -145,7 +160,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
           <Reports data={[]} title="Portal Reports" />
         </Box>
 
-        <Stack direction="row" spacing="23px" justifyContent="flex-end">
+        <Stack direction="row" spacing="10px" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('all-portals')}>
             Cancel
           </Button>
