@@ -342,6 +342,12 @@ const TableController: FC<TableControllerProps> = ({
               </Button>
             )}
 
+            {name === 'HSA And Debit Card Manager' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-hsa-card')}>
+                Add Card
+              </Button>
+            )}
+
             {name === 'All Store Categories' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-category')}>
                 Add New Category

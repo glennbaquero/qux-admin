@@ -278,6 +278,41 @@ export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) 
   },
 ];
 
+export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Account Number',
+    key: 'account_number',
+  },
+  {
+    name: 'Creator',
+    key: 'creator',
+  },
+  {
+    name: 'Expiration Date',
+    key: 'formatted_expiration_date',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Status',
+    key: 'active',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const STORE_CATEGORIES_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
