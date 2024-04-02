@@ -28,14 +28,14 @@ const CardList: FC = () => {
   const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
 
   useEffect(() => {
-    if (currentNav === 'all-orders') {
+    if (currentNav === 'card-manager') {
       nextPrevPage(1);
       setSearchText('');
     }
   }, [currentNav, nextPrevPage]);
 
   const { data: response } = useQuery(
-    ['orders', searchText, page, dateFilter.start_date, dateFilter.end_date],
+    ['cards', searchText, page, dateFilter.start_date, dateFilter.end_date],
     FETCH_CARDS,
     errorHandler
   );

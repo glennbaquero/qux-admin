@@ -4,6 +4,7 @@ export type Pages =
   | 'admin-page'
   | 'user-account-manager'
   | 'add-new-user'
+  | 'add-hsa-card'
   | 'add-new-category'
   | 'all-users'
   | 'all-affiliates'
@@ -58,6 +59,7 @@ export type Pages =
   | 'home-edit'
   | 'all-ach'
   | 'card-manager'
+  | 'h-s-a-and-debit-card'
   | 'add-gift-card'
   | 'all-token-transactions'
   | 'ach-edit'
@@ -71,6 +73,7 @@ export type Pages =
   | 'affiliate-codes'
   | 'edit-affiliate-code'
   | 'edit-gift-card'
+  | 'edit-hsa-card'
   | 'setting';
 
 type UseNavigationProps = {

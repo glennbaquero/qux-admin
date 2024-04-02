@@ -12,6 +12,7 @@ import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
 import CardManager from '@components/NavLists/CardManager/CardList';
+import HSACardList from '@components/NavLists/CardManager/HSACardList';
 import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
 import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
@@ -38,6 +39,7 @@ import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
 import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
+import AddHSACard from '@components/AddHSACard/AddHSACard';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
@@ -45,6 +47,7 @@ import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
+import EditHSACard from '@components/EditHSACard';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
@@ -70,6 +73,7 @@ const Navigation: FC = () => {
     'admin-page': <UserAccountManger />,
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
+    'add-hsa-card': <AddHSACard />,
     'add-gift-card': <AddGiftCard />,
     'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
@@ -92,6 +96,7 @@ const Navigation: FC = () => {
     'edit-user': <EditUser />,
     'edit-affiliate': <EditAffiliate />,
     'edit-gift-card': <EditGiftCard />,
+    'edit-hsa-card': <EditHSACard />,
     'edit-corporate': <EditCorporate />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
@@ -138,6 +143,7 @@ const Navigation: FC = () => {
     affiliates: <AffiliateCodeList />,
     'affiliate-codes': <AffiliateCodeList />,
     'edit-affiliate-code': <EditAffiliateCode />,
+    'h-s-a-and-debit-card': <HSACardList />,
   };
   return screen[currentNav];
 };

@@ -82,6 +82,9 @@ export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<C
     `admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}&start_date=${queryKey[3]}&end_date=${queryKey[4]}`
   );
 
+export const FETCH_HSA_DEBIT_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
+  await getData<Cards>(`admin/card-manager/hsa-debit/?search=${queryKey[1]}&page=${queryKey[2]}`);
+
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
 
@@ -108,6 +111,9 @@ export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Pro
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`);
+
+export const FETCH_HSA_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/card-manager/hsa-debit/${queryKey[1]}/show`);
 
 export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`);
@@ -175,6 +181,7 @@ export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
 export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> => await getData<any>('admin/selections');
+export const FETCH_USER_SELECTIONS = async (): Promise<any> => await getData<any>('admin/selections/user');
 
 export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
 
