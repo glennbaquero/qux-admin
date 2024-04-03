@@ -86,9 +86,10 @@ const TableController: FC<TableControllerProps> = ({
     (variable) => axios.post(`${STAGING_URL}/${deleteUrl}`, variable, options),
     {
       onSuccess: () => {
-        toast('Successfully deleted users');
+        toast('Successfully deleted');
         name === 'All Users' && setCurrentNav('all-users');
         name === 'All Portals' && setCurrentNav('all-portals');
+        name === 'All ACH' && setCurrentNav('all-ach');
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -200,6 +201,10 @@ const TableController: FC<TableControllerProps> = ({
     if (name === 'All Token Transactions' || name === 'All ACH') {
       bulkValue === 'approve' ||
         (bulkValue === 'Approved' && bulkUpdateMutation({ ids: ids, status: optionStatus } as any));
+    }
+
+    if (name === 'All ACH') {
+      bulkValue === 'delete' && bulkDeleteMutation({ ids: ids } as any);
     }
   };
 
