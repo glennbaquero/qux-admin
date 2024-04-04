@@ -16,7 +16,6 @@ import {
   Users,
   Withdraws,
 } from 'types/responses';
-import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
 export const options = {
@@ -25,176 +24,263 @@ export const options = {
   },
 };
 
-const getData = async <T>(url: string): Promise<T> => {
-  const { data } = await axios.get(`${STAGING_URL}/${url}`, options);
+const getData = async <T>(apiUrl: string, url: string, customToken?: string): Promise<T> => {
+  const { data } = await axios.get(`${apiUrl}/${url}`, {
+    headers: {
+      Authorization: `Bearer ${customToken ?? token}`,
+    },
+  });
   return data;
 };
 
 export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Users>(
+    `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`);
+  await getData<Users>(
+    `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/corporates/user?search=${queryKey[1]}&page=${queryKey[2]}&role=corporate`);
+  await getData<Users>(
+    `admin/corporates/user?search=${queryKey[1]}&page=${queryKey[2]}&role=corporate`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/users/${queryKey[1]}/show`);
+  await getData<any>(`admin/users/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_CORPORATE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/corporates/${queryKey[1]}/show`);
+  await getData<any>(`admin/corporates/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_AFFILIATE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/users/${queryKey[1]}/show?role=affiliate`);
+  await getData<any>(`admin/users/${queryKey[1]}/show?role=affiliate`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_REPORTED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Users>(
+    `admin/users/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_BANNED_USERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
-  await getData<Users>(`admin/users/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Users>(`admin/users/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
-  await getData<Portals>(`admin/portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Portals>(
+    `admin/portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_AFFILIATE_CODES = async ({ queryKey }: QueryFunctionContext): Promise<Affiliates> =>
-  await getData<Affiliates>(`admin/affiliates/codes?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Affiliates>(
+    `admin/affiliates/codes?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_AFFILIATE_CODE_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<AffiliateCodeOrders> =>
-  await getData<AffiliateCodeOrders>(`admin/affiliates/code/${queryKey[1]}/orders?page=${queryKey[2]}`);
+  await getData<AffiliateCodeOrders>(
+    `admin/affiliates/code/${queryKey[1]}/orders?page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_PORTALS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/portal/${queryKey[1]}/show`);
+  await getData<any>(`admin/portal/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_BANNED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
-  await getData<Portals>(`admin/portal/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Portals>(
+    `admin/portal/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_REPORTED_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
-  await getData<Portals>(`admin/portal/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Portals>(
+    `admin/portal/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_WEBSTORE_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(
-    `admin/orders?from_webstore=1&search=${queryKey[1]}&page=${queryKey[2]}&recurring_payment_type=${queryKey[3]}&paid_recurring=${queryKey[4]}&start_date=${queryKey[5]}&end_date=${queryKey[6]}`
+    `admin/orders?from_webstore=1&search=${queryKey[1]}&page=${queryKey[2]}&recurring_payment_type=${queryKey[3]}&paid_recurring=${queryKey[4]}&start_date=${queryKey[5]}&end_date=${queryKey[6]}`,
+    localStorage.QUX_USER_TOKEN
   );
 
 export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
   await getData<Cards>(
-    `admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}&start_date=${queryKey[3]}&end_date=${queryKey[4]}`
+    `admin/card-manager/?search=${queryKey[1]}&page=${queryKey[2]}&start_date=${queryKey[3]}&end_date=${queryKey[4]}`,
+    localStorage.QUX_USER_TOKEN
   );
 
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
-  await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
-  await getData<StoreCategories>(`admin/store-categories?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<StoreCategories>(
+    `admin/store-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
-  await getData<Withdraws>(`admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Withdraws>(
+    `admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/orders/${queryKey[1]}/show`);
+  await getData<any>(`admin/orders/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
-  await getData<Merchant>(`admin/store/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Merchant>(
+    `admin/store/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/products/${queryKey[1]}/show`);
+  await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/store-categories/${queryKey[1]}/show`);
+  await getData<any>(`admin/store-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`);
+  await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`);
+  await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`);
+  await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SKU_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/products/sku/${queryKey[1]}/show`);
+  await getData<any>(`admin/products/sku/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_AFFILIATE_CODE = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/affiliates/code/${queryKey[1]}/show`);
+  await getData<any>(`admin/affiliates/code/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
-  await getData<Products>(`admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`);
+  await getData<Products>(
+    `admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_QUX_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
-  await getData<Products>(`admin/products/qux/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Products>(
+    `admin/products/qux/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
-  await getData<Products>(`admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Products>(
+    `admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
   await getData<StoreCategories>(
-    `admin/store-categories/categories/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`
+    `admin/store-categories/categories/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
   );
 
 export const FETCH_SUB_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
   await getData<StoreCategories>(
-    `admin/store-categories/categories/sub/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`
+    `admin/store-categories/categories/sub/${queryKey[1]}/?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
   );
 
 export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
-  await getData<Products>(`admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`);
+  await getData<Products>(
+    `admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
-  await getData<Merchant>(`admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Merchant>(
+    `admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_MERCHANT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/store/${queryKey[1]}/show`);
+  await getData<any>(`admin/store/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ADS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/advertisers/${queryKey[1]}/show`);
+  await getData<any>(`admin/advertisers/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_REPORTED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
-  await getData<Merchant>(`admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Merchant>(
+    `admin/store/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Ads>(
+    `admin/advertisers/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_BANNED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Ads>(
+    `admin/advertisers/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_REPORTED_ADS = async ({ queryKey }: QueryFunctionContext): Promise<Ads> =>
-  await getData<Ads>(`admin/advertisers/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<Ads>(
+    `admin/advertisers/reported/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_DMCA = async ({ queryKey }: QueryFunctionContext): Promise<DMCA> =>
-  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<DMCA>(`admin/dmca?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/dmca/${queryKey[1]}/show`);
+  await getData<any>(`admin/dmca/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
-  await getData<ACH>(`admin/ach?search=${queryKey[1]}&page=${queryKey[2]}`);
+  await getData<ACH>(`admin/ach?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/ach/${queryKey[1]}`);
+  await getData<any>(`admin/ach/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
-export const FETCH_DMCA_SELECTIONS = async (): Promise<any> => await getData<any>('admin/dmca/selections');
-export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> => await getData<any>('admin/selections');
+export const FETCH_DMCA_SELECTIONS = async (): Promise<any> =>
+  await getData<any>('admin/dmca/selections', localStorage.QUX_USER_TOKEN);
+export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> =>
+  await getData<any>('admin/selections', localStorage.QUX_USER_TOKEN);
 
-export const FETCH_SETTINGS = async (): Promise<any> => await getData<any>('admin/app/settings');
+export const FETCH_SETTINGS = async (): Promise<any> =>
+  await getData<any>('admin/app/settings', localStorage.QUX_USER_TOKEN);
 
-export const FETCH_HOME_TABLE_LIST = async (): Promise<any> => await getData<any>('admin/page/list');
-export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> => await getData<any>('admin/portal-page/list');
-export const FETCH_PAGE_STORE_LIST = async (): Promise<any> => await getData<any>('admin/store-page/list');
+export const FETCH_HOME_TABLE_LIST = async (): Promise<any> =>
+  await getData<any>('admin/page/list', localStorage.QUX_USER_TOKEN);
+export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> =>
+  await getData<any>('admin/portal-page/list', localStorage.QUX_USER_TOKEN);
+export const FETCH_PAGE_STORE_LIST = async (): Promise<any> =>
+  await getData<any>('admin/store-page/list', localStorage.QUX_USER_TOKEN);
 
-export const FETCH_ACCESS_RIGHTS = async (): Promise<any> => await getData<any>(`admin/access-right/list`);
-export const FETCH_SUB_CATEGORY = async (): Promise<any> => await getData<any>(`admin/subcategory`);
-export const FETCH_SELECTIONS = async (): Promise<any> => await getData<any>(`admin/page/selections`);
-export const FETCH_PRODUCTS_SELECTION = async (): Promise<any> => await getData<any>(`admin/products/selection`);
+export const FETCH_ACCESS_RIGHTS = async (): Promise<any> =>
+  await getData<any>(`admin/access-right/list`, localStorage.QUX_USER_TOKEN);
+export const FETCH_SUB_CATEGORY = async (): Promise<any> =>
+  await getData<any>(`admin/subcategory`, localStorage.QUX_USER_TOKEN);
+export const FETCH_SELECTIONS = async (): Promise<any> =>
+  await getData<any>(`admin/page/selections`, localStorage.QUX_USER_TOKEN);
+export const FETCH_PRODUCTS_SELECTION = async (): Promise<any> =>
+  await getData<any>(`admin/products/selection`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/qux-token/overall-amount-token-purchased?filter=${queryKey[1]}`);
+  await getData<any>(
+    `admin/qux-token/overall-amount-token-purchased?filter=${queryKey[1]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED_MADE = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/qux-token/overall-amount-purchases-made-with-tokens?filter=${queryKey[1]}`);
+  await getData<any>(
+    `admin/qux-token/overall-amount-purchases-made-with-tokens?filter=${queryKey[1]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_TOKEN_BALANCE_PER_USER = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/qux-token/token-balance-per-user?filter=${queryKey[1]}`);
+  await getData<any>(`admin/qux-token/token-balance-per-user?filter=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_UNUSED_TOKEN = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
-  await getData<any>(`admin/qux-token/unused-tokens?filter=${queryKey[1]}`);
+  await getData<any>(`admin/qux-token/unused-tokens?filter=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
