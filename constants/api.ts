@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  BillerCategories,
   Cards,
   DMCA,
   Merchant,
@@ -130,6 +131,12 @@ export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext)
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_BILLER_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<BillerCategories> =>
+  await getData<BillerCategories>(
+    `admin/biller-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
   await getData<Withdraws>(
     `admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`,
@@ -147,6 +154,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_BILLER_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/biller-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

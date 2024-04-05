@@ -28,7 +28,7 @@ const HSACardList: FC = () => {
   const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
 
   useEffect(() => {
-    if (currentNav === 'all-orders') {
+    if (currentNav === 'h-s-a-and-debit-card') {
       nextPrevPage(1);
       setSearchText('');
     }
