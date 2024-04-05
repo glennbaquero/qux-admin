@@ -148,7 +148,7 @@ const TableController: FC<TableControllerProps> = ({
       axios.get(
         `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
           startDate
-        ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}`,
+        ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]`,
         {
           ...options,
           responseType: 'blob',
@@ -363,7 +363,7 @@ const TableController: FC<TableControllerProps> = ({
                 Add Product
               </Button>
             )}
-            {(name === 'All Orders' || name === 'Card Manager') && (
+            {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()}>
                 Export
               </Button>

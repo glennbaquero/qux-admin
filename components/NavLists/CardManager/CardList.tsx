@@ -16,7 +16,7 @@ const CardList: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
-  const setOrderId = useById((e) => e.setId);
+  const setCardId = useById((e) => e.setId);
 
   const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -77,7 +77,7 @@ const CardList: FC = () => {
                   title: 'Edit',
                   onClick: (): void => {
                     setCurrentNav('edit-gift-card');
-                    setOrderId(+id);
+                    setCardId(+id);
                   },
                 },
               ]}

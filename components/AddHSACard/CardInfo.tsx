@@ -1,4 +1,4 @@
-import { Box, Stack } from '@chakra-ui/react';
+import { Box, Button, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_PRODUCTSTORECATEGORY_SELECTIONS, FETCH_USER_SELECTIONS } from 'constants/api';
@@ -52,6 +52,11 @@ const CardInfo: FC<{ setExpirationDate; expirationDate; setActiveOn; activeOn; s
   const [selectUserValue] = useState();
   const [selectCorporateValue] = useState();
   const [selectTypeValue] = useState();
+  const [generatedPin, setGeneratedPin]: any = useState();
+
+  const generatePin = (): void => {
+    setGeneratedPin(Math.floor(1000 + Math.random() * 9000));
+  };
 
   const colourStyles = {
     menuList: (styles) => ({
@@ -121,16 +126,32 @@ const CardInfo: FC<{ setExpirationDate; expirationDate; setActiveOn; activeOn; s
                 )}
               />
             </FormContainer>
+
+            <FormContainer label="Amount">
+              <Controller
+                control={control}
+                name="amount"
+                render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                  <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                )}
+              />
+            </FormContainer>
           </>
         ) : (
           ''
         )}
+
         <FormContainer label="Pin">
           <Controller
             control={control}
             name="pin"
             render={({ field: { onChange, onBlur, value } }): ReactElement => (
-              <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+              <>
+                <TextField type="text" value={value ?? generatedPin} onChange={onChange} onBlur={onBlur} />
+                <Button borderRadius="5px" color="black" type="button" w="auto" h="50%" onClick={generatePin}>
+                  Generate Pin
+                </Button>
+              </>
             )}
           />
         </FormContainer>
