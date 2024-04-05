@@ -65,6 +65,7 @@ export type Pages =
   | 'ach-edit'
   | 'all-dmca'
   | 'all-store-categories'
+  | 'all-biller-categories'
   | 'dmca-edit'
   | 'ads-edit'
   | 'products'

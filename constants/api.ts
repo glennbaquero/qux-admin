@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  BillerCategories,
   Cards,
   DMCA,
   Merchant,
@@ -16,6 +17,7 @@ import {
   Users,
   Withdraws,
 } from 'types/responses';
+import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
 export const options = {
@@ -24,8 +26,8 @@ export const options = {
   },
 };
 
-const getData = async <T>(apiUrl: string, url: string, customToken?: string): Promise<T> => {
-  const { data } = await axios.get(`${apiUrl}/${url}`, {
+const getData = async <T>(url: string, customToken?: string): Promise<T> => {
+  const { data } = await axios.get(`${STAGING_URL}/${url}`, {
     headers: {
       Authorization: `Bearer ${customToken ?? token}`,
     },
@@ -126,6 +128,12 @@ export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<
 export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
   await getData<StoreCategories>(
     `admin/store-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_BILLER_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<BillerCategories> =>
+  await getData<BillerCategories>(
+    `admin/biller-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
 

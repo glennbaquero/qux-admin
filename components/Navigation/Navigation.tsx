@@ -11,6 +11,7 @@ import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import AllBillerCategories from '@components/NavLists/BillerCategories/AllBillerCategories';
 import CardManager from '@components/NavLists/CardManager/CardList';
 import HSACardList from '@components/NavLists/CardManager/HSACardList';
 import AllDMCA from '@components/NavLists/DMCA/AllDMCA';
@@ -128,6 +129,7 @@ const Navigation: FC = () => {
     'home-edit': <EditHomePage />,
     'all-dmca': <AllDMCA />,
     'all-store-categories': <AllStoreCategories />,
+    'all-biller-categories': <AllBillerCategories />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
