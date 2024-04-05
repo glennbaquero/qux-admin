@@ -16,6 +16,7 @@ import {
   Users,
   Withdraws,
 } from 'types/responses';
+import { STAGING_URL } from './url';
 
 const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
 export const options = {
@@ -24,8 +25,8 @@ export const options = {
   },
 };
 
-const getData = async <T>(apiUrl: string, url: string, customToken?: string): Promise<T> => {
-  const { data } = await axios.get(`${apiUrl}/${url}`, {
+const getData = async <T>(url: string, customToken?: string): Promise<T> => {
+  const { data } = await axios.get(`${STAGING_URL}/${url}`, {
     headers: {
       Authorization: `Bearer ${customToken ?? token}`,
     },
