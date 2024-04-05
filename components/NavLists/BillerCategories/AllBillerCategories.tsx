@@ -66,9 +66,9 @@ const AllBillerCategories: FC = () => {
                   key={id}
                   menus={compact([
                     {
-                      title: 'Show store category',
+                      title: 'Show biller category',
                       onClick: (): void => {
-                        setCurrentNav('edit-main-category');
+                        setCurrentNav('edit-biller-category');
                         setTempId(id);
                       },
                     },

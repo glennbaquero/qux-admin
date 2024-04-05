@@ -38,6 +38,7 @@ import useNavigation from '@store/useNavigation';
 
 import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
+import AddBillerCategory from '@components/AddBillerCategory';
 import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
 import AddHSACard from '@components/AddHSACard/AddHSACard';
@@ -46,6 +47,7 @@ import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
+import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
@@ -74,6 +76,7 @@ const Navigation: FC = () => {
     'admin-page': <UserAccountManger />,
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
+    'add-biller-category': <AddBillerCategory />,
     'add-hsa-card': <AddHSACard />,
     'add-gift-card': <AddGiftCard />,
     'add-new-category': <AddNewCategory />,
@@ -105,6 +108,7 @@ const Navigation: FC = () => {
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
     'edit-main-category': <EditMainCategory />,
+    'edit-biller-category': <EditBillerCategory />,
     'edit-category': <EditCategory />,
     'edit-sub-category': <EditSubCategory />,
     'edit-qux-product': <EditQuxProduct />,

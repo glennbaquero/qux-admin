@@ -88,7 +88,7 @@ const adminNavLinks: {
   },
   {
     link: 'all-biller-categories',
-    sublist: [{ link: 'add-new-category' }],
+    sublist: [{ link: 'add-biller-category' }],
   },
   {
     link: 'setting',
