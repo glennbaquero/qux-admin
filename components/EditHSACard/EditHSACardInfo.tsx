@@ -1,4 +1,4 @@
-import { Box, Stack, Textarea } from '@chakra-ui/react';
+import { Box, Image, Stack, Textarea } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import { FETCH_PRODUCTSTORECATEGORY_SELECTIONS } from 'constants/api';
@@ -15,29 +15,30 @@ const EditHSACardInfo: FC<{ data?: any }> = ({ data }) => {
   const products = fetchData.data?.data?.products;
   const stores = fetchData.data?.data?.stores;
   const categories = fetchData.data?.data?.categories;
+  const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   return (
     <Stack m="30px" spacing="5em">
       <Box>
+        <Controller
+          control={control}
+          name="code"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Code" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="mnemonic_codes"
+                value={value ?? data?.mnemonic_codes}
+                onBlur={onBlur}
+                canCopy
+                copyData={data?.mnemonic_codes}
+              />
+            </FormContainer>
+          )}
+        />
+
         {data?.type === 'HSA' ? (
           <>
-            <Controller
-              control={control}
-              name="code"
-              render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
-                <FormContainer label="Code" errorMessage={error?.message ?? ''}>
-                  <TextField
-                    onChange={onChange}
-                    name="mnemonic_codes"
-                    value={value ?? data?.mnemonic_codes}
-                    onBlur={onBlur}
-                    canCopy
-                    copyData={data?.mnemonic_codes}
-                  />
-                </FormContainer>
-              )}
-            />
-
             <Controller
               control={control}
               name="corporate"
@@ -181,6 +182,8 @@ const EditHSACardInfo: FC<{ data?: any }> = ({ data }) => {
             )}
           />
         </FormContainer>
+
+        <Image src={data?.qr_image} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
       </Box>
     </Stack>
   );

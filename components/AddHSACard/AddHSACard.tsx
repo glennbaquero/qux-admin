@@ -43,6 +43,7 @@ const AddHSACard: FC = () => {
       user_id: val.user?.id,
       corporate_id: val.corporate?.id,
       pin: val.pin,
+      amount: val.amount,
       type: type?.id,
     } as any);
   };
