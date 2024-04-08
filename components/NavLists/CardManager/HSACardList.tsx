@@ -7,7 +7,7 @@ import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_HSA_DEBIT_CARDS } from 'constants/api';
-import { HSADEBIT_CARDS_HEADING } from 'constants/mockData';
+import { HSADEBIT_CARDS_HEADING, cardType } from 'constants/mockData';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -25,7 +25,7 @@ const HSACardList: FC = () => {
     setSearchText: e.setSearchText,
   }));
 
-  const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
+  const [filterType2, setFilterType2] = useState('all');
 
   useEffect(() => {
     if (currentNav === 'h-s-a-and-debit-card') {
@@ -34,11 +34,7 @@ const HSACardList: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response } = useQuery(
-    ['orders', searchText, page, dateFilter.start_date, dateFilter.end_date],
-    FETCH_HSA_DEBIT_CARDS,
-    errorHandler
-  );
+  const { data: response } = useQuery(['orders', searchText, page, filterType2], FETCH_HSA_DEBIT_CARDS, errorHandler);
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
   };
@@ -48,13 +44,14 @@ const HSACardList: FC = () => {
     <PageContainer>
       <TableControls
         name="HSA And Debit Card Manager"
-        dateFilter={dateFilter}
-        setDateFilter={setDateFilter}
+        setFilterType2={setFilterType2}
+        filterType2={filterType2}
         currentPage={response?.meta.current_page}
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
         exportUrl="admin/card-manager/hsa-debit/generated-card/export?ids="
+        filterOptions1={cardType}
       />
 
       <Table

@@ -35,8 +35,10 @@ type TableControllerProps = {
   exportUrl?: string;
   setFilterType0?: any;
   setFilterType1?: any;
+  setFilterType2?: any;
   filterType0?: any;
   filterType1?: any;
+  filterType2?: any;
   dateFilter?: any;
   setDateFilter?: any;
 };
@@ -56,8 +58,10 @@ const TableController: FC<TableControllerProps> = ({
   exportUrl,
   setFilterType0,
   setFilterType1,
+  setFilterType2,
   filterType0,
   filterType1,
+  filterType2,
   setDateFilter,
 }) => {
   const setSearchText = useSearch((state) => state.setSearchText);
@@ -148,7 +152,7 @@ const TableController: FC<TableControllerProps> = ({
       axios.get(
         `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
           startDate
-        ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]`,
+        ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]&type=${filterType2}`,
         {
           ...options,
           responseType: 'blob',
@@ -224,7 +228,7 @@ const TableController: FC<TableControllerProps> = ({
 
             {name != '' && (
               <>
-                {name != 'Card Manager' ? (
+                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
                   <>
                     <Box mr="3">
                       <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
@@ -251,7 +255,7 @@ const TableController: FC<TableControllerProps> = ({
                 ) : (
                   ''
                 )}
-                {name != 'All Orders' && name != 'Card Manager' ? (
+                {name != 'All Orders' && name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
                   <>
                     <Box>
                       <Select
@@ -282,7 +286,7 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 ) : (
                   <>
-                    {name != 'Card Manager' ? (
+                    {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
                       <>
                         <Box>
                           <Select
@@ -324,18 +328,50 @@ const TableController: FC<TableControllerProps> = ({
                     ) : (
                       ''
                     )}
-                    <Box>
-                      <DatePicker
-                        selected={startDate}
-                        onChange={datePickerOnChange}
-                        startDate={startDate}
-                        endDate={endDate}
-                        selectsRange
-                        isClearable
-                        placeholderText="Select dates"
-                        className="css-1tgr2pe css-mwvbup"
-                      />
-                    </Box>
+
+                    {name === 'HSA And Debit Card Manager' ? (
+                      <>
+                        <Box>
+                          <Select
+                            fontWeight={500}
+                            fontSize="14px"
+                            lineHeight="1rem"
+                            placeholder="Filter by card type"
+                            bg="white"
+                            color="black"
+                            mr="3rem"
+                            onChange={(e): void => setFilterType2(e.target.value)}
+                          >
+                            {filterOptions1?.map((option) => (
+                              <>
+                                <option value={option.key}>{option.name}</option>
+                              </>
+                            ))}
+                          </Select>
+                        </Box>
+                      </>
+                    ) : (
+                      ''
+                    )}
+
+                    {name != 'HSA And Debit Card Manager' ? (
+                      <>
+                        <Box>
+                          <DatePicker
+                            selected={startDate}
+                            onChange={datePickerOnChange}
+                            startDate={startDate}
+                            endDate={endDate}
+                            selectsRange
+                            isClearable
+                            placeholderText="Select dates"
+                            className="css-1tgr2pe css-mwvbup"
+                          />
+                        </Box>
+                      </>
+                    ) : (
+                      ''
+                    )}
                   </>
                 )}
               </>
