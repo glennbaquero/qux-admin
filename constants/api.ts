@@ -118,7 +118,7 @@ export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<C
 
 export const FETCH_HSA_DEBIT_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
   await getData<Cards>(
-    `admin/card-manager/hsa-debit/?search=${queryKey[1]}&page=${queryKey[2]}`,
+    `admin/card-manager/hsa-debit/?search=${queryKey[1]}&page=${queryKey[2]}&type=${queryKey[3]}`,
     localStorage.QUX_USER_TOKEN
   );
 
