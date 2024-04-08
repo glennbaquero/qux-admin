@@ -300,10 +300,6 @@ export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputE
     key: 'formatted_expiration_date',
   },
   {
-    name: 'Type',
-    key: 'type',
-  },
-  {
     name: 'Status',
     key: 'active',
   },
@@ -573,6 +569,21 @@ export const orderTableStatus = [
   {
     name: 'Cancelled',
     key: 'cancelled',
+  },
+];
+
+export const cardType = [
+  {
+    name: 'All',
+    key: 'all',
+  },
+  {
+    name: 'Debit',
+    key: 'debit',
+  },
+  {
+    name: 'HSA',
+    key: 'hsa',
   },
 ];
 
