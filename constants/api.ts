@@ -288,6 +288,8 @@ export const FETCH_SELECTIONS = async (): Promise<any> =>
   await getData<any>(`admin/page/selections`, localStorage.QUX_USER_TOKEN);
 export const FETCH_PRODUCTS_SELECTION = async (): Promise<any> =>
   await getData<any>(`admin/products/selection`, localStorage.QUX_USER_TOKEN);
+export const FETCH_CABLESUBS_SELECTIONS = async (): Promise<any> =>
+  await getData<any>(`admin/selections/cable-subscriptions`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_OVERALL_AMOUNT_TOKEN_PURCHASED = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(
