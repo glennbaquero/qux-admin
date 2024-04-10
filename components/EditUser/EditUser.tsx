@@ -26,37 +26,37 @@ const EditUser: FC = () => {
         setCurrentNav('all-users');
       },
       onError: ({ response }: any) => {
-        toast(response?.data?.message, { status: 'error' });
+        toast(response?.data?.data?.message, { status: 'error' });
       },
     }
   );
 
   const methods = useForm();
   const [skus, setSKUS] = useState();
+  const [subscriptionPlan, setSubscriptionPlan] = useState();
 
   const { handleSubmit } = methods;
 
   const onSubmit = async (val): Promise<void> => {
-    console.log(val)
-    // await mutate({
-    //   firstname: val.firstname ?? data?.firstname,
-    //   lastname: val.lastname ?? data?.lastname,
-    //   content_creator_aggreement: val.content_creator_aggreement ?? data?.content_creator_aggreement,
-    //   merchant_aggreement: val.merchant_aggreement ?? data?.merchant_aggreement,
-    //   advertiser_aggreement: val.advertiser_aggreement ?? data?.advertiser_aggreement,
-    //   purchaser_aggreement: val.purchaser_aggreement ?? data?.purchaser_aggreement,
-    //   organization_agreement: val.organization_agreement ?? data?.organization_agreement,
-    //   // email: val.email ?? data?.email,
-    //   status: val.status ?? data?.status,
-    //   roles: val.roles ?? data?.roles,
-    //   contact_number: val.contact_number ?? data?.contact_number,
-    //   password: val.password,
-    //   password_confirmation: val.password_confirmation,
-    //   profiles: val.profiles ?? data?.profiles,
-    //   box_status: val.box_status ?? data?.box_status,
-    //   special_token: val.special_token ?? data?.special_token,
-    //   subscription_product_sku: val.subscription_product_sku,
-    // } as any);
+    await mutate({
+      firstname: val.firstname ?? data?.firstname,
+      lastname: val.lastname ?? data?.lastname,
+      content_creator_aggreement: val.content_creator_aggreement ?? data?.content_creator_aggreement,
+      merchant_aggreement: val.merchant_aggreement ?? data?.merchant_aggreement,
+      advertiser_aggreement: val.advertiser_aggreement ?? data?.advertiser_aggreement,
+      purchaser_aggreement: val.purchaser_aggreement ?? data?.purchaser_aggreement,
+      organization_agreement: val.organization_agreement ?? data?.organization_agreement,
+      // email: val.email ?? data?.email,
+      status: val.status ?? data?.status,
+      roles: val.roles ?? data?.roles,
+      contact_number: val.contact_number ?? data?.contact_number,
+      password: val.password,
+      password_confirmation: val.password_confirmation,
+      profiles: val.profiles ?? data?.profiles,
+      box_status: val.box_status ?? data?.box_status,
+      special_token: val.special_token ?? data?.special_token,
+      subscription_product_sku: subscriptionPlan,
+    } as any);
   };
 
   return (
@@ -67,7 +67,7 @@ const EditUser: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <PersonalInfo data={data} skus={skus} setSKUS={setSKUS}/>
+            <PersonalInfo data={data} />
             <Stack direction="column" spacing="20px">
               <Box bg="gray.600" w="540px" h="180px" borderRadius="10px">
                 <Stack p="30px" direction="column" spacing="2rem">
@@ -87,7 +87,7 @@ const EditUser: FC = () => {
                 </Stack>
               </Box>
 
-              <AccountStatus data={data} />
+              <AccountStatus data={data} skus={skus} setSKUS={setSKUS} setSubscriptionPlan={setSubscriptionPlan} />
             </Stack>
             <UpdateModal loading={isLoading} />
           </Flex>
