@@ -1,16 +1,41 @@
 import { Box, Button, Flex, FormControl, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
+import { FETCH_CABLESUBS_SELECTIONS } from 'constants/api';
 import { accountStatus, boxStatus, newAccountType } from 'constants/mockData';
 import Multiselect from 'multiselect-react-dropdown';
 import Image from 'next/image';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useQuery } from "react-query";
 import { UserInfoProps } from 'types/typing';
 import Reports from './Reports';
 
-const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
+const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS;  }> = ({ data, skus, setSKUS }) => {
   const { control } = useFormContext();
+  const fetchCableSubsData = useQuery('fetchData', FETCH_CABLESUBS_SELECTIONS);
+  const [preSelectedValues, setPreSelectedValues]: any = useState();
+
+  const selectedProduct = (e) => {
+    const set = e[0].skus;
+    setSKUS(set)
+  }
+
+  const onRemoveSelectedProduct = () => {
+    const empty = [];
+    setPreSelectedValues([])
+    setSKUS(empty);
+  }
+
+  useEffect(() => { 
+    let defaultValue: any = [];
+    skus?.forEach((sku) => {
+      if (sku.default) {
+        defaultValue.push(sku);
+      }
+    })
+    setPreSelectedValues(defaultValue);
+  }, [skus])
 
   return (
     <Box bg="gray.600" w="540px" h="auto" borderRadius="10px">
@@ -207,6 +232,60 @@ const AccountStatus: FC<{ data?: UserInfoProps }> = ({ data }) => {
           </Flex>
           <Reports data={data?.reported_portals} title="Portal Reports" />
           <Reports data={data?.reported_products} title="Product Reports" />
+          
+          <Flex>
+            <Text variant="simple" alignSelf="center" w="126px" mr="10px">
+              Subscription:
+            </Text>
+            <Text variant="simple" alignSelf="center" w="126px" ml="8px">
+              {data?.subscription_details?.list}
+            </Text>
+          </Flex>
+
+          <Controller
+            control={control}
+            name="subscription_product"
+            render={({ field: {  } }): ReactElement => {
+              return (
+                <FormContainer label="Update Product Subscription">
+                  <Multiselect
+                    options={fetchCableSubsData?.data?.data?.products}
+                    style={{ color: 'black' }}
+                    onSelect={selectedProduct}
+                    onRemove={onRemoveSelectedProduct}
+                    displayValue="name"
+                    selectionLimit={1}
+                  />
+                </FormContainer>
+              );
+            }}
+          />
+
+          {
+            skus?.length && preSelectedValues?.length ? 
+            <>
+              <Controller
+                control={control}
+                name="subscription_product_sku"
+                render={({ field: { onChange } }): ReactElement => {
+                  return (
+                    <FormContainer label="Select Subscription Plan">
+                      <Multiselect
+                        options={skus}
+                        style={{ color: 'black' }}
+                        onSelect={onChange}
+                        onRemove={onChange}
+                        displayValue="name"
+                        selectedValues={preSelectedValues}
+                        disablePreSelectedValues
+                      />
+                    </FormContainer>
+                  );
+                }}
+              />
+            </> : ''
+          }
+
         </Stack>
       </Box>
     </Box>
