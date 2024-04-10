@@ -119,6 +119,10 @@ export interface UserInfoProps {
   contact_person_lastname: string;
   contact_person_email: string;
   contact_person_phone: string;
+  subscription_details?: {
+    product_id: number;
+    list: string;
+  };
 }
 
 export interface UnusedTokenProps {
