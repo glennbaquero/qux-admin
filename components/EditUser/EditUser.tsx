@@ -6,7 +6,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_USERS_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -26,12 +26,14 @@ const EditUser: FC = () => {
         setCurrentNav('all-users');
       },
       onError: ({ response }: any) => {
-        toast(response?.data?.message, { status: 'error' });
+        toast(response?.data?.data?.message, { status: 'error' });
       },
     }
   );
 
   const methods = useForm();
+  const [skus, setSKUS] = useState();
+  const [subscriptionPlan, setSubscriptionPlan] = useState();
 
   const { handleSubmit } = methods;
 
@@ -53,6 +55,7 @@ const EditUser: FC = () => {
       profiles: val.profiles ?? data?.profiles,
       box_status: val.box_status ?? data?.box_status,
       special_token: val.special_token ?? data?.special_token,
+      subscription_product_sku: subscriptionPlan,
     } as any);
   };
 
@@ -84,7 +87,7 @@ const EditUser: FC = () => {
                 </Stack>
               </Box>
 
-              <AccountStatus data={data} />
+              <AccountStatus data={data} skus={skus} setSKUS={setSKUS} setSubscriptionPlan={setSubscriptionPlan} />
             </Stack>
             <UpdateModal loading={isLoading} />
           </Flex>
