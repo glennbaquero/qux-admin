@@ -11,18 +11,21 @@ import { useQuery } from 'react-query';
 import { UserInfoProps } from 'types/typing';
 import Reports from './Reports';
 
-const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscriptionPlan }> = ({
+const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscriptionPlan; setOption }> = ({
   data,
   skus,
   setSKUS,
   setSubscriptionPlan,
+  setOption,
 }) => {
   const { control } = useFormContext();
   const fetchCableSubsData = useQuery('fetchData', FETCH_CABLESUBS_SELECTIONS);
   const [preSelectedValues, setPreSelectedValues]: any = useState();
+  const [options, setOptions]: any = useState();
 
   const selectedProduct = (e): void => {
     setSKUS(e[0].skus);
+    setOptions(e[0].options);
   };
 
   const onRemoveSelectedProduct = (): void => {
@@ -281,6 +284,24 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
                         displayValue="name"
                         selectedValues={preSelectedValues}
                         disablePreSelectedValues
+                      />
+                    </FormContainer>
+                  );
+                }}
+              />
+              <Controller
+                control={control}
+                name="subscription_product_sku_options"
+                render={({ field: {} }): ReactElement => {
+                  return (
+                    <FormContainer label="Select Subscription Plan Option">
+                      <Multiselect
+                        options={options}
+                        style={{ color: 'black' }}
+                        onSelect={setOption}
+                        onRemove={setOption}
+                        displayValue="name"
+                        selectionLimit={1}
                       />
                     </FormContainer>
                   );

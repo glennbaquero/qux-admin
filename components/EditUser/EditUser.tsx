@@ -34,6 +34,7 @@ const EditUser: FC = () => {
   const methods = useForm();
   const [skus, setSKUS] = useState();
   const [subscriptionPlan, setSubscriptionPlan] = useState();
+  const [option, setOption]: any = useState();
 
   const { handleSubmit } = methods;
 
@@ -56,6 +57,7 @@ const EditUser: FC = () => {
       box_status: val.box_status ?? data?.box_status,
       special_token: val.special_token ?? data?.special_token,
       subscription_product_sku: subscriptionPlan,
+      subscription_product_sku_option: option ? option[0] : null,
     } as any);
   };
 
@@ -87,7 +89,13 @@ const EditUser: FC = () => {
                 </Stack>
               </Box>
 
-              <AccountStatus data={data} skus={skus} setSKUS={setSKUS} setSubscriptionPlan={setSubscriptionPlan} />
+              <AccountStatus
+                data={data}
+                skus={skus}
+                setSKUS={setSKUS}
+                setSubscriptionPlan={setSubscriptionPlan}
+                setOption={setOption}
+              />
             </Stack>
             <UpdateModal loading={isLoading} />
           </Flex>
