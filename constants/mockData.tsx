@@ -490,10 +490,6 @@ export const newAccountType = [
     id: 'organization',
   },
   {
-    name: 'Qux Merchant',
-    id: 'qux-merchant',
-  },
-  {
     name: 'QUX Corporate',
     id: 'corporate',
   },
