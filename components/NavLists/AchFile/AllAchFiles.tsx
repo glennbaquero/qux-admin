@@ -48,6 +48,7 @@ const AllAchFiles: FC = () => {
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
         deleteUrl="admin/ach/bulk-delete"
+        updateUrl="admin/ach/bulk-update"
         selectOptions={[
           {
             key: 'Approved',
