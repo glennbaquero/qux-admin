@@ -25,6 +25,16 @@ const EditACHFile: FC = () => {
         <Flex>
           <Box>
             <Box bg="gray.600" w="100%" h="auto" mr="24px" p="2rem" mt="1rem" borderRadius="10px">
+              {!data?.data?.is_token ? (
+                <>
+                  <FormContainer label="Order Reference Number">
+                    <TextField defaultValue={data?.data?.order_reference_number ?? ''} type="text" isDisabled />
+                  </FormContainer>
+                </>
+              ) : (
+                ''
+              )}
+
               <FormContainer label="Customer">
                 <TextField defaultValue={data?.data?.name ?? ''} type="text" isDisabled />
               </FormContainer>
@@ -33,9 +43,27 @@ const EditACHFile: FC = () => {
                 <TextField defaultValue={data?.data?.status ?? ''} type="text" isDisabled />
               </FormContainer>
 
-              <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
+              {!data?.data?.is_token ? (
+                <>
+                  <FormContainer label="Ordered Product/s">
+                    <TextField defaultValue={data?.data?.ordered_products ?? ''} type="text" isDisabled />
+                  </FormContainer>
+
+                  <FormContainer label="Order Status">
+                    <TextField defaultValue={data?.data?.order_status ?? ''} type="text" isDisabled />
+                  </FormContainer>
+
+                  <FormContainer label="Total Amount">
+                    <TextField defaultValue={data?.data?.total_amount ?? ''} type="text" isDisabled />
+                  </FormContainer>
+                </>
+              ) : (
+                ''
+              )}
+
+              {/* <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
                 {data?.data?.ach_text}
-              </Text>
+              </Text> */}
             </Box>
           </Box>
         </Flex>

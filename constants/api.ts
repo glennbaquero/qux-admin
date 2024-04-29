@@ -23,6 +23,7 @@ const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
 export const options = {
   headers: {
     Authorization: `Bearer ${token}`,
+    Version: 2,
   },
 };
 
