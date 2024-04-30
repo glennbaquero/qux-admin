@@ -234,6 +234,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'next_recurring_payment',
   },
   {
+    name: 'Payment Type',
+    key: 'payment_method',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },

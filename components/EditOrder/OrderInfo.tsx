@@ -69,6 +69,15 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+          <FormContainer label="Payment Type">
+            <TextField
+              defaultValue={data?.payment_method ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.payment_method}
+            />
+          </FormContainer>
           <FormContainer label="Bank name">
             <TextField defaultValue={data?.bank_name ?? ''} type="text" isDisabled canCopy copyData={data?.bank_name} />
           </FormContainer>
