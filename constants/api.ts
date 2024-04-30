@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  BillerCategories,
   Cards,
   DMCA,
   Merchant,
@@ -22,6 +23,7 @@ const token = typeof window !== 'undefined' && localStorage.QUX_USER_TOKEN;
 export const options = {
   headers: {
     Authorization: `Bearer ${token}`,
+    Version: 2,
   },
 };
 
@@ -115,12 +117,24 @@ export const FETCH_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<C
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_HSA_DEBIT_CARDS = async ({ queryKey }: QueryFunctionContext): Promise<Cards> =>
+  await getData<Cards>(
+    `admin/card-manager/hsa-debit/?search=${queryKey[1]}&page=${queryKey[2]}&type=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
   await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
   await getData<StoreCategories>(
     `admin/store-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_BILLER_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<BillerCategories> =>
+  await getData<BillerCategories>(
+    `admin/biller-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
 
@@ -142,6 +156,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_BILLER_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/biller-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
@@ -150,6 +167,9 @@ export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Pro
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_HSA_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/card-manager/hsa-debit/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SUB_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/sub/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
@@ -248,6 +268,8 @@ export const FETCH_DMCA_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/dmca/selections', localStorage.QUX_USER_TOKEN);
 export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/selections', localStorage.QUX_USER_TOKEN);
+export const FETCH_USER_SELECTIONS = async (): Promise<any> =>
+  await getData<any>('admin/selections/user', localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SETTINGS = async (): Promise<any> =>
   await getData<any>('admin/app/settings', localStorage.QUX_USER_TOKEN);

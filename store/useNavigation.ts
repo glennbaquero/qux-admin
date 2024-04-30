@@ -4,6 +4,8 @@ export type Pages =
   | 'admin-page'
   | 'user-account-manager'
   | 'add-new-user'
+  | 'add-biller-category'
+  | 'add-hsa-card'
   | 'add-new-category'
   | 'all-users'
   | 'all-affiliates'
@@ -29,6 +31,7 @@ export type Pages =
   | 'banned-stores'
   | 'edit-product'
   | 'edit-main-category'
+  | 'edit-biller-category'
   | 'edit-category'
   | 'edit-sub-category'
   | 'edit-qux-product'
@@ -58,11 +61,13 @@ export type Pages =
   | 'home-edit'
   | 'all-ach'
   | 'card-manager'
+  | 'h-s-a-and-debit-card'
   | 'add-gift-card'
   | 'all-token-transactions'
   | 'ach-edit'
   | 'all-dmca'
   | 'all-store-categories'
+  | 'all-biller-categories'
   | 'dmca-edit'
   | 'ads-edit'
   | 'products'
@@ -71,6 +76,7 @@ export type Pages =
   | 'affiliate-codes'
   | 'edit-affiliate-code'
   | 'edit-gift-card'
+  | 'edit-hsa-card'
   | 'setting';
 
 type UseNavigationProps = {

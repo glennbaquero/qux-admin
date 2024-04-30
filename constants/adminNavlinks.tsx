@@ -53,6 +53,7 @@ const adminNavLinks: {
       { link: 'all-ach', role: 'accountant' },
       { link: 'all-token-transactions', role: 'accountant' },
       { link: 'card-manager', role: 'accountant' },
+      { link: 'h-s-a-and-debit-card', role: 'accountant' },
     ],
     role: 'investor',
   },
@@ -84,6 +85,10 @@ const adminNavLinks: {
   {
     link: 'all-store-categories',
     sublist: [{ link: 'add-new-category' }],
+  },
+  {
+    link: 'all-biller-categories',
+    sublist: [{ link: 'add-biller-category' }],
   },
   {
     link: 'setting',

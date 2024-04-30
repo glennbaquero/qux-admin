@@ -93,6 +93,11 @@ export interface StoreCategoriesData {
   name: string;
 }
 
+export interface BillerCategoriesData {
+  id: string;
+  name: string;
+}
+
 export interface WithdrawsData {
   id: string;
   ach_file_name: string;
@@ -250,7 +255,12 @@ export interface Orders {
 }
 
 export interface StoreCategories {
-  data: OrdersData[];
+  data: StoreCategoriesData[];
+  meta: ResponseMeta;
+}
+
+export interface BillerCategories {
+  data: BillerCategoriesData[];
   meta: ResponseMeta;
 }
 
@@ -283,6 +293,7 @@ export type ResponseTypes =
   | AdsData[]
   | OrdersData[]
   | StoreCategoriesData[]
+  | BillerCategoriesData[]
   | WithdrawsData[]
   | ProductsData[]
   | ACHData[]

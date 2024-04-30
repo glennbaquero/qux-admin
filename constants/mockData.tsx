@@ -234,6 +234,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'next_recurring_payment',
   },
   {
+    name: 'Payment Type',
+    key: 'payment_method',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
@@ -270,6 +274,37 @@ export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) 
   },
   {
     name: 'Active Status',
+    key: 'active',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Account Number',
+    key: 'account_number',
+  },
+  {
+    name: 'Creator',
+    key: 'creator',
+  },
+  {
+    name: 'Expiration Date',
+    key: 'formatted_expiration_date',
+  },
+  {
+    name: 'Status',
     key: 'active',
   },
   {
@@ -534,6 +569,21 @@ export const orderTableStatus = [
   {
     name: 'Cancelled',
     key: 'cancelled',
+  },
+];
+
+export const cardType = [
+  {
+    name: 'All',
+    key: 'all',
+  },
+  {
+    name: 'Debit',
+    key: 'debit',
+  },
+  {
+    name: 'HSA',
+    key: 'hsa',
   },
 ];
 

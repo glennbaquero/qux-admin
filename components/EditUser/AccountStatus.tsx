@@ -237,8 +237,8 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
               0
             </Text>
           </Flex>
-          <Reports data={data?.reported_portals} title="Portal Reports" />
-          <Reports data={data?.reported_products} title="Product Reports" />
+          <Reports data={data?.reported_portals} title="Portal Reports" key="portal-reports" />
+          <Reports data={data?.reported_products} title="Product Reports" key="product-reports" />
 
           <Flex>
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">

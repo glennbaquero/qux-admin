@@ -16,7 +16,7 @@ const CardList: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
-  const setOrderId = useById((e) => e.setId);
+  const setCardId = useById((e) => e.setId);
 
   const { searchText, setSearchText, page, nextPrevPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -28,14 +28,14 @@ const CardList: FC = () => {
   const [dateFilter, setDateFilter] = useState({ start_date: null, end_date: null });
 
   useEffect(() => {
-    if (currentNav === 'all-orders') {
+    if (currentNav === 'card-manager') {
       nextPrevPage(1);
       setSearchText('');
     }
   }, [currentNav, nextPrevPage]);
 
   const { data: response } = useQuery(
-    ['orders', searchText, page, dateFilter.start_date, dateFilter.end_date],
+    ['cards', searchText, page, dateFilter.start_date, dateFilter.end_date],
     FETCH_CARDS,
     errorHandler
   );
@@ -77,7 +77,7 @@ const CardList: FC = () => {
                   title: 'Edit',
                   onClick: (): void => {
                     setCurrentNav('edit-gift-card');
-                    setOrderId(+id);
+                    setCardId(+id);
                   },
                 },
               ]}
