@@ -50,7 +50,13 @@ const EditACHFile: FC = () => {
                 {!data?.data?.is_token ? (
                   <>
                     <FormContainer label="Order Reference Number">
-                      <TextField defaultValue={data?.data?.order_reference_number ?? ''} type="text" isDisabled />
+                      <TextField
+                        defaultValue={data?.data?.order_reference_number ?? ''}
+                        type="text"
+                        isDisabled
+                        canCopy
+                        copyData={data?.data?.order_reference_number}
+                      />
                     </FormContainer>
                   </>
                 ) : (
@@ -68,15 +74,33 @@ const EditACHFile: FC = () => {
                 {!data?.data?.is_token ? (
                   <>
                     <FormContainer label="Ordered Product/s">
-                      <TextField defaultValue={data?.data?.ordered_products ?? ''} type="text" isDisabled />
+                      <TextField
+                        defaultValue={data?.data?.ordered_products ?? ''}
+                        type="text"
+                        isDisabled
+                        canCopy
+                        copyData={data?.data?.ordered_products}
+                      />
                     </FormContainer>
 
                     <FormContainer label="Order Status">
-                      <TextField defaultValue={data?.data?.order_status ?? ''} type="text" isDisabled />
+                      <TextField
+                        defaultValue={data?.data?.order_status ?? ''}
+                        type="text"
+                        isDisabled
+                        canCopy
+                        copyData={data?.data?.order_status}
+                      />
                     </FormContainer>
 
                     <FormContainer label="Total Amount">
-                      <TextField defaultValue={data?.data?.total_amount ?? ''} type="text" isDisabled />
+                      <TextField
+                        defaultValue={data?.data?.total_amount ?? ''}
+                        type="text"
+                        isDisabled
+                        canCopy
+                        copyData={data?.data?.total_amount}
+                      />
                     </FormContainer>
                   </>
                 ) : (
