@@ -462,6 +462,14 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
     key: 'status',
   },
   {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Order Ref. # / Token Amount',
+    key: 'order_reference_number',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
