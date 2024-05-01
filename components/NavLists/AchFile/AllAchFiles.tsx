@@ -58,6 +58,10 @@ const AllAchFiles: FC = () => {
             key: 'delete',
             name: 'Bulk Delete',
           },
+          {
+            key: 'Test Order',
+            name: 'Test Order',
+          },
         ]}
       />
       {response?.data && (
