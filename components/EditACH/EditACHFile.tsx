@@ -111,6 +111,9 @@ const EditACHFile: FC = () => {
                   </>
                 )}
 
+                <FormContainer label="Transaction Date">
+                  <TextField defaultValue={data?.data?.transaction_date ?? ''} type="text" isDisabled />
+                </FormContainer>
                 {/* <Text fontSize="18px" fontWeight={600} lineHeight="1rem">
                 {data?.data?.ach_text}
               </Text> */}

@@ -59,8 +59,8 @@ const adminNavLinks: {
   },
   {
     link: 'qux-webstore',
-    sublist: [{ link: 'orders', role: 'order_manager' }, { link: 'products' }, { link: 'affiliates' }],
-    role: 'order_manager',
+    sublist: [{ link: 'orders', role: 'accountant' }, { link: 'products' }, { link: 'affiliates' }],
+    role: 'accountant',
   },
   // {
   //   link: 'affiliate-codes',
