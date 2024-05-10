@@ -101,59 +101,59 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="10px">
             Order Item Info
           </Text>
-          {data?.status != 'Completed'
-            ? data?.products.map((product) => {
+          {/* {data?.status != 'Completed'
+            ? data?.products?.map((product) => {
                 return (
-                  <>
-                    __________________________________________
-                    <Text fontSize="15px">
-                      Store: {product.store}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.store);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">
-                      Product: {product.product_name}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.product_name);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">
-                      SKU: {product.sku_model.name}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.sku_model.name);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">Quantity: {product.quantity}</Text>
-                    <Text fontSize="15px">Amount: {product.amount}</Text>
-                    <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
-                    <Text fontSize="15px">Total Amount: {product.amount}</Text>
-                    __________________________________________
-                  </>
+                  <> */}
+          __________________________________________
+          <Text fontSize="15px">
+            Store: {data?.products.store}
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              height="24px"
+              onClick={(): void => {
+                navigator.clipboard.writeText(data?.products.store);
+              }}
+            >
+              <CopyIcon />
+            </Button>
+          </Text>
+          <Text fontSize="15px">
+            Product: {data?.products.product_name}
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              height="24px"
+              onClick={(): void => {
+                navigator.clipboard.writeText(data?.products.product_name);
+              }}
+            >
+              <CopyIcon />
+            </Button>
+          </Text>
+          <Text fontSize="15px">
+            SKU: {data?.products.sku_model.name}
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              height="24px"
+              onClick={(): void => {
+                navigator.clipboard.writeText(data?.products.sku_model.name);
+              }}
+            >
+              <CopyIcon />
+            </Button>
+          </Text>
+          <Text fontSize="15px">Quantity: {data?.products.quantity}</Text>
+          <Text fontSize="15px">Amount: {data?.products.amount}</Text>
+          <Text fontSize="15px">Shipping Fee: {data?.products.shipping_fee}</Text>
+          <Text fontSize="15px">Total Amount: {data?.products.amount}</Text>
+          __________________________________________
+          {/* </>
                 );
               })
-            : null}
+            : null} */}
         </Box>
       </Stack>
     </Box>
