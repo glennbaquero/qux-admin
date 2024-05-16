@@ -203,9 +203,12 @@ const TableController: FC<TableControllerProps> = ({
     }
 
     if (name === 'All Token Transactions' || name === 'All ACH') {
-      bulkValue === 'approve' ||
-        bulkValue === 'Approved' ||
-        (bulkValue === 'Test Order' && bulkUpdateMutation({ ids: ids, status: optionStatus } as any));
+      if (bulkValue === 'approve' || bulkValue === 'Approved' || bulkValue === 'Test Order') {
+        bulkUpdateMutation({ ids: ids, status: optionStatus } as any);
+      }
+      // bulkValue === 'approve' ||
+      //   bulkValue === 'Approved' ||
+      //   (bulkValue === 'Test Order' && );
     }
 
     if (name === 'All ACH') {
