@@ -3,6 +3,7 @@ import create from 'zustand';
 export type Pages =
   | 'admin-page'
   | 'user-account-manager'
+  | 'ssn-info'
   | 'add-new-user'
   | 'add-biller-category'
   | 'add-hsa-card'
@@ -26,6 +27,7 @@ export type Pages =
   | 'edit-user'
   | 'edit-affiliate'
   | 'edit-corporate'
+  | 'edit-ssn-info'
   | 'all-stores'
   | 'reported-stores'
   | 'banned-stores'
