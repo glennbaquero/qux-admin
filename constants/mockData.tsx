@@ -230,6 +230,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'recurring_payment_status',
   },
   {
+    name: 'Ordered Date',
+    key: 'created_at',
+  },
+  {
     name: 'Payment Date',
     key: 'next_recurring_payment',
   },
