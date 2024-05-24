@@ -69,6 +69,15 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+          <FormContainer label="Ordered Date">
+            <TextField
+              defaultValue={data?.created_at ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.created_at}
+            />
+          </FormContainer>
           <FormContainer label="Payment Type">
             <TextField
               defaultValue={data?.payment_method ?? ''}
