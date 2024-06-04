@@ -26,6 +26,17 @@ const BillingAddressInfo: FC<{ data?: any }> = ({ data }) => {
           <FormContainer label="Full Name">
             <TextField defaultValue={data?.billing_address?.full_name ?? ''} type="text" isDisabled />
           </FormContainer>
+
+          <FormContainer label="Phone Number">
+            <TextField
+              defaultValue={data?.billing_address?.phone_number ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.billing_address?.phone_number}
+            />
+          </FormContainer>
+
           <FormContainer label="Address">
             <TextField defaultValue={data?.billing_address?.street_address ?? ''} type="text" isDisabled />
           </FormContainer>
@@ -56,6 +67,17 @@ const BillingAddressInfo: FC<{ data?: any }> = ({ data }) => {
           <FormContainer label="Full Name">
             <TextField defaultValue={data?.shipping_address?.full_name ?? ''} type="text" isDisabled />
           </FormContainer>
+
+          <FormContainer label="Phone Number">
+            <TextField
+              defaultValue={data?.shipping_address?.phone_number ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.shipping_address?.phone_number}
+            />
+          </FormContainer>
+
           <FormContainer label="Address">
             <TextField defaultValue={data?.shipping_address?.street_address ?? ''} type="text" isDisabled />
           </FormContainer>
