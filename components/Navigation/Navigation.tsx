@@ -23,6 +23,7 @@ import AllOrders from '@components/NavLists/Orders/AllOrders';
 import AllPortals from '@components/NavLists/Portals/AllPortals';
 import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
+import QuxPayPlugin from '@components/NavLists/QuxPayPlugin/QuxPayPlugin';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
 import Setting from '@components/NavLists/Settings/Setting';
 import AllStoreCategories from '@components/NavLists/StoreCategories/AllStoreCategories';
@@ -150,6 +151,7 @@ const Navigation: FC = () => {
     'affiliate-codes': <AffiliateCodeList />,
     'edit-affiliate-code': <EditAffiliateCode />,
     'h-s-a-and-debit-card': <HSACardList />,
+    'qux-pay-plugin': <QuxPayPlugin />,
   };
   return screen[currentNav];
 };

@@ -77,6 +77,7 @@ export type Pages =
   | 'edit-affiliate-code'
   | 'edit-gift-card'
   | 'edit-hsa-card'
+  | 'qux-pay-plugin'
   | 'setting';
 
 type UseNavigationProps = {
