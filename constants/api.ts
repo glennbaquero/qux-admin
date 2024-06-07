@@ -186,6 +186,15 @@ export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promis
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_STOREPAGE_FEEDS = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store-page/${queryKey[1]}/feed`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_PORTALPAGE_FEEDS = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/portal-page/${queryKey[1]}/feed`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_HOMEPAGE_FEEDS = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/page/${queryKey[1]}/feed`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_QUX_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(
     `admin/products/qux/list?search=${queryKey[1]}&page=${queryKey[2]}`,

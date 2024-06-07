@@ -10,6 +10,7 @@ import { FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-fo
 import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
 import EditHomeInfo from './EditHomeInfo';
+import PageFeedInfo from './PageFeedInfo';
 
 export type PageProps = {
   type_of_page: string;
@@ -89,6 +90,7 @@ const EditHomePage: FC = () => {
               </Stack>
             </Stack>
           </Flex>
+          <PageFeedInfo pageId={pageData?.id} />
         </form>
       </FormProvider>
     </PageContainer>
