@@ -52,7 +52,7 @@ const QuxPayPluginInfo: FC = () => {
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(obfuscateFile && <Text ml={2}>{obfuscateFile[0]?.name}</Text>) ?? 'Upload compress file'}
+                  {(obfuscateFile && <Text ml={2}>{obfuscateFile[0]?.name}</Text>) ?? 'Upload file'}
                 </Box>
               </Flex>
             </chakra.label>
@@ -77,7 +77,7 @@ const QuxPayPluginInfo: FC = () => {
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(unobfuscateFile && <Text ml={2}>{unobfuscateFile[0]?.name}</Text>) ?? 'Upload uncompress file'}
+                  {(unobfuscateFile && <Text ml={2}>{unobfuscateFile[0]?.name}</Text>) ?? 'Upload file'}
                 </Box>
               </Flex>
             </chakra.label>
