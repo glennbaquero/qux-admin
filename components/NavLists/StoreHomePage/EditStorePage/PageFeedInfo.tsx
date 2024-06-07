@@ -1,12 +1,13 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
+import loadable from '@loadable/component';
 import { FETCH_STOREPAGE_FEEDS } from 'constants/api';
 import { FC } from 'react';
-import ReactJson from 'react-json-view';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const PageFeedInfo: FC<{ pageId }> = ({ pageId }) => {
   const { data } = useQuery(['pageId', pageId], FETCH_STOREPAGE_FEEDS, errorHandler);
+  const ReactJson = loadable(() => import('react-json-view'));
 
   return (
     <Stack m="30px" spacing="5em">
