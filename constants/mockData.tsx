@@ -474,6 +474,14 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
     key: 'order_reference_number',
   },
   {
+    name: 'Percentage',
+    key: 'percentage',
+  },
+  {
+    name: 'Total Purchase/Redeem',
+    key: 'total_purchase_withdraw_without_fee',
+  },
+  {
     name: 'Transaction Date',
     key: 'transaction_date',
   },
