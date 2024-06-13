@@ -270,8 +270,17 @@ export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise
 export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
   await getData<ACH>(`admin/ach?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_SSN_INFO = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
+  await getData<any>(
+    `admin/users/ssn/info-list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_ACH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/ach/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_SSN_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/users/ssn/info-list/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/dmca/selections', localStorage.QUX_USER_TOKEN);

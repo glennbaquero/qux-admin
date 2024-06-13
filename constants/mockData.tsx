@@ -371,6 +371,41 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
   },
 ];
 
+export const SSN_INFO_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'First Name',
+    key: 'first_name',
+  },
+  {
+    name: 'Last Name',
+    key: 'last_name',
+  },
+  {
+    name: 'SSN',
+    key: 'ssn',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -555,6 +590,17 @@ export const newAccountType = [
   {
     name: 'QUX Merchant Plus',
     id: 'qux-merchant-plus',
+  },
+];
+
+export const status = [
+  {
+    name: 'Approve',
+    key: 'approved',
+  },
+  {
+    name: 'Reject',
+    key: 'rejected',
   },
 ];
 

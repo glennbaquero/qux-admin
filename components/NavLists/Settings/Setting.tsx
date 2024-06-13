@@ -32,7 +32,7 @@ const Setting: FC = () => {
   const [secretKey, setSecretKey] = useState(response?.settings?.secret_key);
 
   const video_player = videoPlayer ? 'newpipe' : 'skytube';
-  const checkout_payment = checkoutPayment ? 'authorize_quxpayment' : 'authorizenet';
+  const checkout_payment = checkoutPayment ? 'reverepayment' : 'authorizenet';
 
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/app/update/settings`, variable, options),
@@ -150,7 +150,6 @@ const Setting: FC = () => {
                 <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
                   Checkout Payment
                 </Text>
-
                 <FormControl display="flex" alignItems="left">
                   <FormLabel htmlFor="checkout_payment" mb="0">
                     AuthorizeNet
@@ -162,103 +161,109 @@ const Setting: FC = () => {
                     size="lg"
                   />
                   <FormLabel htmlFor="checkout_payment" mb="0" ml="3">
-                    AuthorizeNet & Qux Payment
+                    Revere Payment
                   </FormLabel>
                 </FormControl>
-                <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
-                  AuthorizeNet Keys
-                </Text>
-                <FormContainer label="API Key">
-                  <Controller
-                    name="api_key"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.api_key}
-                        onChange={(e): void => setApiKey(e.target.value)}
-                        onBlur={onBlur}
+                {!checkoutPayment ? (
+                  <>
+                    <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
+                      AuthorizeNet Keys
+                    </Text>
+                    <FormContainer label="API Key">
+                      <Controller
+                        name="api_key"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.api_key}
+                            onChange={(e): void => setApiKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Secret Key">
-                  <Controller
-                    name="secret_key"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.secret_key}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Secret Key">
+                      <Controller
+                        name="secret_key"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.secret_key}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Company ID">
-                  <Controller
-                    name="company_id"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.company_id}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Company ID">
+                      <Controller
+                        name="company_id"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.company_id}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Company Name">
-                  <Controller
-                    name="company_name"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.company_name}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Company Name">
+                      <Controller
+                        name="company_name"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.company_name}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Routing Number">
-                  <Controller
-                    name="routing_number"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.routing_number}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Routing Number">
+                      <Controller
+                        name="routing_number"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.routing_number}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Account Number">
-                  <Controller
-                    name="account_number"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.account_number}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Account Number">
+                      <Controller
+                        name="account_number"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.account_number}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
-                <FormContainer label="Bank Name">
-                  <Controller
-                    name="bank_name"
-                    render={({ field: { onBlur, value } }): ReactElement => (
-                      <TextField
-                        type="text"
-                        value={value ?? response?.settings?.bank_name}
-                        onChange={(e): void => setSecretKey(e.target.value)}
-                        onBlur={onBlur}
+                    </FormContainer>
+                    <FormContainer label="Bank Name">
+                      <Controller
+                        name="bank_name"
+                        render={({ field: { onBlur, value } }): ReactElement => (
+                          <TextField
+                            type="text"
+                            value={value ?? response?.settings?.bank_name}
+                            onChange={(e): void => setSecretKey(e.target.value)}
+                            onBlur={onBlur}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </FormContainer>
+                    </FormContainer>
+                  </>
+                ) : (
+                  ''
+                )}
               </Stack>
             </Box>
           )}

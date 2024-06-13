@@ -202,8 +202,14 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'All Token Transactions' || name === 'All ACH') {
-      if (bulkValue === 'approve' || bulkValue === 'Approved' || bulkValue === 'Test Order') {
+    if (name === 'All Token Transactions' || name === 'All ACH' || name === 'All SSN Info') {
+      if (
+        bulkValue === 'approve' ||
+        bulkValue === 'approved' ||
+        bulkValue === 'rejected' ||
+        bulkValue === 'Approved' ||
+        bulkValue === 'Test Order'
+      ) {
         bulkUpdateMutation({ ids: ids, status: optionStatus } as any);
       }
       // bulkValue === 'approve' ||

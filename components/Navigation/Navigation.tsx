@@ -25,6 +25,7 @@ import BannedPortals from '@components/NavLists/Portals/BannedPortals';
 import ReportedPortals from '@components/NavLists/Portals/ReportedPortals';
 import QuxPayPlugin from '@components/NavLists/QuxPayPlugin/QuxPayPlugin';
 import QuxTokenManager from '@components/NavLists/QuxTokenManager';
+import SSNInfo from '@components/NavLists/SSN/AllSSNInfo';
 import Setting from '@components/NavLists/Settings/Setting';
 import AllStoreCategories from '@components/NavLists/StoreCategories/AllStoreCategories';
 import AllAffiliates from '@components/NavLists/Users/AllAffiliates';
@@ -55,6 +56,7 @@ import EditHSACard from '@components/EditHSACard';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
+import EditSSNInfo from '@components/EditSSNInfo';
 import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
@@ -82,6 +84,7 @@ const Navigation: FC = () => {
     'add-gift-card': <AddGiftCard />,
     'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
+    'ssn-info': <SSNInfo />,
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
@@ -103,6 +106,7 @@ const Navigation: FC = () => {
     'edit-gift-card': <EditGiftCard />,
     'edit-hsa-card': <EditHSACard />,
     'edit-corporate': <EditCorporate />,
+    'edit-ssn-info': <EditSSNInfo />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,
