@@ -31,7 +31,6 @@ const QuxPayPlugin: FC = () => {
     const formData = new FormData();
     formData.append('language', val.language ?? '');
     formData.append('version', val.version ?? '0.0.1');
-    formData.append('unobfuscate_file', val.unobfuscate_file ? val.unobfuscate_file[0] : '');
     formData.append('obfuscate_file', val.obfuscate_file ? val.obfuscate_file[0] : '');
     mutate(formData as any);
   };
