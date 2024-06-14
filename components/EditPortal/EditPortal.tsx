@@ -1,4 +1,5 @@
 import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react';
+import Logs from '@components/Logs';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import { FETCH_PORTALS_ID } from 'constants/api';
@@ -43,6 +44,7 @@ const EditPortal: FC = () => {
           </Box>
         </Flex>
       </FormProvider>
+      <Logs data={data?.logs} />
     </PageContainer>
   );
 };

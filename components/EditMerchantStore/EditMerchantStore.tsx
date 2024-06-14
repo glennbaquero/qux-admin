@@ -1,4 +1,5 @@
 import { Flex, Text } from '@chakra-ui/react';
+import Logs from '@components/Logs';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import axios from 'axios';
@@ -63,6 +64,7 @@ const EditPortal: FC = () => {
           </Flex>
         </form>
         <StoreProducts data={data} />
+        <Logs data={data?.logs} />
       </FormProvider>
     </PageContainer>
   );

@@ -30,7 +30,7 @@ const RatingInfo: FC<{ data?: any }> = ({ data }) => {
   };
 
   return (
-    <Box bg="gray.600" w="442px" h="180px" mr="24px" borderRadius="10px">
+    <Box bg="gray.600" w="auto" h="180px" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="5rem">
         <Box>
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">

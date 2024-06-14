@@ -1,4 +1,5 @@
 import { Flex, Text } from '@chakra-ui/react';
+import Logs from '@components/Logs';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
@@ -101,6 +102,7 @@ const EditQuxProduct: FC = () => {
           </Flex>
         </form>
         <SKUListInfo data={data?.data} />
+        <Logs data={data?.data?.logs} />
       </FormProvider>
     </PageContainer>
   );
