@@ -26,7 +26,7 @@ const Setting: FC = () => {
   const [passwordOnProfile, setPasswordOnProfile] = useState(response?.settings?.required_password_onprofile);
   const [showStore, setShowStore] = useState(response?.settings?.show_store);
   const [checkoutPayment, setCheckoutPayment] = useState(
-    response?.settings?.checkout_payment === 'authorize_quxpayment' ? true : false
+    response?.settings?.checkout_payment === 'authorizenet' ? true : false
   );
   const [apiKey, setApiKey] = useState(response?.settings?.api_key);
   const [secretKey, setSecretKey] = useState(response?.settings?.secret_key);
