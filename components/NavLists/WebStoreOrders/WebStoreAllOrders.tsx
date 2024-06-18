@@ -97,6 +97,13 @@ const WebStoreAllOrders: FC = () => {
                     setOrderId(+id);
                   },
                 },
+                {
+                  title: 'View ACH',
+                  onClick: (): void => {
+                    setCurrentNav('ach-edit');
+                    setOrderId('ACH_ORDER_ID: ' + id);
+                  },
+                },
               ]}
             />
           );
