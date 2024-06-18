@@ -69,7 +69,7 @@ const TableController: FC<TableControllerProps> = ({
   const [ids, setIds] = useIdsList((e) => [e.ids, e.setIds]);
   const [optionStatus, setOptionStatus] = useState('Approved');
 
-  const [startDate, setStartDate] = useState();
+  const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const datePickerOnChange = (dates): void => {
     const [start, end] = dates;
