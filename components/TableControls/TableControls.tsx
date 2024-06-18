@@ -150,7 +150,7 @@ const TableController: FC<TableControllerProps> = ({
   const { mutate: exportMutation } = useMutation(
     () =>
       axios.get(
-        `${STAGING_URL}/${exportUrl}&recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
+        `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
           startDate
         ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]&type=${filterType2}`,
         {
