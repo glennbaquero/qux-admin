@@ -60,7 +60,7 @@ const WebStoreAllOrders: FC = () => {
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
-        exportUrl="admin/orders/export?from_webstore=1"
+        exportUrl="admin/orders/export"
         selectOptions={[
           {
             key: 'Monthly',

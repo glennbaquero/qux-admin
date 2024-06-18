@@ -147,26 +147,46 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
+  // const { mutate: exportMutation } = useMutation(
+  //   () =>
+  //     axios.get(
+  // `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
+  //   startDate
+  // ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]&type=${filterType2}`,
+  //       {
+  //         ...options,
+  //         responseType: 'blob',
+  //       }
+  //     ),
+  //   {
+  //     onSuccess: (data) => {
+  //       console.log(data);
+  //       const url = window.URL.createObjectURL(data.data);
+  //       const a = document.createElement('a');
+  //       a.href = url;
+  //       a.download = name;
+  //       a.click();
+  //       a.remove();
+  //       toast('Successful exporting data');
+  //     },
+  //     onError: ({ response }: any) => {
+  //       toast(response?.data?.message, { status: 'error' });
+  //     },
+  //   }
+  // );
+
   const { mutate: exportMutation } = useMutation(
     () =>
       axios.get(
-        `${STAGING_URL}/${exportUrl}?recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
+        `${STAGING_URL}/${exportUrl}?from_webstore=1&recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
           startDate
         ).format('YYYY-MM-DD')}&end_date=${moment(endDate).format('YYYY-MM-DD')}&ids=[${ids}]&type=${filterType2}`,
-        {
-          ...options,
-          responseType: 'blob',
-        }
+        options
       ),
     {
       onSuccess: (data) => {
-        const url = window.URL.createObjectURL(data.data);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = name;
-        a.click();
-        a.remove();
-        toast('Successful exporting data');
+        toast('Exporting data, please wait!');
+        window.open(data.data?.data?.url, '_blank');
       },
       onError: ({ response }: any) => {
         toast(response?.data?.message, { status: 'error' });
