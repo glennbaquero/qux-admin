@@ -175,7 +175,7 @@ const TableController: FC<TableControllerProps> = ({
   //   }
   // );
 
-  const { mutate: exportMutation } = useMutation(
+  const { mutate: exportMutation, isLoading: isLoading } = useMutation(
     () =>
       axios.get(
         `${STAGING_URL}/${exportUrl}?from_webstore=1&recurring_type=${filterType0}&paid_recurring=${filterType1}&start_date=${moment(
@@ -430,7 +430,7 @@ const TableController: FC<TableControllerProps> = ({
               </Button>
             )}
             {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
-              <Button variant="add" onClick={(): void => exportMutation()}>
+              <Button variant="add" onClick={(): void => exportMutation()} isLoading={isLoading}>
                 Export
               </Button>
             )}
