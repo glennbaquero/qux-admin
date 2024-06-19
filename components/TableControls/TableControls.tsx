@@ -20,7 +20,12 @@ type TableControllerProps = {
   lastPage?: number;
   onPrev?: () => void;
   onNext?: () => void;
+  refetch?: any;
   selectOptions?: {
+    key: string;
+    name: string;
+  }[];
+  selectOptions1?: {
     key: string;
     name: string;
   }[];
@@ -48,9 +53,11 @@ const TableController: FC<TableControllerProps> = ({
   currentPage,
   lastPage,
   selectOptions,
+  selectOptions1,
   filterOptions1,
   onNext,
   onPrev,
+  refetch,
   deleteUrl,
   banUrl,
   unbanUrl,
@@ -194,6 +201,20 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
+  const { mutate: bulkUpdateOrderTestData } = useMutation(
+    () => axios.post(`${STAGING_URL}/admin/orders/test-data`, { ids: ids }, options),
+    {
+      onSuccess: () => {
+        toast('Successful update to test data the selected ids');
+        refetch();
+        setIds([]);
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const bulkActionButton = (): void => {
     if (name === 'All Users') {
       bulkValue === 'delete' && bulkDeleteMutation({ user_ids: ids } as any);
@@ -231,6 +252,7 @@ const TableController: FC<TableControllerProps> = ({
         bulkValue === 'Test Order'
       ) {
         bulkUpdateMutation({ ids: ids, status: optionStatus } as any);
+        refetch();
       }
       // bulkValue === 'approve' ||
       //   bulkValue === 'Approved' ||
@@ -318,6 +340,29 @@ const TableController: FC<TableControllerProps> = ({
                   <>
                     {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
                       <>
+                        <Box>
+                          <Select
+                            fontWeight={500}
+                            fontSize="14px"
+                            lineHeight="1rem"
+                            placeholder="Bulk Actions"
+                            bg="white"
+                            color="black"
+                            mr="3rem"
+                            onChange={(e): void => {
+                              setBulkValue(e.target.value);
+                              setOptionStatus(e.target.value);
+                              bulkUpdateOrderTestData();
+                            }}
+                          >
+                            {selectOptions1?.map((option) => (
+                              <>
+                                <option value={option.key}>{option.name}</option>
+                              </>
+                            ))}
+                          </Select>
+                        </Box>
+
                         <Box>
                           <Select
                             fontWeight={500}

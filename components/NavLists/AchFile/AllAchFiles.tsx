@@ -35,7 +35,7 @@ const AllAchFiles: FC = () => {
     }
   }, [currentNav, setPage]);
 
-  const { data: response } = useQuery(['ach', searchText, page], FETCH_ACH, errorHandler);
+  const { data: response, refetch } = useQuery(['ach', searchText, page], FETCH_ACH, errorHandler);
   const setId = useById((e) => e.setId);
 
   const [checkedAll, setCheckedAll] = useState(false);
@@ -63,6 +63,7 @@ const AllAchFiles: FC = () => {
             name: 'Test Order',
           },
         ]}
+        refetch={refetch}
       />
       {response?.data && (
         <Table

@@ -36,7 +36,7 @@ const WebStoreAllOrders: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response } = useQuery(
+  const { data: response, refetch } = useQuery(
     ['orders', searchText, page, filterType0, filterType1, dateFilter.start_date, dateFilter.end_date],
     FETCH_WEBSTORE_ORDERS,
     errorHandler
@@ -71,7 +71,14 @@ const WebStoreAllOrders: FC = () => {
             name: 'Yearly',
           },
         ]}
+        selectOptions1={[
+          {
+            key: 'TestData',
+            name: 'Test Data',
+          },
+        ]}
         filterOptions1={orderTableStatus}
+        refetch={refetch}
       />
 
       <Table
