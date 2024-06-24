@@ -8,6 +8,7 @@ import TextField from '@components/TextField';
 const QuxPayPluginInfo: FC = () => {
   const { control, setValue, watch } = useFormContext();
   const obfuscateFile = watch('obfuscate_file');
+  const documentationFile = watch('documentation_file');
 
   return (
     <Box bg="gray.600" w="auto" h="auto" mr="24px" borderRadius="10px">
@@ -52,6 +53,31 @@ const QuxPayPluginInfo: FC = () => {
                   borderRadius="0.5rem"
                 >
                   {(obfuscateFile && <Text ml={2}>{obfuscateFile[0]?.name}</Text>) ?? 'Upload file'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+          <FormContainer label="Documentation">
+            <chakra.input
+              type="file"
+              id="documentation_file"
+              d="none"
+              onChange={(e): void => setValue('documentation_file', e.target.files)}
+            />
+            <chakra.label htmlFor="documentation_file">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(documentationFile && <Text ml={2}>{documentationFile[0]?.name}</Text>) ?? 'Upload file'}
                 </Box>
               </Flex>
             </chakra.label>
