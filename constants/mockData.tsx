@@ -175,8 +175,16 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
     key: 'fullname',
   },
   {
+    name: 'Merchant Store',
+    key: 'merchant',
+  },
+  {
     name: 'Reference #',
     key: 'reference_number',
+  },
+  {
+    name: 'Product',
+    key: 'product_name',
   },
   {
     name: 'Amount',
@@ -184,15 +192,15 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
   {
     name: 'Status',
-    key: 'status',
+    key: 'recurring_payment_status',
   },
   {
-    name: 'Cancelled At',
-    key: 'cancelled_at',
+    name: 'Ordered Date',
+    key: 'created_at',
   },
   {
-    name: 'Bank',
-    key: 'bank_name',
+    name: 'Payment Type',
+    key: 'payment_method',
   },
   {
     name: 'Action',

@@ -26,7 +26,7 @@ const AllOrders: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'all-orders') {
+    if (currentNav === 'all-orders' || currentNav === 'merchant-orders') {
       nextPrevPage(1);
       setSearchText('');
     }

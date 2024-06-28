@@ -124,7 +124,7 @@ export const FETCH_HSA_DEBIT_CARDS = async ({ queryKey }: QueryFunctionContext):
   );
 
 export const FETCH_ORDERS = async ({ queryKey }: QueryFunctionContext): Promise<Orders> =>
-  await getData<Orders>(`admin/orders?sku=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
+  await getData<Orders>(`admin/orders?from_webstore=false&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
   await getData<StoreCategories>(
