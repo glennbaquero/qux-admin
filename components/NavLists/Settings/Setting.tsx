@@ -8,7 +8,7 @@ import axios from 'axios';
 import { FETCH_SETTINGS, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import _ from 'lodash';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import { Controller, FieldValues, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -34,14 +34,14 @@ const Setting: FC = () => {
   const video_player = videoPlayer ? 'newpipe' : 'skytube';
   const checkout_payment = checkoutPayment ? 'reverepayment' : 'authorizenet';
 
-  // useEffect(() => {
-  //   setApiKey(response?.settings?.api_key);
-  //   setSecretKey(response?.settings?.secret_key);
-  //   setVideoPlayer(response?.settings?.video_player === 'newpipe' ? true : false);
-  //   setPasswordOnPurchase(response?.settings?.required_password_onpurchase);
-  //   setShowStore(response?.settings?.show_store);
-  //   setCheckoutPayment(response?.settings?.checkout_payment === 'reverepayment' ? true : false);
-  // }, response);
+  useEffect(() => {
+    setApiKey(response?.settings?.api_key);
+    setSecretKey(response?.settings?.secret_key);
+    setVideoPlayer(response?.settings?.video_player === 'newpipe' ? true : false);
+    setPasswordOnPurchase(response?.settings?.required_password_onpurchase);
+    setShowStore(response?.settings?.show_store);
+    setCheckoutPayment(response?.settings?.checkout_payment === 'reverepayment' ? true : false);
+  }, response?.settings);
 
   const { mutate, isLoading } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/admin/app/update/settings`, variable, options),
