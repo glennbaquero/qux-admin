@@ -69,12 +69,11 @@ const EditQuxProduct: FC = () => {
             formData.append('channel_image[' + key + ']', channelData.image);
           });
         }
-      } else {
-        formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
-        formData.append('weight', val.weight ?? data?.data?.weight);
       }
     }
 
+    formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
+    formData.append('weight', val.weight ?? data?.data?.weight);
     formData.append('visible', val.visible ?? data?.data?.visible);
     formData.append('allow_gift_card_purchase', val.allow_gift_card_purchase ?? data?.data?.allow_gift_card_purchase);
     formData.append('main_image', val.main_image ? val.main_image[0] : '');
