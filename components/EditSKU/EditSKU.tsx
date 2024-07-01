@@ -59,6 +59,7 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? data?.data?.yearly_price);
     formData.append('is_option', val.is_option ?? data?.data?.is_option);
     formData.append('default', val.default ?? data?.data?.default);
+    formData.append('package_deal', val.package_deal ?? data?.data?.package_deal);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {

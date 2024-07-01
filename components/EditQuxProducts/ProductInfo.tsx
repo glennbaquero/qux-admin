@@ -30,8 +30,10 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const setProductId = useById((e) => e.setId);
-  const [recurringMonthly] = useState(data?.recurring_monthly);
-  const [recurringYearly] = useState(data?.recurring_yearly);
+  const [recurringMonthly, setRecurringMonthly] = useState(data?.recurring_monthly);
+  const [recurringYearly, setRecurringYearly] = useState(data?.recurring_yearly);
+  const [visible, setVisible] = useState(data?.visible);
+  const [allowGiftCardPurchase, setAllowGiftCardPurchase] = useState(data?.allow_gift_card_purchase);
   const [type, setType] = useState(data?.type);
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
   localStorage.setItem('product', JSON.stringify(data));
@@ -50,6 +52,11 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
       const contentState = ContentState.createFromBlockArray(blocksFromHTML.contentBlocks, blocksFromHTML.entityMap);
       const newState = EditorState.createWithContent(contentState);
       setEditor(newState);
+
+      setRecurringMonthly(data?.recurring_monthly);
+      setRecurringYearly(data?.recurring_yearly);
+      setVisible(data?.visible);
+      setAllowGiftCardPurchase(data?.allow_gift_card_purchase);
     }, 500);
   }, channel);
 
@@ -122,6 +129,33 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
               </FormContainer>
             )}
           />
+          <FormContainer label="Visible">
+            <Controller
+              control={control}
+              name="visible"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value ?? visible} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Allow Gift Card Purchase">
+            <Controller
+              control={control}
+              name="allow_gift_card_purchase"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? allowGiftCardPurchase}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
           {type ? (
             <Controller
               control={control}

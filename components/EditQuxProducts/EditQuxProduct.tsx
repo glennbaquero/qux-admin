@@ -75,6 +75,8 @@ const EditQuxProduct: FC = () => {
       }
     }
 
+    formData.append('visible', val.visible ?? data?.data?.visible);
+    formData.append('allow_gift_card_purchase', val.allow_gift_card_purchase ?? data?.data?.allow_gift_card_purchase);
     formData.append('main_image', val.main_image ? val.main_image[0] : '');
     formData.append('image_2', val.image_2 ? val.image_2[0] : '');
     formData.append('image_3', val.image_3 ? val.image_3[0] : '');
