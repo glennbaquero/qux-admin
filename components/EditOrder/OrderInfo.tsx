@@ -158,8 +158,22 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                     <Text fontSize="15px">Amount: {product.amount}</Text>
                     <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
                     <Text fontSize="15px">Tax: {product.tax_percentage}</Text>
-                    <Text fontSize="15px">Qux Fee: {product.total_amount_with_qux_percentage}</Text>
-                    <Text fontSize="15px">Total Amount: {product.total_amount}</Text>
+                    <Text fontSize="15px">
+                      Qux Fee:{' '}
+                      {data?.payment_method === 'AuthorizeNet' ||
+                      data?.payment_method === 'ACH' ||
+                      data?.payment_method === 'Revere Payments'
+                        ? product.total_amount_with_qux_percentage
+                        : 0}
+                    </Text>
+                    <Text fontSize="15px">
+                      Total Amount:{' '}
+                      {data?.payment_method === 'AuthorizeNet' ||
+                      data?.payment_method === 'ACH' ||
+                      data?.payment_method === 'Revere Payments'
+                        ? product.total_amount
+                        : product.total_amount - product.total_amount_with_qux_percentage}
+                    </Text>
                     __________________________________________
                   </>
                 );
