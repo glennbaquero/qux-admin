@@ -157,6 +157,8 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                     <Text fontSize="15px">Quantity: {product.quantity}</Text>
                     <Text fontSize="15px">Amount: {product.amount}</Text>
                     <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
+                    <Text fontSize="15px">Tax: {product.tax_percentage}</Text>
+                    <Text fontSize="15px">Qux Fee: {product.total_amount_with_qux_percentage}</Text>
                     <Text fontSize="15px">Total Amount: {product.amount}</Text>
                     __________________________________________
                   </>
