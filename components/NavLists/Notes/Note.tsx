@@ -1,12 +1,11 @@
 import { Flex } from '@chakra-ui/react';
 import PageContainer from '@components/PageContainer';
-import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { FETCH_NOTE, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import { convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -14,17 +13,19 @@ import { toast } from 'utils/toast';
 import NoteInfo from './NoteInfo';
 
 const Note: FC = () => {
-  const { data } = useQuery([], FETCH_NOTE, errorHandler);
-  const setCurrentNav = useNavigation((e) => e.setPage);
+  const { data, refetch } = useQuery([], FETCH_NOTE, errorHandler);
   const { mutate } = useMutation((variable) => axios.post(`${STAGING_URL}/admin/notes/update`, variable, options), {
-    onSuccess: ({ data }) => {
-      toast(`Successfully ${data.status.message}`);
-      setCurrentNav('products');
+    onSuccess: ({}) => {
+      toast(`Successful update`);
+      refetch();
     },
     onError: ({ response }: any) => {
       toast(response?.data?.message, { status: 'error' });
     },
   });
+
+  const [tcAsUrl, setTcAsUrl] = useState(data?.note?.tc_as_url);
+  const [policyAsUrl, setPolicyAsUrl] = useState(data?.note?.policy_as_url);
 
   // const [, setEditorState] = useState<any | null>(null);
   const methods = useForm();
@@ -42,6 +43,10 @@ const Note: FC = () => {
       'policy',
       val.policy ? draftToHtml(convertToRaw(val.policy.getCurrentContent())) : data?.note?.policy
     );
+    formData.append('tc_as_url', tcAsUrl);
+    formData.append('policy_as_url', policyAsUrl);
+    formData.append('terms_and_condition_url', val.terms_and_condition_url ?? data?.note?.terms_and_condition_url);
+    formData.append('policy_url', val.policy_url ?? data?.note?.policy_url);
     mutate(formData as any);
   };
 
@@ -50,7 +55,13 @@ const Note: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <NoteInfo data={data} />
+            <NoteInfo
+              data={data}
+              setPolicyAsUrl={setPolicyAsUrl}
+              setTcAsUrl={setTcAsUrl}
+              tcAsUrl={tcAsUrl}
+              policyAsUrl={policyAsUrl}
+            />
           </Flex>
         </form>
       </FormProvider>
