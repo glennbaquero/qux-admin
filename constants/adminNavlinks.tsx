@@ -97,6 +97,9 @@ const adminNavLinks: {
   {
     link: 'qux-pay-plugin',
   },
+  {
+    link: 'legal-notes',
+  },
 ];
 
 export default adminNavLinks;

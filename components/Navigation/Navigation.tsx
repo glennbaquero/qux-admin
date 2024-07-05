@@ -19,6 +19,7 @@ import AllStores from '@components/NavLists/Merchants/AllStores';
 import BannedStores from '@components/NavLists/Merchants/BannedStores';
 import ReportedProducts from '@components/NavLists/Merchants/ReportedProducts';
 import ReportedStores from '@components/NavLists/Merchants/ReportedStores';
+import Note from '@components/NavLists/Notes/Note';
 import AllOrders from '@components/NavLists/Orders/AllOrders';
 import AllPortals from '@components/NavLists/Portals/AllPortals';
 import BannedPortals from '@components/NavLists/Portals/BannedPortals';
@@ -156,6 +157,7 @@ const Navigation: FC = () => {
     'edit-affiliate-code': <EditAffiliateCode />,
     'h-s-a-and-debit-card': <HSACardList />,
     'qux-pay-plugin': <QuxPayPlugin />,
+    'legal-notes': <Note />,
   };
   return screen[currentNav];
 };
