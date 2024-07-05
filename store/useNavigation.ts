@@ -80,7 +80,8 @@ export type Pages =
   | 'edit-gift-card'
   | 'edit-hsa-card'
   | 'qux-pay-plugin'
-  | 'setting';
+  | 'setting'
+  | 'legal-notes';
 
 type UseNavigationProps = {
   page: Pages;

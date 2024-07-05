@@ -292,6 +292,8 @@ export const FETCH_USER_SELECTIONS = async (): Promise<any> =>
 export const FETCH_SETTINGS = async (): Promise<any> =>
   await getData<any>('admin/app/settings', localStorage.QUX_USER_TOKEN);
 
+export const FETCH_NOTE = async (): Promise<any> => await getData<any>('admin/notes', localStorage.QUX_USER_TOKEN);
+
 export const FETCH_HOME_TABLE_LIST = async (): Promise<any> =>
   await getData<any>('admin/page/list', localStorage.QUX_USER_TOKEN);
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> =>
