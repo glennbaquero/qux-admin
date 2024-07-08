@@ -5,7 +5,12 @@ import useNavigation from '@store/useNavigation';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-const SKUInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ channel, setChannel }) => {
+const SKUInfo: FC<{ data?: any; channel?: any; setChannel; packageDeal?: any; setPackageDeal?: any }> = ({
+  channel,
+  setChannel,
+  packageDeal,
+  setPackageDeal,
+}) => {
   const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const product = JSON.parse(localStorage.getItem('product') || '{}');
@@ -43,19 +48,39 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ channel, setCh
               )}
             />
           </FormContainer>
-          <FormContainer label="Package Deal">
-            <Controller
-              control={control}
-              name="package_deal  "
-              render={({ field: { onChange, value } }): ReactElement => (
-                <Box my="0.45rem">
-                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
-                </Box>
-              )}
-            />
-          </FormContainer>
           {product?.type === 'Digital' ? (
             <>
+              <FormContainer label="Package Deal">
+                <Controller
+                  control={control}
+                  name="package_deal  "
+                  render={({ field: { value } }): ReactElement => (
+                    <Box my="0.45rem">
+                      <Checkbox
+                        isChecked={value}
+                        value={value}
+                        onChange={(): void => setPackageDeal(!packageDeal)}
+                        colorScheme="green"
+                      />
+                    </Box>
+                  )}
+                />
+              </FormContainer>
+              {packageDeal ? (
+                <>
+                  <FormContainer label="Monthly Package Deal Price (one time payment)">
+                    <Controller
+                      control={control}
+                      name="package_deal_price_month"
+                      render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                        <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                      )}
+                    />
+                  </FormContainer>
+                </>
+              ) : (
+                ''
+              )}
               <FormContainer label="Monthly Price">
                 <Controller
                   control={control}
@@ -65,6 +90,21 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ channel, setCh
                   )}
                 />
               </FormContainer>
+              {packageDeal ? (
+                <>
+                  <FormContainer label="Yearly Package Deal Price (one time payment)">
+                    <Controller
+                      control={control}
+                      name="package_deal_price_year"
+                      render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                        <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                      )}
+                    />
+                  </FormContainer>
+                </>
+              ) : (
+                ''
+              )}
               <FormContainer label="Yearly Price">
                 <Controller
                   control={control}

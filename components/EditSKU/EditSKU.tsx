@@ -7,7 +7,7 @@ import axios from 'axios';
 import { FETCH_SKU_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import _ from 'lodash';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -40,6 +40,12 @@ const EditSKU: FC = () => {
     },
   ]);
 
+  const [packageDeal, setPackageDeal] = useState(data?.data?.package_deal);
+
+  useEffect(() => {
+    setPackageDeal(data?.data?.package_deal);
+  }, data?.data);
+
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -59,7 +65,9 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? data?.data?.yearly_price);
     formData.append('is_option', val.is_option ?? data?.data?.is_option);
     formData.append('default', val.default ?? data?.data?.default);
-    formData.append('package_deal', val.package_deal ?? data?.data?.package_deal);
+    formData.append('package_deal', packageDeal);
+    formData.append('package_deal_price_month', val.package_deal_price_month ?? data?.note?.package_deal_price_month);
+    formData.append('package_deal_price_year', val.package_deal_price_year ?? data?.note?.package_deal_price_year);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {
@@ -80,7 +88,13 @@ const EditSKU: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <SKUInfo data={data?.data} channel={channel} setChannel={setChannel} />
+            <SKUInfo
+              data={data?.data}
+              channel={channel}
+              setChannel={setChannel}
+              packageDeal={packageDeal}
+              setPackageDeal={setPackageDeal}
+            />
             <ImageInfo data={data?.data} />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">

@@ -36,7 +36,7 @@ const EditSKU: FC = () => {
       image: '',
     },
   ]);
-
+  const [packageDeal, setPackageDeal]: any = useState();
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -53,7 +53,9 @@ const EditSKU: FC = () => {
     formData.append('yearly_price', val.yearly_price ?? 0);
     formData.append('is_option', val.is_option ?? 0);
     formData.append('default', val.default ?? 0);
-    formData.append('package_deal', val.package_deal ?? 0);
+    formData.append('package_deal', packageDeal);
+    formData.append('package_deal_price_month', val.package_deal_price_month ?? 0);
+    formData.append('package_deal_price_year', val.package_deal_price_year ?? 0);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {
@@ -78,7 +80,12 @@ const EditSKU: FC = () => {
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Flex>
-            <SKUInfo channel={channel} setChannel={setChannel} />
+            <SKUInfo
+              channel={channel}
+              setChannel={setChannel}
+              packageDeal={packageDeal}
+              setPackageDeal={setPackageDeal}
+            />
             <ImageInfo />
             {/* <Box d="flex" justifyContent="flex-end">
             <Button borderRadius="5px" variant="transparent" type="submit">
