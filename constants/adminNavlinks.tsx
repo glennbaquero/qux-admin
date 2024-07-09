@@ -93,12 +93,7 @@ const adminNavLinks: {
   },
   {
     link: 'setting',
-  },
-  {
-    link: 'qux-pay-plugin',
-  },
-  {
-    link: 'legal-notes',
+    sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }],
   },
 ];
 
