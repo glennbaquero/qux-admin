@@ -48,6 +48,17 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel; packageDeal?: any; se
               )}
             />
           </FormContainer>
+          <FormContainer label="Show Image">
+            <Controller
+              control={control}
+              name="image_visible  "
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           {product?.type === 'Digital' ? (
             <>
               <FormContainer label="Package Deal">

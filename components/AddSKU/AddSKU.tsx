@@ -56,6 +56,7 @@ const EditSKU: FC = () => {
     formData.append('package_deal', packageDeal);
     formData.append('package_deal_price_month', val.package_deal_price_month ?? 0);
     formData.append('package_deal_price_year', val.package_deal_price_year ?? 0);
+    formData.append('image_visible', val.image_visible ?? 0);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {

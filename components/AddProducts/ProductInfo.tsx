@@ -100,6 +100,39 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
               </FormContainer>
             )}
           />
+          <FormContainer label="Visible">
+            <Controller
+              control={control}
+              name="visible"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Allow Gift Card Purchase">
+            <Controller
+              control={control}
+              name="allow_gift_card_purchase"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Show Image">
+            <Controller
+              control={control}
+              name="image_visible"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           {type ? (
             <Controller
               control={control}
