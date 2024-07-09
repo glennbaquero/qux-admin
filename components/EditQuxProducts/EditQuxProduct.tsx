@@ -75,6 +75,7 @@ const EditQuxProduct: FC = () => {
     formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
     formData.append('weight', val.weight ?? data?.data?.weight);
     formData.append('visible', val.visible ?? data?.data?.visible);
+    formData.append('image_visible', val.image_visible ?? data?.data?.show_image);
     formData.append('allow_gift_card_purchase', val.allow_gift_card_purchase ?? data?.data?.allow_gift_card_purchase);
     formData.append('main_image', val.main_image ? val.main_image[0] : '');
     formData.append('image_2', val.image_2 ? val.image_2[0] : '');
