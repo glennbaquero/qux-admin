@@ -208,6 +208,25 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const ENCRYPTED_PAGE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Page ID',
+    key: 'page_id',
+  },
+  {
+    name: 'URL',
+    key: 'main_url',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

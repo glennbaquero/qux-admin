@@ -469,6 +469,13 @@ const TableController: FC<TableControllerProps> = ({
                 Add New Category
               </Button>
             )}
+
+            {name === 'All Encrypted Page' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-wordpress-encrypted-page')}>
+                Add New Encrypted Page
+              </Button>
+            )}
+
             {name === 'All Qux Products' && (
               <Button variant="add" onClick={(): void => setCurrentNav('add-new-product')}>
                 Add Product

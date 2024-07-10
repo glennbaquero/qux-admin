@@ -132,6 +132,12 @@ export const FETCH_STORE_CATEGORIES = async ({ queryKey }: QueryFunctionContext)
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_ENCRYPTED_PAGE = async ({ queryKey }: QueryFunctionContext): Promise<StoreCategories> =>
+  await getData<StoreCategories>(
+    `admin/encrypted-pages?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_BILLER_CATEGORIES = async ({ queryKey }: QueryFunctionContext): Promise<BillerCategories> =>
   await getData<BillerCategories>(
     `admin/biller-categories?search=${queryKey[1]}&page=${queryKey[2]}`,
@@ -164,6 +170,9 @@ export const FETCH_STORE_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext
 
 export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-categories/categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_ENCRYPTED_PAGE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/encrypted-pages/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
