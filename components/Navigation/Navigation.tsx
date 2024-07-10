@@ -48,6 +48,7 @@ import AddHSACard from '@components/AddHSACard/AddHSACard';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
+import AddWordpressEncryptedPage from '@components/AddWordpressEncryptedPage/AddWordpressEncryptedPage';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
@@ -59,6 +60,7 @@ import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
+import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
@@ -71,6 +73,7 @@ import AllProducts from '@components/NavLists/Products/AllProducts';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
+import WordpressEncryptedPages from '@components/NavLists/WordpressEncryptedPages/WordpressEncryptedPages';
 import { FC } from 'react';
 
 const Navigation: FC = () => {
@@ -81,6 +84,7 @@ const Navigation: FC = () => {
     'user-account-manager': <AllUsers />,
     'add-new-user': <AddNewUser />,
     'add-biller-category': <AddBillerCategory />,
+    'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
     'add-gift-card': <AddGiftCard />,
     'add-new-category': <AddNewCategory />,
@@ -103,6 +107,7 @@ const Navigation: FC = () => {
     'merchant-manager': <AllStores />,
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
+    'edit-wordpress-encrypted-page': <EditWordpressEncryptedPage />,
     'edit-affiliate': <EditAffiliate />,
     'edit-gift-card': <EditGiftCard />,
     'edit-hsa-card': <EditHSACard />,
@@ -121,6 +126,7 @@ const Navigation: FC = () => {
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
+    'all-wordpress-encrypted-page': <WordpressEncryptedPages />,
     'reported-ads': <ReportedAds />,
     'banned-ads': <BannedAds />,
     'qux-token-manager': <QuxTokenManager />,
