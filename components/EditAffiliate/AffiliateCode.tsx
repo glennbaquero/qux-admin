@@ -1,15 +1,13 @@
 import { Box, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
-import TextField from '@components/TextField';
 // import useUpdateModal from '@store/useUpdateModal';
 import { FETCH_PRODUCTS_SELECTION } from 'constants/api';
 import Multiselect from 'multiselect-react-dropdown';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
-import { UserInfoProps } from 'types/typing';
-
-const AffiliateCode: FC<{ code?: UserInfoProps; selected: any }> = ({ code, selected }) => {
+// code?: UserInfoProps;                        //code,
+const AffiliateCode: FC<{ selected: any }> = ({ selected }) => {
   const { control } = useFormContext();
 
   const { data } = useQuery('fetchData', FETCH_PRODUCTS_SELECTION);
@@ -17,7 +15,7 @@ const AffiliateCode: FC<{ code?: UserInfoProps; selected: any }> = ({ code, sele
   return (
     <Stack>
       <Box>
-        <FormContainer label="Code">
+        {/* <FormContainer label="Code">
           <Controller
             control={control}
             name="code"
@@ -25,11 +23,11 @@ const AffiliateCode: FC<{ code?: UserInfoProps; selected: any }> = ({ code, sele
               <TextField type="text" value={value ?? code} onChange={onChange} onBlur={onBlur} />
             )}
           />
-        </FormContainer>
+        </FormContainer> */}
 
         <Controller
           control={control}
-          name={'product_ids[' + code + ']'}
+          name={'product_ids'}
           render={({ field: { onChange } }): ReactElement => {
             return (
               <FormContainer label="Link product">
