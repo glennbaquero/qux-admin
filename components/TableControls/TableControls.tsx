@@ -146,6 +146,11 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successful update the selected data');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
+
+        setTimeout(() => {
+          refetch();
+        }, 1000);
+
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -206,7 +211,9 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successful update to test data the selected ids');
-        refetch();
+        setTimeout(() => {
+          refetch();
+        }, 500);
         setIds([]);
       },
       onError: ({ response }: any) => {
