@@ -269,6 +269,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'payment_method',
   },
   {
+    name: 'Auth Code',
+    key: 'auth_code',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
