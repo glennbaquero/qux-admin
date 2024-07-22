@@ -651,6 +651,24 @@ export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/0
 
 export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Inappropriate: 19/05/2022'];
 
+export const achStatus = [
+  {
+    name: 'All',
+    key: '',
+  },
+  {
+    name: 'Pending',
+    key: 'pending',
+  },
+  {
+    name: 'Approved',
+    key: 'Approved',
+  },
+  {
+    name: 'Test Order',
+    key: 'Test Order',
+  },
+];
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
 export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];

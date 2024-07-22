@@ -7,7 +7,7 @@ import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_ACH } from 'constants/api';
-import { ACH_HEADING } from 'constants/mockData';
+import { ACH_HEADING, achStatus } from 'constants/mockData';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -16,6 +16,8 @@ const AllAchFiles: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
+  const [filterType0, setFilterType0] = useState('');
+  const [filterType1, setFilterType1] = useState('');
 
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
@@ -33,9 +35,13 @@ const AllAchFiles: FC = () => {
       setPage(1);
       setSearchText('');
     }
-  }, [currentNav, setPage]);
+  }, [currentNav, setPage, filterType0, filterType1]);
 
-  const { data: response, refetch } = useQuery(['ach', searchText, page], FETCH_ACH, errorHandler);
+  const { data: response, refetch } = useQuery(
+    ['ach', searchText, page, filterType1, filterType0],
+    FETCH_ACH,
+    errorHandler
+  );
   const setId = useById((e) => e.setId);
 
   const [checkedAll, setCheckedAll] = useState(false);
@@ -63,6 +69,28 @@ const AllAchFiles: FC = () => {
             name: 'Test Order',
           },
         ]}
+        selectOptions1={[
+          {
+            key: '',
+            name: 'All',
+          },
+          {
+            key: 'order',
+            name: 'Order',
+          },
+          {
+            key: 'token_purchase',
+            name: 'Token - Purchase',
+          },
+          {
+            key: 'token_redeem',
+            name: 'Token - Redeem',
+          },
+        ]}
+        setFilterType0={setFilterType0}
+        filterType0={filterType0}
+        filterOptions1={achStatus}
+        setFilterType1={setFilterType1}
         refetch={refetch}
       />
       {response?.data && (
