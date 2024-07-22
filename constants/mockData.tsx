@@ -381,8 +381,16 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'user',
   },
   {
-    name: 'Amount',
-    key: 'amount',
+    name: 'Token',
+    key: 'token_amount',
+  },
+  {
+    name: 'Qux Fee',
+    key: 'percentage',
+  },
+  {
+    name: 'Total Redeem/Purchase',
+    key: 'total_purchase_withdraw_without_fee',
   },
   {
     name: 'Type',

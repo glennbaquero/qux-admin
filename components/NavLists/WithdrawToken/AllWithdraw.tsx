@@ -64,7 +64,7 @@ const AllWithdraw: FC = () => {
         selectOptions={[
           {
             key: 'approve',
-            name: 'Bulk Approved Withdrawals',
+            name: 'Bulk Approved',
           },
         ]}
       />
