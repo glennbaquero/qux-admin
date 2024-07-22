@@ -25,6 +25,7 @@ const AllWithdraw: FC = () => {
     nextPrevPage: e.setPage,
     setSearchText: e.setSearchText,
   }));
+  const [filterType0, setFilterType0] = useState('');
 
   useEffect(() => {
     if (currentNav === 'all-token-transactions') {
@@ -33,7 +34,11 @@ const AllWithdraw: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
-  const { data: response, refetch } = useQuery(['withdraw', searchText, page], FETCH_WITHDRAWS, errorHandler);
+  const { data: response, refetch } = useQuery(
+    ['withdraw', searchText, page, filterType0],
+    FETCH_WITHDRAWS,
+    errorHandler
+  );
   const { mutate } = useMutation(
     (id: any) => axios.post(`${STAGING_URL}/admin/token-withdraw/${id}/approve?status=approved`, null, options),
     {
@@ -67,6 +72,22 @@ const AllWithdraw: FC = () => {
             name: 'Bulk Approved',
           },
         ]}
+        selectOptions1={[
+          {
+            key: '',
+            name: 'All',
+          },
+          {
+            key: '0',
+            name: 'Pending',
+          },
+          {
+            key: '1',
+            name: 'Approved',
+          },
+        ]}
+        setFilterType0={setFilterType0}
+        filterType0={filterType0}
       />
       {response?.data && (
         <Table

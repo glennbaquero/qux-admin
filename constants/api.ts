@@ -146,7 +146,7 @@ export const FETCH_BILLER_CATEGORIES = async ({ queryKey }: QueryFunctionContext
 
 export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promise<Withdraws> =>
   await getData<Withdraws>(
-    `admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    `admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}&status=${queryKey[3]}`,
     localStorage.QUX_USER_TOKEN
   );
 

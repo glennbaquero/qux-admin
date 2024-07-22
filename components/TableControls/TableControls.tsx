@@ -314,7 +314,28 @@ const TableController: FC<TableControllerProps> = ({
                 ) : (
                   ''
                 )}
-
+                {name === 'All Token Transactions' && (
+                  <>
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by status"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType0(e.target.value)}
+                      >
+                        {selectOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
+                  </>
+                )}
                 {name === 'All ACH' && (
                   <>
                     <Box>
