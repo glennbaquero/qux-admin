@@ -14,21 +14,22 @@ import { toast } from 'utils/toast';
 
 const EditACHFile: FC = () => {
   const adsId = useById((e) => e.id);
-  const { data } = useQuery(['achById', adsId], FETCH_ACH_ID, errorHandler);
+  const { data, refetch } = useQuery(['achById', adsId], FETCH_ACH_ID, errorHandler);
 
   const methods = useForm();
   const { handleSubmit } = methods;
-  const { mutate } = useMutation(
-    (variable) => axios.post(`${STAGING_URL}/admin/ach/approve/${data?.data?.id}`, variable, options),
-    {
-      onSuccess: ({ data }) => {
-        toast(`Successfully ${data.status.message}`);
-      },
-      onError: () => {
-        toast(`Failed to approved `, { status: 'error' });
-      },
-    }
-  );
+  const url = !data?.data?.is_approved
+    ? `${STAGING_URL}/admin/ach/approve/${data?.data?.id}`
+    : `${STAGING_URL}/admin/ach/redeem/${data?.data?.id}`;
+  const { mutate } = useMutation((variable) => axios.post(url, variable, options), {
+    onSuccess: ({ data }) => {
+      toast(`Successfully ${data.status.message}`);
+      refetch();
+    },
+    onError: ({ response }: any) => {
+      toast(response?.data?.data?.message, { status: 'error' });
+    },
+  });
 
   const onSubmit = async (): Promise<void> => {
     const formData = new FormData();
@@ -108,6 +109,14 @@ const EditACHFile: FC = () => {
                     <FormContainer label="Token Amount">
                       <TextField defaultValue={data?.data?.token_amount ?? ''} type="text" isDisabled />
                     </FormContainer>
+
+                    <FormContainer label="Mark As Redeem">
+                      <TextField defaultValue={data?.data?.mark_as_redeem ?? ''} type="text" isDisabled />
+                    </FormContainer>
+
+                    <FormContainer label="Redeem ACH ID">
+                      <TextField defaultValue={data?.data?.redeem_ach_id ?? ''} type="text" isDisabled />
+                    </FormContainer>
                   </>
                 )}
 
@@ -132,7 +141,25 @@ const EditACHFile: FC = () => {
                     </Button>
                   </>
                 ) : (
-                  ''
+                  <>
+                    {!data?.data?.mark_as_redeem ? (
+                      <>
+                        <Button
+                          borderRadius="5px"
+                          colorScheme="yellow"
+                          // onClick={(): void => {
+                          //   setTitleAndContent(`Update user Info`, `Are you sure you want to update the user's information`);
+                          //   setVisible(true);
+                          // }}
+                          type="submit"
+                        >
+                          Mark As Redeem
+                        </Button>
+                      </>
+                    ) : (
+                      ''
+                    )}
+                  </>
                 )}
               </Box>
             </Box>

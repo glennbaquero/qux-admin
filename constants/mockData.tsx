@@ -532,6 +532,10 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
     key: 'check_box',
   },
   {
+    name: 'ID',
+    key: 'id',
+  },
+  {
     name: 'Fullname',
     key: 'name',
   },
@@ -558,6 +562,10 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   {
     name: 'Transaction Date',
     key: 'transaction_date',
+  },
+  {
+    name: 'Redeem By Admin',
+    key: 'redeem_by_admin',
   },
   {
     name: 'Action',
