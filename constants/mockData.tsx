@@ -460,7 +460,7 @@ export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
   {
     name: 'Weight',
-    key: 'weight',
+    key: 'weight_with_unit',
   },
   {
     name: 'Shipping Fee',
@@ -762,7 +762,7 @@ export const dmcaRetractionTypes = [
 ];
 
 export const statisticFilters = ['day', 'monthly', 'yearly'];
-
+export const weightUnitTypes = ['ounces', 'pounds', 'grams'];
 export const quxProductTypes = [
   {
     name: 'Physical',

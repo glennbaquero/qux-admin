@@ -15,7 +15,7 @@ import {
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
-import { quxProductTypes } from 'constants/mockData';
+import { quxProductTypes, weightUnitTypes } from 'constants/mockData';
 import { convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
 import dynamic from 'next/dynamic';
@@ -177,15 +177,35 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
                   )}
                 />
               </FormContainer>
-              <FormContainer label="Weight Unit Type">
-                <Controller
-                  control={control}
-                  name="weight_unit_type"
-                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
-                  )}
-                />
-              </FormContainer>
+
+              <Controller
+                control={control}
+                name="weight_unit_type"
+                rules={{ required: 'Weight Unit Type is required' }}
+                render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                  <FormContainer label="Weight Unit Type" errorMessage={error?.message ?? ''}>
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        w="15.5rem"
+                        variant="transparent"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        {value}
+                      </MenuButton>
+                      <MenuList color="black">
+                        {weightUnitTypes.map((type) => (
+                          <>
+                            <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>
+                              {type}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
+                    </Menu>
+                  </FormContainer>
+                )}
+              />
             </>
           ) : null}
 

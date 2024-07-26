@@ -17,7 +17,7 @@ import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
-import { quxProductTypes } from 'constants/mockData';
+import { quxProductTypes, weightUnitTypes } from 'constants/mockData';
 import { ContentState, EditorState, convertFromHTML, convertToRaw } from 'draft-js';
 import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
@@ -214,20 +214,34 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                 />
               </FormContainer>
 
-              <FormContainer label="Weight Unit Type">
-                <Controller
-                  control={control}
-                  name="weight_unit_type"
-                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField
-                      type="text"
-                      value={value ?? data?.weight_unit_type}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                    />
-                  )}
-                />
-              </FormContainer>
+              <Controller
+                control={control}
+                name="weight_unit_type"
+                // rules={{ required: 'Category is required' }}
+                render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                  <FormContainer label="Weight Unit Type" errorMessage={error?.message ?? ''}>
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        w="15.5rem"
+                        variant="transparent"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        {value ?? data?.weight_unit_type}
+                      </MenuButton>
+                      <MenuList color="black">
+                        {weightUnitTypes.map((type) => (
+                          <>
+                            <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => onChange(type)}>
+                              {type}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
+                    </Menu>
+                  </FormContainer>
+                )}
+              />
             </>
           ) : null}
 
