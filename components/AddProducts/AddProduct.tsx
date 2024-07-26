@@ -62,6 +62,7 @@ const AddProduct: FC = () => {
     } else {
       formData.append('shipping_fixed', val.shipping_fixed ?? '');
       formData.append('weight', val.weight ?? '');
+      formData.append('weight_unit_type', val.weight_unit_type ?? '');
     }
 
     mutate(formData as any);

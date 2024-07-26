@@ -4,7 +4,7 @@ import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import axios from 'axios';
 import { options } from 'constants/api';
-import { orderStatus } from 'constants/mockData';
+import { orderStatus, ssOrderStatus } from 'constants/mockData';
 import { STAGING_URL } from 'constants/url';
 import { startCase } from 'lodash';
 import Image from 'next/image';
@@ -22,6 +22,18 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
         toast('Successful status update!');
       },
       onError: () => toast('Failed to update data', { status: 'error' }),
+    }
+  );
+
+  const { mutate: updateShipStationStatus } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/orders/${data?.id}/update-ss-status`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Successful status update!');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
     }
   );
 
@@ -69,6 +81,44 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+
+          <FormContainer label="ShipStation Order Status">
+            <Controller
+              control={control}
+              // rules={{ required: 'Case Status is required' }}
+              name="status"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Menu>
+                  <MenuButton
+                    as={Button}
+                    w="250px"
+                    variant="transparent"
+                    textAlign="left"
+                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                  >
+                    {startCase(value)}
+                  </MenuButton>
+                  {data?.status !== 'cancelled' || data?.status !== 'completed' ? (
+                    <MenuList color="black" textAlign="left">
+                      {ssOrderStatus.map((status) => (
+                        <>
+                          <MenuItem
+                            _hover={{ bg: 'blue.200', color: 'white' }}
+                            onClick={(): void => {
+                              onChange(status.key);
+                              updateShipStationStatus({ status: status.key } as any);
+                            }}
+                          >
+                            {startCase(status.name)}
+                          </MenuItem>
+                        </>
+                      ))}
+                    </MenuList>
+                  ) : null}
+                </Menu>
+              )}
+            />
+          </FormContainer>
           <FormContainer label="Ordered Date">
             <TextField
               defaultValue={data?.created_at ?? ''}
@@ -85,6 +135,18 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
               isDisabled
               canCopy
               copyData={data?.payment_method}
+            />
+          </FormContainer>
+          <FormContainer label="Auth Code">
+            <TextField defaultValue={data?.auth_code ?? ''} type="text" isDisabled canCopy copyData={data?.auth_code} />
+          </FormContainer>
+          <FormContainer label="ShipStation Order ID">
+            <TextField
+              defaultValue={data?.shipstation_order_id ?? ''}
+              type="text"
+              isDisabled
+              canCopy
+              copyData={data?.shipstation_order_id}
             />
           </FormContainer>
           <FormContainer label="Bank name">

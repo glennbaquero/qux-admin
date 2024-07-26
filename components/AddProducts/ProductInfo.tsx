@@ -167,15 +167,26 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
             />
           ) : null}
           {type?.has_weight ? (
-            <FormContainer label="Weight">
-              <Controller
-                control={control}
-                name="weight"
-                render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                  <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
-                )}
-              />
-            </FormContainer>
+            <>
+              <FormContainer label="Weight">
+                <Controller
+                  control={control}
+                  name="weight"
+                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                    <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                  )}
+                />
+              </FormContainer>
+              <FormContainer label="Weight Unit Type">
+                <Controller
+                  control={control}
+                  name="weight_unit_type"
+                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                    <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                  )}
+                />
+              </FormContainer>
+            </>
           ) : null}
 
           {type?.has_shipping_fee ? (

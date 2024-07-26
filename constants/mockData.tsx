@@ -273,6 +273,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'auth_code',
   },
   {
+    name: 'ShipStation Order ID',
+    key: 'shipstation_order_id',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
@@ -704,6 +708,33 @@ export const orderTableStatus = [
   {
     name: 'Cancelled',
     key: 'cancelled',
+  },
+];
+
+export const ssOrderStatus = [
+  {
+    name: 'Awaiting Payment',
+    key: 'awaiting_payment',
+  },
+  {
+    name: 'Awaiting Shipment',
+    key: 'awaiting_shipment',
+  },
+  {
+    name: 'Shipped',
+    key: 'shipped',
+  },
+  {
+    name: 'On Hold',
+    key: 'on_hold',
+  },
+  {
+    name: 'Cancelled',
+    key: 'cancelled',
+  },
+  {
+    name: 'Pending Fulfillment',
+    key: 'pending_fulfillment',
   },
 ];
 
