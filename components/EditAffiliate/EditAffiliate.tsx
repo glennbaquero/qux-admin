@@ -55,9 +55,9 @@ const EditAffiliate: FC = () => {
             <UpdateModal loading={isLoading} />
             <Box bg="gray.600" w="540px" h="auto" mb="2rem" mr="24px" borderRadius="10px">
               <Stack m="30px">
-                {data?.affiliates_code.map((code, key) => {
-                  return <AffiliateCode code={code} selected={data?.link_products[code]} key={key} />;
-                })}
+                {/* {data?.affiliates_code.map((code, key) => { */}
+                {/* return */}
+                <AffiliateCode selected={data?.link_products['code1']} />;{/*})} */}
               </Stack>
             </Box>
           </Flex>

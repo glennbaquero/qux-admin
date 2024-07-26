@@ -146,6 +146,11 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successful update the selected data');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
+
+        setTimeout(() => {
+          refetch();
+        }, 1000);
+
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -206,7 +211,9 @@ const TableController: FC<TableControllerProps> = ({
     {
       onSuccess: () => {
         toast('Successful update to test data the selected ids');
-        refetch();
+        setTimeout(() => {
+          refetch();
+        }, 500);
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -307,6 +314,70 @@ const TableController: FC<TableControllerProps> = ({
                 ) : (
                   ''
                 )}
+                {name === 'All Token Transactions' && (
+                  <>
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by status"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType0(e.target.value)}
+                      >
+                        {selectOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
+                  </>
+                )}
+                {name === 'All ACH' && (
+                  <>
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by status"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType1(e.target.value)}
+                      >
+                        {filterOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
+
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by type"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType0(e.target.value)}
+                      >
+                        {selectOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
+                  </>
+                )}
+
                 {name != 'All Orders' && name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
                   <>
                     <Box>

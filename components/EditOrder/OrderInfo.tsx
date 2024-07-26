@@ -110,75 +110,73 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
           <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="10px">
             Order Item Info
           </Text>
-          {data?.status != 'Completed'
-            ? data?.products.map((product) => {
-                return (
-                  <>
-                    __________________________________________
-                    <Text fontSize="15px">
-                      Store: {product.store}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.store);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">
-                      Product: {product.product_name}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.product_name);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">
-                      SKU: {product.sku_model.name}
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(product.sku_model.name);
-                        }}
-                      >
-                        <CopyIcon />
-                      </Button>
-                    </Text>
-                    <Text fontSize="15px">Quantity: {product.quantity}</Text>
-                    <Text fontSize="15px">Amount: {product.amount}</Text>
-                    <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
-                    <Text fontSize="15px">Tax: {product.tax_percentage}</Text>
-                    <Text fontSize="15px">
-                      Qux Fee:{' '}
-                      {data?.payment_method === 'AuthorizeNet' ||
-                      data?.payment_method === 'ACH' ||
-                      data?.payment_method === 'Revere Payments'
-                        ? product.total_amount_with_qux_percentage
-                        : 0}
-                    </Text>
-                    <Text fontSize="15px">
-                      Total Amount:{' '}
-                      {data?.payment_method === 'AuthorizeNet' ||
-                      data?.payment_method === 'ACH' ||
-                      data?.payment_method === 'Revere Payments'
-                        ? product.total_amount
-                        : product.total_amount - product.total_amount_with_qux_percentage}
-                    </Text>
-                    __________________________________________
-                  </>
-                );
-              })
-            : null}
+          {data?.products.map((product) => {
+            return (
+              <>
+                __________________________________________
+                <Text fontSize="15px">
+                  Store: {product.store}
+                  <Button
+                    variant="ghost"
+                    colorScheme="black"
+                    height="24px"
+                    onClick={(): void => {
+                      navigator.clipboard.writeText(product.store);
+                    }}
+                  >
+                    <CopyIcon />
+                  </Button>
+                </Text>
+                <Text fontSize="15px">
+                  Product: {product.product_name}
+                  <Button
+                    variant="ghost"
+                    colorScheme="black"
+                    height="24px"
+                    onClick={(): void => {
+                      navigator.clipboard.writeText(product.product_name);
+                    }}
+                  >
+                    <CopyIcon />
+                  </Button>
+                </Text>
+                <Text fontSize="15px">
+                  SKU: {product.sku_model.name}
+                  <Button
+                    variant="ghost"
+                    colorScheme="black"
+                    height="24px"
+                    onClick={(): void => {
+                      navigator.clipboard.writeText(product.sku_model.name);
+                    }}
+                  >
+                    <CopyIcon />
+                  </Button>
+                </Text>
+                <Text fontSize="15px">Quantity: {product.quantity}</Text>
+                <Text fontSize="15px">Amount: {product.amount}</Text>
+                <Text fontSize="15px">Shipping Fee: {product.shipping_fee}</Text>
+                <Text fontSize="15px">Tax: {product.tax_percentage}</Text>
+                <Text fontSize="15px">
+                  Qux Fee:{' '}
+                  {data?.payment_method === 'AuthorizeNet' ||
+                  data?.payment_method === 'ACH' ||
+                  data?.payment_method === 'Revere Payments'
+                    ? product.total_amount_with_qux_percentage
+                    : 0}
+                </Text>
+                <Text fontSize="15px">
+                  Total Amount:{' '}
+                  {data?.payment_method === 'AuthorizeNet' ||
+                  data?.payment_method === 'ACH' ||
+                  data?.payment_method === 'Revere Payments'
+                    ? product.total_amount
+                    : product.total_amount - product.total_amount_with_qux_percentage}
+                </Text>
+                __________________________________________
+              </>
+            );
+          })}
         </Box>
       </Stack>
     </Box>

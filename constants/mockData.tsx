@@ -269,6 +269,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'payment_method',
   },
   {
+    name: 'Auth Code',
+    key: 'auth_code',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
@@ -377,8 +381,16 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'user',
   },
   {
-    name: 'Amount',
-    key: 'amount',
+    name: 'Token',
+    key: 'token_amount',
+  },
+  {
+    name: 'Qux Fee',
+    key: 'percentage',
+  },
+  {
+    name: 'Total Redeem/Purchase',
+    key: 'total_purchase_withdraw_without_fee',
   },
   {
     name: 'Type',
@@ -520,6 +532,10 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
     key: 'check_box',
   },
   {
+    name: 'ID',
+    key: 'id',
+  },
+  {
     name: 'Fullname',
     key: 'name',
   },
@@ -546,6 +562,10 @@ export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   {
     name: 'Transaction Date',
     key: 'transaction_date',
+  },
+  {
+    name: 'Redeem By Admin',
+    key: 'redeem_by_admin',
   },
   {
     name: 'Action',
@@ -639,6 +659,24 @@ export const PORTAL_REPORTS_DATA: Reports = ['Nudity: 19/05/2022', 'Nudity: 19/0
 
 export const PRODUCT_REPORTS_DATA: Reports = ['Wrong Category: 19/05/2022', 'Inappropriate: 19/05/2022'];
 
+export const achStatus = [
+  {
+    name: 'All',
+    key: '',
+  },
+  {
+    name: 'Pending',
+    key: 'pending',
+  },
+  {
+    name: 'Approved',
+    key: 'Approved',
+  },
+  {
+    name: 'Test Order',
+    key: 'Test Order',
+  },
+];
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
 export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];

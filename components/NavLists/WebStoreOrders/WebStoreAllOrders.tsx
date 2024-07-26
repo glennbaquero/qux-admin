@@ -36,6 +36,10 @@ const WebStoreAllOrders: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
+  useEffect(() => {
+    nextPrevPage(1);
+  }, [searchText, filterType0, filterType1, dateFilter]);
+
   const { data: response, refetch } = useQuery(
     ['orders', searchText, page, filterType0, filterType1, dateFilter.start_date, dateFilter.end_date],
     FETCH_WEBSTORE_ORDERS,

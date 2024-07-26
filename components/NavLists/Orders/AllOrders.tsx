@@ -32,6 +32,10 @@ const AllOrders: FC = () => {
     }
   }, [currentNav, nextPrevPage]);
 
+  useEffect(() => {
+    nextPrevPage(1);
+  }, [searchText]);
+
   const { data: response } = useQuery(['orders', searchText, page], FETCH_ORDERS, errorHandler);
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
