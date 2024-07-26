@@ -82,43 +82,50 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
             />
           </FormContainer>
 
-          <FormContainer label="ShipStation Order Status">
-            <Controller
-              control={control}
-              // rules={{ required: 'Case Status is required' }}
-              name="status"
-              render={({ field: { onChange, value } }): ReactElement => (
-                <Menu>
-                  <MenuButton
-                    as={Button}
-                    w="250px"
-                    variant="transparent"
-                    textAlign="left"
-                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                  >
-                    {startCase(value)}
-                  </MenuButton>
-                  {data?.status !== 'cancelled' || data?.status !== 'completed' ? (
-                    <MenuList color="black" textAlign="left">
-                      {ssOrderStatus.map((status) => (
-                        <>
-                          <MenuItem
-                            _hover={{ bg: 'blue.200', color: 'white' }}
-                            onClick={(): void => {
-                              onChange(status.key);
-                              updateShipStationStatus({ status: status.key } as any);
-                            }}
-                          >
-                            {startCase(status.name)}
-                          </MenuItem>
-                        </>
-                      ))}
-                    </MenuList>
-                  ) : null}
-                </Menu>
-              )}
-            />
-          </FormContainer>
+          {data?.shipstation_order_id ? (
+            <>
+              <FormContainer label="ShipStation Order Status">
+                <Controller
+                  control={control}
+                  // rules={{ required: 'Case Status is required' }}
+                  name="status"
+                  render={({ field: { onChange, value } }): ReactElement => (
+                    <Menu>
+                      <MenuButton
+                        as={Button}
+                        w="250px"
+                        variant="transparent"
+                        textAlign="left"
+                        rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                      >
+                        {startCase(value)}
+                      </MenuButton>
+                      {data?.status !== 'cancelled' || data?.status !== 'completed' ? (
+                        <MenuList color="black" textAlign="left">
+                          {ssOrderStatus.map((status) => (
+                            <>
+                              <MenuItem
+                                _hover={{ bg: 'blue.200', color: 'white' }}
+                                onClick={(): void => {
+                                  onChange(status.key);
+                                  updateShipStationStatus({ status: status.key } as any);
+                                }}
+                              >
+                                {startCase(status.name)}
+                              </MenuItem>
+                            </>
+                          ))}
+                        </MenuList>
+                      ) : null}
+                    </Menu>
+                  )}
+                />
+              </FormContainer>
+            </>
+          ) : (
+            ''
+          )}
+
           <FormContainer label="Ordered Date">
             <TextField
               defaultValue={data?.created_at ?? ''}
