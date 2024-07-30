@@ -100,23 +100,21 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                       >
                         {startCase(value)}
                       </MenuButton>
-                      {data?.status !== 'cancelled' || data?.status !== 'completed' ? (
-                        <MenuList color="black" textAlign="left">
-                          {ssOrderStatus.map((status) => (
-                            <>
-                              <MenuItem
-                                _hover={{ bg: 'blue.200', color: 'white' }}
-                                onClick={(): void => {
-                                  onChange(status.key);
-                                  updateShipStationStatus({ status: status.key } as any);
-                                }}
-                              >
-                                {startCase(status.name)}
-                              </MenuItem>
-                            </>
-                          ))}
-                        </MenuList>
-                      ) : null}
+                      <MenuList color="black" textAlign="left">
+                        {ssOrderStatus.map((status) => (
+                          <>
+                            <MenuItem
+                              _hover={{ bg: 'blue.200', color: 'white' }}
+                              onClick={(): void => {
+                                onChange(status.key);
+                                updateShipStationStatus({ status: status.key } as any);
+                              }}
+                            >
+                              {startCase(status.name)}
+                            </MenuItem>
+                          </>
+                        ))}
+                      </MenuList>
                     </Menu>
                   )}
                 />
