@@ -88,7 +88,7 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                 <Controller
                   control={control}
                   // rules={{ required: 'Case Status is required' }}
-                  name="status"
+                  name="shipstation_status"
                   render={({ field: { onChange, value } }): ReactElement => (
                     <Menu>
                       <MenuButton
