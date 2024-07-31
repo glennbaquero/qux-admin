@@ -6,11 +6,14 @@ import useById from '@store/useById';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import { FETCH_WEBSTORE_ORDERS } from 'constants/api';
+import axios from 'axios';
+import { FETCH_WEBSTORE_ORDERS, options } from 'constants/api';
 import { WEBSTORE_ORDERS_HEADING, orderTableStatus } from 'constants/mockData';
+import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
+import { toast } from 'utils/toast';
 
 const WebStoreAllOrders: FC = () => {
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
@@ -44,6 +47,19 @@ const WebStoreAllOrders: FC = () => {
     ['orders', searchText, page, filterType0, filterType1, dateFilter.start_date, dateFilter.end_date],
     FETCH_WEBSTORE_ORDERS,
     errorHandler
+  );
+
+  const { mutate: cancelSubscription } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/orders/cancel-subscription`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Subscription has been cancelled!');
+        refetch();
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.data?.message, { status: 'error' });
+      },
+    }
   );
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
@@ -113,6 +129,12 @@ const WebStoreAllOrders: FC = () => {
                   onClick: (): void => {
                     setCurrentNav('ach-edit');
                     setOrderId('ACH_ORDER_ID: ' + id);
+                  },
+                },
+                {
+                  title: 'Cancel Subscription',
+                  onClick: (): void => {
+                    cancelSubscription({ order_id: id } as any);
                   },
                 },
               ]}
