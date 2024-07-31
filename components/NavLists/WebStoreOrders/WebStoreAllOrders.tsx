@@ -60,6 +60,19 @@ const WebStoreAllOrders: FC = () => {
     FETCH_WEBSTORE_ORDERS,
     errorHandler
   );
+
+  const { mutate: cancelSubscription } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/orders/cancel-subscription`, variable, options),
+    {
+      onSuccess: () => {
+        toast('Subscription has been cancelled!');
+        refetch();
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.data?.message, { status: 'error' });
+      },
+    }
+  );
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
   };
@@ -134,6 +147,12 @@ const WebStoreAllOrders: FC = () => {
                   title: 'Generate ShipStation Label',
                   onClick: (): void => {
                     generateLabel({ order_id: id } as any);
+                  },
+                },
+                {
+                  title: 'Cancel Subscription',
+                  onClick: (): void => {
+                    cancelSubscription({ order_id: id } as any);
                   },
                 },
               ]}
