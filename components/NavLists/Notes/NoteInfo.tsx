@@ -125,7 +125,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
                       editorState={field.value ?? termsAndCondition}
                       toolbarClassName="toolbarClassName"
                       wrapperClassName="wrapperClassName"
-                      editorClassName="editor"
+                      editorClassName="editorLegalNote"
                       onEditorStateChange={(editorState: any): void => {
                         convertToRaw(editorState?.getCurrentContent());
                         field.onChange(editorState);
@@ -181,7 +181,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
                       editorState={field.value ?? policy}
                       toolbarClassName="toolbarClassName"
                       wrapperClassName="wrapperClassName"
-                      editorClassName="editor"
+                      editorClassName="editorLegalNote"
                       onEditorStateChange={(editorState: any): void => {
                         convertToRaw(editorState?.getCurrentContent());
                         field.onChange(editorState);

@@ -30,6 +30,9 @@ const DEFAULT_STYLES = {
     '.wrapperClassName': {
       color: 'black',
     },
+    '.editorLegalNote': {
+      backgroundColor: '#000',
+    },
   },
 };
 
