@@ -28,7 +28,7 @@ const DEFAULT_STYLES = {
     },
 
     '.wrapperClassName': {
-      color: 'black',
+      height: 500,
     },
     '.editorLegalNote': {
       backgroundColor: '#000',
