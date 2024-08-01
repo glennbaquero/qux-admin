@@ -26,6 +26,7 @@ const Note: FC = () => {
 
   const [tcAsUrl, setTcAsUrl] = useState(data?.note?.tc_as_url);
   const [policyAsUrl, setPolicyAsUrl] = useState(data?.note?.policy_as_url);
+  const [returnAndRefundPolicy, setReturnAndRefundPolicyAsUrl] = useState(data?.note?.refund_and_returns_policy_as_url);
 
   // const [, setEditorState] = useState<any | null>(null);
   const methods = useForm();
@@ -43,10 +44,20 @@ const Note: FC = () => {
       'policy',
       val.policy ? draftToHtml(convertToRaw(val.policy.getCurrentContent())) : data?.note?.policy
     );
+    formData.append(
+      'refund_and_returns_policy',
+      val.refund_and_returns_policy
+        ? draftToHtml(convertToRaw(val.refund_and_returns_policy.getCurrentContent()))
+        : data?.note?.refund_and_returns_policy
+    );
     formData.append('tc_as_url', tcAsUrl);
     formData.append('policy_as_url', policyAsUrl);
     formData.append('terms_and_condition_url', val.terms_and_condition_url ?? data?.note?.terms_and_condition_url);
     formData.append('policy_url', val.policy_url ?? data?.note?.policy_url);
+    formData.append(
+      'refund_and_returns_policy_url',
+      val.refund_and_returns_policy_url ?? data?.note?.refund_and_returns_policy_url
+    );
     mutate(formData as any);
   };
 
@@ -61,6 +72,8 @@ const Note: FC = () => {
               setTcAsUrl={setTcAsUrl}
               tcAsUrl={tcAsUrl}
               policyAsUrl={policyAsUrl}
+              setReturnAndRefundPolicyAsUrl={setReturnAndRefundPolicyAsUrl}
+              returnAndRefundPolicyAsUrl={returnAndRefundPolicy}
             />
           </Flex>
         </form>

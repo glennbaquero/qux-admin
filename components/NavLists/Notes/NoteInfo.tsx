@@ -10,9 +10,19 @@ import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
 const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
-const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: any; policyAsUrl: any }> = ({
+const NoteInfo: FC<{
+  data?: any;
+  setPolicyAsUrl: any;
+  setTcAsUrl: any;
+  tcAsUrl: any;
+  policyAsUrl: any;
+  setReturnAndRefundPolicyAsUrl: any;
+  returnAndRefundPolicyAsUrl: any;
+}> = ({
   data,
   setPolicyAsUrl,
+  setReturnAndRefundPolicyAsUrl,
+  returnAndRefundPolicyAsUrl,
   setTcAsUrl,
   tcAsUrl,
   policyAsUrl,
@@ -22,6 +32,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
   const [termsAndCondition, setTermsAndCondition] = useState<any>(EditorState.createEmpty());
   const [policy, setPolicy] = useState<any>(EditorState.createEmpty());
+  const [returnAndRefundPolicy, setReturnAndRefundPolicy] = useState<any>(EditorState.createEmpty());
 
   // const onEditorStateChange = (editorState): void => {
   //   setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
@@ -52,6 +63,15 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
       );
       const newStatePolicy = EditorState.createWithContent(contentStatePolicy);
       setPolicy(newStatePolicy);
+
+      const textToConvertReturnAndRefundPolicy = data?.note?.refund_and_returns_policy ?? '<p></p>';
+      const blocksFromHTMLReturnAndRefundPolicy = convertFromHTML(textToConvertReturnAndRefundPolicy);
+      const contentStateReturnAndRefundPolicy = ContentState.createFromBlockArray(
+        blocksFromHTMLReturnAndRefundPolicy.contentBlocks,
+        blocksFromHTMLReturnAndRefundPolicy.entityMap
+      );
+      const newStateReturnAndRefundPolicy = EditorState.createWithContent(contentStateReturnAndRefundPolicy);
+      setReturnAndRefundPolicy(newStateReturnAndRefundPolicy);
     }, 500);
 
     setPolicyAsUrl(data?.note?.policy_as_url);
@@ -81,7 +101,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
             />
           </FormContainer>
 
-          <FormContainer label="Use URL in Terms and Condition">
+          <FormContainer label="Use URL in Terms and Condition" mt="100px">
             <Controller
               control={control}
               name="tc_as_url"
@@ -137,7 +157,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
             </>
           )}
 
-          <FormContainer label="Use URL in Policy">
+          <FormContainer label="Use URL in Privacy Policy" mt="100px">
             <Controller
               control={control}
               name="policy_as_url"
@@ -155,7 +175,7 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
           </FormContainer>
           {policyAsUrl ? (
             <>
-              <FormContainer label="Policy URL">
+              <FormContainer label="Privacy Policy URL">
                 <Controller
                   control={control}
                   name="policy_url"
@@ -172,13 +192,69 @@ const NoteInfo: FC<{ data?: any; setPolicyAsUrl: any; setTcAsUrl: any; tcAsUrl: 
             </>
           ) : (
             <>
-              <FormContainer label="Policy">
+              <FormContainer label="Privacy Policy">
                 <Controller
                   control={control}
                   name="policy"
                   render={({ field }): ReactElement => (
                     <Editor
                       editorState={field.value ?? policy}
+                      toolbarClassName="toolbarClassName"
+                      wrapperClassName="wrapperClassName"
+                      editorClassName="editorLegalNote"
+                      onEditorStateChange={(editorState: any): void => {
+                        convertToRaw(editorState?.getCurrentContent());
+                        field.onChange(editorState);
+                      }}
+                    />
+                  )}
+                />
+              </FormContainer>
+            </>
+          )}
+
+          <FormContainer label="Use URL in Refund and Returns Policy" mt="100px">
+            <Controller
+              control={control}
+              name="refund_and_returns_policy_as_url"
+              render={({ field: { value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={returnAndRefundPolicyAsUrl}
+                    value={value}
+                    onChange={(): void => setReturnAndRefundPolicyAsUrl(!returnAndRefundPolicyAsUrl)}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
+          {returnAndRefundPolicyAsUrl ? (
+            <>
+              <FormContainer label="Refund and Returns Policy URL">
+                <Controller
+                  control={control}
+                  name="refund_and_returns_policy_url"
+                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                    <TextField
+                      type="text"
+                      value={value ?? data?.note?.refund_and_returns_policy_url}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                    />
+                  )}
+                />
+              </FormContainer>
+            </>
+          ) : (
+            <>
+              <FormContainer label="Refund and Returns Policy">
+                <Controller
+                  control={control}
+                  name="refund_and_returns_policy"
+                  render={({ field }): ReactElement => (
+                    <Editor
+                      editorState={field.value ?? returnAndRefundPolicy}
                       toolbarClassName="toolbarClassName"
                       wrapperClassName="wrapperClassName"
                       editorClassName="editorLegalNote"
