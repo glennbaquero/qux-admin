@@ -237,8 +237,8 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                   {data?.payment_method === 'AuthorizeNet' ||
                   data?.payment_method === 'ACH' ||
                   data?.payment_method === 'Revere Payments'
-                    ? product.total_amount
-                    : product.total_amount - product.total_amount_with_qux_percentage}
+                    ? product.total_amount_for_bank_and_card_account
+                    : product.total_amount_without_qux_charge}
                 </Text>
                 __________________________________________
               </>
