@@ -142,7 +142,9 @@ const EditACHFile: FC = () => {
                   </>
                 ) : (
                   <>
-                    {!data?.data?.mark_as_redeem ? (
+                    {!data?.data?.mark_as_redeem &&
+                    data?.data?.type === 'Token' &&
+                    data?.data?.transaction_type == 'deposit' ? (
                       <>
                         <Button
                           borderRadius="5px"
