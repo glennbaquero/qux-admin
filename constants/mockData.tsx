@@ -397,7 +397,7 @@ export const WITHDRAWS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'percentage',
   },
   {
-    name: 'Total in ACH',
+    name: 'ACH Total Amount',
     key: 'total_purchase_withdraw_without_fee',
   },
   {
