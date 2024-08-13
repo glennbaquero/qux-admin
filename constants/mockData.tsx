@@ -692,6 +692,21 @@ export const achStatus = [
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
 export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];
+export const packageDealTypes = [
+  {
+    label: 'Monthly & Yearly',
+    id: 'monthly_yearly',
+  },
+  {
+    label: 'Monthly',
+    id: 'monthly',
+  },
+  {
+    label: 'Yearly',
+    id: 'yearly',
+  },
+];
+
 export const orderTableStatus = [
   {
     name: 'Unfulfilled',

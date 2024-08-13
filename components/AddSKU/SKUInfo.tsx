@@ -1,20 +1,65 @@
-import { Box, Button, Checkbox, Flex, Stack, Text, chakra } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  chakra,
+  Checkbox,
+  Flex,
+  Image,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+} from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import Select from 'react-select';
 
-const SKUInfo: FC<{ data?: any; channel?: any; setChannel; packageDeal?: any; setPackageDeal?: any }> = ({
+import { packageDealTypes, weightUnitTypes } from 'constants/mockData';
+
+const SKUInfo: FC<{
+  data?: any;
+  channel?: any;
+  setChannel;
+  packageDeal?: any;
+  setPackageDeal?: any;
+  packageDealType?: any;
+  setPackageDealType?: any;
+  packageDealWithPhysicalProduct?: any;
+  setPackageDealWithPhysicalProduct?: any;
+}> = ({
   channel,
   setChannel,
   packageDeal,
   setPackageDeal,
+  packageDealType,
+  setPackageDealType,
+  packageDealWithPhysicalProduct,
+  setPackageDealWithPhysicalProduct,
 }) => {
   const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const product = JSON.parse(localStorage.getItem('product') || '{}');
   const channelImage = watch('channel_image');
+
+  const [isClearable] = useState(true);
+  const [isSearchable] = useState(true);
+
+  const colourStyles = {
+    menuList: (styles) => ({
+      ...styles,
+      background: 'black',
+    }),
+    option: (styles, { isFocused, isSelected }) => ({
+      ...styles,
+      background: isFocused ? 'black' : isSelected ? 'black' : undefined,
+      zIndex: 1,
+    }),
+  };
 
   const removeChannel = (index): void => {
     const temp = [...channel];
@@ -79,6 +124,96 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel; packageDeal?: any; se
               </FormContainer>
               {packageDeal ? (
                 <>
+                  <FormContainer label="Package Deal Type">
+                    <Controller
+                      control={control}
+                      name="package_deal_type"
+                      render={({ field: {} }): ReactElement => (
+                        <Select
+                          styles={colourStyles}
+                          className="basic-single"
+                          isClearable={isClearable}
+                          isSearchable={isSearchable}
+                          defaultValue={packageDealType}
+                          options={packageDealTypes}
+                          onChange={setPackageDealType}
+                        />
+                      )}
+                    />
+                  </FormContainer>
+
+                  <FormContainer label="Package Deal w/ Physical Product">
+                    <Controller
+                      control={control}
+                      name="package_deal_physical_product  "
+                      render={({ field: { value } }): ReactElement => (
+                        <Box my="0.45rem">
+                          <Checkbox
+                            isChecked={value}
+                            value={value}
+                            onChange={(): void => setPackageDealWithPhysicalProduct(!packageDealWithPhysicalProduct)}
+                            colorScheme="green"
+                          />
+                        </Box>
+                      )}
+                    />
+                  </FormContainer>
+
+                  {packageDealWithPhysicalProduct ? (
+                    <>
+                      <FormContainer label="Total Weight">
+                        <Controller
+                          control={control}
+                          name="total_weight"
+                          render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                            <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                          )}
+                        />
+                      </FormContainer>
+
+                      <Controller
+                        control={control}
+                        name="weight_unit_type"
+                        rules={{ required: 'Weight Unit Type is required' }}
+                        render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                          <FormContainer label="Weight Unit Type" errorMessage={error?.message ?? ''}>
+                            <Menu>
+                              <MenuButton
+                                as={Button}
+                                w="15.5rem"
+                                variant="transparent"
+                                rightIcon={
+                                  <Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />
+                                }
+                              >
+                                {value}
+                              </MenuButton>
+                              <MenuList color="black">
+                                {weightUnitTypes.map((type) => (
+                                  <>
+                                    <MenuItem
+                                      _hover={{ bg: 'blue.200', color: 'white' }}
+                                      onClick={(): void => onChange(type)}
+                                    >
+                                      {type}
+                                    </MenuItem>
+                                  </>
+                                ))}
+                              </MenuList>
+                            </Menu>
+                          </FormContainer>
+                        )}
+                      />
+                    </>
+                  ) : (
+                    ''
+                  )}
+                </>
+              ) : (
+                ''
+              )}
+              {packageDeal && (packageDealType?.id === 'monthly' || packageDealType?.id === 'monthly_yearly') ? (
+                <>
                   <FormContainer label="Monthly Package Deal Price (one time payment)">
                     <Controller
                       control={control}
@@ -101,7 +236,7 @@ const SKUInfo: FC<{ data?: any; channel?: any; setChannel; packageDeal?: any; se
                   )}
                 />
               </FormContainer>
-              {packageDeal ? (
+              {packageDeal && (packageDealType?.id === 'yearly' || packageDealType?.id === 'monthly_yearly') ? (
                 <>
                   <FormContainer label="Yearly Package Deal Price (one time payment)">
                     <Controller

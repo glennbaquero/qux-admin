@@ -41,9 +41,15 @@ const EditSKU: FC = () => {
   ]);
 
   const [packageDeal, setPackageDeal] = useState(data?.data?.package_deal);
+  const [packageDealType, setPackageDealType]: any = useState(data?.data?.package_deal_type);
+  const [packageDealWithPhysicalProduct, setPackageDealWithPhysicalProduct]: any = useState(
+    data?.data?.package_deal_physical_product
+  );
 
   useEffect(() => {
     setPackageDeal(data?.data?.package_deal);
+    setPackageDealType(data?.data?.package_deal_type);
+    setPackageDealWithPhysicalProduct(data?.data?.package_deal_physical_product);
   }, data?.data);
 
   const methods = useForm();
@@ -66,9 +72,13 @@ const EditSKU: FC = () => {
     formData.append('is_option', val.is_option ?? data?.data?.is_option);
     formData.append('default', val.default ?? data?.data?.default);
     formData.append('package_deal', packageDeal);
-    formData.append('package_deal_price_month', val.package_deal_price_month ?? data?.note?.package_deal_price_month);
-    formData.append('package_deal_price_year', val.package_deal_price_year ?? data?.note?.package_deal_price_year);
+    formData.append('package_deal_type', packageDealType?.id);
+    formData.append('package_deal_price_month', val.package_deal_price_month ?? data?.data?.package_deal_price_month);
+    formData.append('package_deal_price_year', val.package_deal_price_year ?? data?.data?.package_deal_price_year);
     formData.append('image_visible', val.image_visible ?? data?.data?.show_image);
+    formData.append('package_deal_physical_product', packageDealWithPhysicalProduct);
+    formData.append('total_weight', val.total_weight ?? data?.data?.total_weight);
+    formData.append('weight_unit_type', val.weight_unit_type ?? data?.data?.weight_unit_type);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {
@@ -95,6 +105,10 @@ const EditSKU: FC = () => {
               setChannel={setChannel}
               packageDeal={packageDeal}
               setPackageDeal={setPackageDeal}
+              packageDealType={packageDealType}
+              setPackageDealType={setPackageDealType}
+              packageDealWithPhysicalProduct={packageDealWithPhysicalProduct}
+              setPackageDealWithPhysicalProduct={setPackageDealWithPhysicalProduct}
             />
             <ImageInfo data={data?.data} />
             {/* <Box d="flex" justifyContent="flex-end">
