@@ -37,6 +37,8 @@ const EditSKU: FC = () => {
     },
   ]);
   const [packageDeal, setPackageDeal]: any = useState();
+  const [packageDealType, setPackageDealType]: any = useState();
+  const [packageDealWithPhysicalProduct, setPackageDealWithPhysicalProduct]: any = useState();
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -54,8 +56,12 @@ const EditSKU: FC = () => {
     formData.append('is_option', val.is_option ?? 0);
     formData.append('default', val.default ?? 0);
     formData.append('package_deal', packageDeal);
+    formData.append('package_deal_type', packageDealType?.id);
     formData.append('package_deal_price_month', val.package_deal_price_month ?? 0);
     formData.append('package_deal_price_year', val.package_deal_price_year ?? 0);
+    formData.append('package_deal_physical_product', packageDealWithPhysicalProduct);
+    formData.append('total_weight', val.total_weight);
+    formData.append('weight_unit_type', val.weight_unit_type);
     formData.append('image_visible', val.image_visible ?? 0);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
@@ -86,6 +92,10 @@ const EditSKU: FC = () => {
               setChannel={setChannel}
               packageDeal={packageDeal}
               setPackageDeal={setPackageDeal}
+              packageDealType={packageDealType}
+              setPackageDealType={setPackageDealType}
+              packageDealWithPhysicalProduct={packageDealWithPhysicalProduct}
+              setPackageDealWithPhysicalProduct={setPackageDealWithPhysicalProduct}
             />
             <ImageInfo />
             {/* <Box d="flex" justifyContent="flex-end">
