@@ -203,6 +203,11 @@ export interface ACHData {
   updated_at: string;
 }
 
+export interface AuditTrailData {
+  id: string;
+  description: string;
+}
+
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -240,6 +245,11 @@ export interface DMCA {
 
 export interface ACH {
   data: ACHData[];
+  meta: ResponseMeta;
+}
+
+export interface AuditTrail {
+  data: AuditTrailData[];
   meta: ResponseMeta;
 }
 

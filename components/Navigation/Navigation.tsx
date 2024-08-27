@@ -63,6 +63,7 @@ import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
+import AuditTrail from '@components/NavLists/AuditTrail/AuditTrail';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -127,6 +128,7 @@ const Navigation: FC = () => {
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
     'all-wordpress-encrypted-page': <WordpressEncryptedPages />,
+    'audit-trail': <AuditTrail />,
     'reported-ads': <ReportedAds />,
     'banned-ads': <BannedAds />,
     'qux-token-manager': <QuxTokenManager />,

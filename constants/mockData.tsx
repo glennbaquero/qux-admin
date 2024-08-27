@@ -507,6 +507,13 @@ export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   },
 ];
 
+export const AUDIT_TRAIL_HEADING = (): any => [
+  {
+    name: 'Description',
+    key: 'description',
+  },
+];
+
 export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

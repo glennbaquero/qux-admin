@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  AuditTrail,
   BillerCategories,
   Cards,
   DMCA,
@@ -281,6 +282,9 @@ export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH
     `admin/ach?search=${queryKey[1]}&page=${queryKey[2]}&status=${queryKey[3]}&type=${queryKey[4]}`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_AUDIT_TRAIL = async ({ queryKey }: QueryFunctionContext): Promise<AuditTrail> =>
+  await getData<AuditTrail>(`admin/audit-trail?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SSN_INFO = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
   await getData<any>(
