@@ -46,6 +46,7 @@ const AddProduct: FC = () => {
     formData.append('webstore_type', val.type?.name);
     formData.append('webstore_category', val.category?.name);
     formData.append('image_visible', val.image_visible ?? false);
+    formData.append('channel_image_visible', val.channel_image_visible ?? false);
     formData.append('visible', val.visible ?? false);
     formData.append('allow_gift_card_purchase', val.allow_gift_card_purchase ?? false);
 

@@ -34,6 +34,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const [recurringYearly, setRecurringYearly] = useState(data?.recurring_yearly);
   const [visible, setVisible] = useState(data?.visible);
   const [showImage, setShowImage] = useState(data?.show_image);
+  const [showChannelImage, setShowChannelImage] = useState(data?.channel_image_visible);
   const [allowGiftCardPurchase, setAllowGiftCardPurchase] = useState(data?.allow_gift_card_purchase);
   const [type, setType] = useState(data?.type);
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
@@ -59,6 +60,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
       setVisible(data?.visible);
       setAllowGiftCardPurchase(data?.allow_gift_card_purchase);
       setShowImage(data?.show_image);
+      setShowChannelImage(data?.channel_image_visible);
     }, 500);
   }, channel);
 
@@ -258,6 +260,22 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
           ) : null}
           {type?.recurring ? (
             <>
+              <FormContainer label="Show Channel Image">
+                <Controller
+                  control={control}
+                  name="channel_image_visible"
+                  render={({ field: { onChange, value } }): ReactElement => (
+                    <Box my="0.45rem">
+                      <Checkbox
+                        isChecked={value ?? showChannelImage}
+                        value={value}
+                        onChange={onChange}
+                        colorScheme="green"
+                      />
+                    </Box>
+                  )}
+                />
+              </FormContainer>
               <FormContainer label="Recurring Monthly">
                 <Controller
                   control={control}

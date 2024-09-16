@@ -222,6 +222,17 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
           ) : null}
           {type?.recurring ? (
             <>
+              <FormContainer label="Show Channel Image">
+                <Controller
+                  control={control}
+                  name="channel_image_visible"
+                  render={({ field: { onChange, value } }): ReactElement => (
+                    <Box my="0.45rem">
+                      <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                    </Box>
+                  )}
+                />
+              </FormContainer>
               <FormContainer label="Recurring Monthly">
                 <Controller
                   control={control}
