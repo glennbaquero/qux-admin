@@ -15,7 +15,6 @@ import errorHandler from 'utils/errorHandler';
 const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
   const setIds = useIdsList((e) => e.setIds);
   const setId = useById((e) => e.setId);
-
   const { searchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
     page: e.page,

@@ -25,8 +25,8 @@ const ChannelList: FC<{ data?: any }> = ({ data }) => {
 
   const [currentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const { data: response, refetch } = useQuery(
-    ['products', data?.id, searchText, page],
+  const { data: responseFromChannels, refetch } = useQuery(
+    ['channels', data?.id, searchText, page],
     FETCH_PRODUCT_CHANNELS,
     errorHandler
   );
@@ -75,22 +75,22 @@ const ChannelList: FC<{ data?: any }> = ({ data }) => {
       <Stack m="30px" spacing="5rem">
         <TableControls
           name="Channels"
-          currentPage={response?.meta.current_page}
-          lastPage={response?.meta.last_page}
+          currentPage={responseFromChannels?.meta.current_page}
+          lastPage={responseFromChannels?.meta.last_page}
           onNext={(): void => setPage(page + 1)}
           onPrev={(): void => setPage(page - 1)}
         />
         <Table
           heading={CHANNELS_HEADING((e) => {
             if (e.target.checked) {
-              setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setIds(responseFromChannels?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
               setCheckedAll(true);
             } else {
               setIds([]);
               setCheckedAll(false);
             }
           })}
-          data={response?.data ?? []}
+          data={responseFromChannels?.data ?? []}
           actions={(id: string): ReactElement => {
             return (
               <MenuBuilder
