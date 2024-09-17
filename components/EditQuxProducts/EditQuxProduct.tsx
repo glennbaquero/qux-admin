@@ -13,6 +13,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
+import ChannelList from './ChannelList';
 import ImageInfo from './ImageInfo';
 import ProductInfo from './ProductInfo';
 import SKUListInfo from './SKUListInfo';
@@ -105,6 +106,7 @@ const EditQuxProduct: FC = () => {
           </Box> */}
           </Flex>
         </form>
+        <ChannelList data={data?.data} />
         <SKUListInfo data={data?.data} />
         <Logs data={data?.data?.logs} />
       </FormProvider>

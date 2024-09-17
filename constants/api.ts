@@ -234,6 +234,12 @@ export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Pr
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_PRODUCT_CHANNELS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(
+    `admin/products/channels/${queryKey[1]}?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promise<Merchant> =>
   await getData<Merchant>(
     `admin/store/list/ban?search=${queryKey[1]}&page=${queryKey[2]}`,

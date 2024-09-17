@@ -534,6 +534,25 @@ export const ADS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) =>
   },
 ];
 
+export const CHANNELS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Visibility',
+    key: 'visible',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
