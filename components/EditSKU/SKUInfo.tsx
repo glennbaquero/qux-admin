@@ -101,6 +101,17 @@ const SKUInfo: FC<{
               )}
             />
           </FormContainer>
+          <FormContainer label="Show SKU">
+            <Controller
+              control={control}
+              name="visible"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value ?? data?.visible} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           <FormContainer label="Show Image">
             <Controller
               control={control}

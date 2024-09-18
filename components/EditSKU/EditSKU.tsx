@@ -79,6 +79,7 @@ const EditSKU: FC = () => {
     formData.append('package_deal_physical_product', packageDealWithPhysicalProduct);
     formData.append('total_weight', val.total_weight ?? data?.data?.total_weight);
     formData.append('weight_unit_type', val.weight_unit_type ?? data?.data?.weight_unit_type);
+    formData.append('visible', val.visible ?? data?.data?.visible);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
       channel.forEach((channelData, key) => {

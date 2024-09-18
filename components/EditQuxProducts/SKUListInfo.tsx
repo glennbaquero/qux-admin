@@ -34,7 +34,7 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
   const { data: response, refetch } = useQuery(['products', data?.id, searchText, page], FETCH_SKUS, errorHandler);
 
   useEffect(() => {
-    if (currentNav === 'user-account-manager') {
+    if (currentNav === 'edit-qux-product') {
       setPage(1);
     }
   }, [currentNav, setPage]);
@@ -83,7 +83,7 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
                       setVisible(true);
                       setTitleAndContent(`Delete SKU`, `Are you sure you want to delete the SKU?`);
                       setUrl(`admin/products/sku/${+id}/delete`);
-                      setNav('qux-webstore');
+                      setNav('edit-qux-product');
                       setTimeout(() => refetch(), 2000);
                     },
                   },
