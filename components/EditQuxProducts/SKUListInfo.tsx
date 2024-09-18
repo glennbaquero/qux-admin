@@ -3,6 +3,7 @@ import MenuBuilder from '@components/MenuBuilder';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useById from '@store/useById';
+import useDeleteModalStore from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
@@ -21,9 +22,16 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
     setPage: e.setPage,
   }));
 
+  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModalStore((state) => ({
+    setVisible: state.setVisible,
+    setTitleAndContent: state.setTitleAndContent,
+    setUrl: state.setUrl,
+    setNav: state.setNav,
+  }));
+
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const { data: response } = useQuery(['products', data?.id, searchText, page], FETCH_SKUS, errorHandler);
+  const { data: response, refetch } = useQuery(['products', data?.id, searchText, page], FETCH_SKUS, errorHandler);
 
   useEffect(() => {
     if (currentNav === 'user-account-manager') {
@@ -67,6 +75,16 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
                     onClick: (): void => {
                       setCurrentNav('edit-sku');
                       setId(+id);
+                    },
+                  },
+                  {
+                    title: 'Delete SKU',
+                    onClick: (): void => {
+                      setVisible(true);
+                      setTitleAndContent(`Delete SKU`, `Are you sure you want to delete the SKU?`);
+                      setUrl(`admin/products/sku/${+id}/delete`);
+                      setNav('qux-webstore');
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                 ]}
