@@ -339,7 +339,7 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
                 w="45%"
                 onClick={(): void => sendSubscriptionConfirmEmail({ id: data.id } as any)}
               >
-                Send Subscription Confirmation
+                Resend Subscription Email
               </Button>
             </>
           ) : (
