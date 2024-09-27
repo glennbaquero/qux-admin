@@ -1,8 +1,10 @@
 import { Box, Button, Flex, FormControl, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
+import axios from 'axios';
 import { FETCH_CABLESUBS_SELECTIONS } from 'constants/api';
 import { accountStatus, boxStatus, newAccountType } from 'constants/mockData';
+import { STAGING_URL } from 'constants/url';
 import Multiselect from 'multiselect-react-dropdown';
 import Image from 'next/image';
 import { FC, ReactElement, useEffect, useState } from 'react';
@@ -10,6 +12,10 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import { UserInfoProps } from 'types/typing';
 import Reports from './Reports';
+
+import { options as API_OPTIONS } from 'constants/api';
+import { useMutation } from 'react-query';
+import { toast } from 'utils/toast';
 
 const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscriptionPlan; setOption }> = ({
   data,
@@ -22,6 +28,19 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
   const fetchCableSubsData = useQuery('fetchData', FETCH_CABLESUBS_SELECTIONS);
   const [preSelectedValues, setPreSelectedValues]: any = useState();
   const [options, setOptions]: any = useState();
+
+  const { mutate: sendSubscriptionConfirmEmail } = useMutation(
+    (variable) =>
+      axios.post(`${STAGING_URL}/admin/users/${data?.id}/resend-confirmed-notification`, variable, API_OPTIONS),
+    {
+      onSuccess: () => {
+        toast('Successfully sent');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
 
   const selectedProduct = (e): void => {
     setSKUS(e[0].skus);
@@ -307,6 +326,21 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
                   );
                 }}
               />
+            </>
+          ) : (
+            ''
+          )}
+          {data?.subscription_details?.list ? (
+            <>
+              <Button
+                type="button"
+                borderRadius="5px"
+                variant="transparent"
+                w="45%"
+                onClick={(): void => sendSubscriptionConfirmEmail({ id: data.id } as any)}
+              >
+                Send Subscription Confirmation
+              </Button>
             </>
           ) : (
             ''
