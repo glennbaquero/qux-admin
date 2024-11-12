@@ -42,6 +42,18 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
     }
   );
 
+  const { mutate: cancelSubscription } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/users/${data?.id}/cancel-subscription`, variable, API_OPTIONS),
+    {
+      onSuccess: () => {
+        toast('Successfully cancelled');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const selectedProduct = (e): void => {
     setSKUS(e[0].skus);
     setOptions(e[0].options);
@@ -332,6 +344,15 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
           )}
           {data?.subscription_details?.list ? (
             <>
+              <Button
+                borderRadius="5px"
+                variant="solid"
+                textColor="black"
+                type="button"
+                onClick={(): any => cancelSubscription() as any}
+              >
+                Cancel Subscription
+              </Button>
               <Button
                 type="button"
                 borderRadius="5px"
