@@ -344,16 +344,32 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
           )}
           {data?.subscription_details?.list ? (
             <>
-              <Button
-                borderRadius="5px"
-                variant="solid"
-                textColor="black"
-                type="button"
-                w="45%"
-                onClick={(): any => cancelSubscription() as any}
-              >
-                Cancel Subscription
-              </Button>
+              {data.subscription_details.cancellation_date ? (
+                <>
+                  <Flex>
+                    <Text variant="simple" alignSelf="center" w="126px" mr="10px">
+                      Subscription Cancellation Date:
+                    </Text>
+                    <Text variant="simple" alignSelf="center" w="126px" ml="8px">
+                      {data.subscription_details.cancellation_date}
+                    </Text>
+                  </Flex>
+                </>
+              ) : (
+                <>
+                  <Button
+                    borderRadius="5px"
+                    variant="solid"
+                    textColor="black"
+                    type="button"
+                    w="45%"
+                    onClick={(): any => cancelSubscription() as any}
+                  >
+                    Cancel Subscription
+                  </Button>
+                </>
+              )}
+
               <Button
                 type="button"
                 borderRadius="5px"

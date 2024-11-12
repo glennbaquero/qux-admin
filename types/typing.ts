@@ -122,6 +122,7 @@ export interface UserInfoProps {
   subscription_details?: {
     product_id: number;
     list: string;
+    cancellation_date: string;
   };
 }
 
