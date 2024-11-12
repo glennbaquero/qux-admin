@@ -275,9 +275,21 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               Subscription:
             </Text>
-            <Text variant="simple" alignSelf="center" w="126px" ml="8px">
-              {data?.subscription_details?.list}
-            </Text>
+            {data?.subscription_details?.list ? (
+              <>
+                {!data.subscription_details.is_cancelled ? (
+                  <>
+                    <Text variant="simple" alignSelf="center" w="126px" ml="8px">
+                      {data.subscription_details.list}
+                    </Text>
+                  </>
+                ) : (
+                  ''
+                )}
+              </>
+            ) : (
+              ''
+            )}
           </Flex>
 
           <Controller
@@ -344,18 +356,7 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
           )}
           {data?.subscription_details?.list ? (
             <>
-              {data.subscription_details.cancellation_date ? (
-                <>
-                  <Flex>
-                    <Text variant="simple" alignSelf="center" w="126px" mr="10px">
-                      Subscription Cancellation Date:
-                    </Text>
-                    <Text variant="simple" alignSelf="center" w="126px" ml="8px">
-                      {data.subscription_details.cancellation_date}
-                    </Text>
-                  </Flex>
-                </>
-              ) : (
+              {!data.subscription_details.is_cancelled ? (
                 <>
                   <Button
                     borderRadius="5px"
@@ -368,6 +369,8 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
                     Cancel Subscription
                   </Button>
                 </>
+              ) : (
+                <></>
               )}
 
               <Button

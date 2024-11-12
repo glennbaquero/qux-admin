@@ -123,6 +123,7 @@ export interface UserInfoProps {
     product_id: number;
     list: string;
     cancellation_date: string;
+    is_cancelled: boolean;
   };
 }
 
