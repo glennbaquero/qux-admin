@@ -349,6 +349,7 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
                 variant="solid"
                 textColor="black"
                 type="button"
+                w="45%"
                 onClick={(): any => cancelSubscription() as any}
               >
                 Cancel Subscription
