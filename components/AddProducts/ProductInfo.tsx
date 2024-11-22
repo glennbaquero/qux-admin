@@ -233,30 +233,30 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
                   )}
                 />
               </FormContainer>
-              <FormContainer label="Recurring Monthly">
-                <Controller
-                  control={control}
-                  name="recurring_monthly"
-                  render={({ field: { onChange, value } }): ReactElement => (
-                    <Box my="0.45rem">
-                      <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
-                    </Box>
-                  )}
-                />
-              </FormContainer>
-              <FormContainer label="Recurring Yearly">
-                <Controller
-                  control={control}
-                  name="recurring_yearly"
-                  render={({ field: { onChange, value } }): ReactElement => (
-                    <Box my="0.45rem">
-                      <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
-                    </Box>
-                  )}
-                />
-              </FormContainer>
             </>
           ) : null}
+          <FormContainer label="Recurring Monthly">
+            <Controller
+              control={control}
+              name="recurring_monthly"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Recurring Yearly">
+            <Controller
+              control={control}
+              name="recurring_yearly"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           {/* <FormContainer label="Description">
             <Controller
               control={control}
