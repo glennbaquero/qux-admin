@@ -1,7 +1,7 @@
 import { Box, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 // import useUpdateModal from '@store/useUpdateModal';
-import { FETCH_PRODUCTS_SELECTION } from 'constants/api';
+import { FETCH_QUX_PRODUCTS_SELECTION } from 'constants/api';
 import Multiselect from 'multiselect-react-dropdown';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -10,7 +10,7 @@ import { useQuery } from 'react-query';
 const AffiliateCode: FC<{ selected: any }> = ({ selected }) => {
   const { control } = useFormContext();
 
-  const { data } = useQuery('fetchData', FETCH_PRODUCTS_SELECTION);
+  const { data } = useQuery('fetchData', FETCH_QUX_PRODUCTS_SELECTION);
 
   return (
     <Stack>

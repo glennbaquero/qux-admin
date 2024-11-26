@@ -38,7 +38,7 @@ const EditSKU: FC = () => {
   ]);
   const [packageDeal, setPackageDeal]: any = useState();
   const [packageDealType, setPackageDealType]: any = useState();
-  const [packageDealWithPhysicalProduct, setPackageDealWithPhysicalProduct]: any = useState();
+  const [packageDealWithPhysicalProduct, setPackageDealWithPhysicalProduct]: any = useState(false);
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
@@ -60,8 +60,8 @@ const EditSKU: FC = () => {
     formData.append('package_deal_price_month', val.package_deal_price_month ?? 0);
     formData.append('package_deal_price_year', val.package_deal_price_year ?? 0);
     formData.append('package_deal_physical_product', packageDealWithPhysicalProduct);
-    formData.append('total_weight', val.total_weight);
-    formData.append('weight_unit_type', val.weight_unit_type);
+    formData.append('total_weight', val.total_weight ?? null);
+    formData.append('weight_unit_type', val.weight_unit_type ?? null);
     formData.append('image_visible', val.image_visible ?? 0);
 
     if (!_.isEmpty(channel) && product.type != 'Physical') {
