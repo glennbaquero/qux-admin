@@ -210,6 +210,9 @@ export const FETCH_QUX_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Pr
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_QUX_PRODUCTS_SELECTION = async ({}: QueryFunctionContext): Promise<Products> =>
+  await getData<Products>(`admin/products/qux/list/selection`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_REPORTED_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(
     `admin/products/reported?search=${queryKey[1]}&page=${queryKey[2]}`,

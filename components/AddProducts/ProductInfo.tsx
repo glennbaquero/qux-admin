@@ -267,6 +267,17 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
             />
           </FormContainer> */}
 
+          <FormContainer label="Description Header">
+            <Controller
+              control={control}
+              name="description_header"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           <FormContainer label="Description">
             <Editor
               toolbarClassName="toolbarClassName"

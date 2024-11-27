@@ -37,6 +37,7 @@ const AddProduct: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
     formData.append('name', val.name ?? '');
+    formData.append('description_header', val.description_header ?? '');
     formData.append('description', editorState ?? '');
     formData.append('main_image', val.main_image ? val.main_image[0] : '');
     formData.append('image_2', val.image_2 ? val.image_2[0] : '');

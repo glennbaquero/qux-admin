@@ -1,7 +1,9 @@
 import { CopyIcon } from '@chakra-ui/icons';
-import { Box, Button, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Link, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
+import useById from '@store/useById';
+import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { orderStatus, ssOrderStatus } from 'constants/mockData';
@@ -37,6 +39,8 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
     }
   );
 
+  const [, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const setOrderId = useById((e) => e.setId);
   return (
     <Box bg="gray.600" w="auto" h="auto" mr="24px" borderRadius="10px">
       <Stack m="30px" spacing="5rem">
@@ -194,6 +198,35 @@ const OrderInfo: FC<{ data?: any }> = ({ data }) => {
                     <CopyIcon />
                   </Button>
                 </Text>
+                {data?.giftcard_code ? (
+                  <>
+                    <Text fontSize="15px">
+                      Gift Card Code:
+                      <Link
+                        variant="underline"
+                        href="#"
+                        onClick={(): void => {
+                          setCurrentNav('edit-order');
+                          setOrderId(+data?.buyer_order_id);
+                        }}
+                      >
+                        {data?.giftcard_code}
+                      </Link>
+                      <Button
+                        variant="ghost"
+                        colorScheme="black"
+                        height="24px"
+                        onClick={(): void => {
+                          navigator.clipboard.writeText(data?.giftcard_code);
+                        }}
+                      >
+                        <CopyIcon />
+                      </Button>
+                    </Text>
+                  </>
+                ) : (
+                  ''
+                )}
                 <Text fontSize="15px">
                   Product: {product.product_name}
                   <Button

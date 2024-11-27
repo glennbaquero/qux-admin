@@ -327,6 +327,15 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
             />
           </FormContainer> */}
 
+          <FormContainer label="Description Header">
+            <Controller
+              control={control}
+              name="description_header"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.description_header} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
           <FormContainer label="Description">
             <Controller
               control={control}

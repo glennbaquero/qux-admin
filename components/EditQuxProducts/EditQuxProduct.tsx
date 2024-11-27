@@ -51,16 +51,16 @@ const EditQuxProduct: FC = () => {
     const formData = new FormData();
 
     formData.append('name', val.name ?? data?.data?.name);
+    formData.append('description_header', val.description_header ?? data?.data?.description_header);
     // formData.append('description', val.description ?? data?.data?.description);
     formData.append(
       'description',
       val.description ? draftToHtml(convertToRaw(val.description.getCurrentContent())) : data?.data?.description
     );
+    formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
+    formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
     if (val.type?.name !== undefined) {
       if (val.type?.name === 'Digital') {
-        formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
-        formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
-
         if (!_.isEmpty(channel)) {
           channel.forEach((channelData, key) => {
             formData.append(
