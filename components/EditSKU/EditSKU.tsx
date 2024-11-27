@@ -67,6 +67,7 @@ const EditSKU: FC = () => {
     formData.append('image_4', val.image_4 ? val.image_4[0] : null);
     formData.append('image_5', val.image_5 ? val.image_5[0] : null);
 
+    formData.append('price', val.price ?? data?.data?.price);
     formData.append('monthly_price', val.monthly_price ?? data?.data?.monthly_price);
     formData.append('yearly_price', val.yearly_price ?? data?.data?.yearly_price);
     formData.append('is_option', val.is_option ?? data?.data?.is_option);
