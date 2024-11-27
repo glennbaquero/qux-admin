@@ -44,7 +44,7 @@ const SKUInfo: FC<{
 }) => {
   const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
-  const product = JSON.parse(localStorage.getItem('product') || '{}');
+  // const product = JSON.parse(localStorage.getItem('product') || '{}');
   const channelImage = watch('channel_image');
 
   const [isClearable] = useState(true);
@@ -129,275 +129,209 @@ const SKUInfo: FC<{
             />
           </FormContainer>
 
-          {product?.type === 'Digital' ? (
-            <>
-              <FormContainer label="Package Deal">
-                <Controller
-                  control={control}
-                  name="package_deal"
-                  render={({ field: { value } }): ReactElement => (
-                    <Box my="0.45rem">
-                      <Checkbox
-                        isChecked={packageDeal}
-                        value={value}
-                        onChange={(): void => setPackageDeal(!packageDeal)}
-                        colorScheme="green"
-                      />
-                    </Box>
-                  )}
-                />
-              </FormContainer>
-              {packageDeal ? (
-                <>
-                  <FormContainer label="Package Deal Type">
-                    <Controller
-                      control={control}
-                      name="package_deal_type"
-                      render={({ field: {} }): ReactElement => (
-                        <Select
-                          styles={colourStyles}
-                          className="basic-single"
-                          isClearable={isClearable}
-                          isSearchable={isSearchable}
-                          defaultValue={packageDealType}
-                          options={packageDealTypes}
-                          onChange={setPackageDealType}
-                        />
-                      )}
+          {/* {product?.type === 'Digital' ? ( */}
+          <>
+            <FormContainer label="Package Deal">
+              <Controller
+                control={control}
+                name="package_deal"
+                render={({ field: { value } }): ReactElement => (
+                  <Box my="0.45rem">
+                    <Checkbox
+                      isChecked={packageDeal}
+                      value={value}
+                      onChange={(): void => setPackageDeal(!packageDeal)}
+                      colorScheme="green"
                     />
-                  </FormContainer>
+                  </Box>
+                )}
+              />
+            </FormContainer>
+            {packageDeal ? (
+              <>
+                <FormContainer label="Package Deal Type">
+                  <Controller
+                    control={control}
+                    name="package_deal_type"
+                    render={({ field: {} }): ReactElement => (
+                      <Select
+                        styles={colourStyles}
+                        className="basic-single"
+                        isClearable={isClearable}
+                        isSearchable={isSearchable}
+                        defaultValue={packageDealType}
+                        options={packageDealTypes}
+                        onChange={setPackageDealType}
+                      />
+                    )}
+                  />
+                </FormContainer>
 
-                  <FormContainer label="Package Deal w/ Physical Product">
-                    <Controller
-                      control={control}
-                      name="package_deal_physical_product  "
-                      render={({ field: { value } }): ReactElement => (
-                        <Box my="0.45rem">
-                          <Checkbox
-                            isChecked={packageDealWithPhysicalProduct}
-                            value={value}
-                            onChange={(): void => setPackageDealWithPhysicalProduct(!packageDealWithPhysicalProduct)}
-                            colorScheme="green"
-                          />
-                        </Box>
-                      )}
-                    />
-                  </FormContainer>
+                <FormContainer label="Package Deal w/ Physical Product">
+                  <Controller
+                    control={control}
+                    name="package_deal_physical_product  "
+                    render={({ field: { value } }): ReactElement => (
+                      <Box my="0.45rem">
+                        <Checkbox
+                          isChecked={packageDealWithPhysicalProduct}
+                          value={value}
+                          onChange={(): void => setPackageDealWithPhysicalProduct(!packageDealWithPhysicalProduct)}
+                          colorScheme="green"
+                        />
+                      </Box>
+                    )}
+                  />
+                </FormContainer>
 
-                  {packageDealWithPhysicalProduct ? (
-                    <>
-                      <FormContainer label="Total Weight">
-                        <Controller
-                          control={control}
-                          name="total_weight"
-                          render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                            <TextField
-                              type="text"
-                              value={value ?? data?.total_weight}
-                              onChange={onChange}
-                              onBlur={onBlur}
-                            />
-                          )}
-                        />
-                      </FormContainer>
-
-                      <Controller
-                        control={control}
-                        name="weight_unit_type"
-                        rules={{ required: 'Weight Unit Type is required' }}
-                        render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
-                          <FormContainer label="Weight Unit Type" errorMessage={error?.message ?? ''}>
-                            <Menu>
-                              <MenuButton
-                                as={Button}
-                                w="15.5rem"
-                                variant="transparent"
-                                rightIcon={
-                                  <Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />
-                                }
-                              >
-                                {value ?? data?.weight_unit_type}
-                              </MenuButton>
-                              <MenuList color="black">
-                                {weightUnitTypes.map((type) => (
-                                  <>
-                                    <MenuItem
-                                      _hover={{ bg: 'blue.200', color: 'white' }}
-                                      onClick={(): void => onChange(type)}
-                                    >
-                                      {type}
-                                    </MenuItem>
-                                  </>
-                                ))}
-                              </MenuList>
-                            </Menu>
-                          </FormContainer>
-                        )}
-                      />
-                    </>
-                  ) : (
-                    ''
-                  )}
-                </>
-              ) : (
-                ''
-              )}
-              {packageDeal && (packageDealType?.id === 'monthly' || packageDealType?.id === 'monthly_yearly') ? (
-                <>
-                  <FormContainer label="Monthly Package Deal Price (one time payment)">
-                    <Controller
-                      control={control}
-                      name="package_deal_price_month"
-                      render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                        <TextField
-                          type="text"
-                          value={value ?? data?.package_deal_price_month}
-                          onChange={onChange}
-                          onBlur={onBlur}
-                        />
-                      )}
-                    />
-                  </FormContainer>
-                </>
-              ) : (
-                ''
-              )}
-              <FormContainer label="Monthly Price">
-                <Controller
-                  control={control}
-                  name="monthly_price"
-                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField type="text" value={value ?? data?.monthly_price} onChange={onChange} onBlur={onBlur} />
-                  )}
-                />
-              </FormContainer>
-              {packageDeal && (packageDealType?.id === 'yearly' || packageDealType?.id === 'monthly_yearly') ? (
-                <>
-                  <FormContainer label="Yearly Package Deal Price (one time payment)">
-                    <Controller
-                      control={control}
-                      name="package_deal_price_year"
-                      render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                        <TextField
-                          type="text"
-                          value={value ?? data?.package_deal_price_year}
-                          onChange={onChange}
-                          onBlur={onBlur}
-                        />
-                      )}
-                    />
-                  </FormContainer>
-                </>
-              ) : (
-                ''
-              )}
-              <FormContainer label="Yearly Price">
-                <Controller
-                  control={control}
-                  name="yearly_price"
-                  render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                    <TextField type="text" value={value ?? data?.yearly_price} onChange={onChange} onBlur={onBlur} />
-                  )}
-                />
-              </FormContainer>
-              <FormContainer label="Optional">
-                <Controller
-                  control={control}
-                  name="is_option"
-                  render={({ field: { onChange, value } }): ReactElement => (
-                    <Box my="0.45rem">
-                      <Checkbox
-                        isChecked={value ?? data?.is_option}
-                        value={value}
-                        onChange={onChange}
-                        colorScheme="green"
-                      />
-                    </Box>
-                  )}
-                />
-              </FormContainer>
-              <FormContainer label="Default">
-                <Controller
-                  control={control}
-                  name="default"
-                  render={({ field: { onChange, value } }): ReactElement => (
-                    <Box my="0.45rem">
-                      <Checkbox
-                        isChecked={value ?? data?.default}
-                        value={value}
-                        onChange={onChange}
-                        colorScheme="green"
-                      />
-                    </Box>
-                  )}
-                />
-              </FormContainer>
-              {channel?.map((content, index) => {
-                return (
+                {packageDealWithPhysicalProduct ? (
                   <>
-                    <FormContainer label="Channel Name">
+                    <FormContainer label="Total Weight">
                       <Controller
                         control={control}
-                        name={'channel_name[' + index + ']'}
+                        name="total_weight"
                         render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                          <TextField type="text" value={value ?? content?.name} onChange={onChange} onBlur={onBlur} />
+                          <TextField
+                            type="text"
+                            value={value ?? data?.total_weight}
+                            onChange={onChange}
+                            onBlur={onBlur}
+                          />
                         )}
                       />
                     </FormContainer>
 
-                    <FormContainer label=" Channel Image">
-                      <chakra.input
-                        name={'channel_image[' + index + ']'}
-                        type="file"
-                        id={'channel_image[' + index + ']'}
-                        d="none"
-                        onChange={(e): void => {
-                          setValue('channel_image', e.target.files);
-                          content.image = e.target.files ? e.target.files[0] : null;
-                        }}
-                      />
-                      <chakra.label htmlFor={'channel_image[' + index + ']'}>
-                        <Flex>
-                          <Box
-                            px={3}
-                            py={1}
-                            placeContent="center"
-                            cursor="pointer"
-                            bg="white"
-                            color="black"
-                            fontSize="14px"
-                            transition="0.2s ease-in"
-                            borderRadius="0.5rem"
-                          >
-                            Upload File
-                          </Box>
-                          {channelImage && <Text ml={2}>{content.image?.name}</Text>}
-                        </Flex>
-                      </chakra.label>
-                      {index > 0 ? (
-                        <>
-                          <Button
-                            borderRadius="5px"
-                            variant="danger"
-                            type="button"
-                            width="auto"
-                            onClick={(): void => {
-                              removeChannel(index);
-                            }}
-                          >
-                            x
-                          </Button>
-                        </>
-                      ) : null}
-                    </FormContainer>
+                    <Controller
+                      control={control}
+                      name="weight_unit_type"
+                      rules={{ required: 'Weight Unit Type is required' }}
+                      render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                        <FormContainer label="Weight Unit Type" errorMessage={error?.message ?? ''}>
+                          <Menu>
+                            <MenuButton
+                              as={Button}
+                              w="15.5rem"
+                              variant="transparent"
+                              rightIcon={
+                                <Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />
+                              }
+                            >
+                              {value ?? data?.weight_unit_type}
+                            </MenuButton>
+                            <MenuList color="black">
+                              {weightUnitTypes.map((type) => (
+                                <>
+                                  <MenuItem
+                                    _hover={{ bg: 'blue.200', color: 'white' }}
+                                    onClick={(): void => onChange(type)}
+                                  >
+                                    {type}
+                                  </MenuItem>
+                                </>
+                              ))}
+                            </MenuList>
+                          </Menu>
+                        </FormContainer>
+                      )}
+                    />
                   </>
-                );
-              })}
-              <Button borderRadius="5px" variant="success" type="button" width="auto" onClick={addNewChannel}>
-                Add new channel
-              </Button>{' '}
-            </>
-          ) : (
+                ) : (
+                  ''
+                )}
+              </>
+            ) : (
+              ''
+            )}
+            {packageDeal && (packageDealType?.id === 'monthly' || packageDealType?.id === 'monthly_yearly') ? (
+              <>
+                <FormContainer label="Monthly Package Deal Price (one time payment)">
+                  <Controller
+                    control={control}
+                    name="package_deal_price_month"
+                    render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                      <TextField
+                        type="text"
+                        value={value ?? data?.package_deal_price_month}
+                        onChange={onChange}
+                        onBlur={onBlur}
+                      />
+                    )}
+                  />
+                </FormContainer>
+              </>
+            ) : (
+              ''
+            )}
+            <FormContainer label="Monthly Price">
+              <Controller
+                control={control}
+                name="monthly_price"
+                render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                  <TextField type="text" value={value ?? data?.monthly_price} onChange={onChange} onBlur={onBlur} />
+                )}
+              />
+            </FormContainer>
+            {packageDeal && (packageDealType?.id === 'yearly' || packageDealType?.id === 'monthly_yearly') ? (
+              <>
+                <FormContainer label="Yearly Package Deal Price (one time payment)">
+                  <Controller
+                    control={control}
+                    name="package_deal_price_year"
+                    render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                      <TextField
+                        type="text"
+                        value={value ?? data?.package_deal_price_year}
+                        onChange={onChange}
+                        onBlur={onBlur}
+                      />
+                    )}
+                  />
+                </FormContainer>
+              </>
+            ) : (
+              ''
+            )}
+            <FormContainer label="Yearly Price">
+              <Controller
+                control={control}
+                name="yearly_price"
+                render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                  <TextField type="text" value={value ?? data?.yearly_price} onChange={onChange} onBlur={onBlur} />
+                )}
+              />
+            </FormContainer>
+            <FormContainer label="Optional">
+              <Controller
+                control={control}
+                name="is_option"
+                render={({ field: { onChange, value } }): ReactElement => (
+                  <Box my="0.45rem">
+                    <Checkbox
+                      isChecked={value ?? data?.is_option}
+                      value={value}
+                      onChange={onChange}
+                      colorScheme="green"
+                    />
+                  </Box>
+                )}
+              />
+            </FormContainer>
+            <FormContainer label="Default">
+              <Controller
+                control={control}
+                name="default"
+                render={({ field: { onChange, value } }): ReactElement => (
+                  <Box my="0.45rem">
+                    <Checkbox
+                      isChecked={value ?? data?.default}
+                      value={value}
+                      onChange={onChange}
+                      colorScheme="green"
+                    />
+                  </Box>
+                )}
+              />
+            </FormContainer>
             <>
               <FormContainer label="Price">
                 <Controller
@@ -418,7 +352,73 @@ const SKUInfo: FC<{
                 />
               </FormContainer>
             </>
-          )}
+            {channel?.map((content, index) => {
+              return (
+                <>
+                  <FormContainer label="Channel Name">
+                    <Controller
+                      control={control}
+                      name={'channel_name[' + index + ']'}
+                      render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                        <TextField type="text" value={value ?? content?.name} onChange={onChange} onBlur={onBlur} />
+                      )}
+                    />
+                  </FormContainer>
+
+                  <FormContainer label=" Channel Image">
+                    <chakra.input
+                      name={'channel_image[' + index + ']'}
+                      type="file"
+                      id={'channel_image[' + index + ']'}
+                      d="none"
+                      onChange={(e): void => {
+                        setValue('channel_image', e.target.files);
+                        content.image = e.target.files ? e.target.files[0] : null;
+                      }}
+                    />
+                    <chakra.label htmlFor={'channel_image[' + index + ']'}>
+                      <Flex>
+                        <Box
+                          px={3}
+                          py={1}
+                          placeContent="center"
+                          cursor="pointer"
+                          bg="white"
+                          color="black"
+                          fontSize="14px"
+                          transition="0.2s ease-in"
+                          borderRadius="0.5rem"
+                        >
+                          Upload File
+                        </Box>
+                        {channelImage && <Text ml={2}>{content.image?.name}</Text>}
+                      </Flex>
+                    </chakra.label>
+                    {index > 0 ? (
+                      <>
+                        <Button
+                          borderRadius="5px"
+                          variant="danger"
+                          type="button"
+                          width="auto"
+                          onClick={(): void => {
+                            removeChannel(index);
+                          }}
+                        >
+                          x
+                        </Button>
+                      </>
+                    ) : null}
+                  </FormContainer>
+                </>
+              );
+            })}
+            <Button borderRadius="5px" variant="success" type="button" width="auto" onClick={addNewChannel}>
+              Add new channel
+            </Button>{' '}
+          </>
+          {/* ) : ( */}
+          {/* )} */}
         </Box>
         <Stack direction="row" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('edit-product')}>
