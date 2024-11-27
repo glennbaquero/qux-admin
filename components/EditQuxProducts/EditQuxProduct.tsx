@@ -51,6 +51,7 @@ const EditQuxProduct: FC = () => {
     const formData = new FormData();
 
     formData.append('name', val.name ?? data?.data?.name);
+    formData.append('description_header', val.description_header ?? data?.data?.description_header);
     // formData.append('description', val.description ?? data?.data?.description);
     formData.append(
       'description',
