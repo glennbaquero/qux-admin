@@ -57,6 +57,16 @@ const EditQuxProduct: FC = () => {
       'description',
       val.description ? draftToHtml(convertToRaw(val.description.getCurrentContent())) : data?.data?.description
     );
+    formData.append(
+      'specifications',
+      val.specifications
+        ? draftToHtml(convertToRaw(val.specifications.getCurrentContent()))
+        : data?.data?.specifications
+    );
+    formData.append(
+      'overview',
+      val.overview ? draftToHtml(convertToRaw(val.overview.getCurrentContent())) : data?.data?.overview
+    );
     formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
     formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
     if (val.type?.name !== undefined) {
