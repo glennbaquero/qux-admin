@@ -374,6 +374,9 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
               )}
             />
           </FormContainer>
+          <br />
+          <br />
+          <br />
           <FormContainer label="Specifications">
             <Controller
               control={control}
@@ -392,7 +395,9 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
               )}
             />
           </FormContainer>
-
+          <br />
+          <br />
+          <br />
           <FormContainer label="Overview">
             <Controller
               control={control}
@@ -411,7 +416,9 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
               )}
             />
           </FormContainer>
-
+          <br />
+          <br />
+          <br />
           <Reports data={data?.reports} title="Product Reports" />
           <br />
           {type?.name === 'Digital' ? (
