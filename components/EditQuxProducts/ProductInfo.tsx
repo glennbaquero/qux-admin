@@ -40,6 +40,8 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
   localStorage.setItem('product', JSON.stringify(data));
 
+  const [specEditor, setSpecEditor] = useState<any>(EditorState.createEmpty());
+  const [overview, setOverview] = useState<any>(EditorState.createEmpty());
   const channelImage = watch('channel_image');
 
   // const onEditorStateChange = (editorState): void => {
@@ -54,6 +56,24 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
       const contentState = ContentState.createFromBlockArray(blocksFromHTML.contentBlocks, blocksFromHTML.entityMap);
       const newState = EditorState.createWithContent(contentState);
       setEditor(newState);
+
+      const textToConvertSpec = data?.specifications ?? '<p></p>';
+      const blocksFromHTMLSpec = convertFromHTML(textToConvertSpec);
+      const contentStateSpec = ContentState.createFromBlockArray(
+        blocksFromHTMLSpec.contentBlocks,
+        blocksFromHTMLSpec.entityMap
+      );
+      const newStateSpec = EditorState.createWithContent(contentStateSpec);
+      setSpecEditor(newStateSpec);
+
+      const textToConvertOverview = data?.overview ?? '<p></p>';
+      const blocksFromHTMLOverview = convertFromHTML(textToConvertOverview);
+      const contentStateOverview = ContentState.createFromBlockArray(
+        blocksFromHTMLOverview.contentBlocks,
+        blocksFromHTMLOverview.entityMap
+      );
+      const newStateOverview = EditorState.createWithContent(contentStateOverview);
+      setOverview(newStateOverview);
 
       setRecurringMonthly(data?.recurring_monthly);
       setRecurringYearly(data?.recurring_yearly);
@@ -343,6 +363,43 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
               render={({ field }): ReactElement => (
                 <Editor
                   editorState={field.value ?? editor}
+                  toolbarClassName="toolbarClassName"
+                  wrapperClassName="wrapperClassName"
+                  editorClassName="editor"
+                  onEditorStateChange={(editorState: any): void => {
+                    convertToRaw(editorState?.getCurrentContent());
+                    field.onChange(editorState);
+                  }}
+                />
+              )}
+            />
+          </FormContainer>
+          <FormContainer label="Specifications">
+            <Controller
+              control={control}
+              name="specifications"
+              render={({ field }): ReactElement => (
+                <Editor
+                  editorState={field.value ?? specEditor}
+                  toolbarClassName="toolbarClassName"
+                  wrapperClassName="wrapperClassName"
+                  editorClassName="editor"
+                  onEditorStateChange={(editorState: any): void => {
+                    convertToRaw(editorState?.getCurrentContent());
+                    field.onChange(editorState);
+                  }}
+                />
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Overview">
+            <Controller
+              control={control}
+              name="overview"
+              render={({ field }): ReactElement => (
+                <Editor
+                  editorState={field.value ?? overview}
                   toolbarClassName="toolbarClassName"
                   wrapperClassName="wrapperClassName"
                   editorClassName="editor"
