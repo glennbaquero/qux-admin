@@ -84,6 +84,7 @@ export type Pages =
   | 'edit-hsa-card'
   | 'qux-pay-plugin'
   | 'setting'
+  | 'subscribers'
   | 'legal-notes';
 
 type UseNavigationProps = {

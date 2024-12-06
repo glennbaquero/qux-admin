@@ -31,6 +31,33 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
   },
 ];
 
+export const SUBSCRIBER_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Subscription',
+    key: 'subscription',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Total Days',
+    key: 'total_days',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const CORPORATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

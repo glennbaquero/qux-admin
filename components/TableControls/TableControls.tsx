@@ -336,49 +336,55 @@ const TableController: FC<TableControllerProps> = ({
                     </Box>
                   </>
                 )}
-                {name === 'All ACH' && (
-                  <>
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by status"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType1(e.target.value)}
-                      >
-                        {filterOptions1?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
+                {name === 'All ACH' ||
+                  (name === 'All Subscribers' && (
+                    <>
+                      {/* {name != 'All Subscribers' && ( */}
+                      <Box>
+                        <Select
+                          fontWeight={500}
+                          fontSize="14px"
+                          lineHeight="1rem"
+                          placeholder="Filter by status"
+                          bg="white"
+                          color="black"
+                          mr="3rem"
+                          onChange={(e): void => setFilterType1(e.target.value)}
+                        >
+                          {filterOptions1?.map((option) => (
+                            <>
+                              <option value={option.key}>{option.name}</option>
+                            </>
+                          ))}
+                        </Select>
+                      </Box>
+                      {/* )} */}
 
-                    <Box>
-                      <Select
-                        fontWeight={500}
-                        fontSize="14px"
-                        lineHeight="1rem"
-                        placeholder="Filter by type"
-                        bg="white"
-                        color="black"
-                        mr="3rem"
-                        onChange={(e): void => setFilterType0(e.target.value)}
-                      >
-                        {selectOptions1?.map((option) => (
-                          <>
-                            <option value={option.key}>{option.name}</option>
-                          </>
-                        ))}
-                      </Select>
-                    </Box>
-                  </>
-                )}
+                      <Box>
+                        <Select
+                          fontWeight={500}
+                          fontSize="14px"
+                          lineHeight="1rem"
+                          placeholder="Filter by type"
+                          bg="white"
+                          color="black"
+                          mr="3rem"
+                          onChange={(e): void => setFilterType0(e.target.value)}
+                        >
+                          {selectOptions1?.map((option) => (
+                            <>
+                              <option value={option.key}>{option.name}</option>
+                            </>
+                          ))}
+                        </Select>
+                      </Box>
+                    </>
+                  ))}
 
-                {name != 'All Orders' && name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                {name != 'All Orders' &&
+                name != 'Card Manager' &&
+                name != 'HSA And Debit Card Manager' &&
+                name != 'All Subscribers' ? (
                   <>
                     <Box>
                       <Select
@@ -409,7 +415,7 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 ) : (
                   <>
-                    {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                    {name != 'Card Manager' && name != 'HSA And Debit Card Manager' && name != 'All Subscribers' ? (
                       <>
                         <Box>
                           <Select
@@ -500,7 +506,7 @@ const TableController: FC<TableControllerProps> = ({
                       ''
                     )}
 
-                    {name != 'HSA And Debit Card Manager' ? (
+                    {name != 'HSA And Debit Card Manager' && name != 'All Subscribers' ? (
                       <>
                         <Box>
                           <DatePicker

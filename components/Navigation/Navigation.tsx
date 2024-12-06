@@ -34,6 +34,7 @@ import AllCorporates from '@components/NavLists/Users/AllCorporates';
 import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
+import Subscribers from '@components/NavLists/Users/TVMSSubscribers';
 import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import WebStoreAllOrders from '@components/NavLists/WebStoreOrders/WebStoreAllOrders';
 import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
@@ -164,6 +165,7 @@ const Navigation: FC = () => {
     'h-s-a-and-debit-card': <HSACardList />,
     'qux-pay-plugin': <QuxPayPlugin />,
     'legal-notes': <Note />,
+    subscribers: <Subscribers />,
   };
   return screen[currentNav];
 };
