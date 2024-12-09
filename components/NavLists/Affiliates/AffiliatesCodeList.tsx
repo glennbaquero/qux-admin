@@ -43,7 +43,13 @@ const AffiliatesCodeList: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Affiliates Code"
+        name={
+          'All Affiliates Code [Total Visitor: ' +
+          data?.status.total_visitor +
+          '] [Total Order : ' +
+          data?.status.total_order +
+          ']'
+        }
         currentPage={data?.meta.current_page}
         lastPage={data?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
