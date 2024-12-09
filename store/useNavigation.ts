@@ -73,6 +73,7 @@ export type Pages =
   | 'all-dmca'
   | 'all-store-categories'
   | 'all-biller-categories'
+  | 'banners'
   | 'dmca-edit'
   | 'ads-edit'
   | 'products'

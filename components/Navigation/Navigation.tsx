@@ -11,6 +11,7 @@ import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import Banners from '@components/NavLists/Banner/Banners';
 import AllBillerCategories from '@components/NavLists/BillerCategories/AllBillerCategories';
 import CardManager from '@components/NavLists/CardManager/CardList';
 import HSACardList from '@components/NavLists/CardManager/HSACardList';
@@ -164,6 +165,7 @@ const Navigation: FC = () => {
     'h-s-a-and-debit-card': <HSACardList />,
     'qux-pay-plugin': <QuxPayPlugin />,
     'legal-notes': <Note />,
+    banners: <Banners />,
   };
   return screen[currentNav];
 };
