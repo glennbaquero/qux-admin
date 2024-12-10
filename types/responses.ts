@@ -277,6 +277,7 @@ export interface Products {
 export interface Affiliates {
   data: AffiliateCodesData[];
   meta: ResponseMeta;
+  status: any;
 }
 
 export interface AffiliateCodeOrders {
