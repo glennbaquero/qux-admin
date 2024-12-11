@@ -54,6 +54,18 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
     }
   );
 
+  const { mutate: resendSubscriptionToMware } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/users/${data?.id}/subscription/resend`, variable, API_OPTIONS),
+    {
+      onSuccess: () => {
+        toast('Successfully sent');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const selectedProduct = (e): void => {
     setSKUS(e[0].skus);
     setOptions(e[0].options);
@@ -358,6 +370,17 @@ const AccountStatus: FC<{ data?: UserInfoProps; skus?: any; setSKUS; setSubscrip
             <>
               {!data.subscription_details.is_cancelled ? (
                 <>
+                  <Button
+                    borderRadius="5px"
+                    variant="solid"
+                    textColor="black"
+                    type="button"
+                    w="45%"
+                    onClick={(): any => resendSubscriptionToMware() as any}
+                  >
+                    Resend to MWare
+                  </Button>
+
                   <Button
                     borderRadius="5px"
                     variant="solid"
