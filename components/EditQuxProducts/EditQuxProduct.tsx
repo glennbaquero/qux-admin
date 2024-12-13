@@ -69,19 +69,16 @@ const EditQuxProduct: FC = () => {
     );
     formData.append('recurring_monthly', val.recurring_monthly ?? data?.data?.recurring_monthly);
     formData.append('recurring_yearly', val.recurring_yearly ?? data?.data?.recurring_yearly);
-    if (val.type?.name !== undefined) {
-      if (val.type?.name === 'Digital') {
-        if (!_.isEmpty(channel)) {
-          channel.forEach((channelData, key) => {
-            formData.append(
-              'channel_name[' + key + ']',
-              val.channel_name[key] ? val.channel_name[key] : channelData.name
-            );
-            formData.append('channel_image[' + key + ']', channelData.image);
-          });
-        }
-      }
+    // if (val.type?.name !== undefined) {
+    //   if (val.type?.name === 'Digital') {
+    if (!_.isEmpty(channel)) {
+      channel.forEach((channelData, key) => {
+        formData.append('channel_name[' + key + ']', val.channel_name[key] ? val.channel_name[key] : channelData.name);
+        formData.append('channel_image[' + key + ']', channelData.image);
+      });
     }
+    //   }
+    // }
 
     formData.append('shipping_fixed', val.shipping_fixed ?? data?.data?.shipping_fixed);
     formData.append('weight', val.weight ?? data?.data?.weight);
