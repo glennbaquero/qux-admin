@@ -5,6 +5,7 @@ import useNavigation from '@store/useNavigation';
 import axios from 'axios';
 import { options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
+import _ from 'lodash';
 import moment from 'moment';
 import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -36,10 +37,13 @@ const AddImageBanner: FC = () => {
     formData.append('name', val.name ?? '');
     formData.append('slug', val.slug ?? '');
     formData.append('page', val.page ? val.page?.key : '');
-    formData.append('type', val.type ? val.type?.key : '');
+    formData.append('product_id', !_.isEmpty(val.product_id) ? val.product_id[0].id : '');
     formData.append('start_date', moment(startDate).format('YYYY-MM-DD'));
     formData.append('end_date', moment(endDate).format('YYYY-MM-DD'));
     formData.append('image', val.image ? val.image[0] : '');
+    formData.append('image_left_side', val.image_left_side ? val.image_left_side[0] : '');
+    formData.append('image_right_side', val.image_right_side ? val.image_right_side[0] : '');
+    formData.append('image_mobile', val.image_mobile ? val.image_mobile[0] : '');
     mutate(formData as any);
   };
 

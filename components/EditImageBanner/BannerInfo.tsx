@@ -6,10 +6,13 @@ import { Controller, useFormContext } from 'react-hook-form';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
-import { bannerTypes, pages } from 'constants/mockData';
+import { FETCH_PRODUCTSTORECATEGORY_SELECTIONS } from 'constants/api';
+import { pages } from 'constants/mockData';
 import { startCase } from 'lodash';
+import Multiselect from 'multiselect-react-dropdown';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { useQuery } from 'react-query';
 
 const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate }> = ({
   data,
@@ -21,8 +24,14 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, setValue, watch } = useFormContext();
   const image = watch('image');
+  const image_left_side = watch('image_left_side');
+  const image_right_side = watch('image_right_side');
+  const image_mobile = watch('image_mobile');
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
+  const fetchData = useQuery('fetchData', FETCH_PRODUCTSTORECATEGORY_SELECTIONS);
+
+  const products = fetchData.data?.data?.quxproducts;
   const endDatePickerOnChange = (dates): void => {
     setEndDate(dates);
   };
@@ -90,38 +99,23 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
             />
           </FormContainer>
 
-          <FormContainer label="Type">
+          <FormContainer label="Product">
             <Controller
               control={control}
-              // rules={{ required: 'Case Status is required' }}
-              name="type"
-              render={({ field: { onChange, value } }): ReactElement => (
-                <Menu>
-                  <MenuButton
-                    as={Button}
-                    w="250px"
-                    variant="transparent"
-                    textAlign="left"
-                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
-                  >
-                    {value ? startCase(value?.name) : startCase(data?.type)}
-                  </MenuButton>
-                  <MenuList color="black" textAlign="left">
-                    {bannerTypes.map((type) => (
-                      <>
-                        <MenuItem
-                          _hover={{ bg: 'blue.200', color: 'white' }}
-                          onClick={(): void => {
-                            onChange(type);
-                          }}
-                        >
-                          {startCase(type.name)}
-                        </MenuItem>
-                      </>
-                    ))}
-                  </MenuList>
-                </Menu>
-              )}
+              name="product_id"
+              render={({ field: { onChange } }): ReactElement => {
+                return (
+                  <Multiselect
+                    options={products}
+                    style={{ color: 'black' }}
+                    onSelect={onChange}
+                    onRemove={onChange}
+                    displayValue="name"
+                    singleSelect={true}
+                    selectedValues={data?.product}
+                  />
+                );
+              }}
             />
           </FormContainer>
 
@@ -161,7 +155,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
             />
           </FormContainer>
 
-          <FormContainer label="Image">
+          <FormContainer label="Background">
             <chakra.input type="file" id="image" d="none" onChange={(e): void => setValue('image', e.target.files)} />
             <chakra.label htmlFor="image">
               <Flex>
@@ -181,7 +175,104 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
               </Flex>
             </chakra.label>
           </FormContainer>
+
+          <FormContainer label="Image Left">
+            <chakra.input
+              type="file"
+              id="image_left_side"
+              d="none"
+              onChange={(e): void => setValue('image_left_side', e.target.files)}
+            />
+            <chakra.label htmlFor="image_left_side">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(image_left_side && <Text ml={2}>{image_left_side[0]?.name}</Text>) ?? 'Upload image'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+
+          <FormContainer label="Image Right">
+            <chakra.input
+              type="file"
+              id="image_right_side"
+              d="none"
+              onChange={(e): void => setValue('image_right_side', e.target.files)}
+            />
+            <chakra.label htmlFor="image_right_side">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(image_right_side && <Text ml={2}>{image_right_side[0]?.name}</Text>) ?? 'Upload image'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+
+          <FormContainer label="Image Right">
+            <chakra.input
+              type="file"
+              id="image_mobile"
+              d="none"
+              onChange={(e): void => setValue('image_mobile', e.target.files)}
+            />
+            <chakra.label htmlFor="image_mobile">
+              <Flex>
+                <Box
+                  px={3}
+                  py={1}
+                  placeContent="center"
+                  cursor="pointer"
+                  bg="white"
+                  color="black"
+                  fontSize="14px"
+                  transition="0.2s ease-in"
+                  borderRadius="0.5rem"
+                >
+                  {(image_mobile && <Text ml={2}>{image_mobile[0]?.name}</Text>) ?? 'Upload image'}
+                </Box>
+              </Flex>
+            </chakra.label>
+          </FormContainer>
+
+          <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+            Background
+          </Text>
           <Image src={data?.image} width="auto" height="auto" alt={fallbackImgSrc} />
+
+          <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+            Image Left
+          </Text>
+          <Image src={data?.image_left_side} width="auto" height="auto" alt={fallbackImgSrc} />
+
+          <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+            Image Right
+          </Text>
+          <Image src={data?.image_right_side} width="auto" height="auto" alt={fallbackImgSrc} />
+
+          <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+            Image Mobile
+          </Text>
+          <Image src={data?.image_mobile} width="auto" height="auto" alt={fallbackImgSrc} />
         </Box>
       </Stack>
       <Stack m="30px" direction="row" justifyContent="flex-end">
