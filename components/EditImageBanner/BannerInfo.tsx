@@ -228,7 +228,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
             </chakra.label>
           </FormContainer>
 
-          <FormContainer label="Image Right">
+          <FormContainer label="Image Mobile">
             <chakra.input
               type="file"
               id="image_mobile"
