@@ -208,6 +208,37 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const BANNERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Page',
+    key: 'page',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Start Date',
+    key: 'formatted_start_date',
+  },
+  {
+    name: 'End Date',
+    key: 'formatted_end_date',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const ENCRYPTED_PAGE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -710,6 +741,7 @@ export const achStatus = [
 ];
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
+export const bannerPage = ['home', 'creators', 'enterprise', 'live tv', 'shop', 'affiliate', 'faq'];
 export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];
 export const packageDealTypes = [
   {
@@ -777,6 +809,48 @@ export const ssOrderStatus = [
   {
     name: 'Pending Fulfillment',
     key: 'pending_fulfillment',
+  },
+];
+
+export const pages = [
+  {
+    name: 'Home',
+    key: 'home',
+  },
+  {
+    name: 'Creators',
+    key: 'creators',
+  },
+  {
+    name: 'Enterprise',
+    key: 'enterprise',
+  },
+  {
+    name: 'LiveTV',
+    key: 'live tv',
+  },
+  {
+    name: 'Shop',
+    key: 'shop',
+  },
+  {
+    name: 'Affiliate',
+    key: 'affiliate',
+  },
+  {
+    name: 'FAQ',
+    key: 'faq',
+  },
+];
+
+export const bannerTypes = [
+  {
+    name: 'Web',
+    key: 'background',
+  },
+  {
+    name: 'Mobile',
+    key: 'background-mobile',
   },
 ];
 

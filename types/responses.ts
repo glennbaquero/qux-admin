@@ -88,6 +88,18 @@ export interface OrdersData {
   created_at: string;
 }
 
+export interface BannersData {
+  id: string;
+  name: string;
+  slug: string;
+  page: string;
+  type: string;
+  position: string;
+  start_date: string;
+  end_date: string;
+  multiple: string;
+}
+
 export interface StoreCategoriesData {
   id: string;
   name: string;
@@ -259,6 +271,11 @@ export interface StoreCategories {
   meta: ResponseMeta;
 }
 
+export interface Banners {
+  data: BannersData[];
+  meta: ResponseMeta;
+}
+
 export interface BillerCategories {
   data: BillerCategoriesData[];
   meta: ResponseMeta;
@@ -301,4 +318,5 @@ export type ResponseTypes =
   | DMCAData[]
   | AffiliateCodesData[]
   | CardData[]
+  | BannersData[]
   | AffiliateCodeOrderData[];

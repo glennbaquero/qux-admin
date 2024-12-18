@@ -11,6 +11,7 @@ import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import AllBanners from '@components/NavLists/Banners/AllBanners';
 import AllBillerCategories from '@components/NavLists/BillerCategories/AllBillerCategories';
 import CardManager from '@components/NavLists/CardManager/CardList';
 import HSACardList from '@components/NavLists/CardManager/HSACardList';
@@ -45,6 +46,7 @@ import AddBillerCategory from '@components/AddBillerCategory';
 import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
 import AddHSACard from '@components/AddHSACard/AddHSACard';
+import AddImageBanner from '@components/AddImageBanner';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
@@ -55,6 +57,7 @@ import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
+import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
@@ -87,12 +90,14 @@ const Navigation: FC = () => {
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
     'add-gift-card': <AddGiftCard />,
+    'add-banner': <AddImageBanner />,
     'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
     'ssn-info': <SSNInfo />,
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
+    'edit-banner': <EditImageBanner />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
     'card-manager': <CardManager />,
@@ -146,6 +151,7 @@ const Navigation: FC = () => {
     'all-dmca': <AllDMCA />,
     'all-store-categories': <AllStoreCategories />,
     'all-biller-categories': <AllBillerCategories />,
+    'all-banners': <AllBanners />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,

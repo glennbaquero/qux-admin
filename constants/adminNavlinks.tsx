@@ -92,6 +92,10 @@ const adminNavLinks: {
     sublist: [{ link: 'add-biller-category' }],
   },
   {
+    link: 'all-banners',
+    sublist: [{ link: 'add-banner' }],
+  },
+  {
     link: 'setting',
     sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }, { link: 'all-wordpress-encrypted-page' }],
   },
