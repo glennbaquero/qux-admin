@@ -68,7 +68,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
                     textAlign="left"
                     rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
                   >
-                    {value ? startCase(value?.name) : startCase(data?.page)}
+                    {value ? 'startCase(value?.name)' : startCase(data?.page)}
                   </MenuButton>
                   <MenuList color="black" textAlign="left">
                     {pages.map((page) => (
