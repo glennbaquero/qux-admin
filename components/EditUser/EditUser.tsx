@@ -47,7 +47,7 @@ const EditUser: FC = () => {
       advertiser_aggreement: val.advertiser_aggreement ?? data?.advertiser_aggreement,
       purchaser_aggreement: val.purchaser_aggreement ?? data?.purchaser_aggreement,
       organization_agreement: val.organization_agreement ?? data?.organization_agreement,
-      // email: val.email ?? data?.email,
+      email: val.email ?? data?.email,
       status: val.status ?? data?.status,
       roles: val.roles ?? data?.roles,
       contact_number: val.contact_number ?? data?.contact_number,
