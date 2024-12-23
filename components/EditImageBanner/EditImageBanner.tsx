@@ -51,7 +51,7 @@ const EditImageBanner: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
 
-    formData.append('name', val.name ?? data?.data?.name);
+    formData.append('name', val?.name ?? data?.data?.name);
     formData.append('slug', val.slug ?? data?.data?.slug);
     formData.append('page', val.page ? val.page?.key : data?.data?.page);
     formData.append('product_id', !_.isEmpty(val.product_id) ? val.product_id[0].id : '');
