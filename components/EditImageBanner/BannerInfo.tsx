@@ -22,11 +22,11 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
   startDate,
 }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
-  const { control, setValue, watch } = useFormContext();
-  const image = watch('image');
-  const image_left_side = watch('image_left_side');
-  const image_right_side = watch('image_right_side');
-  const image_mobile = watch('image_mobile');
+  const { control, setValue } = useFormContext();
+  // const image = watch('image');
+  // const image_left_side = watch('image_left_side');
+  // const image_right_side = watch('image_right_side');
+  // const image_mobile = watch('image_mobile');
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   const fetchData = useQuery('fetchData', FETCH_PRODUCTSTORECATEGORY_SELECTIONS);
@@ -170,7 +170,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(image && <Text ml={2}>{image[0]?.name}</Text>) ?? 'Upload image'}
+                  {'Upload image'}
                 </Box>
               </Flex>
             </chakra.label>
@@ -196,7 +196,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(image_left_side && <Text ml={2}>{image_left_side[0]?.name}</Text>) ?? 'Upload image'}
+                  {'Upload image'}
                 </Box>
               </Flex>
             </chakra.label>
@@ -222,7 +222,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(image_right_side && <Text ml={2}>{image_right_side[0]?.name}</Text>) ?? 'Upload image'}
+                  {'Upload image'}
                 </Box>
               </Flex>
             </chakra.label>
@@ -248,7 +248,7 @@ const BannerInfo: FC<{ data?: any; setEndDate; endDate; setStartDate; startDate 
                   transition="0.2s ease-in"
                   borderRadius="0.5rem"
                 >
-                  {(image_mobile && <Text ml={2}>{image_mobile[0]?.name}</Text>) ?? 'Upload image'}
+                  {'Upload image'}
                 </Box>
               </Flex>
             </chakra.label>
