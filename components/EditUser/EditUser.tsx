@@ -19,7 +19,7 @@ const EditUser: FC = () => {
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { data } = useQuery(['userById', userId], FETCH_USERS_ID, errorHandler);
   const { mutate, isLoading } = useMutation(
-    (variable) => axios.patch(`${STAGING_URL}/admin/users/${userId}/update`, variable, options),
+    (variable) => axios.post(`${STAGING_URL}/admin/users/${userId}/update`, variable, options),
     {
       onSuccess: ({ data }) => {
         toast(`Successfully ${data.status.message}`);
