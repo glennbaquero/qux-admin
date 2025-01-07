@@ -76,6 +76,14 @@ export const STREAM_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
     key: 'streamer',
   },
   {
+    name: 'RTMP Watcher',
+    key: 'rtmp_watcher',
+  },
+  {
+    name: 'Web Watcher',
+    key: 'web_watcher',
+  },
+  {
     name: 'Status',
     key: 'status',
   },
