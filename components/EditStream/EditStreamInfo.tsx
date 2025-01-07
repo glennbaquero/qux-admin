@@ -1,0 +1,75 @@
+import { Box, Image, Stack, Text } from '@chakra-ui/react';
+import FormContainer from '@components/FormContainer';
+import TextField from '@components/TextField';
+import { FC, ReactElement } from 'react';
+import 'react-datepicker/dist/react-datepicker.css';
+import { Controller, useFormContext } from 'react-hook-form';
+
+const EditStreamInfo: FC<{ data?: any }> = ({ data }) => {
+  const { control } = useFormContext();
+
+  const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
+
+  return (
+    <Stack m="30px" spacing="5em">
+      <Box>
+        <Controller
+          control={control}
+          name="name"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Stream Name" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="name"
+                value={value ?? data?.name}
+                onBlur={onBlur}
+                canCopy
+                copyData={data?.name}
+              />
+            </FormContainer>
+          )}
+        />
+        <Controller
+          control={control}
+          name="steamer"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Streamer" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="steamer"
+                value={value ?? data?.streamer}
+                onBlur={onBlur}
+                canCopy
+                copyData={data?.streamer}
+              />
+            </FormContainer>
+          )}
+        />
+        <Controller
+          control={control}
+          name="stream_id"
+          render={({ field: { onChange, value, onBlur }, fieldState: { error } }): ReactElement => (
+            <FormContainer label="Stream ID" errorMessage={error?.message ?? ''}>
+              <TextField
+                onChange={onChange}
+                name="stream_id"
+                value={value ?? data?.stream_id}
+                onBlur={onBlur}
+                canCopy
+                copyData={data?.stream_id}
+              />
+            </FormContainer>
+          )}
+        />
+        <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          Thumbnail
+        </Text>
+        <Image src={data?.thumbnail} width="250px" height="250px" fallbackSrc={fallbackImgSrc} />
+
+        <iframe width="100%" height="450" allowFullScreen src={data?.web_stream_url}></iframe>
+      </Box>
+    </Stack>
+  );
+};
+
+export default EditStreamInfo;

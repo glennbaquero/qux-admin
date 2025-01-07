@@ -62,6 +62,7 @@ import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
+import EditStream from '@components/EditStream';
 import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
@@ -76,6 +77,7 @@ import AllProducts from '@components/NavLists/Products/AllProducts';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
+import AllStream from '@components/NavLists/Stream/AllStream';
 import WordpressEncryptedPages from '@components/NavLists/WordpressEncryptedPages/WordpressEncryptedPages';
 import { FC } from 'react';
 
@@ -97,9 +99,11 @@ const Navigation: FC = () => {
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
+    'edit-stream': <EditStream />,
     'edit-banner': <EditImageBanner />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
+    'all-streams': <AllStream />,
     'card-manager': <CardManager />,
     orders: <WebStoreAllOrders />,
     'all-token-transactions': <AllWithdraws />,
