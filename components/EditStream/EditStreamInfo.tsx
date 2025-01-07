@@ -61,6 +61,23 @@ const EditStreamInfo: FC<{ data?: any }> = ({ data }) => {
             </FormContainer>
           )}
         />
+
+        <Text fontSize="15px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          Web Watcher: {data?.statistic?.totalWebRTCWatchersCount}
+        </Text>
+
+        <Text fontSize="15px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          RTMP Watcher: {data?.statistic?.totalRTMPWatchersCount}
+        </Text>
+
+        <Text fontSize="15px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          DASH Watcher: {data?.statistic?.totalDASHWatchersCount}
+        </Text>
+
+        <Text fontSize="15px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          HLS Watcher: {data?.statistic?.totalHLSWatchersCount}
+        </Text>
+
         <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
           Thumbnail
         </Text>
