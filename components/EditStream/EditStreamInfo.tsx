@@ -66,6 +66,9 @@ const EditStreamInfo: FC<{ data?: any }> = ({ data }) => {
         </Text>
         <Image src={data?.thumbnail} width="250px" height="250px" fallbackSrc={fallbackImgSrc} />
 
+        <Text fontSize="24px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
+          Stream
+        </Text>
         <iframe width="100%" height="450" allowFullScreen src={data?.web_stream_url}></iframe>
       </Box>
     </Stack>
