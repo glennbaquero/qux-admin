@@ -58,6 +58,33 @@ export const CORPORATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
   },
 ];
 
+export const STREAM_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Stream ID',
+    key: 'stream_id',
+  },
+  {
+    name: 'Stream Name',
+    key: 'name',
+  },
+  {
+    name: 'Streamer',
+    key: 'streamer',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

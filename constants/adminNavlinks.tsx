@@ -31,6 +31,10 @@ const adminNavLinks: {
   //   role: 'auditor',
   // },
   {
+    link: 'all-streams',
+    sublist: [],
+  },
+  {
     link: 'portal-manager',
     sublist: [{ link: 'all-portals' }],
   },

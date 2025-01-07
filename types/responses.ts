@@ -214,7 +214,15 @@ export interface ACHData {
   created_at: string;
   updated_at: string;
 }
-
+export interface StreamData {
+  id: string;
+  streamer: string;
+  status: string;
+  stream_url: string;
+  thumbnail: string;
+  name: string;
+  stream_id: string;
+}
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -273,6 +281,11 @@ export interface StoreCategories {
 
 export interface Banners {
   data: BannersData[];
+  meta: ResponseMeta;
+}
+
+export interface Streams {
+  data: StreamData[];
   meta: ResponseMeta;
 }
 

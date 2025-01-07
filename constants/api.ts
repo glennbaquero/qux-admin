@@ -15,6 +15,7 @@ import {
   Portals,
   Products,
   StoreCategories,
+  Streams,
   Users,
   Withdraws,
 } from 'types/responses';
@@ -54,6 +55,9 @@ export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext):
     `admin/corporates/user?search=${queryKey[1]}&page=${queryKey[2]}&role=corporate`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_STREAMS = async ({ queryKey }: QueryFunctionContext): Promise<Streams> =>
+  await getData<Streams>(`admin/streams?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/users/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
@@ -180,6 +184,9 @@ export const FETCH_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Pro
 
 export const FETCH_ENCRYPTED_PAGE_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/encrypted-pages/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_STREAM_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/streams/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
