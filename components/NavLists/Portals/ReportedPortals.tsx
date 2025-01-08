@@ -63,6 +63,7 @@ const AllPortals: FC = () => {
         onPrev={(): void => nextPrevPage(page - 1)}
         banUrl="admin/portal/bulk/ban"
         deleteUrl="admin/portal/bulk/delete"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
