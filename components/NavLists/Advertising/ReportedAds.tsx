@@ -60,6 +60,9 @@ const ReportedAds: FC = () => {
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        deleteUrl="admin/advertisers/bulk/delete"
+        banUrl="admin/advertisers/bulk/ban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
@@ -67,7 +70,7 @@ const ReportedAds: FC = () => {
           },
           {
             key: 'ban_users',
-            name: 'Bulk Ban Users',
+            name: 'Bulk Ban Ads',
           },
         ]}
       />

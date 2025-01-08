@@ -66,6 +66,7 @@ const AllStores: FC = () => {
         deleteUrl="admin/store/bulk/delete"
         banUrl="admin/store/bulk/ban"
         unbanUrl="admin/store/bulk/unban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',

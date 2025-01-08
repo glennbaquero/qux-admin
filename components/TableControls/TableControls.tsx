@@ -101,6 +101,7 @@ const TableController: FC<TableControllerProps> = ({
         name === 'All Users' && setCurrentNav('all-users');
         name === 'All Portals' && setCurrentNav('all-portals');
         name === 'All ACH' && setCurrentNav('all-ach');
+        refetch();
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -113,10 +114,11 @@ const TableController: FC<TableControllerProps> = ({
     (variable) => axios.post(`${STAGING_URL}/${banUrl}`, variable, options),
     {
       onSuccess: () => {
-        toast('Successfully ban users');
+        toast('Successfully ban');
         name === 'All Users' && setCurrentNav('banned-box');
         name === 'All Portals' && setCurrentNav('banned-portals');
         setIds([]);
+        refetch();
       },
       onError: ({ response }: any) => {
         toast(response?.data?.message, { status: 'error' });
@@ -128,10 +130,11 @@ const TableController: FC<TableControllerProps> = ({
     (variable) => axios.post(`${STAGING_URL}/${unbanUrl}`, variable, options),
     {
       onSuccess: () => {
-        toast('Successfully Unban users');
+        toast('Successfully Unban');
         name === 'Ban Users' && setCurrentNav('all-users');
         name === 'Banned Portals' && setCurrentNav('all-portals');
         setIds([]);
+        refetch();
       },
       onError: ({ response }: any) => {
         toast(response?.data?.message, { status: 'error' });
@@ -146,7 +149,7 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successful update the selected data');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
-
+        refetch();
         setTimeout(() => {
           refetch();
         }, 1000);
@@ -245,9 +248,19 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'Banned Store') {
+    if (name === 'Banned Stores') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
+    }
+
+    if (name === 'All Ads' || name === 'Reported Ads') {
+      bulkValue === 'delete' && bulkDeleteMutation({ advertiser_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ advertiser_ids: ids } as any);
+    }
+
+    if (name === 'Banned Ads') {
+      bulkValue === 'delete' && bulkDeleteMutation({ advertiser_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ advertiser_ids: ids } as any);
     }
 
     if (name === 'All Token Transactions' || name === 'All ACH' || name === 'All SSN Info') {
@@ -378,7 +391,18 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 )}
 
-                {name != 'All Orders' && name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                {name != 'All Orders' &&
+                name != 'Card Manager' &&
+                name != 'HSA And Debit Card Manager' &&
+                name != 'Reported Products' &&
+                name != 'All Orders from QuxBox' &&
+                name != 'All Qux Products' &&
+                !name.includes('All Affiliates Code') &&
+                name != 'All DMCA' &&
+                name != 'All Store Categories' &&
+                name != 'All Biller Categories' &&
+                name != 'All Image Banners' &&
+                name != 'All Stream' ? (
                   <>
                     <Box>
                       <Select
@@ -409,7 +433,17 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 ) : (
                   <>
-                    {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                    {name != 'Card Manager' &&
+                    name != 'HSA And Debit Card Manager' &&
+                    name != 'Reported Products' &&
+                    name != 'All Orders from QuxBox' &&
+                    name != 'All Qux Products' &&
+                    !name.includes('All Affiliates Code') &&
+                    name != 'All DMCA' &&
+                    name != 'All Store Categories' &&
+                    name != 'All Biller Categories' &&
+                    name != 'All Image Banners' &&
+                    name != 'All Stream' ? (
                       <>
                         <Box>
                           <Select
@@ -500,7 +534,16 @@ const TableController: FC<TableControllerProps> = ({
                       ''
                     )}
 
-                    {name != 'HSA And Debit Card Manager' ? (
+                    {name != 'HSA And Debit Card Manager' &&
+                    name != 'Reported Products' &&
+                    name != 'All Orders from QuxBox' &&
+                    name != 'All Qux Products' &&
+                    !name.includes('All Affiliates Code') &&
+                    name != 'All DMCA' &&
+                    name != 'All Store Categories' &&
+                    name != 'All Biller Categories' &&
+                    name != 'All Image Banners' &&
+                    name != 'All Stream' ? (
                       <>
                         <Box>
                           <DatePicker
