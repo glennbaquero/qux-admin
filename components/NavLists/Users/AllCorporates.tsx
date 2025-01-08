@@ -55,6 +55,7 @@ const AllCorporates: FC = () => {
         onPrev={(): void => setPage(page - 1)}
         deleteUrl="admin/users/bulk/delete"
         banUrl="admin/users/bulk/ban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
