@@ -62,13 +62,16 @@ const BannedStores: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        deleteUrl="admin/store/bulk/delete"
+        unbanUrl="admin/store/bulk/unban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
             name: 'Bulk Delete Store',
           },
           {
-            key: 'ban_users',
+            key: 'unban',
             name: 'Bulk Unban Store',
           },
         ]}

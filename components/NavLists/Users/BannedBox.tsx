@@ -58,6 +58,7 @@ const AllUsers: FC = () => {
         onPrev={(): void => setPage(page - 1)}
         deleteUrl="admin/users/bulk/delete"
         unbanUrl="admin/users/bulk/unban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
