@@ -12,24 +12,24 @@ const adminNavLinks: {
   show?: boolean;
   role?: any;
 }[] = [
-  // {
-  //   link: 'user-account-manager',
-  //   sublist: [
-  //     { link: 'all-users', role: 'auditor' },
-  //     { link: 'add-new-user', role: 'auditor' },
-  //     { link: 'reported-user', role: 'auditor' },
-  //     { link: 'banned-box', role: 'auditor' },
-  //     { link: 'all-affiliates', role: 'auditor' },
-  //     { link: 'all-corporates', role: 'auditor' },
-  //     { link: 'ssn-info', role: 'auditor' },
-  //   ],
-  //   role: 'auditor',
-  // },
-  // {
-  //   link: 'merchant-orders',
-  //   sublist: [{ link: 'all-orders', role: 'auditor' }],
-  //   role: 'auditor',
-  // },
+  {
+    link: 'user-account-manager',
+    sublist: [
+      { link: 'all-users', role: 'auditor' },
+      { link: 'add-new-user', role: 'auditor' },
+      { link: 'reported-user', role: 'auditor' },
+      { link: 'banned-box', role: 'auditor' },
+      { link: 'all-affiliates', role: 'auditor' },
+      { link: 'all-corporates', role: 'auditor' },
+      { link: 'ssn-info', role: 'auditor' },
+    ],
+    role: 'auditor',
+  },
+  {
+    link: 'merchant-orders',
+    sublist: [{ link: 'all-orders', role: 'auditor' }],
+    role: 'auditor',
+  },
   {
     link: 'all-streams',
     sublist: [],
@@ -56,16 +56,16 @@ const adminNavLinks: {
     link: 'advertising-manager',
     sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
   },
-  // {
-  //   link: 'qux-token-manager',
-  //   sublist: [
-  //     { link: 'all-ach', role: 'accountant' },
-  //     { link: 'all-token-transactions', role: 'accountant' },
-  //     { link: 'card-manager', role: 'accountant' },
-  //     { link: 'h-s-a-and-debit-card', role: 'accountant' },
-  //   ],
-  //   role: 'investor',
-  // },
+  {
+    link: 'qux-token-manager',
+    sublist: [
+      { link: 'all-ach', role: 'accountant' },
+      { link: 'all-token-transactions', role: 'accountant' },
+      { link: 'card-manager', role: 'accountant' },
+      { link: 'h-s-a-and-debit-card', role: 'accountant' },
+    ],
+    role: 'investor',
+  },
   {
     link: 'qux-webstore',
     sublist: [{ link: 'products' }, { link: 'affiliates' }],
