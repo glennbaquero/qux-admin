@@ -50,6 +50,8 @@ const HSACardList: FC = () => {
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(response?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
         exportUrl="admin/card-manager/hsa-debit/generated-card/export"
         filterOptions1={cardType}
       />

@@ -13,6 +13,9 @@ export interface ResponseMeta {
   per_page: number;
   to: number;
   total: number;
+  meta: {
+    last_page: number;
+  };
 }
 export interface UserData {
   id: string;
@@ -222,6 +225,17 @@ export interface StreamData {
   thumbnail: string;
   name: string;
   stream_id: string;
+  user_id: string;
+}
+export interface NotificationData {
+  id: string;
+  user_id: string;
+  fullname: string;
+  email: string;
+  created_at: string;
+  type: string;
+  subject: string;
+  message: string;
 }
 export interface Users {
   data: UserData[];
@@ -289,6 +303,10 @@ export interface Streams {
   meta: ResponseMeta;
 }
 
+export interface Notifications {
+  data: NotificationData[];
+  meta: ResponseMeta;
+}
 export interface BillerCategories {
   data: BillerCategoriesData[];
   meta: ResponseMeta;
@@ -332,4 +350,6 @@ export type ResponseTypes =
   | AffiliateCodesData[]
   | CardData[]
   | BannersData[]
+  | NotificationData[]
+  | StreamData[]
   | AffiliateCodeOrderData[];

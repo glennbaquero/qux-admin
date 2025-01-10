@@ -35,6 +35,10 @@ const adminNavLinks: {
     sublist: [],
   },
   {
+    link: 'all-notifications',
+    sublist: [],
+  },
+  {
     link: 'portal-manager',
     sublist: [{ link: 'all-portals' }, { link: 'banned-portals' }, { link: 'reported-portals' }],
   },

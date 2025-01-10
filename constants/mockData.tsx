@@ -93,6 +93,33 @@ export const STREAM_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const NOTIFICATION_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Notification',
+    key: 'notification',
+  },
+  {
+    name: 'Subject',
+    key: 'subject',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Sent at',
+    key: 'created_at',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

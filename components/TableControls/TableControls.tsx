@@ -20,6 +20,8 @@ type TableControllerProps = {
   lastPage?: number;
   onPrev?: () => void;
   onNext?: () => void;
+  onLastPage?: () => void;
+  onFirstPage?: () => void;
   refetch?: any;
   selectOptions?: {
     key: string;
@@ -57,6 +59,8 @@ const TableController: FC<TableControllerProps> = ({
   filterOptions1,
   onNext,
   onPrev,
+  onLastPage,
+  onFirstPage,
   refetch,
   deleteUrl,
   banUrl,
@@ -604,8 +608,11 @@ const TableController: FC<TableControllerProps> = ({
 
           {lastPage !== 1 && (
             <Flex alignItems="center">
+              <Button isDisabled={currentPage === 1} mr="12px" onClick={onFirstPage}>
+                <Image src="/images/first_page.png" alt="polygon" h="15px" w="15px" />
+              </Button>
               <Button isDisabled={currentPage === 1} mr="12px" onClick={onPrev}>
-                <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" transform="rotate(180deg)" />
+                <Image src="/images/previous.png" alt="polygon" h="15px" w="15px" />
               </Button>
               <Button variant="simple" fontSize="18px" mr="13px" onClick={onPrev}>
                 {currentPage}
@@ -614,7 +621,10 @@ const TableController: FC<TableControllerProps> = ({
                 of {lastPage}
               </Text>
               <Button isDisabled={currentPage === lastPage} onClick={onNext}>
-                <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" />
+                <Image src="/images/next.png" alt="polygon" h="15px" w="15px" />
+              </Button>
+              <Button ml="10px" isDisabled={currentPage === lastPage} onClick={onLastPage}>
+                <Image src="/images/last_page.png" alt="polygon" h="15px" w="15px" />
               </Button>
             </Flex>
           )}

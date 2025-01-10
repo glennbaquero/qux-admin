@@ -11,6 +11,7 @@ import {
   Cards,
   DMCA,
   Merchant,
+  Notifications,
   Orders,
   Portals,
   Products,
@@ -58,6 +59,12 @@ export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext):
 
 export const FETCH_STREAMS = async ({ queryKey }: QueryFunctionContext): Promise<Streams> =>
   await getData<Streams>(`admin/streams?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_NOTIFICATIONS = async ({ queryKey }: QueryFunctionContext): Promise<Notifications> =>
+  await getData<Notifications>(
+    `admin/notifications?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_USERS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/users/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
@@ -190,6 +197,9 @@ export const FETCH_STREAM_ID = async ({ queryKey }: QueryFunctionContext): Promi
 
 export const FETCH_GIFT_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/gift-card/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_NOTIFICATION_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/notifications/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_HSA_CARD_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/card-manager/hsa-debit/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

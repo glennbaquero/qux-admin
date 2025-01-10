@@ -63,6 +63,8 @@ const AllStores: FC = () => {
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(response?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
         deleteUrl="admin/store/bulk/delete"
         banUrl="admin/store/bulk/ban"
         unbanUrl="admin/store/bulk/unban"

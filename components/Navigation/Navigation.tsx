@@ -59,6 +59,7 @@ import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
 import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
+import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
@@ -70,6 +71,7 @@ import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeLis
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
+import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
@@ -100,10 +102,12 @@ const Navigation: FC = () => {
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
     'edit-stream': <EditStream />,
+    'show-notification': <EditNotification />,
     'edit-banner': <EditImageBanner />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
     'all-streams': <AllStream />,
+    'all-notifications': <Notifications />,
     'card-manager': <CardManager />,
     orders: <WebStoreAllOrders />,
     'all-token-transactions': <AllWithdraws />,

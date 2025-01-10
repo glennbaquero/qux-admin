@@ -54,6 +54,8 @@ const AffiliatesCodeList: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(data?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
       />
       <Table
         heading={AFFILIATE_HEADING((e) => {
