@@ -12,19 +12,19 @@ const adminNavLinks: {
   show?: boolean;
   role?: any;
 }[] = [
-  // {
-  //   link: 'user-account-manager',
-  //   sublist: [
-  //     { link: 'all-users', role: 'auditor' },
-  //     { link: 'add-new-user', role: 'auditor' },
-  //     { link: 'reported-user', role: 'auditor' },
-  //     { link: 'banned-box', role: 'auditor' },
-  //     { link: 'all-affiliates', role: 'auditor' },
-  //     { link: 'all-corporates', role: 'auditor' },
-  //     { link: 'ssn-info', role: 'auditor' },
-  //   ],
-  //   role: 'auditor',
-  // },
+  {
+    link: 'user-account-manager',
+    sublist: [
+      // { link: 'all-users', role: 'auditor' },
+      // { link: 'add-new-user', role: 'auditor' },
+      // { link: 'reported-user', role: 'auditor' },
+      // { link: 'banned-box', role: 'auditor' },
+      // { link: 'all-affiliates', role: 'auditor' },
+      { link: 'all-corporates', role: 'auditor' },
+      // { link: 'ssn-info', role: 'auditor' },
+    ],
+    role: 'auditor',
+  },
   // {
   //   link: 'merchant-orders',
   //   sublist: [{ link: 'all-orders', role: 'auditor' }],
