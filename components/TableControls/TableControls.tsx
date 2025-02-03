@@ -20,6 +20,8 @@ type TableControllerProps = {
   lastPage?: number;
   onPrev?: () => void;
   onNext?: () => void;
+  onLastPage?: () => void;
+  onFirstPage?: () => void;
   refetch?: any;
   selectOptions?: {
     key: string;
@@ -57,6 +59,8 @@ const TableController: FC<TableControllerProps> = ({
   filterOptions1,
   onNext,
   onPrev,
+  onLastPage,
+  onFirstPage,
   refetch,
   deleteUrl,
   banUrl,
@@ -101,6 +105,7 @@ const TableController: FC<TableControllerProps> = ({
         name === 'All Users' && setCurrentNav('all-users');
         name === 'All Portals' && setCurrentNav('all-portals');
         name === 'All ACH' && setCurrentNav('all-ach');
+        refetch();
         setIds([]);
       },
       onError: ({ response }: any) => {
@@ -113,10 +118,11 @@ const TableController: FC<TableControllerProps> = ({
     (variable) => axios.post(`${STAGING_URL}/${banUrl}`, variable, options),
     {
       onSuccess: () => {
-        toast('Successfully ban users');
+        toast('Successfully ban');
         name === 'All Users' && setCurrentNav('banned-box');
         name === 'All Portals' && setCurrentNav('banned-portals');
         setIds([]);
+        refetch();
       },
       onError: ({ response }: any) => {
         toast(response?.data?.message, { status: 'error' });
@@ -128,10 +134,11 @@ const TableController: FC<TableControllerProps> = ({
     (variable) => axios.post(`${STAGING_URL}/${unbanUrl}`, variable, options),
     {
       onSuccess: () => {
-        toast('Successfully Unban users');
+        toast('Successfully Unban');
         name === 'Ban Users' && setCurrentNav('all-users');
         name === 'Banned Portals' && setCurrentNav('all-portals');
         setIds([]);
+        refetch();
       },
       onError: ({ response }: any) => {
         toast(response?.data?.message, { status: 'error' });
@@ -146,7 +153,7 @@ const TableController: FC<TableControllerProps> = ({
         toast('Successful update the selected data');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
         // name === 'All Token Transactions' && setCurrentNav('all-token-transactions');
-
+        refetch();
         setTimeout(() => {
           refetch();
         }, 1000);
@@ -262,9 +269,19 @@ const TableController: FC<TableControllerProps> = ({
       bulkValue === 'ban_users' && bulkBanMutation({ store_ids: ids } as any);
     }
 
-    if (name === 'Banned Store') {
+    if (name === 'Banned Stores') {
       bulkValue === 'delete' && bulkDeleteMutation({ store_ids: ids } as any);
       bulkValue === 'unban' && bulkUnbanMutation({ store_ids: ids } as any);
+    }
+
+    if (name === 'All Ads' || name === 'Reported Ads') {
+      bulkValue === 'delete' && bulkDeleteMutation({ advertiser_ids: ids } as any);
+      bulkValue === 'ban_users' && bulkBanMutation({ advertiser_ids: ids } as any);
+    }
+
+    if (name === 'Banned Ads') {
+      bulkValue === 'delete' && bulkDeleteMutation({ advertiser_ids: ids } as any);
+      bulkValue === 'unban' && bulkUnbanMutation({ advertiser_ids: ids } as any);
     }
 
     if (name === 'All Token Transactions' || name === 'All ACH' || name === 'All SSN Info') {
@@ -401,7 +418,16 @@ const TableController: FC<TableControllerProps> = ({
                 {name != 'All Orders' &&
                 name != 'Card Manager' &&
                 name != 'HSA And Debit Card Manager' &&
-                name != 'All Subscribers' ? (
+                name != 'All Subscribers' &&
+                name != 'Reported Products' &&
+                name != 'All Orders from QuxBox' &&
+                name != 'All Qux Products' &&
+                !name.includes('All Affiliates Code') &&
+                name != 'All DMCA' &&
+                name != 'All Store Categories' &&
+                name != 'All Biller Categories' &&
+                name != 'All Image Banners' &&
+                name != 'All Stream' ? (
                   <>
                     <Box>
                       <Select
@@ -432,7 +458,18 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 ) : (
                   <>
-                    {name != 'Card Manager' && name != 'HSA And Debit Card Manager' && name != 'All Subscribers' ? (
+                    {name != 'Card Manager' &&
+                    name != 'HSA And Debit Card Manager' &&
+                    name != 'All Subscribers' &&
+                    name != 'Reported Products' &&
+                    name != 'All Orders from QuxBox' &&
+                    name != 'All Qux Products' &&
+                    !name.includes('All Affiliates Code') &&
+                    name != 'All DMCA' &&
+                    name != 'All Store Categories' &&
+                    name != 'All Biller Categories' &&
+                    name != 'All Image Banners' &&
+                    name != 'All Stream' ? (
                       <>
                         <Box>
                           <Select
@@ -523,7 +560,17 @@ const TableController: FC<TableControllerProps> = ({
                       ''
                     )}
 
-                    {name != 'HSA And Debit Card Manager' && name != 'All Subscribers' ? (
+                    {name != 'HSA And Debit Card Manager' &&
+                    name != 'Reported Products' &&
+                    name != 'All Subscribers' &&
+                    name != 'All Orders from QuxBox' &&
+                    name != 'All Qux Products' &&
+                    !name.includes('All Affiliates Code') &&
+                    name != 'All DMCA' &&
+                    name != 'All Store Categories' &&
+                    name != 'All Biller Categories' &&
+                    name != 'All Image Banners' &&
+                    name != 'All Stream' ? (
                       <>
                         <Box>
                           <DatePicker
@@ -589,8 +636,11 @@ const TableController: FC<TableControllerProps> = ({
 
           {lastPage !== 1 && (
             <Flex alignItems="center">
+              <Button isDisabled={currentPage === 1} mr="12px" onClick={onFirstPage}>
+                <Image src="/images/first_page.png" alt="polygon" h="15px" w="15px" />
+              </Button>
               <Button isDisabled={currentPage === 1} mr="12px" onClick={onPrev}>
-                <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" transform="rotate(180deg)" />
+                <Image src="/images/previous.png" alt="polygon" h="15px" w="15px" />
               </Button>
               <Button variant="simple" fontSize="18px" mr="13px" onClick={onPrev}>
                 {currentPage}
@@ -599,7 +649,10 @@ const TableController: FC<TableControllerProps> = ({
                 of {lastPage}
               </Text>
               <Button isDisabled={currentPage === lastPage} onClick={onNext}>
-                <Image src="/images/polygon-black.png" alt="polygon" h="15px" w="15px" />
+                <Image src="/images/next.png" alt="polygon" h="15px" w="15px" />
+              </Button>
+              <Button ml="10px" isDisabled={currentPage === lastPage} onClick={onLastPage}>
+                <Image src="/images/last_page.png" alt="polygon" h="15px" w="15px" />
               </Button>
             </Flex>
           )}

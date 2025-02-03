@@ -122,6 +122,21 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
             />
           </FormContainer>
 
+          <FormContainer label="Success checkout redirect">
+            <Controller
+              control={control}
+              name="checkout_success_url"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField
+                  type="text"
+                  value={value ?? data?.checkout_success_url}
+                  onChange={onChange}
+                  onBlur={onBlur}
+                />
+              )}
+            />
+          </FormContainer>
+
           <Controller
             control={control}
             name="type"

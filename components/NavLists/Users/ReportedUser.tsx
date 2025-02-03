@@ -51,6 +51,9 @@ const ReportedUsers: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        onLastPage={(): void => setPage(data?.meta.last_page)}
+        onFirstPage={(): void => setPage(1)}
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',

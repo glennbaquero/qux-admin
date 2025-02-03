@@ -31,8 +31,16 @@ const adminNavLinks: {
     role: 'auditor',
   },
   {
+    link: 'all-streams',
+    sublist: [],
+  },
+  {
+    link: 'all-notifications',
+    sublist: [],
+  },
+  {
     link: 'portal-manager',
-    sublist: [{ link: 'all-portals' }],
+    sublist: [{ link: 'all-portals' }, { link: 'banned-portals' }, { link: 'reported-portals' }],
   },
   {
     link: 'merchant-manager',
@@ -95,6 +103,10 @@ const adminNavLinks: {
   {
     link: 'all-biller-categories',
     sublist: [{ link: 'add-biller-category' }],
+  },
+  {
+    link: 'all-banners',
+    sublist: [{ link: 'add-banner' }],
   },
   {
     link: 'setting',

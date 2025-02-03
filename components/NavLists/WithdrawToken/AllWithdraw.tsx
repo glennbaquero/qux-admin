@@ -65,6 +65,8 @@ const AllWithdraw: FC = () => {
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(response?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
         updateUrl="admin/token-withdraw/bulk-approve"
         selectOptions={[
           {

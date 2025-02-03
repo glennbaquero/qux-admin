@@ -13,6 +13,9 @@ export interface ResponseMeta {
   per_page: number;
   to: number;
   total: number;
+  meta: {
+    last_page: number;
+  };
 }
 export interface UserData {
   id: string;
@@ -86,6 +89,18 @@ export interface OrdersData {
   cancel_reason: string;
   cancelled_at: string;
   created_at: string;
+}
+
+export interface BannersData {
+  id: string;
+  name: string;
+  slug: string;
+  page: string;
+  type: string;
+  position: string;
+  start_date: string;
+  end_date: string;
+  multiple: string;
 }
 
 export interface StoreCategoriesData {
@@ -202,7 +217,26 @@ export interface ACHData {
   created_at: string;
   updated_at: string;
 }
-
+export interface StreamData {
+  id: string;
+  streamer: string;
+  status: string;
+  stream_url: string;
+  thumbnail: string;
+  name: string;
+  stream_id: string;
+  user_id: string;
+}
+export interface NotificationData {
+  id: string;
+  user_id: string;
+  fullname: string;
+  email: string;
+  created_at: string;
+  type: string;
+  subject: string;
+  message: string;
+}
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
@@ -259,6 +293,20 @@ export interface StoreCategories {
   meta: ResponseMeta;
 }
 
+export interface Banners {
+  data: BannersData[];
+  meta: ResponseMeta;
+}
+
+export interface Streams {
+  data: StreamData[];
+  meta: ResponseMeta;
+}
+
+export interface Notifications {
+  data: NotificationData[];
+  meta: ResponseMeta;
+}
 export interface BillerCategories {
   data: BillerCategoriesData[];
   meta: ResponseMeta;
@@ -277,6 +325,7 @@ export interface Products {
 export interface Affiliates {
   data: AffiliateCodesData[];
   meta: ResponseMeta;
+  status: any;
 }
 
 export interface AffiliateCodeOrders {
@@ -300,4 +349,7 @@ export type ResponseTypes =
   | DMCAData[]
   | AffiliateCodesData[]
   | CardData[]
+  | BannersData[]
+  | NotificationData[]
+  | StreamData[]
   | AffiliateCodeOrderData[];

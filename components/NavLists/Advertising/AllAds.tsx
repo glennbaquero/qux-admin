@@ -62,6 +62,11 @@ const AllAds: FC = () => {
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        onLastPage={(): void => setPage(response?.meta.last_page)}
+        onFirstPage={(): void => setPage(1)}
+        refetch={refetch}
+        deleteUrl="admin/advertisers/bulk/delete"
+        banUrl="admin/advertisers/bulk/ban"
         selectOptions={[
           {
             key: 'delete',
@@ -69,7 +74,7 @@ const AllAds: FC = () => {
           },
           {
             key: 'ban_users',
-            name: 'Bulk Ban Users',
+            name: 'Bulk Ban Ads',
           },
         ]}
       />

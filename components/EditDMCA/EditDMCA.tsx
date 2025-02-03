@@ -17,15 +17,18 @@ const EditDMCA: FC = () => {
   const dmcaId = useById((e) => e.id);
   const setCurrentNav = useNavigation((e) => e.setPage);
   const { data } = useQuery(['dmcaById', dmcaId], FETCH_DMCA_ID, errorHandler);
-  const { mutate } = useMutation((variable) => axios.post(`${STAGING_URL}/admin/upload/Portal/1`, variable, options), {
-    onSuccess: ({ data }) => {
-      toast(`Successfully ${data.status.message}`);
-      setCurrentNav('all-dmca');
-    },
-    onError: () => {
-      toast(`Failed to update DMCA `, { status: 'error' });
-    },
-  });
+  const { mutate } = useMutation(
+    (variable) => axios.post(`${STAGING_URL}/admin/dmca/${dmcaId}/update-case`, variable, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+        setCurrentNav('all-dmca');
+      },
+      onError: () => {
+        toast(`Failed to update DMCA `, { status: 'error' });
+      },
+    }
+  );
 
   const methods = useForm();
 

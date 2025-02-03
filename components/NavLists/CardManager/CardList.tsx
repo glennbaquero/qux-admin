@@ -54,6 +54,8 @@ const CardList: FC = () => {
         lastPage={response?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(response?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
         exportUrl="admin/card-manager/gift-card/generated-card/export"
       />
 

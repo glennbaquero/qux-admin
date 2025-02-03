@@ -11,6 +11,7 @@ import EditUser from '@components/EditUser';
 import AllAds from '@components/NavLists/Advertising/AllAds';
 import BannedAds from '@components/NavLists/Advertising/BannedAds';
 import ReportedAds from '@components/NavLists/Advertising/ReportedAds';
+import AllBanners from '@components/NavLists/Banners/AllBanners';
 import AllBillerCategories from '@components/NavLists/BillerCategories/AllBillerCategories';
 import CardManager from '@components/NavLists/CardManager/CardList';
 import HSACardList from '@components/NavLists/CardManager/HSACardList';
@@ -46,6 +47,7 @@ import AddBillerCategory from '@components/AddBillerCategory';
 import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
 import AddHSACard from '@components/AddHSACard/AddHSACard';
+import AddImageBanner from '@components/AddImageBanner';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
@@ -56,10 +58,13 @@ import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
+import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
+import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
+import EditStream from '@components/EditStream';
 import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
@@ -67,6 +72,7 @@ import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeLis
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
+import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
@@ -74,6 +80,7 @@ import AllProducts from '@components/NavLists/Products/AllProducts';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
+import AllStream from '@components/NavLists/Stream/AllStream';
 import WordpressEncryptedPages from '@components/NavLists/WordpressEncryptedPages/WordpressEncryptedPages';
 import { FC } from 'react';
 
@@ -88,14 +95,20 @@ const Navigation: FC = () => {
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
     'add-gift-card': <AddGiftCard />,
+    'add-banner': <AddImageBanner />,
     'add-new-category': <AddNewCategory />,
     'all-users': <AllUsers />,
     'ssn-info': <SSNInfo />,
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
+    'edit-stream': <EditStream />,
+    'show-notification': <EditNotification />,
+    'edit-banner': <EditImageBanner />,
     'merchant-orders': <AllOrders />,
     'all-orders': <AllOrders />,
+    'all-streams': <AllStream />,
+    'all-notifications': <Notifications />,
     'card-manager': <CardManager />,
     orders: <WebStoreAllOrders />,
     'all-token-transactions': <AllWithdraws />,
@@ -147,6 +160,7 @@ const Navigation: FC = () => {
     'all-dmca': <AllDMCA />,
     'all-store-categories': <AllStoreCategories />,
     'all-biller-categories': <AllBillerCategories />,
+    'all-banners': <AllBanners />,
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,

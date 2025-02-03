@@ -85,6 +85,68 @@ export const CORPORATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
   },
 ];
 
+export const STREAM_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Stream ID',
+    key: 'stream_id',
+  },
+  {
+    name: 'Stream Name',
+    key: 'name',
+  },
+  {
+    name: 'Streamer',
+    key: 'streamer',
+  },
+  {
+    name: 'RTMP Watcher',
+    key: 'rtmp_watcher',
+  },
+  {
+    name: 'Web Watcher',
+    key: 'web_watcher',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const NOTIFICATION_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Notification',
+    key: 'notification',
+  },
+  {
+    name: 'Subject',
+    key: 'subject',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Sent at',
+    key: 'created_at',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -228,6 +290,37 @@ export const ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   {
     name: 'Payment Type',
     key: 'payment_method',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const BANNERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Page',
+    key: 'page',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Start Date',
+    key: 'formatted_start_date',
+  },
+  {
+    name: 'End Date',
+    key: 'formatted_end_date',
   },
   {
     name: 'Action',
@@ -737,6 +830,7 @@ export const achStatus = [
 ];
 export const typeOfPages = ['Portal', 'Content'];
 export const caseStatus = ['investigation', 'found', 'investigation_counter', 'court_removed', 'removed'];
+export const bannerPage = ['home', 'creators', 'enterprise', 'live tv', 'shop', 'affiliate', 'faq'];
 export const orderStatus = ['unfulfilled', 'processing', 'paid', 'completed', 'delivered', 'cancelled'];
 export const packageDealTypes = [
   {
@@ -804,6 +898,48 @@ export const ssOrderStatus = [
   {
     name: 'Pending Fulfillment',
     key: 'pending_fulfillment',
+  },
+];
+
+export const pages = [
+  {
+    name: 'Home',
+    key: 'home',
+  },
+  {
+    name: 'Creators',
+    key: 'creators',
+  },
+  {
+    name: 'Enterprise',
+    key: 'enterprise',
+  },
+  {
+    name: 'LiveTV',
+    key: 'live tv',
+  },
+  {
+    name: 'Shop',
+    key: 'shop',
+  },
+  {
+    name: 'Affiliate',
+    key: 'affiliate',
+  },
+  {
+    name: 'FAQ',
+    key: 'faq',
+  },
+];
+
+export const bannerTypes = [
+  {
+    name: 'Web',
+    key: 'background',
+  },
+  {
+    name: 'Mobile',
+    key: 'background-mobile',
   },
 ];
 

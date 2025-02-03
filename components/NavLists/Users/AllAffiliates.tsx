@@ -53,8 +53,11 @@ const AllUsers: FC = () => {
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => setPage(page + 1)}
         onPrev={(): void => setPage(page - 1)}
+        onLastPage={(): void => setPage(response?.meta.last_page)}
+        onFirstPage={(): void => setPage(1)}
         deleteUrl="admin/users/bulk/delete"
         banUrl="admin/users/bulk/ban"
+        refetch={refetch}
         selectOptions={[
           {
             key: 'delete',
