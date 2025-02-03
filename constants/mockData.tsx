@@ -832,6 +832,20 @@ export const dmcaRetractionTypes = [
 
 export const statisticFilters = ['day', 'monthly', 'yearly'];
 export const weightUnitTypes = ['ounces', 'pounds', 'grams'];
+export const subscriptionStatusMWare = [
+  {
+    name: 'Active',
+    key: 'Active',
+  },
+  {
+    name: 'Disabled',
+    key: 'Disabled',
+  },
+  {
+    name: 'Expired',
+    key: 'Expired',
+  },
+];
 export const quxProductTypes = [
   {
     name: 'Physical',

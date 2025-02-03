@@ -44,7 +44,7 @@ export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<U
 
 export const FETCH_SUBSCRIBERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(
-    `admin/users/subscribers?search=${queryKey[1]}&page=${queryKey[2]}&subscription_type=${queryKey[3]}`,
+    `admin/users/subscribers?search=${queryKey[1]}&page=${queryKey[2]}&subscription_type=${queryKey[3]}&subscription_status=${queryKey[4]}`,
     localStorage.QUX_USER_TOKEN
   );
 

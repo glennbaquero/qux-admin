@@ -7,7 +7,7 @@ import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
 import { FETCH_PACKAGE_SELECTION, FETCH_SUBSCRIBERS } from 'constants/api';
-import { SUBSCRIBER_HEADING } from 'constants/mockData';
+import { SUBSCRIBER_HEADING, subscriptionStatusMWare } from 'constants/mockData';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -19,6 +19,7 @@ const TVMSSubscribers: FC = () => {
   const setIds = useIdsList((e) => e.setIds);
 
   const [filterType0, setFilterType0] = useState('');
+  const [filterType1, setFilterType1] = useState('');
 
   const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
     searchText: e.searchText,
@@ -35,7 +36,7 @@ const TVMSSubscribers: FC = () => {
   }, [currentNav, setPage]);
 
   const { data: response, refetch } = useQuery(
-    ['user', searchText, page, filterType0],
+    ['user', searchText, page, filterType0, filterType1],
     FETCH_SUBSCRIBERS,
     errorHandler
   );
@@ -50,6 +51,8 @@ const TVMSSubscribers: FC = () => {
         name="All Subscribers"
         setFilterType0={setFilterType0}
         filterType0={filterType0}
+        setFilterType1={setFilterType1}
+        filterType1={filterType1}
         currentPage={response?.meta.current_page || 0}
         lastPage={response?.meta.last_page || 0}
         onNext={(): void => setPage(page + 1)}
@@ -57,7 +60,9 @@ const TVMSSubscribers: FC = () => {
         deleteUrl="admin/users/bulk/delete"
         banUrl="admin/users/bulk/ban"
         selectOptions1={packageSelection?.data}
+        filterOptions1={subscriptionStatusMWare}
         refetch={refetch}
+        exportUrl="admin/subscribers/export"
       />
       {response?.data && (
         <Table

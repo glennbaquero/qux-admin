@@ -206,6 +206,23 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
+  const { mutate: exportSubscribersMutation, isLoading: isxLoading } = useMutation(
+    () =>
+      axios.get(
+        `${STAGING_URL}/${exportUrl}?subscription_type=${filterType0}&subscription_status=${filterType1}&ids=[${ids}]`,
+        options
+      ),
+    {
+      onSuccess: (data) => {
+        toast('Exporting data, please wait!');
+        window.open(data.data?.data?.url, '_blank');
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const { mutate: bulkUpdateOrderTestData } = useMutation(
     () => axios.post(`${STAGING_URL}/admin/orders/test-data`, { ids: ids }, options),
     {
@@ -560,6 +577,11 @@ const TableController: FC<TableControllerProps> = ({
             )}
             {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()} isLoading={isLoading}>
+                Export
+              </Button>
+            )}
+            {name === 'All Subscribers' && (
+              <Button variant="add" onClick={(): void => exportSubscribersMutation()} isLoading={isxLoading}>
                 Export
               </Button>
             )}
