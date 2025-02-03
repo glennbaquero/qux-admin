@@ -371,7 +371,7 @@ const TableController: FC<TableControllerProps> = ({
                   </>
                 )}
                 {name === 'All ACH' ||
-                  (name === 'All Subscribers' && (
+                  (name.includes('All Subscribers') && (
                     <>
                       {/* {name != 'All Subscribers' && ( */}
                       <Box>
@@ -460,7 +460,7 @@ const TableController: FC<TableControllerProps> = ({
                   <>
                     {name != 'Card Manager' &&
                     name != 'HSA And Debit Card Manager' &&
-                    name != 'All Subscribers' &&
+                    !name.includes('All Subscribers') &&
                     name != 'Reported Products' &&
                     name != 'All Orders from QuxBox' &&
                     name != 'All Qux Products' &&
@@ -562,7 +562,7 @@ const TableController: FC<TableControllerProps> = ({
 
                     {name != 'HSA And Debit Card Manager' &&
                     name != 'Reported Products' &&
-                    name != 'All Subscribers' &&
+                    !name.includes('All Subscribers') &&
                     name != 'All Orders from QuxBox' &&
                     name != 'All Qux Products' &&
                     !name.includes('All Affiliates Code') &&
@@ -627,7 +627,7 @@ const TableController: FC<TableControllerProps> = ({
                 Export
               </Button>
             )}
-            {name === 'All Subscribers' && (
+            {name.includes('All Subscribers') && (
               <Button variant="add" onClick={(): void => exportSubscribersMutation()} isLoading={isxLoading}>
                 Export
               </Button>

@@ -48,7 +48,13 @@ const TVMSSubscribers: FC = () => {
   return (
     <PageContainer>
       <TableControls
-        name="All Subscribers"
+        name={
+          'All Subscribers [Total Active: ' +
+          response?.status.total_active +
+          '] [Total Subscribers : ' +
+          response?.status.total_subscribers +
+          ']'
+        }
         setFilterType0={setFilterType0}
         filterType0={filterType0}
         setFilterType1={setFilterType1}

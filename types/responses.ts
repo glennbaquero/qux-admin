@@ -240,6 +240,7 @@ export interface NotificationData {
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
+  status: any;
 }
 
 export interface Portals {
