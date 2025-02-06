@@ -38,7 +38,7 @@ export const REFERRAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
   {
     name: 'Referrer Email',
-    key: 'referrer_email',
+    key: 'email',
   },
   {
     name: 'Code',
