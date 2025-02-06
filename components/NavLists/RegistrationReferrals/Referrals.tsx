@@ -71,7 +71,7 @@ const Referrals: FC = () => {
                   title: 'View',
                   onClick: (): void => {
                     setCurrentNav('view-referral');
-                    setId(+code);
+                    setId(code);
                   },
                 },
               ]}
