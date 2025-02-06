@@ -62,16 +62,16 @@ const Referrals: FC = () => {
           }
         })}
         data={response?.data ?? []}
-        actions={(code: string): ReactElement => {
+        actions={(id: string): ReactElement => {
           return (
             <MenuBuilder
-              key={code}
+              key={id}
               menus={[
                 {
                   title: 'View',
                   onClick: (): void => {
                     setCurrentNav('view-referral');
-                    setId(code);
+                    setId(id);
                   },
                 },
               ]}
