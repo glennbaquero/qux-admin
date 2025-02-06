@@ -406,6 +406,9 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'All Store Categories' &&
                 name != 'All Biller Categories' &&
                 name != 'All Image Banners' &&
+                name != 'All Corporates' &&
+                name != 'Referrals' &&
+                name != 'All Affiliates' &&
                 name != 'All Stream' ? (
                   <>
                     <Box>
@@ -446,6 +449,9 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All DMCA' &&
                     name != 'All Store Categories' &&
                     name != 'All Biller Categories' &&
+                    name != 'All Corporates' &&
+                    name != 'Referrals' &&
+                    name != 'All Affiliates' &&
                     name != 'All Image Banners' &&
                     name != 'All Stream' ? (
                       <>
@@ -547,6 +553,9 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All Store Categories' &&
                     name != 'All Biller Categories' &&
                     name != 'All Image Banners' &&
+                    name != 'All Corporates' &&
+                    name != 'Referrals' &&
+                    name != 'All Affiliates' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>

@@ -55,19 +55,10 @@ const AllCorporates: FC = () => {
         onPrev={(): void => setPage(page - 1)}
         onLastPage={(): void => setPage(response?.meta.last_page)}
         onFirstPage={(): void => setPage(1)}
-        deleteUrl="admin/users/bulk/delete"
-        banUrl="admin/users/bulk/ban"
+        // deleteUrl="admin/users/bulk/delete"
+        // banUrl="admin/users/bulk/ban"
         refetch={refetch}
-        selectOptions={[
-          {
-            key: 'delete',
-            name: 'Bulk Delete',
-          },
-          {
-            key: 'ban_users',
-            name: 'Bulk Ban Users',
-          },
-        ]}
+        selectOptions={[]}
       />
       {response?.data && (
         <Table
