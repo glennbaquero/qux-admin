@@ -61,6 +61,7 @@ import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
+import EditReferral from '@components/EditReferral/EditReferral';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditStream from '@components/EditStream';
@@ -76,6 +77,7 @@ import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AllProducts from '@components/NavLists/Products/AllProducts';
+import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
@@ -101,6 +103,7 @@ const Navigation: FC = () => {
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
+    'view-referral': <EditReferral />,
     'edit-stream': <EditStream />,
     'show-notification': <EditNotification />,
     'edit-banner': <EditImageBanner />,
@@ -163,6 +166,7 @@ const Navigation: FC = () => {
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
+    referrals: <Referrals />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
     products: <AllProducts />,

@@ -21,7 +21,7 @@ const adminNavLinks: {
       // { link: 'banned-box', role: 'auditor' },
       { link: 'all-affiliates', role: 'auditor' },
       { link: 'all-corporates', role: 'auditor' },
-      // { link: 'referrals', role: 'auditor' },
+      { link: 'referrals', role: 'auditor' },
       // { link: 'ssn-info', role: 'auditor' },
     ],
     role: 'auditor',

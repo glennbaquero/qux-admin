@@ -163,6 +163,11 @@ export interface PageData {
   created_at: string;
   updated_at: string;
 }
+export interface ReferralData {
+  email: string;
+  total: string;
+  code: string;
+}
 
 export interface DMCAData {
   id: string;
@@ -333,6 +338,11 @@ export interface AffiliateCodeOrders {
   meta: ResponseMeta;
 }
 
+export interface Referrals {
+  data: ReferralData[];
+  meta: ResponseMeta;
+}
+
 export type ResponseTypes =
   | UserData[]
   | PortalData[]
@@ -352,4 +362,5 @@ export type ResponseTypes =
   | BannersData[]
   | NotificationData[]
   | StreamData[]
+  | ReferralData[]
   | AffiliateCodeOrderData[];

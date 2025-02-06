@@ -31,6 +31,56 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
   },
 ];
 
+export const REFERRAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Referrer Email',
+    key: 'referrer_email',
+  },
+  {
+    name: 'Code',
+    key: 'code',
+  },
+  {
+    name: 'Total referral',
+    key: 'total',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const SUBSCRIBER_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Subscription',
+    key: 'subscription',
+  },
+  {
+    name: 'Status',
+    key: 'status',
+  },
+  {
+    name: 'Total Days',
+    key: 'total_days',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const CORPORATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -941,6 +991,20 @@ export const dmcaRetractionTypes = [
 
 export const statisticFilters = ['day', 'monthly', 'yearly'];
 export const weightUnitTypes = ['ounces', 'pounds', 'grams'];
+export const subscriptionStatusMWare = [
+  {
+    name: 'Active',
+    key: 'Active',
+  },
+  {
+    name: 'Disabled',
+    key: 'Disabled',
+  },
+  {
+    name: 'Expired',
+    key: 'Expired',
+  },
+];
 export const quxProductTypes = [
   {
     name: 'Physical',
