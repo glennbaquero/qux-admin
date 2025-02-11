@@ -1,4 +1,5 @@
 import { Box, Table as ChakraTable, Flex, Link, TableContainer, Tbody, Td, Text, Thead, Tr } from '@chakra-ui/react';
+import Logs from '@components/Logs';
 import PageContainer from '@components/PageContainer';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
@@ -117,6 +118,8 @@ const EditOrder: FC = () => {
       ) : (
         ''
       )}
+
+      <Logs data={data?.data?.logs} />
     </PageContainer>
   );
 };
