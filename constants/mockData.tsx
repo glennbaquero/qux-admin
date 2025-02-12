@@ -468,6 +468,25 @@ export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) 
   },
 ];
 
+export const LOGS_HEADING = (): any => [
+  {
+    name: 'ENV',
+    key: 'env',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Timestamp',
+    key: 'timestamp',
+  },
+  {
+    name: 'Message',
+    key: 'message',
+  },
+];
+
 export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

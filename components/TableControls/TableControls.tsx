@@ -93,6 +93,15 @@ const TableController: FC<TableControllerProps> = ({
     });
   };
 
+  const singleDatePickerOnChange = (date): void => {
+    setStartDate(date);
+
+    setDateFilter({
+      start_date: date ? moment(date).format('YYYY-MM-DD') : '',
+      end_date: '',
+    });
+  };
+
   const [bulkValue, setBulkValue] = useState('');
   // const [filterType0, setFilterType0] = useState('');
   // const [filterType1, setFilterType1] = useState('');
@@ -304,7 +313,7 @@ const TableController: FC<TableControllerProps> = ({
 
             {name != '' && (
               <>
-                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' && name != 'Logs' ? (
                   <>
                     <Box mr="3">
                       <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
@@ -394,7 +403,21 @@ const TableController: FC<TableControllerProps> = ({
                     </Box>
                   </>
                 )}
-
+                {name === 'Logs' && (
+                  <>
+                    <Box>
+                      <DatePicker
+                        selected={startDate}
+                        onChange={singleDatePickerOnChange}
+                        startDate={startDate}
+                        maxDate={new Date()}
+                        isClearable
+                        placeholderText="Select dates"
+                        className="css-1tgr2pe css-mwvbup"
+                      />
+                    </Box>
+                  </>
+                )}
                 {name != 'All Orders' &&
                 name != 'Card Manager' &&
                 name != 'HSA And Debit Card Manager' &&
@@ -409,6 +432,7 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'All Corporates' &&
                 name != 'Referrals' &&
                 name != 'All Affiliates' &&
+                name != 'Logs' &&
                 name != 'All Stream' ? (
                   <>
                     <Box>
@@ -453,6 +477,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'Referrals' &&
                     name != 'All Affiliates' &&
                     name != 'All Image Banners' &&
+                    name != 'Logs' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>
@@ -556,6 +581,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All Corporates' &&
                     name != 'Referrals' &&
                     name != 'All Affiliates' &&
+                    name != 'Logs' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>

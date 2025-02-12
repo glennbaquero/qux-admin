@@ -108,6 +108,10 @@ const adminNavLinks: {
     link: 'setting',
     sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }, { link: 'all-wordpress-encrypted-page' }],
   },
+  {
+    link: 'logs',
+    sublist: [],
+  },
 ];
 
 export default adminNavLinks;

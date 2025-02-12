@@ -24,6 +24,7 @@ export type Pages =
   | 'reported-user'
   | 'portal-manager'
   | 'all-portals'
+  | 'logs'
   | 'reported-portals'
   | 'banned-portals'
   | 'merchant-manager'

@@ -26,9 +26,10 @@ type TableProps = {
   actions?: (id: string) => ReactElement;
   checkedAll?: boolean;
   setIdHandler: any;
+  textAlign?: any;
 };
 
-const Table: FC<TableProps> = ({ heading, data, actions, checkedAll, setIdHandler }) => {
+const Table: FC<TableProps> = ({ heading, data, actions, checkedAll, setIdHandler, textAlign = 'center' }) => {
   const keys = heading.map((head) => head.key);
   const [selectedValue, setSelectedValue]: any[] = useState();
 
@@ -99,7 +100,7 @@ const Table: FC<TableProps> = ({ heading, data, actions, checkedAll, setIdHandle
                             : 'orange'
                           : 'white'
                       }
-                      textAlign="center"
+                      textAlign={textAlign}
                     >
                       {item[key] || (['actions', 'check_box'].includes(key) ? '' : '-')}
                       {key === 'actions' && actions?.(item['id'])}

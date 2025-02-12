@@ -27,6 +27,12 @@ export interface UserData {
   created_at: string;
   updated_at: string;
 }
+export interface LogsData {
+  message: string;
+  timestamp: string;
+  env: string;
+  type: string;
+}
 
 export interface PortalData {
   id: string;
@@ -246,7 +252,10 @@ export interface Users {
   data: UserData[];
   meta: ResponseMeta;
 }
-
+export interface Logs {
+  data: LogsData[];
+  meta: ResponseMeta;
+}
 export interface Portals {
   data: PortalData[];
   meta: ResponseMeta;
@@ -363,4 +372,5 @@ export type ResponseTypes =
   | NotificationData[]
   | StreamData[]
   | ReferralData[]
+  | LogsData[]
   | AffiliateCodeOrderData[];
