@@ -72,6 +72,7 @@ import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeLis
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
+import Logs from '@components/NavLists/Logs/Logs';
 import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
@@ -121,6 +122,7 @@ const Navigation: FC = () => {
     'merchant-manager': <AllStores />,
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
+    logs: <Logs />,
     'edit-wordpress-encrypted-page': <EditWordpressEncryptedPage />,
     'edit-affiliate': <EditAffiliate />,
     'edit-gift-card': <EditGiftCard />,

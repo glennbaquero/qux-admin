@@ -31,6 +31,29 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
   },
 ];
 
+export const REFERRAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Referrer Email',
+    key: 'email',
+  },
+  {
+    name: 'Code',
+    key: 'code',
+  },
+  {
+    name: 'Total referral',
+    key: 'total',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const SUBSCRIBER_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -442,6 +465,25 @@ export const CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) 
   {
     name: 'Action',
     key: 'actions',
+  },
+];
+
+export const LOGS_HEADING = (): any => [
+  {
+    name: 'ENV',
+    key: 'env',
+  },
+  {
+    name: 'Type',
+    key: 'type',
+  },
+  {
+    name: 'Timestamp',
+    key: 'timestamp',
+  },
+  {
+    name: 'Message',
+    key: 'message',
   },
 ];
 

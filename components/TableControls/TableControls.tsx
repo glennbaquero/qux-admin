@@ -93,6 +93,15 @@ const TableController: FC<TableControllerProps> = ({
     });
   };
 
+  const singleDatePickerOnChange = (date): void => {
+    setStartDate(date);
+
+    setDateFilter({
+      start_date: date ? moment(date).format('YYYY-MM-DD') : '',
+      end_date: '',
+    });
+  };
+
   const [bulkValue, setBulkValue] = useState('');
   // const [filterType0, setFilterType0] = useState('');
   // const [filterType1, setFilterType1] = useState('');
@@ -213,23 +222,6 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
-  const { mutate: exportSubscribersMutation, isLoading: isxLoading } = useMutation(
-    () =>
-      axios.get(
-        `${STAGING_URL}/${exportUrl}?subscription_type=${filterType0}&subscription_status=${filterType1}&ids=[${ids}]`,
-        options
-      ),
-    {
-      onSuccess: (data) => {
-        toast('Exporting data, please wait!');
-        window.open(data.data?.data?.url, '_blank');
-      },
-      onError: ({ response }: any) => {
-        toast(response?.data?.message, { status: 'error' });
-      },
-    }
-  );
-
   const { mutate: bulkUpdateOrderTestData } = useMutation(
     () => axios.post(`${STAGING_URL}/admin/orders/test-data`, { ids: ids }, options),
     {
@@ -321,7 +313,7 @@ const TableController: FC<TableControllerProps> = ({
 
             {name != '' && (
               <>
-                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' ? (
+                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' && name != 'Logs' ? (
                   <>
                     <Box mr="3">
                       <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
@@ -370,55 +362,65 @@ const TableController: FC<TableControllerProps> = ({
                     </Box>
                   </>
                 )}
-                {name === 'All ACH' ||
-                  (name.includes('All Subscribers') && (
-                    <>
-                      {/* {name != 'All Subscribers' && ( */}
-                      <Box>
-                        <Select
-                          fontWeight={500}
-                          fontSize="14px"
-                          lineHeight="1rem"
-                          placeholder="Filter by status"
-                          bg="white"
-                          color="black"
-                          mr="3rem"
-                          onChange={(e): void => setFilterType1(e.target.value)}
-                        >
-                          {filterOptions1?.map((option) => (
-                            <>
-                              <option value={option.key}>{option.name}</option>
-                            </>
-                          ))}
-                        </Select>
-                      </Box>
-                      {/* )} */}
+                {name === 'All ACH' && (
+                  <>
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by status"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType1(e.target.value)}
+                      >
+                        {filterOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
 
-                      <Box>
-                        <Select
-                          fontWeight={500}
-                          fontSize="14px"
-                          lineHeight="1rem"
-                          placeholder="Filter by type"
-                          bg="white"
-                          color="black"
-                          mr="3rem"
-                          onChange={(e): void => setFilterType0(e.target.value)}
-                        >
-                          {selectOptions1?.map((option) => (
-                            <>
-                              <option value={option.key}>{option.name}</option>
-                            </>
-                          ))}
-                        </Select>
-                      </Box>
-                    </>
-                  ))}
-
+                    <Box>
+                      <Select
+                        fontWeight={500}
+                        fontSize="14px"
+                        lineHeight="1rem"
+                        placeholder="Filter by type"
+                        bg="white"
+                        color="black"
+                        mr="3rem"
+                        onChange={(e): void => setFilterType0(e.target.value)}
+                      >
+                        {selectOptions1?.map((option) => (
+                          <>
+                            <option value={option.key}>{option.name}</option>
+                          </>
+                        ))}
+                      </Select>
+                    </Box>
+                  </>
+                )}
+                {name === 'Logs' && (
+                  <>
+                    <Box>
+                      <DatePicker
+                        selected={startDate}
+                        onChange={singleDatePickerOnChange}
+                        startDate={startDate}
+                        maxDate={new Date()}
+                        isClearable
+                        placeholderText="Select dates"
+                        className="css-1tgr2pe css-mwvbup"
+                      />
+                    </Box>
+                  </>
+                )}
                 {name != 'All Orders' &&
                 name != 'Card Manager' &&
                 name != 'HSA And Debit Card Manager' &&
-                name != 'All Subscribers' &&
                 name != 'Reported Products' &&
                 name != 'All Orders from QuxBox' &&
                 name != 'All Qux Products' &&
@@ -427,6 +429,10 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'All Store Categories' &&
                 name != 'All Biller Categories' &&
                 name != 'All Image Banners' &&
+                name != 'All Corporates' &&
+                name != 'Referrals' &&
+                name != 'All Affiliates' &&
+                name != 'Logs' &&
                 name != 'All Stream' ? (
                   <>
                     <Box>
@@ -460,7 +466,6 @@ const TableController: FC<TableControllerProps> = ({
                   <>
                     {name != 'Card Manager' &&
                     name != 'HSA And Debit Card Manager' &&
-                    !name.includes('All Subscribers') &&
                     name != 'Reported Products' &&
                     name != 'All Orders from QuxBox' &&
                     name != 'All Qux Products' &&
@@ -468,7 +473,11 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All DMCA' &&
                     name != 'All Store Categories' &&
                     name != 'All Biller Categories' &&
+                    name != 'All Corporates' &&
+                    name != 'Referrals' &&
+                    name != 'All Affiliates' &&
                     name != 'All Image Banners' &&
+                    name != 'Logs' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>
@@ -562,7 +571,6 @@ const TableController: FC<TableControllerProps> = ({
 
                     {name != 'HSA And Debit Card Manager' &&
                     name != 'Reported Products' &&
-                    !name.includes('All Subscribers') &&
                     name != 'All Orders from QuxBox' &&
                     name != 'All Qux Products' &&
                     !name.includes('All Affiliates Code') &&
@@ -570,6 +578,10 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All Store Categories' &&
                     name != 'All Biller Categories' &&
                     name != 'All Image Banners' &&
+                    name != 'All Corporates' &&
+                    name != 'Referrals' &&
+                    name != 'All Affiliates' &&
+                    name != 'Logs' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>
@@ -624,11 +636,6 @@ const TableController: FC<TableControllerProps> = ({
             )}
             {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()} isLoading={isLoading}>
-                Export
-              </Button>
-            )}
-            {name.includes('All Subscribers') && (
-              <Button variant="add" onClick={(): void => exportSubscribersMutation()} isLoading={isxLoading}>
                 Export
               </Button>
             )}

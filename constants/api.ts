@@ -10,6 +10,7 @@ import {
   BillerCategories,
   Cards,
   DMCA,
+  Logs,
   Merchant,
   Notifications,
   Orders,
@@ -44,6 +45,9 @@ export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<U
     `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_LOGS = async ({ queryKey }: QueryFunctionContext): Promise<Logs> =>
+  await getData<Logs>(`admin/logs?date=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_SUBSCRIBERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(

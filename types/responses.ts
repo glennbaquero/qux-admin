@@ -27,6 +27,12 @@ export interface UserData {
   created_at: string;
   updated_at: string;
 }
+export interface LogsData {
+  message: string;
+  timestamp: string;
+  env: string;
+  type: string;
+}
 
 export interface PortalData {
   id: string;
@@ -163,6 +169,11 @@ export interface PageData {
   created_at: string;
   updated_at: string;
 }
+export interface ReferralData {
+  email: string;
+  total: string;
+  code: string;
+}
 
 export interface DMCAData {
   id: string;
@@ -242,7 +253,10 @@ export interface Users {
   meta: ResponseMeta;
   status: any;
 }
-
+export interface Logs {
+  data: LogsData[];
+  meta: ResponseMeta;
+}
 export interface Portals {
   data: PortalData[];
   meta: ResponseMeta;
@@ -353,4 +367,5 @@ export type ResponseTypes =
   | BannersData[]
   | NotificationData[]
   | StreamData[]
+  | LogsData[]
   | AffiliateCodeOrderData[];

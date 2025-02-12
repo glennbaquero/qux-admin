@@ -92,6 +92,7 @@ export type Pages =
   | 'qux-pay-plugin'
   | 'setting'
   | 'subscribers'
+  | 'logs'
   | 'legal-notes';
 
 type UseNavigationProps = {
