@@ -47,7 +47,7 @@ const RemoteEvents: FC = () => {
         refetch={refetch}
         selectOptions={[]}
       />
-      <Table heading={REMOTE_EVENT_HEADING()} data={data?.data ?? []} setIdHandler={setIdHandler} textAlign="left" />
+      <Table heading={REMOTE_EVENT_HEADING()} data={data?.data ?? []} setIdHandler={setIdHandler} />
     </PageContainer>
   );
 };
