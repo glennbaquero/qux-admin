@@ -33,7 +33,10 @@ export interface LogsData {
   env: string;
   type: string;
 }
-
+export interface RemoteEventData {
+  key: string;
+  event: string;
+}
 export interface PortalData {
   id: string;
   portal_name: string;
@@ -351,6 +354,10 @@ export interface Referrals {
   data: ReferralData[];
   meta: ResponseMeta;
 }
+export interface RemoteEvents {
+  data: RemoteEventData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -373,4 +380,5 @@ export type ResponseTypes =
   | StreamData[]
   | ReferralData[]
   | LogsData[]
+  | RemoteEventData[]
   | AffiliateCodeOrderData[];
