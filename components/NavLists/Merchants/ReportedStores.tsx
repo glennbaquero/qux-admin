@@ -63,6 +63,8 @@ const ReportedStores: FC = () => {
         onLastPage={(): void => setPage(data?.meta.last_page)}
         onFirstPage={(): void => setPage(1)}
         refetch={refetch}
+        deleteUrl="admin/store/bulk/delete"
+        banUrl="admin/store/bulk/ban"
         selectOptions={[
           {
             key: 'delete',
