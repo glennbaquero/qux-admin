@@ -313,7 +313,10 @@ const TableController: FC<TableControllerProps> = ({
 
             {name != '' && (
               <>
-                {name != 'Card Manager' && name != 'HSA And Debit Card Manager' && name != 'Logs' ? (
+                {name != 'Card Manager' &&
+                name != 'HSA And Debit Card Manager' &&
+                name != 'Logs' &&
+                name != 'Remote Event' ? (
                   <>
                     <Box mr="3">
                       <InputGroup bg="#a3a3a3" borderRadius="10px" border="transparent">
@@ -433,6 +436,7 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'Referrals' &&
                 name != 'All Affiliates' &&
                 name != 'Logs' &&
+                name != 'Remote Event' &&
                 name != 'All Stream' ? (
                   <>
                     <Box>
@@ -478,6 +482,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All Affiliates' &&
                     name != 'All Image Banners' &&
                     name != 'Logs' &&
+                    name != 'Remote Event' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>
@@ -582,6 +587,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'Referrals' &&
                     name != 'All Affiliates' &&
                     name != 'Logs' &&
+                    name != 'Remote Event' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>

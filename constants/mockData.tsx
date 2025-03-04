@@ -491,6 +491,17 @@ export const LOGS_HEADING = (): any => [
   },
 ];
 
+export const REMOTE_EVENT_HEADING = (): any => [
+  {
+    name: 'Key',
+    key: 'key',
+  },
+  {
+    name: 'Event',
+    key: 'event',
+  },
+];
+
 export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

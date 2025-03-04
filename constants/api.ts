@@ -16,6 +16,8 @@ import {
   Orders,
   Portals,
   Products,
+  Referrals,
+  RemoteEvents,
   StoreCategories,
   Streams,
   Users,
@@ -54,12 +56,17 @@ export const FETCH_SUBSCRIBERS = async ({ queryKey }: QueryFunctionContext): Pro
     `admin/users/subscribers?search=${queryKey[1]}&page=${queryKey[2]}&subscription_type=${queryKey[3]}&subscription_status=${queryKey[4]}`,
     localStorage.QUX_USER_TOKEN
   );
+export const FETCH_REMOTE_EVENTS = async ({ queryKey }: QueryFunctionContext): Promise<RemoteEvents> =>
+  await getData<RemoteEvents>(`admin/remote-events?page=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(
     `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_REFERRAL_CODES = async ({ queryKey }: QueryFunctionContext): Promise<Referrals> =>
+  await getData<Referrals>(`admin/referrals?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(
@@ -174,6 +181,9 @@ export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promi
     `admin/token-withdraw/list?search=${queryKey[1]}&page=${queryKey[2]}&status=${queryKey[3]}`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_REFERRAL_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/referrals/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/orders/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

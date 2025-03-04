@@ -1,0 +1,55 @@
+import PageContainer from '@components/PageContainer';
+import Table from '@components/Table';
+import TableControls from '@components/TableControls';
+import useIdsList from '@store/useIdsList';
+import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
+import { FETCH_REMOTE_EVENTS } from 'constants/api';
+import { REMOTE_EVENT_HEADING } from 'constants/mockData';
+import { FC, useEffect } from 'react';
+import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+
+const RemoteEvents: FC = () => {
+  const setIds = useIdsList((e) => e.setIds);
+
+  const currentNav = useNavigation((e) => e.page);
+
+  const { setSearchText, page, setPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
+    setSearchText: e.setSearchText,
+  }));
+
+  useEffect(() => {
+    if (currentNav === 'remote-events') {
+      setPage(1);
+      setSearchText('');
+    }
+  }, [currentNav, setPage]);
+
+  const { data, refetch } = useQuery(['remote-events', page], FETCH_REMOTE_EVENTS, errorHandler);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  return (
+    <PageContainer>
+      <TableControls
+        name="Remote Event"
+        currentPage={data?.meta.current_page}
+        lastPage={data?.meta.last_page}
+        onNext={(): void => setPage(page + 1)}
+        onPrev={(): void => setPage(page - 1)}
+        onLastPage={(): void => setPage(data?.meta.last_page)}
+        onFirstPage={(): void => setPage(1)}
+        refetch={refetch}
+        selectOptions={[]}
+      />
+      <Table heading={REMOTE_EVENT_HEADING()} data={data?.data ?? []} setIdHandler={setIdHandler} />
+    </PageContainer>
+  );
+};
+
+export default RemoteEvents;

@@ -36,7 +36,6 @@ import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
 import Subscribers from '@components/NavLists/Users/TVMSSubscribers';
-import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
 import WebStoreAllOrders from '@components/NavLists/WebStoreOrders/WebStoreAllOrders';
 import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
@@ -62,6 +61,7 @@ import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
+import EditReferral from '@components/EditReferral/EditReferral';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditStream from '@components/EditStream';
@@ -78,6 +78,8 @@ import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AllProducts from '@components/NavLists/Products/AllProducts';
+import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
+import RemoteEvents from '@components/NavLists/RemoteEvents/RemoteEvents';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
@@ -89,8 +91,8 @@ const Navigation: FC = () => {
   const currentNav = useNavigation((nav) => nav.page);
 
   const screen = {
-    'admin-page': <UserAccountManger />,
-    'user-account-manager': <AllUsers />,
+    'admin-page': <AllProducts />,
+    'user-account-manager': <Referrals />,
     'add-new-user': <AddNewUser />,
     'add-biller-category': <AddBillerCategory />,
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
@@ -103,6 +105,7 @@ const Navigation: FC = () => {
     'all-affiliates': <AllAffiliates />,
     'all-corporates': <AllCorporates />,
     'edit-order': <EditOrder />,
+    'view-referral': <EditReferral />,
     'edit-stream': <EditStream />,
     'show-notification': <EditNotification />,
     'edit-banner': <EditImageBanner />,
@@ -117,12 +120,13 @@ const Navigation: FC = () => {
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
     'all-portals': <AllPortals />,
+    'remote-events': <RemoteEvents />,
+    logs: <Logs />,
     'reported-portals': <ReportedPortals />,
     'banned-portals': <BannedPortals />,
     'merchant-manager': <AllStores />,
     'advertising-manager': <AllAds />,
     'edit-user': <EditUser />,
-    logs: <Logs />,
     'edit-wordpress-encrypted-page': <EditWordpressEncryptedPage />,
     'edit-affiliate': <EditAffiliate />,
     'edit-gift-card': <EditGiftCard />,
@@ -166,6 +170,7 @@ const Navigation: FC = () => {
     'dmca-edit': <EditDMCA />,
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
+    referrals: <Referrals />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
     products: <AllProducts />,

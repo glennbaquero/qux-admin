@@ -13,23 +13,24 @@ const adminNavLinks: {
   role?: any;
 }[] = [
   {
-    link: 'user-account-manager',
+    link: 'referrals',
     sublist: [
-      { link: 'all-users', role: 'auditor' },
-      { link: 'add-new-user', role: 'auditor' },
-      { link: 'reported-user', role: 'auditor' },
-      { link: 'banned-box', role: 'auditor' },
-      { link: 'all-affiliates', role: 'auditor' },
-      { link: 'all-corporates', role: 'auditor' },
-      { link: 'ssn-info', role: 'auditor' },
+      // { link: 'all-users', role: 'auditor' },
+      // { link: 'add-new-user', role: 'auditor' },
+      // { link: 'reported-user', role: 'auditor' },
+      // { link: 'banned-box', role: 'auditor' },
+      // { link: 'all-affiliates', role: 'auditor' },
+      // { link: 'all-corporates', role: 'auditor' },
+      // { link: 'referrals', role: 'auditor' },
+      // { link: 'ssn-info', role: 'auditor' },
     ],
     role: 'auditor',
   },
-  {
-    link: 'merchant-orders',
-    sublist: [{ link: 'all-orders', role: 'auditor' }],
-    role: 'auditor',
-  },
+  // {
+  //   link: 'merchant-orders',
+  //   sublist: [{ link: 'all-orders', role: 'auditor' }],
+  //   role: 'auditor',
+  // },
   {
     link: 'all-streams',
     sublist: [],
@@ -56,24 +57,19 @@ const adminNavLinks: {
     link: 'advertising-manager',
     sublist: [{ link: 'all-ads' }, { link: 'reported-ads' }, { link: 'banned-ads' }],
   },
-  {
-    link: 'qux-token-manager',
-    sublist: [
-      { link: 'all-ach', role: 'accountant' },
-      { link: 'all-token-transactions', role: 'accountant' },
-      { link: 'card-manager', role: 'accountant' },
-      { link: 'h-s-a-and-debit-card', role: 'accountant' },
-    ],
-    role: 'investor',
-  },
+  // {
+  //   link: 'qux-token-manager',
+  //   sublist: [
+  //     { link: 'all-ach', role: 'accountant' },
+  //     { link: 'all-token-transactions', role: 'accountant' },
+  //     { link: 'card-manager', role: 'accountant' },
+  //     { link: 'h-s-a-and-debit-card', role: 'accountant' },
+  //   ],
+  //   role: 'investor',
+  // },
   {
     link: 'qux-webstore',
-    sublist: [
-      { link: 'orders', role: 'accountant' },
-      { link: 'products' },
-      { link: 'affiliates' },
-      { link: 'subscribers' },
-    ],
+    sublist: [{ link: 'products' }, { link: 'affiliates' }],
     role: 'accountant',
   },
   // {
@@ -112,6 +108,10 @@ const adminNavLinks: {
     link: 'setting',
     sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }, { link: 'all-wordpress-encrypted-page' }],
   },
+  // {
+  //   link: 'remote-events',
+  //   sublist: [],
+  // },
   {
     link: 'logs',
     sublist: [],
