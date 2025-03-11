@@ -34,27 +34,6 @@ const PersonalInfo: FC<{ data?: UserInfoProps }> = ({ data }) => {
     <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
       <Stack m="30px">
         <Box>
-          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
-            Name
-          </Text>
-          <FormContainer label="First Name">
-            <Controller
-              control={control}
-              name="firstname"
-              render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value ?? data?.firstname} onChange={onChange} onBlur={onBlur} />
-              )}
-            />
-          </FormContainer>
-          <FormContainer label="Last Name">
-            <Controller
-              control={control}
-              name="lastname"
-              render={({ field: { onChange, onBlur, value } }): ReactElement => (
-                <TextField type="text" value={value ?? data?.lastname} onChange={onChange} onBlur={onBlur} />
-              )}
-            />
-          </FormContainer>
           <Box mb="30px">
             <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mt="40px">
               Contact Information
