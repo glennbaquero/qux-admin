@@ -171,6 +171,7 @@ const Navigation: FC = () => {
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
     referrals: <Referrals />,
+    'affiliates-referrals': <Referrals />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
     products: <AllProducts />,
