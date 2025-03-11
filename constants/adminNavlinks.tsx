@@ -13,7 +13,7 @@ const adminNavLinks: {
   role?: any;
 }[] = [
   {
-    link: 'referrals',
+    link: 'affiliates-referrals',
     sublist: [
       // { link: 'all-users', role: 'auditor' },
       // { link: 'add-new-user', role: 'auditor' },
@@ -21,7 +21,7 @@ const adminNavLinks: {
       // { link: 'banned-box', role: 'auditor' },
       { link: 'all-affiliates', role: 'auditor' },
       // { link: 'all-corporates', role: 'auditor' },
-      // { link: 'referrals', role: 'auditor' },
+      { link: 'referrals', role: 'auditor' },
       // { link: 'ssn-info', role: 'auditor' },
     ],
     role: 'auditor',

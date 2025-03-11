@@ -74,6 +74,7 @@ export type Pages =
   | 'home-edit'
   | 'all-ach'
   | 'referrals'
+  | 'affiliates-referrals'
   | 'card-manager'
   | 'h-s-a-and-debit-card'
   | 'add-gift-card'
