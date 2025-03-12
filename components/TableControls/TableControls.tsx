@@ -574,6 +574,31 @@ const TableController: FC<TableControllerProps> = ({
                       ''
                     )}
 
+                    {name === 'Remote Event' ? (
+                      <>
+                        <Box>
+                          <Select
+                            fontWeight={500}
+                            fontSize="14px"
+                            lineHeight="1rem"
+                            placeholder="Filter by box"
+                            bg="white"
+                            color="black"
+                            mr="3rem"
+                            onChange={(e): void => setFilterType2(e.target.value)}
+                          >
+                            {filterOptions1?.map((option) => (
+                              <>
+                                <option value={option.key}>{option.name}</option>
+                              </>
+                            ))}
+                          </Select>
+                        </Box>
+                      </>
+                    ) : (
+                      ''
+                    )}
+
                     {name != 'HSA And Debit Card Manager' &&
                     name != 'Reported Products' &&
                     name != 'All Orders from QuxBox' &&
