@@ -108,10 +108,10 @@ const adminNavLinks: {
     link: 'setting',
     sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }, { link: 'all-wordpress-encrypted-page' }],
   },
-  // {
-  //   link: 'remote-events',
-  //   sublist: [],
-  // },
+  {
+    link: 'remote-events',
+    sublist: [],
+  },
   {
     link: 'logs',
     sublist: [],

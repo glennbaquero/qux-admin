@@ -59,6 +59,9 @@ export const FETCH_SUBSCRIBERS = async ({ queryKey }: QueryFunctionContext): Pro
 export const FETCH_REMOTE_EVENTS = async ({ queryKey }: QueryFunctionContext): Promise<RemoteEvents> =>
   await getData<RemoteEvents>(`admin/remote-events?page=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_BOX_LIST_EVENT = async ({}: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/remote-events/boxes`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(
     `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`,

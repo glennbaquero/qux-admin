@@ -36,6 +36,7 @@ export interface LogsData {
 export interface RemoteEventData {
   key: string;
   event: string;
+  events: any;
 }
 export interface PortalData {
   id: string;

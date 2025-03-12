@@ -4,7 +4,7 @@ import TableControls from '@components/TableControls';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import { FETCH_REMOTE_EVENTS } from 'constants/api';
+import { FETCH_BOX_LIST_EVENT, FETCH_REMOTE_EVENTS } from 'constants/api';
 import { REMOTE_EVENT_HEADING } from 'constants/mockData';
 import { FC, useEffect } from 'react';
 import { useQuery } from 'react-query';
@@ -30,6 +30,8 @@ const RemoteEvents: FC = () => {
   }, [currentNav, setPage]);
 
   const { data, refetch } = useQuery(['remote-events', page], FETCH_REMOTE_EVENTS, errorHandler);
+  const { data: boxes } = useQuery(['box-list', page], FETCH_BOX_LIST_EVENT, errorHandler);
+
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
   };
@@ -45,7 +47,7 @@ const RemoteEvents: FC = () => {
         onLastPage={(): void => setPage(data?.meta.last_page)}
         onFirstPage={(): void => setPage(1)}
         refetch={refetch}
-        selectOptions={[]}
+        selectOptions={boxes?.box}
       />
       <Table heading={REMOTE_EVENT_HEADING()} data={data?.data ?? []} setIdHandler={setIdHandler} />
     </PageContainer>
