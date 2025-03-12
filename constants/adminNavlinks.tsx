@@ -13,14 +13,14 @@ const adminNavLinks: {
   role?: any;
 }[] = [
   {
-    link: 'user-account-manager',
+    link: 'affiliates-referrals',
     sublist: [
       // { link: 'all-users', role: 'auditor' },
       // { link: 'add-new-user', role: 'auditor' },
       // { link: 'reported-user', role: 'auditor' },
       // { link: 'banned-box', role: 'auditor' },
       { link: 'all-affiliates', role: 'auditor' },
-      { link: 'all-corporates', role: 'auditor' },
+      // { link: 'all-corporates', role: 'auditor' },
       { link: 'referrals', role: 'auditor' },
       // { link: 'ssn-info', role: 'auditor' },
     ],
@@ -108,10 +108,10 @@ const adminNavLinks: {
     link: 'setting',
     sublist: [{ link: 'qux-pay-plugin' }, { link: 'legal-notes' }, { link: 'all-wordpress-encrypted-page' }],
   },
-  {
-    link: 'remote-events',
-    sublist: [],
-  },
+  // {
+  //   link: 'remote-events',
+  //   sublist: [],
+  // },
   {
     link: 'logs',
     sublist: [],

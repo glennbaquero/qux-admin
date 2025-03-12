@@ -51,6 +51,11 @@ export const FETCH_USERS = async ({ queryKey }: QueryFunctionContext): Promise<U
 export const FETCH_LOGS = async ({ queryKey }: QueryFunctionContext): Promise<Logs> =>
   await getData<Logs>(`admin/logs?date=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_SUBSCRIBERS = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
+  await getData<Users>(
+    `admin/users/subscribers?search=${queryKey[1]}&page=${queryKey[2]}&subscription_type=${queryKey[3]}&subscription_status=${queryKey[4]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 export const FETCH_REMOTE_EVENTS = async ({ queryKey }: QueryFunctionContext): Promise<RemoteEvents> =>
   await getData<RemoteEvents>(`admin/remote-events?page=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
@@ -344,6 +349,10 @@ export const FETCH_SSN_ID = async ({ queryKey }: QueryFunctionContext): Promise<
 
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/dmca/selections', localStorage.QUX_USER_TOKEN);
+
+export const FETCH_PACKAGE_SELECTION = async (): Promise<any> =>
+  await getData<any>('admin/packages-subscriptions', localStorage.QUX_USER_TOKEN);
+
 export const FETCH_PRODUCTSTORECATEGORY_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/selections', localStorage.QUX_USER_TOKEN);
 export const FETCH_USER_SELECTIONS = async (): Promise<any> =>

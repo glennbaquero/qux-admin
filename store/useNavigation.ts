@@ -74,6 +74,7 @@ export type Pages =
   | 'home-edit'
   | 'all-ach'
   | 'referrals'
+  | 'affiliates-referrals'
   | 'card-manager'
   | 'h-s-a-and-debit-card'
   | 'add-gift-card'
@@ -95,6 +96,8 @@ export type Pages =
   | 'edit-hsa-card'
   | 'qux-pay-plugin'
   | 'setting'
+  | 'subscribers'
+  | 'logs'
   | 'legal-notes';
 
 type UseNavigationProps = {

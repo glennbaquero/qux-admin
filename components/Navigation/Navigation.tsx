@@ -35,7 +35,7 @@ import AllCorporates from '@components/NavLists/Users/AllCorporates';
 import AllUsers from '@components/NavLists/Users/AllUsers';
 import BannedBox from '@components/NavLists/Users/BannedBox';
 import ReportedUser from '@components/NavLists/Users/ReportedUser';
-import UserAccountManger from '@components/NavLists/Users/UserAccountManger';
+import Subscribers from '@components/NavLists/Users/TVMSSubscribers';
 import WebStoreAllOrders from '@components/NavLists/WebStoreOrders/WebStoreAllOrders';
 import AllWithdraws from '@components/NavLists/WithdrawToken/AllWithdraw';
 import useNavigation from '@store/useNavigation';
@@ -91,8 +91,8 @@ const Navigation: FC = () => {
   const currentNav = useNavigation((nav) => nav.page);
 
   const screen = {
-    'admin-page': <UserAccountManger />,
-    'user-account-manager': <AllUsers />,
+    'admin-page': <AllProducts />,
+    'user-account-manager': <Referrals />,
     'add-new-user': <AddNewUser />,
     'add-biller-category': <AddBillerCategory />,
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
@@ -171,6 +171,7 @@ const Navigation: FC = () => {
     'ads-edit': <EditAds />,
     'all-ach': <AllAchFiles />,
     referrals: <Referrals />,
+    'affiliates-referrals': <Referrals />,
     'ach-edit': <EditACHFile />,
     setting: <Setting />,
     products: <AllProducts />,
@@ -186,6 +187,7 @@ const Navigation: FC = () => {
     'h-s-a-and-debit-card': <HSACardList />,
     'qux-pay-plugin': <QuxPayPlugin />,
     'legal-notes': <Note />,
+    subscribers: <Subscribers />,
   };
   return screen[currentNav];
 };

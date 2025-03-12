@@ -254,6 +254,11 @@ export interface NotificationData {
 export interface Users {
   data: UserData[];
   meta: ResponseMeta;
+  status: any;
+}
+export interface Logs {
+  data: LogsData[];
+  meta: ResponseMeta;
 }
 export interface Logs {
   data: LogsData[];

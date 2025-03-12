@@ -380,6 +380,10 @@ export const WEBSTORE_ORDERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInput
     key: 'fullname',
   },
   {
+    name: 'Email',
+    key: 'email',
+  },
+  {
     name: 'Reference #',
     key: 'reference_number',
   },
