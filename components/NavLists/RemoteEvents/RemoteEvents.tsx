@@ -31,7 +31,7 @@ const RemoteEvents: FC = () => {
 
   const [filterType2, setFilterType2] = useState('all');
 
-  const { data, refetch } = useQuery(['remote-events', page], FETCH_REMOTE_EVENTS, errorHandler);
+  const { data, refetch } = useQuery(['remote-events', page, filterType2], FETCH_REMOTE_EVENTS, errorHandler);
   const { data: boxes } = useQuery(['box-list', page], FETCH_BOX_LIST_EVENT, errorHandler);
 
   const setIdHandler = (ids): void => {
