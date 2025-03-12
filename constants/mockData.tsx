@@ -493,8 +493,16 @@ export const LOGS_HEADING = (): any => [
 
 export const REMOTE_EVENT_HEADING = (): any => [
   {
+    name: 'User',
+    key: 'user',
+  },
+  {
     name: 'Key',
     key: 'key',
+  },
+  {
+    name: 'Location',
+    key: 'location',
   },
   {
     name: 'Event',
