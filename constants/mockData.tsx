@@ -510,6 +510,21 @@ export const REMOTE_EVENT_HEADING = (): any => [
   },
 ];
 
+export const AGREEMENT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const HSADEBIT_CARDS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,

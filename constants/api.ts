@@ -6,6 +6,7 @@ import {
   Ads,
   AffiliateCodeOrders,
   Affiliates,
+  Agreements,
   Banners,
   BillerCategories,
   Cards,
@@ -61,6 +62,9 @@ export const FETCH_REMOTE_EVENTS = async ({ queryKey }: QueryFunctionContext): P
     `admin/remote-events?page=${queryKey[1]}&key=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
+
+export const FETCH_AGREEMENTS = async ({ queryKey }: QueryFunctionContext): Promise<Agreements> =>
+  await getData<Agreements>(`admin/agreements?page=${queryKey[0]}&search=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_BOX_LIST_EVENT = async ({}: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/remote-events/boxes`, localStorage.QUX_USER_TOKEN);
@@ -202,6 +206,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_AGREEMENT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/agreements/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_BILLER_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/biller-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

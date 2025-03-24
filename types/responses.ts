@@ -33,6 +33,11 @@ export interface LogsData {
   env: string;
   type: string;
 }
+export interface AgreementData {
+  name: string;
+  content: string;
+  id: string;
+}
 export interface RemoteEventData {
   key: string;
   event: string;
@@ -355,6 +360,10 @@ export interface AffiliateCodeOrders {
   data: AffiliateCodeOrderData[];
   meta: ResponseMeta;
 }
+export interface Agreements {
+  data: AgreementData[];
+  meta: ResponseMeta;
+}
 
 export interface Referrals {
   data: ReferralData[];
@@ -387,4 +396,5 @@ export type ResponseTypes =
   | ReferralData[]
   | LogsData[]
   | RemoteEventData[]
+  | AgreementData[]
   | AffiliateCodeOrderData[];

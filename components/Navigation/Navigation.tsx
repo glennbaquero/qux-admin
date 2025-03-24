@@ -42,6 +42,7 @@ import useNavigation from '@store/useNavigation';
 
 import EditQuxProduct from '@components/EditQuxProducts/EditQuxProduct';
 
+import AddAgreement from '@components/AddAgreement';
 import AddBillerCategory from '@components/AddBillerCategory';
 import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
@@ -53,6 +54,7 @@ import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
 import AddWordpressEncryptedPage from '@components/AddWordpressEncryptedPage/AddWordpressEncryptedPage';
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
+import EditAgreement from '@components/EditAgreement';
 import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
@@ -69,6 +71,7 @@ import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
+import AgreementList from '@components/NavLists/Agreements/AgreementList';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -94,6 +97,7 @@ const Navigation: FC = () => {
     'admin-page': <AllProducts />,
     'user-account-manager': <Referrals />,
     'add-new-user': <AddNewUser />,
+    'add-agreement': <AddAgreement />,
     'add-biller-category': <AddBillerCategory />,
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
@@ -138,6 +142,7 @@ const Navigation: FC = () => {
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
+    'edit-agreement': <EditAgreement />,
     'edit-main-category': <EditMainCategory />,
     'edit-biller-category': <EditBillerCategory />,
     'edit-category': <EditCategory />,
@@ -146,6 +151,7 @@ const Navigation: FC = () => {
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
+    'all-agreements': <AgreementList />,
     'all-wordpress-encrypted-page': <WordpressEncryptedPages />,
     'reported-ads': <ReportedAds />,
     'banned-ads': <BannedAds />,
