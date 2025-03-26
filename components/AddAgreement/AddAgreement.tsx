@@ -32,6 +32,7 @@ const AddAgreement: FC = () => {
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
     formData.append('name', val.name ?? '');
+    formData.append('version', val.version ?? '');
     formData.append('content', editorState ?? '');
     mutate(formData as any);
   };

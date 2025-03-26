@@ -45,6 +45,16 @@ const AgreementInfo: FC<{ data?: any }> = ({ data }) => {
             />
           </FormContainer>
 
+          <FormContainer label="Version">
+            <Controller
+              control={control}
+              name="version"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.version} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
           <FormContainer label="Content">
             <Controller
               control={control}

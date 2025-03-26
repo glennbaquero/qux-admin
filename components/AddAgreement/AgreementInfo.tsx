@@ -33,6 +33,16 @@ const AgreementInfo: FC<{ setEditorState }> = ({ setEditorState }) => {
             />
           </FormContainer>
 
+          <FormContainer label="Version">
+            <Controller
+              control={control}
+              name="version"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
           <FormContainer label="Content">
             <Editor
               toolbarClassName="toolbarClassName"

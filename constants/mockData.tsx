@@ -520,6 +520,10 @@ export const AGREEMENT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'name',
   },
   {
+    name: 'Version',
+    key: 'version',
+  },
+  {
     name: 'Action',
     key: 'actions',
   },
