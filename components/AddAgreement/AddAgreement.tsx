@@ -34,6 +34,7 @@ const AddAgreement: FC = () => {
     formData.append('name', val.name ?? '');
     formData.append('version', val.version ?? '');
     formData.append('content', editorState ?? '');
+    formData.append('type', val.type?.key ?? '');
     mutate(formData as any);
   };
 

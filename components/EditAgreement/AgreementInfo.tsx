@@ -1,7 +1,8 @@
-import { Box, Button, Stack } from '@chakra-ui/react';
+import { Box, Button, Image, Menu, MenuButton, MenuItem, MenuList, Stack } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
+import { agreementsType } from 'constants/mockData';
 import { ContentState, EditorState, convertFromHTML, convertToRaw } from 'draft-js';
 import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
@@ -14,10 +15,7 @@ const AgreementInfo: FC<{ data?: any }> = ({ data }) => {
   const { control } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
-
-  // const onEditorStateChange = (editorState): void => {
-  //   setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
-  // };
+  const [, setType] = useState(data?.type);
 
   useEffect(() => {
     const textToConvert = data?.content ?? '<p></p>';
@@ -26,10 +24,6 @@ const AgreementInfo: FC<{ data?: any }> = ({ data }) => {
     const newState = EditorState.createWithContent(contentState);
     setEditor(newState);
   }, [data?.content]);
-
-  // useEffect(() => {
-  //   setCategory('');
-  // }, [type]);
 
   return (
     <Box bg="gray.600" w="auto" h="auto" mr="24px" borderRadius="10px">
@@ -44,6 +38,38 @@ const AgreementInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+
+          <Controller
+            control={control}
+            name="type"
+            // rules={{ required: 'Type is required' }}
+            render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+              <FormContainer label="Type" errorMessage={error?.message ?? ''}>
+                <Menu>
+                  <MenuButton
+                    as={Button}
+                    w="15.5rem"
+                    variant="transparent"
+                    rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                  >
+                    {value?.name ?? data?.type}
+                  </MenuButton>
+                  <MenuList color="black">
+                    {agreementsType.map((type) => (
+                      <>
+                        <MenuItem
+                          _hover={{ bg: 'blue.200', color: 'white' }}
+                          onClick={(): void => onChange(type, setType(type))}
+                        >
+                          {type.name}
+                        </MenuItem>
+                      </>
+                    ))}
+                  </MenuList>
+                </Menu>
+              </FormContainer>
+            )}
+          />
 
           <FormContainer label="Version">
             <Controller

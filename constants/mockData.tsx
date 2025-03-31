@@ -520,6 +520,10 @@ export const AGREEMENT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
     key: 'name',
   },
   {
+    name: 'Type',
+    key: 'type',
+  },
+  {
     name: 'Version',
     key: 'version',
   },
@@ -1136,5 +1140,20 @@ export const ratings = [
   {
     name: 'X',
     key: 9,
+  },
+];
+
+export const agreementsType = [
+  {
+    name: 'App Developer',
+    key: 'app_developer',
+  },
+  {
+    name: 'Content Creator',
+    key: 'content_creator',
+  },
+  {
+    name: 'Merchant',
+    key: 'merchant',
   },
 ];

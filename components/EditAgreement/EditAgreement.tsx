@@ -39,6 +39,7 @@ const EditAgreement: FC = () => {
 
     formData.append('name', val.name ?? data?.data?.name);
     formData.append('version', val.version ?? data?.data?.version);
+    formData.append('type', val.type ? val.type?.key : data?.data?._type);
     // formData.append('description', val.description ?? data?.data?.description);
     formData.append(
       'content',
