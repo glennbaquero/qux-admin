@@ -22,6 +22,7 @@ import {
   StoreCategories,
   Streams,
   Users,
+  Viewers,
   Withdraws,
 } from 'types/responses';
 import { STAGING_URL } from './url';
@@ -291,6 +292,12 @@ export const FETCH_SUB_CATEGORIES = async ({ queryKey }: QueryFunctionContext): 
 export const FETCH_SKUS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(
     `admin/products/${queryKey[1]}/sku?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_VIEWERS = async ({ queryKey }: QueryFunctionContext): Promise<Viewers> =>
+  await getData<Viewers>(
+    `admin/portal/list/viewers/${queryKey[1]}?search=${queryKey[2]}&page=${queryKey[3]}`,
     localStorage.QUX_USER_TOKEN
   );
 

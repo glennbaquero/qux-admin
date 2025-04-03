@@ -157,7 +157,13 @@ export interface AffiliateCodesData {
   revenue: number;
   gross: number;
 }
-
+export interface ViewersData {
+  id: string;
+  analytic_id: string;
+  email: string;
+  date: number;
+  watch_count: number;
+}
 export interface AdsData {
   id: number;
   email: string;
@@ -373,6 +379,10 @@ export interface RemoteEvents {
   data: RemoteEventData[];
   meta: ResponseMeta;
 }
+export interface Viewers {
+  data: ViewersData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -386,6 +396,7 @@ export type ResponseTypes =
   | BillerCategoriesData[]
   | WithdrawsData[]
   | ProductsData[]
+  | ViewersData[]
   | ACHData[]
   | DMCAData[]
   | AffiliateCodesData[]

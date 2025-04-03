@@ -9,6 +9,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import PortalInfo from './PortalInfo';
+import Viewer from './Viewer';
 
 const EditPortal: FC = () => {
   const portalId = useById((e) => e.id);
@@ -44,6 +45,7 @@ const EditPortal: FC = () => {
           </Box>
         </Flex>
       </FormProvider>
+      <Viewer data={data} />
       <Logs data={data?.logs} />
     </PageContainer>
   );

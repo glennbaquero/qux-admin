@@ -184,8 +184,8 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
     key: 'email',
   },
   {
-    name: 'Type of account',
-    key: 'type_of_account',
+    name: 'Total Views',
+    key: 'total_views',
   },
   {
     name: 'Status',
@@ -194,6 +194,25 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   {
     name: 'Youtube Link',
     key: 'youtube_link',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const VIEWER_HEADING = (): any => [
+  {
+    name: 'Email',
+    key: 'email',
+  },
+  {
+    name: 'Date',
+    key: 'date',
+  },
+  {
+    name: 'Watch Count Per Day',
+    key: 'watch_count',
   },
   {
     name: 'Action',

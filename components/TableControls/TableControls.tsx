@@ -436,6 +436,7 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'Referrals' &&
                 name != 'All Affiliates' &&
                 name != 'Logs' &&
+                name != 'Viewers' &&
                 name != 'Remote Event' &&
                 name != 'All Stream' ? (
                   <>
@@ -482,6 +483,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'All Affiliates' &&
                     name != 'All Image Banners' &&
                     name != 'Logs' &&
+                    name != 'Viewers' &&
                     name != 'Remote Event' &&
                     name != 'All Stream' ? (
                       <>
@@ -612,6 +614,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'Referrals' &&
                     name != 'All Affiliates' &&
                     name != 'Logs' &&
+                    name != 'Viewers' &&
                     name != 'Remote Event' &&
                     name != 'All Stream' ? (
                       <>
