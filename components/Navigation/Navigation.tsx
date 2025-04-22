@@ -55,6 +55,7 @@ import AddWordpressEncryptedPage from '@components/AddWordpressEncryptedPage/Add
 import EditACHFile from '@components/EditACH/EditACHFile';
 import EditAds from '@components/EditAds/EditAds';
 import EditAgreement from '@components/EditAgreement';
+import EditBiller from '@components/EditBiller';
 import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
@@ -145,6 +146,7 @@ const Navigation: FC = () => {
     'edit-agreement': <EditAgreement />,
     'edit-main-category': <EditMainCategory />,
     'edit-biller-category': <EditBillerCategory />,
+    'edit-biller': <EditBiller />,
     'edit-category': <EditCategory />,
     'edit-sub-category': <EditSubCategory />,
     'edit-qux-product': <EditQuxProduct />,

@@ -438,6 +438,7 @@ const TableController: FC<TableControllerProps> = ({
                 name != 'Logs' &&
                 name != 'Viewers' &&
                 name != 'Remote Event' &&
+                name != 'All Billers' &&
                 name != 'All Stream' ? (
                   <>
                     <Box>
@@ -485,6 +486,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'Logs' &&
                     name != 'Viewers' &&
                     name != 'Remote Event' &&
+                    name != 'All Billers' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>
@@ -616,6 +618,7 @@ const TableController: FC<TableControllerProps> = ({
                     name != 'Logs' &&
                     name != 'Viewers' &&
                     name != 'Remote Event' &&
+                    name != 'All Billers' &&
                     name != 'All Stream' ? (
                       <>
                         <Box>

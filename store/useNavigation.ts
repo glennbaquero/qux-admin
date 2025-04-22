@@ -44,6 +44,7 @@ export type Pages =
   | 'edit-banner'
   | 'edit-main-category'
   | 'edit-biller-category'
+  | 'edit-biller'
   | 'edit-wordpress-encrypted-page'
   | 'all-wordpress-encrypted-page'
   | 'add-wordpress-encrypted-page'

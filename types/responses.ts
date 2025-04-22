@@ -164,6 +164,11 @@ export interface ViewersData {
   date: number;
   watch_count: number;
 }
+export interface BillersData {
+  id: string;
+  name: string;
+  corporate_name: string;
+}
 export interface AdsData {
   id: number;
   email: string;
@@ -383,6 +388,10 @@ export interface Viewers {
   data: ViewersData[];
   meta: ResponseMeta;
 }
+export interface Billers {
+  data: BillersData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -408,4 +417,5 @@ export type ResponseTypes =
   | LogsData[]
   | RemoteEventData[]
   | AgreementData[]
+  | BillersData[]
   | AffiliateCodeOrderData[];

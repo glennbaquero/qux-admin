@@ -10,6 +10,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
+import BillerLists from './BillersList';
 import CategoyInfo from './CategoryInfo';
 
 const EditCategory: FC = () => {
@@ -57,6 +58,7 @@ const EditCategory: FC = () => {
           </Box> */}
           </Flex>
         </form>
+        <BillerLists data={data?.data} />
       </FormProvider>
     </PageContainer>
   );

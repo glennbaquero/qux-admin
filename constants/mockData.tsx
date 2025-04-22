@@ -239,6 +239,25 @@ export const AFFILIATE_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElemen
   },
 ];
 
+export const BILLERS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Corporate Name',
+    key: 'corporate_name',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const AFFILIATE_CODE_ORDER_HEADING = (): any => [
   {
     name: 'Date',

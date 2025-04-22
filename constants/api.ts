@@ -9,6 +9,7 @@ import {
   Agreements,
   Banners,
   BillerCategories,
+  Billers,
   Cards,
   DMCA,
   Logs,
@@ -73,6 +74,12 @@ export const FETCH_BOX_LIST_EVENT = async ({}: QueryFunctionContext): Promise<an
 export const FETCH_USER_AFFILIATES = async ({ queryKey }: QueryFunctionContext): Promise<Users> =>
   await getData<Users>(
     `admin/users/list/active?search=${queryKey[1]}&page=${queryKey[2]}&role=affiliate`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_BILLERS = async ({ queryKey }: QueryFunctionContext): Promise<Billers> =>
+  await getData<Billers>(
+    `admin/billers/${queryKey[3]}?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
 
@@ -213,6 +220,9 @@ export const FETCH_AGREEMENT_ID = async ({ queryKey }: QueryFunctionContext): Pr
 
 export const FETCH_BILLER_CATEGORY_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/biller-categories/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_BILLER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/billers/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_BANNER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/banners/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
