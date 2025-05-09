@@ -77,6 +77,10 @@ const adminNavLinks: {
   //   sublist: [{ link: 'all-affiliates' }, { link: 'all-affiliate-codes' }],
   // },
   {
+    link: 'app-home-page',
+    sublist: [{ link: 'app-page-create' }],
+  },
+  {
     link: 'home-page',
     sublist: [{ link: 'home-table-list' }, { link: 'home-create' }],
   },

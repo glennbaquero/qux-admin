@@ -45,6 +45,10 @@ const DraggableTableRow: FC<{ row: any; refetch: any }> = ({ row, refetch }) => 
     if (nav === 'home-page' || nav === 'home-table-list') {
       setNav('home-edit');
     }
+
+    if (nav === 'app-home-page') {
+      setNav('app-page-edit');
+    }
   };
 
   const handleDeletePage = (row): void => {
@@ -55,6 +59,11 @@ const DraggableTableRow: FC<{ row: any; refetch: any }> = ({ row, refetch }) => 
       }, 1500);
     } else if (nav === 'home-page') {
       void axios.delete(`${STAGING_URL}/admin/page/${row.original.id}/delete`, options);
+      setTimeout(() => {
+        refetch();
+      }, 1500);
+    } else if (nav === 'app-home-page') {
+      void axios.delete(`${STAGING_URL}/admin/app-page/${row.original.id}/delete`, options);
       setTimeout(() => {
         refetch();
       }, 1500);

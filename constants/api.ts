@@ -397,6 +397,8 @@ export const FETCH_HOME_TABLE_LIST = async (): Promise<any> =>
   await getData<any>('admin/page/list', localStorage.QUX_USER_TOKEN);
 export const FETCH_PAGE_PORTAL_LIST = async (): Promise<any> =>
   await getData<any>('admin/portal-page/list', localStorage.QUX_USER_TOKEN);
+export const FETCH_PAGE_APP_LIST = async (): Promise<any> =>
+  await getData<any>('admin/app-page/list', localStorage.QUX_USER_TOKEN);
 export const FETCH_PAGE_STORE_LIST = async (): Promise<any> =>
   await getData<any>('admin/store-page/list', localStorage.QUX_USER_TOKEN);
 

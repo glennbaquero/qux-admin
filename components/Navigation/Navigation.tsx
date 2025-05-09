@@ -73,6 +73,9 @@ import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/E
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
 import AffiliateCodeList from '@components/NavLists/Affiliates/AffiliatesCodeList';
 import AgreementList from '@components/NavLists/Agreements/AgreementList';
+import AddNewAppPage from '@components/NavLists/AppStoreHomePage/AddNewPage';
+import AppPageTableList from '@components/NavLists/AppStoreHomePage/AppPageTableList';
+import EditAppPage from '@components/NavLists/AppStoreHomePage/EditPage';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
@@ -160,8 +163,10 @@ const Navigation: FC = () => {
     'qux-token-manager': <QuxTokenManager />,
     'page-creates': <PageTableList />,
     'portal-home-page': <PageTableList />,
+    'app-home-page': <AppPageTableList />,
     'page-table-list': <PageTableList />,
     'page-create': <AddNewPage />,
+    'app-page-create': <AddNewAppPage />,
     'portal-edit': <EditPage />,
     'store-home-page': <StorePageTableList />,
     'store-page-table-list': <StorePageTableList />,
@@ -171,6 +176,7 @@ const Navigation: FC = () => {
     'home-table-list': <HomeTableList />,
     'home-create': <AddNewHomePage />,
     'home-edit': <EditHomePage />,
+    'app-page-edit': <EditAppPage />,
     'all-dmca': <AllDMCA />,
     'all-store-categories': <AllStoreCategories />,
     'all-biller-categories': <AllBillerCategories />,
