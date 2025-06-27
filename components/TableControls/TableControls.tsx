@@ -677,6 +677,12 @@ const TableController: FC<TableControllerProps> = ({
                 Add Product
               </Button>
             )}
+
+            {name === 'All Keys & Vaults' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-keys-and-vaults')}>
+                Add Keys and Vaults
+              </Button>
+            )}
             {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()} isLoading={isLoading}>
                 Export
