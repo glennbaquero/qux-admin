@@ -3,6 +3,7 @@ import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
 import useById from '@store/useById';
+import useDeleteModalStore from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
@@ -13,6 +14,11 @@ import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
 const KeyAndVaultList: FC = () => {
+  const { setVisible, setTitleAndContent, setUrl } = useDeleteModalStore((state) => ({
+    setVisible: state.setVisible,
+    setTitleAndContent: state.setTitleAndContent,
+    setUrl: state.setUrl,
+  }));
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const setIds = useIdsList((e) => e.setIds);
@@ -29,7 +35,7 @@ const KeyAndVaultList: FC = () => {
   }));
 
   useEffect(() => {
-    if (currentNav === 'all-ach') {
+    if (currentNav === 'keys-and-vaults') {
       setPage(1);
       setSearchText('');
     }
@@ -74,6 +80,15 @@ const KeyAndVaultList: FC = () => {
                     onClick: (): void => {
                       setCurrentNav('edit-key-vault');
                       setId(id);
+                    },
+                  },
+                  {
+                    title: 'Delete',
+                    onClick: (): void => {
+                      setVisible(true);
+                      setTitleAndContent(`Delete`, `Are you sure you want to delete this data?`);
+                      setUrl(`admin/key-vaults/${id}/delete`);
+                      setTimeout(() => refetch(), 2000);
                     },
                   },
                 ]}

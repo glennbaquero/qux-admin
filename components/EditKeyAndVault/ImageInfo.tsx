@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Stack, Text, chakra } from '@chakra-ui/react';
+import { Box, chakra, Flex, Image, Link, Stack, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import { FC } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -21,7 +21,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
   return (
     <Box bg="gray.600" w="540px" mb="2rem" mr="24px" borderRadius="10px">
       <Stack m="30px">
-        <Image src={data?.images[0]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+        <Image src={data?.images?.[0]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         <FormContainer label="Main Image">
           <chakra.input
             type="file"
@@ -47,7 +47,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
-        <Image src={data?.images[1]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+        <Image src={data?.images?.[1]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         <FormContainer label="Image 2">
           <chakra.input type="file" id="image_2" d="none" onChange={(e): void => setValue('image_2', e.target.files)} />
           <chakra.label htmlFor="image_2">
@@ -68,7 +68,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
-        <Image src={data?.images[2]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+        <Image src={data?.images?.[2]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         <FormContainer label="Image 3">
           <chakra.input type="file" id="image_3" d="none" onChange={(e): void => setValue('image_3', e.target.files)} />
           <chakra.label htmlFor="image_3">
@@ -89,7 +89,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
-        <Image src={data?.images[3]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+        <Image src={data?.images?.[3]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         <FormContainer label="Image 4">
           <chakra.input type="file" id="image_4" d="none" onChange={(e): void => setValue('image_4', e.target.files)} />
           <chakra.label htmlFor="image_4">
@@ -110,7 +110,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
-        <Image src={data?.images[4]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+        <Image src={data?.images?.[4]} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
         <FormContainer label="Image 5">
           <chakra.input type="file" id="image_5" d="none" onChange={(e): void => setValue('image_5', e.target.files)} />
           <chakra.label htmlFor="image_5">
@@ -159,6 +159,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
+        <Link href={data?.resources?.[0]}>View Resource</Link>
         <FormContainer label="Resources">
           <chakra.input
             type="file"
@@ -184,6 +185,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
+        <Link href={data?.resources?.[1]}>View Resource</Link>
         <FormContainer label="Resources">
           <chakra.input
             type="file"
@@ -209,6 +211,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
+        <Link href={data?.resources?.[2]}>View Resource</Link>
         <FormContainer label="Resources">
           <chakra.input
             type="file"
@@ -234,6 +237,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
+        <Link href={data?.resources?.[3]}>View Resource</Link>
         <FormContainer label="Resources">
           <chakra.input
             type="file"
@@ -259,6 +263,7 @@ const ImageInfo: FC<{ data?: any }> = ({ data }) => {
             </Flex>
           </chakra.label>
         </FormContainer>
+        <Link href={data?.resources?.[4]}>View Resource</Link>
       </Stack>
     </Box>
   );
