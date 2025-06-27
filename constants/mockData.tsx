@@ -799,6 +799,37 @@ export const CHANNELS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
 ];
 
+export const KEYVAULT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'ID',
+    key: 'id',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Stock',
+    key: 'stock',
+  },
+  {
+    name: 'Price',
+    key: 'price',
+  },
+  {
+    name: 'Seller',
+    key: 'seller',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const ACH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
