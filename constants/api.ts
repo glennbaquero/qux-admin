@@ -216,6 +216,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_KEYVAULT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/key-vaults/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_AGREEMENT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/agreements/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 

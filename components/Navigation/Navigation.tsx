@@ -48,6 +48,7 @@ import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
 import AddHSACard from '@components/AddHSACard/AddHSACard';
 import AddImageBanner from '@components/AddImageBanner';
+import AddKeyAndVault from '@components/AddKeyAndVault';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
@@ -61,6 +62,7 @@ import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
 import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
+import EditKeyAndVault from '@components/EditKeyAndVault';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
@@ -103,6 +105,7 @@ const Navigation: FC = () => {
     'user-account-manager': <Referrals />,
     'add-new-user': <AddNewUser />,
     'add-agreement': <AddAgreement />,
+    'add-keys-and-vaults': <AddKeyAndVault />,
     'add-biller-category': <AddBillerCategory />,
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
@@ -148,6 +151,7 @@ const Navigation: FC = () => {
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
     'edit-agreement': <EditAgreement />,
+    'edit-key-vault': <EditKeyAndVault />,
     'edit-main-category': <EditMainCategory />,
     'edit-biller-category': <EditBillerCategory />,
     'edit-biller': <EditBiller />,

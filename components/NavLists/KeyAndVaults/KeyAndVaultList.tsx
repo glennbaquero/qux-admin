@@ -72,8 +72,8 @@ const KeyAndVaultList: FC = () => {
                   {
                     title: 'Edit Key & Vaults',
                     onClick: (): void => {
-                      setCurrentNav('ach-edit');
-                      setId(+id);
+                      setCurrentNav('edit-key-vault');
+                      setId(id);
                     },
                   },
                 ]}
