@@ -79,6 +79,7 @@ import EditAppPage from '@components/NavLists/AppStoreHomePage/EditPage';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
+import KeyAndVaultList from '@components/NavLists/KeyAndVaults/KeyAndVaultList';
 import Logs from '@components/NavLists/Logs/Logs';
 import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
@@ -156,6 +157,7 @@ const Navigation: FC = () => {
     'edit-portal': <EditPortal />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
+    'keys-and-vaults': <KeyAndVaultList />,
     'all-agreements': <AgreementList />,
     'all-wordpress-encrypted-page': <WordpressEncryptedPages />,
     'reported-ads': <ReportedAds />,

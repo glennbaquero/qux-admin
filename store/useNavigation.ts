@@ -60,6 +60,7 @@ export type Pages =
   | 'edit-portal'
   | 'edit-merchant-store'
   | 'all-ads'
+  | 'keys-and-vaults'
   | 'all-agreements'
   | 'reported-ads'
   | 'banned-ads'
