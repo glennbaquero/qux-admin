@@ -1194,4 +1194,8 @@ export const agreementsType = [
     name: 'Merchant',
     key: 'merchant',
   },
+  {
+    name: 'Advertiser',
+    key: 'advertiser',
+  },
 ];
