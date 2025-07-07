@@ -25,6 +25,7 @@ export type Pages =
   | 'reported-user'
   | 'portal-manager'
   | 'all-portals'
+  | 'all-easy-portals'
   | 'remote-events'
   | 'logs'
   | 'reported-portals'

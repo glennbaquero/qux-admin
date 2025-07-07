@@ -41,7 +41,12 @@ const adminNavLinks: {
   },
   {
     link: 'portal-manager',
-    sublist: [{ link: 'all-portals' }, { link: 'banned-portals' }, { link: 'reported-portals' }],
+    sublist: [
+      { link: 'all-portals' },
+      { link: 'all-easy-portals' },
+      { link: 'banned-portals' },
+      { link: 'reported-portals' },
+    ],
   },
   {
     link: 'merchant-manager',

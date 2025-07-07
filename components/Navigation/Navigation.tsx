@@ -84,6 +84,7 @@ import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
+import AllEasyPortal from '@components/NavLists/Portals/AllEasyPortal';
 import AllProducts from '@components/NavLists/Products/AllProducts';
 import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
 import RemoteEvents from '@components/NavLists/RemoteEvents/RemoteEvents';
@@ -128,6 +129,7 @@ const Navigation: FC = () => {
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
     'all-portals': <AllPortals />,
+    'all-easy-portals': <AllEasyPortal />,
     'remote-events': <RemoteEvents />,
     logs: <Logs />,
     'reported-portals': <ReportedPortals />,

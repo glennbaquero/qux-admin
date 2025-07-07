@@ -125,6 +125,12 @@ export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_EASY_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
+  await getData<Portals>(
+    `admin/easy-portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_AFFILIATE_CODES = async ({ queryKey }: QueryFunctionContext): Promise<Affiliates> =>
   await getData<Affiliates>(
     `admin/affiliates/codes?search=${queryKey[1]}&page=${queryKey[2]}`,
