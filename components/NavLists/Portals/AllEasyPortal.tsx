@@ -52,6 +52,8 @@ const AllEasyPortal: FC = () => {
         lastPage={data?.meta.last_page}
         onNext={(): void => nextPrevPage(page + 1)}
         onPrev={(): void => nextPrevPage(page - 1)}
+        onLastPage={(): void => nextPrevPage(data?.meta.last_page)}
+        onFirstPage={(): void => nextPrevPage(1)}
         banUrl="admin/portal/bulk/ban"
         deleteUrl="admin/portal/bulk/delete"
         refetch={refetch}
