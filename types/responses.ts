@@ -248,6 +248,16 @@ export interface ACHData {
   created_at: string;
   updated_at: string;
 }
+export interface KeyVaultData {
+  id: string;
+  name: string;
+  description: string;
+  stock: string;
+  short_description: string;
+  price: number;
+  seller: string;
+}
+
 export interface StreamData {
   id: string;
   streamer: string;
@@ -392,6 +402,10 @@ export interface Billers {
   data: BillersData[];
   meta: ResponseMeta;
 }
+export interface KeyAndVaults {
+  data: KeyVaultData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -418,4 +432,5 @@ export type ResponseTypes =
   | RemoteEventData[]
   | AgreementData[]
   | BillersData[]
+  | KeyVaultData[]
   | AffiliateCodeOrderData[];

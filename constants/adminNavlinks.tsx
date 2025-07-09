@@ -69,7 +69,7 @@ const adminNavLinks: {
   // },
   {
     link: 'qux-webstore',
-    sublist: [{ link: 'products' }, { link: 'affiliates' }],
+    sublist: [{ link: 'products' }, { link: 'affiliates' }, { link: 'keys-and-vaults' }],
     role: 'accountant',
   },
   // {
