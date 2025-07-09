@@ -8,7 +8,7 @@ import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
 import useUpdateModal from '@store/useUpdateModal';
 import { FETCH_ACCESS_RIGHTS } from 'constants/api';
-import { accountStatus } from 'constants/mockData';
+import { portalStatus } from 'constants/mockData';
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -68,7 +68,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
                     {value ?? data?.status}
                   </MenuButton>
                   <MenuList color="black">
-                    {accountStatus.map((type) => (
+                    {portalStatus.map((type) => (
                       <>
                         <MenuItem
                           _hover={{ bg: 'blue.200', color: 'white' }}
@@ -106,7 +106,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
                   Change Status
                 </MenuButton>
                 <MenuList color="black">
-                  {accountStatus.map((type) => (
+                  {portalStatus.map((type) => (
                     <>
                       <MenuItem _hover={{ bg: 'blue.200', color: 'white' }} onClick={(): void => setStatus(type)}>
                         {type}

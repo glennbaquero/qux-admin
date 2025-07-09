@@ -929,6 +929,7 @@ export const status = [
 ];
 
 export const accountStatus = ['Active', 'Inactive'];
+export const portalStatus = ['Draft', 'Published'];
 export const affiliateStatus = ['Approve', 'Reject'];
 export const boxStatus = ['Active', 'Ban'];
 
