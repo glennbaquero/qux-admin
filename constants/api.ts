@@ -386,6 +386,9 @@ export const FETCH_SSN_ID = async ({ queryKey }: QueryFunctionContext): Promise<
 export const FETCH_DMCA_SELECTIONS = async (): Promise<any> =>
   await getData<any>('admin/dmca/selections', localStorage.QUX_USER_TOKEN);
 
+export const FETCH_UPSELL_SELECTIONS = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/products/upsell-selections?except_id=${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_PACKAGE_SELECTION = async (): Promise<any> =>
   await getData<any>('admin/packages-subscriptions', localStorage.QUX_USER_TOKEN);
 

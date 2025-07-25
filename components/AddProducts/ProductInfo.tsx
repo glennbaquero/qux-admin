@@ -15,14 +15,17 @@ import {
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useNavigation from '@store/useNavigation';
+import { FETCH_UPSELL_SELECTIONS } from 'constants/api';
 import { quxProductTypes, weightUnitTypes } from 'constants/mockData';
 import { convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
+import Multiselect from 'multiselect-react-dropdown';
 import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { EditorProps } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useQuery } from 'react-query';
 const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
 const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }> = ({
@@ -32,6 +35,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
 }) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, watch, setValue } = useFormContext();
+  const upsellSelections = useQuery('fetchData', FETCH_UPSELL_SELECTIONS);
 
   const [type, setType] = useState<any | null>(null);
   const [category, setCategory] = useState<any | null>(null);
@@ -111,6 +115,25 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel; setEditorState }>
               </FormContainer>
             )}
           />
+
+          <FormContainer label="Upsell">
+            <Controller
+              control={control}
+              name="upsell_ids"
+              render={({ field: { onChange } }): ReactElement => {
+                return (
+                  <Multiselect
+                    options={upsellSelections.data?.data}
+                    style={{ color: 'black' }}
+                    onSelect={onChange}
+                    onRemove={onChange}
+                    displayValue="name"
+                  />
+                );
+              }}
+            />
+          </FormContainer>
+
           <FormContainer label="Visible">
             <Controller
               control={control}
