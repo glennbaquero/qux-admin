@@ -93,6 +93,7 @@ const EditQuxProduct: FC = () => {
     formData.append('image_3', val.image_3 ? val.image_3[0] : '');
     formData.append('image_4', val.image_4 ? val.image_4[0] : '');
     formData.append('image_5', val.image_5 ? val.image_5[0] : '');
+    formData.append('upsell_ids', val.upsell_ids ? JSON.stringify(val.upsell_ids) : '');
     mutate(formData as any);
   };
 

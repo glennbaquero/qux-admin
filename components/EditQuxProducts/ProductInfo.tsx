@@ -17,13 +17,16 @@ import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
 import useById from '@store/useById';
 import useNavigation from '@store/useNavigation';
+import { FETCH_UPSELL_SELECTIONS } from 'constants/api';
 import { quxProductTypes, weightUnitTypes } from 'constants/mockData';
 import { ContentState, EditorState, convertFromHTML, convertToRaw } from 'draft-js';
+import Multiselect from 'multiselect-react-dropdown';
 import dynamic from 'next/dynamic';
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { EditorProps } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useQuery } from 'react-query';
 const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
 const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, channel, setChannel }) => {
@@ -39,6 +42,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const [type, setType] = useState(data?.type);
   const [editor, setEditor] = useState<any>(EditorState.createEmpty());
   localStorage.setItem('product', JSON.stringify(data));
+  const upsellSelections = useQuery(['fetchData', data?.id], FETCH_UPSELL_SELECTIONS);
 
   const [specEditor, setSpecEditor] = useState<any>(EditorState.createEmpty());
   const [overview, setOverview] = useState<any>(EditorState.createEmpty());
@@ -134,6 +138,25 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                   onBlur={onBlur}
                 />
               )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Upsell">
+            <Controller
+              control={control}
+              name="upsell_ids"
+              render={({ field: { onChange } }): ReactElement => {
+                return (
+                  <Multiselect
+                    options={upsellSelections.data?.data}
+                    style={{ color: 'black' }}
+                    onSelect={onChange}
+                    onRemove={onChange}
+                    displayValue="name"
+                    selectedValues={data?.upsells}
+                  />
+                );
+              }}
             />
           </FormContainer>
 
