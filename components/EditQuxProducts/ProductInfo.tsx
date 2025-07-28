@@ -1,3 +1,4 @@
+import { CopyIcon } from '@chakra-ui/icons';
 import {
   Box,
   Button,
@@ -43,6 +44,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const [specEditor, setSpecEditor] = useState<any>(EditorState.createEmpty());
   const [overview, setOverview] = useState<any>(EditorState.createEmpty());
   const channelImage = watch('channel_image');
+  const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   // const onEditorStateChange = (editorState): void => {
   //   setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));
@@ -451,6 +453,17 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                       />
                     </FormContainer>
 
+                    <Image src={content?.image_url} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
+                      <Button
+                        variant="ghost"
+                        colorScheme="black"
+                        height="24px"
+                        onClick={(): void => {
+                          navigator.clipboard.writeText(content?.image_url);
+                        }}
+                      >
+                      <CopyIcon />
+                    </Button>
                     <FormContainer label=" Channel Image">
                       <chakra.input
                         name={'channel_image[' + index + ']'}
