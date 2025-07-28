@@ -1,4 +1,3 @@
-import { CopyIcon } from '@chakra-ui/icons';
 import {
   Box,
   Button,
@@ -453,17 +452,17 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                       />
                     </FormContainer>
 
-                    <Image src={content?.image_url} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(content?.image_url);
-                        }}
-                      >
-                      <CopyIcon />
-                    </Button>
+                    <FormContainer label="Image URL">
+                      <TextField
+                        defaultValue={content?.image_url ?? ''}
+                        type="text"
+                        isDisabled
+                        w="50%"
+                        canCopy
+                        copyData={content?.image_url}
+                      />
+                    </FormContainer>
+                    
                     <FormContainer label=" Channel Image">
                       <chakra.input
                         name={'channel_image[' + index + ']'}
