@@ -484,9 +484,9 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                         onClick={(): void => {
                           navigator.clipboard.writeText(content?.image_url);
                         }}
-                      >
-                      <CopyIcon />
-                    </Button>
+                        >
+                          <CopyIcon />
+                      </Button>
                     <FormContainer label=" Channel Image">
                       <chakra.input
                         name={'channel_image[' + index + ']'}

@@ -74,6 +74,7 @@ const Note: FC = () => {
               policyAsUrl={policyAsUrl}
               setReturnAndRefundPolicyAsUrl={setReturnAndRefundPolicyAsUrl}
               returnAndRefundPolicyAsUrl={returnAndRefundPolicy}
+              setAbout={setAbout}
             />
           </Flex>
         </form>
