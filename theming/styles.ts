@@ -33,6 +33,35 @@ const DEFAULT_STYLES = {
     '.editorLegalNote': {
       backgroundColor: '#000',
     },
+    '.rdw-image-modal': {
+      backgroundColor: '#000',
+      color: 'white',
+    },
+    '.rdw-image-modal-btn': {
+      color: 'black',
+    },
+    '.rdw-image-modal input': {
+      color: 'black',
+    },
+    '.rdw-block-wrapper': {
+      color: 'black',
+    },
+    '.rdw-fontsize-wrapper': {
+      color: 'black',
+    },
+    '.rdw-fontfamily-wrapper': {
+      color: 'black',
+    },
+    '.rdw-embedded-modal': {
+      backgroundColor: '#000',
+      color: 'white',
+    },
+    '.rdw-embedded-modal input': {
+      color: 'black',
+    },
+    '.rdw-embedded-modal button': {
+      color: 'black',
+    },
   },
 };
 
