@@ -6,13 +6,14 @@ import axios from 'axios';
 import { FETCH_MERCHANT_ID, options } from 'constants/api';
 import { STAGING_URL } from 'constants/url';
 import { isEmpty } from 'lodash';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
 import MerchantStoreInfo from './MerchantStoreInfo';
 import RatingInfo from './RatingInfo';
+import StoreBranch from './StoreBranch';
 import StoreProducts from './StoreProducts';
 
 const EditPortal: FC = () => {
@@ -32,15 +33,35 @@ const EditPortal: FC = () => {
     }
   );
 
+  const [customFormFields, setCustomFormField] = useState(
+    data?.custom_validation_form_fields ?? [{ type: '', label: '' }]
+  );
+
+  const payloads = {
+    type: '',
+    label: '',
+  };
+
   const methods = useForm();
   const { handleSubmit } = methods;
   const onSubmit = async (val): Promise<void> => {
     const formData = new FormData();
 
     formData.append('status', val.status ?? data?.status);
+    formData.append(
+      'purchasable_during_open_hours',
+      val.purchasable_during_open_hours ?? data?.purchasable_during_open_hours
+    );
+    formData.append('required_age_verification', val.required_age_verification ?? data?.required_age_verification);
+    formData.append(
+      'required_zip_or_brach_selection',
+      val.required_zip_or_brach_selection ?? data?.required_zip_or_brach_selection
+    );
+    formData.append('pickup_available', val.pickup_available ?? data?.pickup_available);
     formData.append('enable_bonus', val.bonus_enabled ?? data?.enable_bonus);
     formData.append('avatar', val.avatar ? val.avatar[0] : '');
     formData.append('background_image', val.background_image ? val.background_image[0] : '');
+    formData.append('custom_validation_form_fields_type', JSON.stringify(customFormFields));
     mutate(formData as any);
   };
 
@@ -55,7 +76,12 @@ const EditPortal: FC = () => {
           <Flex>
             {!isEmpty(data) ? (
               <>
-                <MerchantStoreInfo data={data} />
+                <MerchantStoreInfo
+                  data={data}
+                  payloads={payloads}
+                  customFormFields={customFormFields}
+                  setCustomFormField={setCustomFormField}
+                />
                 <RatingInfo data={data} />
               </>
             ) : (
@@ -63,6 +89,7 @@ const EditPortal: FC = () => {
             )}
           </Flex>
         </form>
+        <StoreBranch data={data} />
         <StoreProducts data={data} />
         <Logs data={data?.logs} />
       </FormProvider>

@@ -10,6 +10,7 @@ import {
   Banners,
   BillerCategories,
   Billers,
+  Branch,
   Cards,
   DMCA,
   KeyAndVaults,
@@ -267,6 +268,12 @@ export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promis
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_STORE_BRANCHES = async ({ queryKey }: QueryFunctionContext): Promise<Branch> =>
+  await getData<Branch>(
+    `admin/store/branch/${queryKey[1]}?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_STOREPAGE_FEEDS = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store-page/${queryKey[1]}/feed`, localStorage.QUX_USER_TOKEN);
 
@@ -329,6 +336,9 @@ export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext):
 
 export const FETCH_MERCHANT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_BRANCH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store/branch/${queryKey[1]}/info`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ADS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/advertisers/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

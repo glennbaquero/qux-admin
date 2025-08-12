@@ -38,6 +38,16 @@ export interface AgreementData {
   content: string;
   id: string;
 }
+export interface BranchData {
+  name: string;
+  zip: object;
+  delivery_fee: object;
+  shop_hours: object;
+  show_cut_off_hours: string | boolean;
+  cut_off_hours: object;
+  id: string;
+  address: string;
+}
 export interface RemoteEventData {
   key: string;
   event: string;
@@ -406,6 +416,10 @@ export interface KeyAndVaults {
   data: KeyVaultData[];
   meta: ResponseMeta;
 }
+export interface Branch {
+  data: BranchData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -433,4 +447,5 @@ export type ResponseTypes =
   | AgreementData[]
   | BillersData[]
   | KeyVaultData[]
+  | BranchData[]
   | AffiliateCodeOrderData[];

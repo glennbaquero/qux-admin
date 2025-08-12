@@ -19,21 +19,42 @@ import useBannedModal from '@store/useBannedModal';
 import useById from '@store/useById';
 import useDeleteModal from '@store/useDeleteModal';
 import useNavigation from '@store/useNavigation';
-import { accountStatus } from 'constants/mockData';
+import { accountStatus, customFormFieldTypes } from 'constants/mockData';
 // import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
+const MerchantStoreInfo: FC<{ data?: any; payloads?: any; setCustomFormField?: any; customFormFields?: any }> = ({
+  data,
+  payloads,
+  customFormFields,
+  setCustomFormField,
+}) => {
   const setCurrentNav = useNavigation((state) => state.setPage);
   const { control, setValue, watch } = useFormContext();
   const avatar = watch('avatar');
   const backgroundImage = watch('background_image');
 
   const [status, setStatus] = useState(data?.status);
+
   const [bonusEnabled] = useState(data?.bonus_enabled);
+  const [requiredZipBranchSelection] = useState(data?.required_zip_or_brach_selection);
+  const [requiredAgeVerification] = useState(data?.required_age_verification);
+  const [pickupAvailable] = useState(data?.pickup_available);
+  const [purchasableDuringOpenHours] = useState(data?.purchasable_during_open_hours);
   const cancelUrl = (localStorage.getItem('storeNav') as any) ?? 'all-stores';
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
+
+  const addNewCustomFormField = (): void => {
+    setCustomFormField((data) => [...data, { type: '', label: '' }]);
+  };
+
+  const removeCustomFormFields = (index): void => {
+    const temp = [...customFormFields];
+    temp.splice(index, 1);
+
+    setCustomFormField(temp);
+  };
 
   // const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
   //   setTitleAndContent: e.setTitleAndContent,
@@ -54,6 +75,10 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
     setBanTitleAndContent: e.setTitleAndContent,
     setBannedUrl: e.setUrl,
   }));
+
+  const updateCustomFormField = (index: number, key: string, value: string): void => {
+    setCustomFormField((prev) => prev.map((field, idx) => (idx === index ? { ...field, [key]: value } : field)));
+  };
 
   const merchantId = useById((e) => e.id);
 
@@ -112,6 +137,146 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+
+          <FormContainer label="Required zip/brach selections">
+            <Controller
+              control={control}
+              name="required_zip_or_brach_selection"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? requiredZipBranchSelection}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Required for age verification">
+            <Controller
+              control={control}
+              name="required_age_verification"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? requiredAgeVerification}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Available for pickup">
+            <Controller
+              control={control}
+              name="pickup_available"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? pickupAvailable}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Purchasable during open hours">
+            <Controller
+              control={control}
+              name="purchasable_during_open_hours"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox
+                    isChecked={value ?? purchasableDuringOpenHours}
+                    value={value}
+                    onChange={onChange}
+                    colorScheme="green"
+                  />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <Text fontSize="18px" fontWeight={600} lineHeight="1rem" mb="40px">
+            Custom Validation Form Field &nbsp; &nbsp;
+            <Button borderRadius="5px" variant="success" type="button" width="auto" onClick={addNewCustomFormField}>
+              +
+            </Button>
+          </Text>
+
+          {customFormFields?.map((custom, index) => {
+            return (
+              <>
+                <Controller
+                  control={control}
+                  name={'custom_validation_form_fields_type[' + index + ']'}
+                  // rules={{ required: 'Status is required' }}
+                  render={({ field: { onChange, value }, fieldState: { error } }): ReactElement => (
+                    <FormContainer label="Type" errorMessage={error?.message ?? ''}>
+                      <Menu>
+                        <MenuButton
+                          as={Button}
+                          w="15.5rem"
+                          variant="transparent"
+                          rightIcon={<Image src="/images/polygon-up.png" alt="dropdown" width="15px" height="12px" />}
+                        >
+                          {value ?? custom?.type}
+                        </MenuButton>
+                        <MenuList color="black">
+                          {customFormFieldTypes.map((type) => (
+                            <>
+                              <MenuItem
+                                _hover={{ bg: 'blue.200', color: 'white' }}
+                                onClick={(): void =>
+                                  onChange(type, (payloads.type = type), updateCustomFormField(index, 'type', type))
+                                }
+                              >
+                                {type}
+                              </MenuItem>
+                            </>
+                          ))}
+                        </MenuList>
+                      </Menu>
+                    </FormContainer>
+                  )}
+                />
+                <Controller
+                  control={control}
+                  name={'custom_validation_form_fields_label[' + index + ']'}
+                  render={({ field: { value, onBlur }, fieldState: { error } }): ReactElement => (
+                    <FormContainer label="Label" errorMessage={error?.message ?? ''}>
+                      <TextField
+                        onChange={(e): void => updateCustomFormField(index, 'label', e.target.value)}
+                        name={'custom_validation_form_fields_label[' + index + ']'}
+                        value={value ?? custom?.label}
+                        onBlur={onBlur}
+                      />
+                      <Button
+                        borderRadius="5px"
+                        variant="danger"
+                        type="button"
+                        width="auto"
+                        onClick={(): void => {
+                          removeCustomFormFields(index);
+                        }}
+                      >
+                        x
+                      </Button>
+                    </FormContainer>
+                  )}
+                />
+              </>
+            );
+          })}
 
           <FormContainer label="Avatar">
             <chakra.input type="file" id="avatar" d="none" onChange={(e): void => setValue('avatar', e.target.files)} />

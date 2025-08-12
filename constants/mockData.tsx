@@ -722,6 +722,25 @@ export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
 ];
 
+export const STORE_BRANCH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Address',
+    key: 'address',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -960,6 +979,7 @@ export const status = [
 ];
 
 export const accountStatus = ['Active', 'Inactive'];
+export const customFormFieldTypes = ['Upload', 'Text', 'Checkbox'];
 export const affiliateStatus = ['Approve', 'Reject'];
 export const boxStatus = ['Active', 'Ban'];
 

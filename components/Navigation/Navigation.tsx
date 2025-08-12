@@ -58,6 +58,7 @@ import EditAds from '@components/EditAds/EditAds';
 import EditAgreement from '@components/EditAgreement';
 import EditBiller from '@components/EditBiller';
 import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
+import EditBranch from '@components/EditBranches/EditBranch';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
@@ -145,6 +146,7 @@ const Navigation: FC = () => {
     'edit-hsa-card': <EditHSACard />,
     'edit-corporate': <EditCorporate />,
     'edit-ssn-info': <EditSSNInfo />,
+    'edit-branch': <EditBranch />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,

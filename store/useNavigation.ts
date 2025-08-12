@@ -37,6 +37,7 @@ export type Pages =
   | 'edit-affiliate'
   | 'edit-corporate'
   | 'edit-ssn-info'
+  | 'edit-branch'
   | 'all-stores'
   | 'reported-stores'
   | 'banned-stores'
