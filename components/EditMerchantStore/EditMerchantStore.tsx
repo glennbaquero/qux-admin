@@ -53,6 +53,7 @@ const EditPortal: FC = () => {
       val.purchasable_during_open_hours ?? data?.purchasable_during_open_hours
     );
     formData.append('required_age_verification', val.required_age_verification ?? data?.required_age_verification);
+    formData.append('mj_rating', val.mj_rating ?? data?.mj_rating);
     formData.append(
       'required_zip_or_brach_selection',
       val.required_zip_or_brach_selection ?? data?.required_zip_or_brach_selection

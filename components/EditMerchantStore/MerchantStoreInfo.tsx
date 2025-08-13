@@ -39,6 +39,7 @@ const MerchantStoreInfo: FC<{ data?: any; payloads?: any; setCustomFormField?: a
 
   const [bonusEnabled] = useState(data?.bonus_enabled);
   const [requiredZipBranchSelection] = useState(data?.required_zip_or_brach_selection);
+  const [mjRating] = useState(data?.mj_rating);
   const [requiredAgeVerification] = useState(data?.required_age_verification);
   const [pickupAvailable] = useState(data?.pickup_available);
   const [purchasableDuringOpenHours] = useState(data?.purchasable_during_open_hours);
@@ -133,6 +134,18 @@ const MerchantStoreInfo: FC<{ data?: any; payloads?: any; setCustomFormField?: a
               render={({ field: { onChange, value } }): ReactElement => (
                 <Box my="0.45rem">
                   <Checkbox isChecked={value ?? bonusEnabled} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="MJ Rating">
+            <Controller
+              control={control}
+              name="mj_rating"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value ?? mjRating} value={value} onChange={onChange} colorScheme="green" />
                 </Box>
               )}
             />

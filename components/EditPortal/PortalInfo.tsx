@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Checkbox, Flex, Menu, MenuButton, MenuItem, MenuList, Stack, Text } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
@@ -10,7 +10,7 @@ import useUpdateModal from '@store/useUpdateModal';
 import { FETCH_ACCESS_RIGHTS } from 'constants/api';
 import { accountStatus } from 'constants/mockData';
 import Image from 'next/image';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
@@ -38,6 +38,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
 
   const portalId = useById((e) => e.id);
   const setUrl = useUpdateModal((e) => e.setUrl);
+  const [mjRating] = useState(data?.mj_rating);
 
   const { data: accessRights } = useQuery('accessRights', FETCH_ACCESS_RIGHTS, errorHandler);
 
@@ -83,6 +84,18 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
               </FormContainer>
             )}
           />
+
+          <FormContainer label="MJ Rating">
+            <Controller
+              control={control}
+              name="mj_rating"
+              render={({ field: { onChange, value } }): ReactElement => (
+                <Box my="0.45rem">
+                  <Checkbox isChecked={value ?? mjRating} value={value} onChange={onChange} colorScheme="green" />
+                </Box>
+              )}
+            />
+          </FormContainer>
           {/* <Grid mb="27px" templateColumns="repeat(4, 1fr)">
             <Text variant="simple" alignSelf="center" w="126px" mr="10px">
               Status
@@ -193,7 +206,7 @@ const PortalInfo: FC<{ data?: any }> = ({ data }) => {
             onClick={(): void => {
               setTitleAndContent(`Update portal's Info`, `Are you sure you want to update the portals's information`);
               setVisible(true);
-              setUrl(`admin/portal/${portalId}/update?status=${data.status}`);
+              setUrl(`admin/portal/${portalId}/update?status=${data.status}&mj_rating=${mjRating}`);
               setUpdateNav('all-portals');
             }}
           >

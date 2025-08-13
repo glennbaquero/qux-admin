@@ -1,4 +1,3 @@
-
 const DEFAULT_STYLES = {
   global: {
     'html, body': {
@@ -36,32 +35,45 @@ const DEFAULT_STYLES = {
     },
     '.rdw-image-modal': {
       backgroundColor: '#000',
-      color: 'white'
+      color: 'white',
     },
     '.rdw-image-modal-btn': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-image-modal input': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-block-wrapper': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-fontsize-wrapper': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-fontfamily-wrapper': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-embedded-modal': {
       backgroundColor: '#000',
-      color: 'white'
+      color: 'white',
     },
     '.rdw-embedded-modal input': {
-      color: 'black'
+      color: 'black',
     },
     '.rdw-embedded-modal button': {
-      color: 'black'
+      color: 'black',
+    },
+    '.rdw-link-modal': {
+      backgroundColor: 'gray',
+      color: 'white',
+    },
+    '.rdw-link-modal input': {
+      color: 'black',
+    },
+    '.rdw-link-modal label': {
+      color: 'black',
+    },
+    '.rdw-link-modal button': {
+      color: 'black',
     },
   },
 };
