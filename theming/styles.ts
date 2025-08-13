@@ -62,6 +62,19 @@ const DEFAULT_STYLES = {
     '.rdw-embedded-modal button': {
       color: 'black',
     },
+    '.rdw-link-modal': {
+      backgroundColor: 'gray',
+      color: 'white',
+    },
+    '.rdw-link-modal input': {
+      color: 'black',
+    },
+    '.rdw-link-modal label': {
+      color: 'black',
+    },
+    '.rdw-link-modal button': {
+      color: 'black',
+    },
   },
 };
 
