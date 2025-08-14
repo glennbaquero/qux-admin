@@ -114,8 +114,8 @@ const EditQuxProduct: FC = () => {
           </Box> */}
           </Flex>
         </form>
-        <ChannelList data={data?.data} />
-        <SKUListInfo data={data?.data} />
+        <ChannelList productId={productId} />
+        <SKUListInfo productId={productId} />
         <Logs data={data?.data?.logs} />
       </FormProvider>
     </PageContainer>

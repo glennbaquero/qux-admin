@@ -13,7 +13,7 @@ import { FC, ReactElement, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 
-const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
+const SKUListInfo: FC<{ productId?: any }> = ({ productId }) => {
   const setIds = useIdsList((e) => e.setIds);
   const setId = useById((e) => e.setId);
   const { searchText, page, setPage } = useSearch((e) => ({
@@ -31,7 +31,7 @@ const SKUListInfo: FC<{ data?: any }> = ({ data }) => {
 
   const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const { data: response, refetch } = useQuery(['products', data?.id, searchText, page], FETCH_SKUS, errorHandler);
+  const { data: response, refetch } = useQuery(['products', productId, searchText, page], FETCH_SKUS, errorHandler);
 
   useEffect(() => {
     if (currentNav === 'edit-qux-product') {

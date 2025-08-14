@@ -14,7 +14,7 @@ import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
 import { toast } from 'utils/toast';
 
-const ChannelList: FC<{ data?: any }> = ({ data }) => {
+const ChannelList: FC<{ productId?: any }> = ({ productId }) => {
   const setIds = useIdsList((e) => e.setIds);
 
   const { searchText, page, setPage } = useSearch((e) => ({
@@ -26,7 +26,7 @@ const ChannelList: FC<{ data?: any }> = ({ data }) => {
   const [currentNav] = useNavigation((e) => [e.page, e.setPage]);
 
   const { data: responseFromChannels, refetch } = useQuery(
-    ['channels', data?.id, searchText, page],
+    ['channels', productId, searchText, page],
     FETCH_PRODUCT_CHANNELS,
     errorHandler
   );
