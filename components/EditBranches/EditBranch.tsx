@@ -61,6 +61,10 @@ const EditBranch: FC = () => {
 
     formData.append('name', val.name ?? data?.data?.name);
     formData.append('address', val.address ?? data?.data?.address);
+    formData.append('address_2', val.address_2 ?? data?.data?.address_2);
+    formData.append('zip_code', val.zip_code ?? data?.data?.zip_code);
+    formData.append('state', val.state ?? data?.data?.state);
+    formData.append('city', val.city ?? data?.data?.city);
     formData.append('timezone', val.timezone ?? data?.data?.timezone);
     formData.append('show_cut_off_hours', val.show_cut_off_hours ?? data?.data?.show_cut_off_hours);
 

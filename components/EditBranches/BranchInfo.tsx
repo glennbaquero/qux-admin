@@ -153,6 +153,46 @@ const BranchInfo: FC<{
             />
           </FormContainer>
 
+          <FormContainer label="Address 2">
+            <Controller
+              control={control}
+              name="address_2"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.address_2} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="City">
+            <Controller
+              control={control}
+              name="city"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.city} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="State">
+            <Controller
+              control={control}
+              name="state"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.state} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
+          <FormContainer label="Zip Code">
+            <Controller
+              control={control}
+              name="zip_code"
+              render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                <TextField type="text" value={value ?? data?.zip_code} onChange={onChange} onBlur={onBlur} />
+              )}
+            />
+          </FormContainer>
+
           <FormContainer label="Timezone">
             <Controller
               control={control}
