@@ -1,4 +1,18 @@
-import { Box, Button, Checkbox, Image, Menu, MenuButton, MenuItem, MenuList, Stack } from '@chakra-ui/react';
+import { CopyIcon } from '@chakra-ui/icons';
+import {
+  Box,
+  Button,
+  Checkbox,
+  Flex,
+  Image,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Stack,
+  Text,
+  chakra,
+} from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
@@ -17,7 +31,7 @@ import { useQuery } from 'react-query';
 const Editor = dynamic<EditorProps>(() => import('react-draft-wysiwyg').then((mod) => mod.Editor), { ssr: false });
 
 const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, channel, setChannel }) => {
-  const { control } = useFormContext();
+  const { control, watch, setValue } = useFormContext();
   const setCurrentNav = useNavigation((state) => state.setPage);
   const setProductId = useById((e) => e.setId);
   const [recurringMonthly, setRecurringMonthly] = useState(data?.recurring_monthly);
@@ -33,7 +47,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
 
   const [specEditor, setSpecEditor] = useState<any>(EditorState.createEmpty());
   const [overview, setOverview] = useState<any>(EditorState.createEmpty());
-  // const channelImage = watch('channel_image');
+  const channelImage = watch('channel_image');
   // const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   // const onEditorStateChange = (editorState): void => {
@@ -76,16 +90,16 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
     }, 500);
   }, channel);
 
-  // const removeChannel = (index): void => {
-  //   const temp = [...channel];
-  //   temp.splice(index, 1);
+  const removeChannel = (index): void => {
+    const temp = [...channel];
+    temp.splice(index, 1);
 
-  //   setChannel(temp);
-  // };
+    setChannel(temp);
+  };
 
-  // const addNewChannel = (): void => {
-  //   setChannel((data) => [...data, { name: '', image: '' }]);
-  // };
+  const addNewChannel = (): void => {
+    setChannel((data) => [...data, { name: '', image: '' }]);
+  };
 
   useEffect(() => {
     quxProductTypes.forEach((type) => {
@@ -447,7 +461,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
           <br />
           <Reports data={data?.reports} title="Product Reports" />
           <br />
-          {/* {type?.name === 'Digital' ? (
+          {type?.name === 'Digital' ? (
             <>
               {channel?.map((content, index) => {
                 return (
@@ -462,15 +476,15 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
                       />
                     </FormContainer>
 
-                    <Image src={content?.image_url} width="100px" height="100px" fallbackSrc={fallbackImgSrc} />
-                      <Button
-                        variant="ghost"
-                        colorScheme="black"
-                        height="24px"
-                        onClick={(): void => {
-                          navigator.clipboard.writeText(content?.image_url);
-                        }}
-                      >
+                    {/* <Image src={content?.image_url} width="100px" height="100px" fallbackSrc={fallbackImgSrc} /> */}
+                    <Button
+                      variant="ghost"
+                      colorScheme="black"
+                      height="24px"
+                      onClick={(): void => {
+                        navigator.clipboard.writeText(content?.image_url);
+                      }}
+                    >
                       <CopyIcon />
                     </Button>
                     <FormContainer label=" Channel Image">
@@ -527,7 +541,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
             </>
           ) : (
             ''
-          )} */}
+          )}
         </Box>
         <Stack direction="row" justifyContent="flex-end">
           <Button borderRadius="5px" variant="transparent" onClick={(): void => setCurrentNav('qux-webstore')}>
