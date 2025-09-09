@@ -62,6 +62,16 @@ export interface PortalData {
   created_at: string;
   updated_at: string;
 }
+export interface AllReportData {
+  id: string;
+  reason: string;
+  reported_by: string;
+  reported_user: string;
+  category: string;
+  sub_category: string;
+  screenshots: object;
+  created_at: string;
+}
 
 export interface CardData {
   id: string;
@@ -305,7 +315,6 @@ export interface Portals {
   data: PortalData[];
   meta: ResponseMeta;
 }
-
 export interface Cards {
   data: CardData[];
   meta: ResponseMeta;
@@ -420,6 +429,10 @@ export interface Branch {
   data: BranchData[];
   meta: ResponseMeta;
 }
+export interface AllReports {
+  data: AllReportData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -448,4 +461,5 @@ export type ResponseTypes =
   | BillersData[]
   | KeyVaultData[]
   | BranchData[]
+  | AllReportData[]
   | AffiliateCodeOrderData[];

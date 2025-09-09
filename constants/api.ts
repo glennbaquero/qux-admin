@@ -7,6 +7,7 @@ import {
   AffiliateCodeOrders,
   Affiliates,
   Agreements,
+  AllReports,
   Banners,
   BillerCategories,
   Billers,
@@ -127,6 +128,12 @@ export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise
     localStorage.QUX_USER_TOKEN
   );
 
+export const FETCH_REPORTS = async ({ queryKey }: QueryFunctionContext): Promise<AllReports> =>
+  await getData<AllReports>(
+    `admin/reports/list?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
 export const FETCH_AFFILIATE_CODES = async ({ queryKey }: QueryFunctionContext): Promise<Affiliates> =>
   await getData<Affiliates>(
     `admin/affiliates/codes?search=${queryKey[1]}&page=${queryKey[2]}`,
@@ -204,6 +211,9 @@ export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promi
 
 export const FETCH_REFERRAL_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/referrals/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_REPORT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/reports/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/orders/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);

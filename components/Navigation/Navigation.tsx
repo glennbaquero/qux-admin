@@ -68,6 +68,7 @@ import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditReferral from '@components/EditReferral/EditReferral';
+import EditReport from '@components/EditReport';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditStream from '@components/EditStream';
@@ -91,6 +92,7 @@ import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AllProducts from '@components/NavLists/Products/AllProducts';
 import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
 import RemoteEvents from '@components/NavLists/RemoteEvents/RemoteEvents';
+import AllReports from '@components/NavLists/Reports/AllReports';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
@@ -133,6 +135,8 @@ const Navigation: FC = () => {
     'reported-user': <ReportedUser />,
     'portal-manager': <AllPortals />,
     'all-portals': <AllPortals />,
+    'all-reports': <AllReports />,
+    'qux-connex-reports': <AllReports />,
     'remote-events': <RemoteEvents />,
     logs: <Logs />,
     'reported-portals': <ReportedPortals />,
@@ -161,6 +165,7 @@ const Navigation: FC = () => {
     'edit-sub-category': <EditSubCategory />,
     'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
+    'edit-report': <EditReport />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
     'keys-and-vaults': <KeyAndVaultList />,

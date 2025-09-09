@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Checkbox } from '@chakra-ui/react';
 import React from 'react';
-
 export type Reports = string[];
 
 export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
@@ -194,6 +193,29 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   {
     name: 'Youtube Link',
     key: 'youtube_link',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const REPORT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Reported By',
+    key: 'reported_by',
+  },
+  {
+    name: 'Room ID',
+    key: 'room_id',
+  },
+  {
+    name: 'Category',
+    key: 'category',
   },
   {
     name: 'Action',
