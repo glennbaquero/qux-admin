@@ -1256,6 +1256,10 @@ export const ratings = [
 
 export const agreementsType = [
   {
+    name: 'App Agreement',
+    key: 'app_agreement',
+  },
+  {
     name: 'App Developer',
     key: 'app_developer',
   },
