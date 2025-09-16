@@ -1,16 +1,19 @@
 import {
   Box,
   Button,
+  chakra,
   Checkbox,
   Flex,
+  FormControl,
+  FormLabel,
   Image,
   Menu,
   MenuButton,
   MenuItem,
   MenuList,
   Stack,
+  Switch,
   Text,
-  chakra,
 } from '@chakra-ui/react';
 import Reports from '@components/EditUser/Reports';
 import FormContainer from '@components/FormContainer';
@@ -34,6 +37,7 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
   const [bonusEnabled] = useState(data?.bonus_enabled);
   const cancelUrl = (localStorage.getItem('storeNav') as any) ?? 'all-stores';
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
+  const [showStore, setShowStore] = useState(data?.show_store);
 
   // const { setTitleAndContent, setVisible, setUrl, setNav } = useUpdateModal((e) => ({
   //   setTitleAndContent: e.setTitleAndContent,
@@ -112,6 +116,21 @@ const MerchantStoreInfo: FC<{ data?: any }> = ({ data }) => {
               )}
             />
           </FormContainer>
+
+          <FormControl display="flex" alignItems="left">
+            <FormLabel htmlFor="show_store" mb="0">
+              Show Store
+            </FormLabel>
+            <Switch
+              id="show_store"
+              onChange={(): void => {
+                setShowStore(!showStore);
+                setValue('watchHide', !showStore);
+              }}
+              isChecked={showStore}
+              size="lg"
+            />
+          </FormControl>
 
           <FormContainer label="Avatar">
             <chakra.input type="file" id="avatar" d="none" onChange={(e): void => setValue('avatar', e.target.files)} />

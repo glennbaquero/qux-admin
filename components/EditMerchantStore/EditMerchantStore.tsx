@@ -40,6 +40,7 @@ const EditPortal: FC = () => {
     formData.append('status', val.status ?? data?.status);
     formData.append('enable_bonus', val.bonus_enabled ?? data?.enable_bonus);
     formData.append('avatar', val.avatar ? val.avatar[0] : '');
+    formData.append('show_store', val.watchHide);
     formData.append('background_image', val.background_image ? val.background_image[0] : '');
     mutate(formData as any);
   };
