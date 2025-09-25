@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Checkbox } from '@chakra-ui/react';
 import React from 'react';
-
 export type Reports = string[];
 
 export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
@@ -194,6 +193,29 @@ export const PORTAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   {
     name: 'Youtube Link',
     key: 'youtube_link',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const REPORT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Reported By',
+    key: 'reported_by',
+  },
+  {
+    name: 'Room ID',
+    key: 'room_id',
+  },
+  {
+    name: 'Category',
+    key: 'category',
   },
   {
     name: 'Action',
@@ -722,6 +744,25 @@ export const PRODUCTS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   },
 ];
 
+export const STORE_BRANCH_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Address',
+    key: 'address',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const SKU_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -792,6 +833,37 @@ export const CHANNELS_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement
   {
     name: 'Visibility',
     key: 'visible',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
+export const KEYVAULT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'ID',
+    key: 'id',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Stock',
+    key: 'stock',
+  },
+  {
+    name: 'Price',
+    key: 'price',
+  },
+  {
+    name: 'Seller',
+    key: 'seller',
   },
   {
     name: 'Action',
@@ -930,6 +1002,7 @@ export const status = [
 
 export const accountStatus = ['Active', 'Inactive'];
 export const portalStatus = ['Draft', 'Published'];
+export const customFormFieldTypes = ['Upload', 'Text', 'Checkbox'];
 export const affiliateStatus = ['Approve', 'Reject'];
 export const boxStatus = ['Active', 'Ban'];
 

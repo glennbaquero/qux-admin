@@ -48,6 +48,7 @@ import AddCategory from '@components/AddCategory/AddCategory';
 import AddGiftCard from '@components/AddGiftCard';
 import AddHSACard from '@components/AddHSACard/AddHSACard';
 import AddImageBanner from '@components/AddImageBanner';
+import AddKeyAndVault from '@components/AddKeyAndVault';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
@@ -57,14 +58,17 @@ import EditAds from '@components/EditAds/EditAds';
 import EditAgreement from '@components/EditAgreement';
 import EditBiller from '@components/EditBiller';
 import EditBillerCategory from '@components/EditBillerCategory/EditCategory';
+import EditBranch from '@components/EditBranches/EditBranch';
 import EditCategory from '@components/EditCategory/EditCategory';
 import EditGiftCard from '@components/EditGiftCard';
 import EditHSACard from '@components/EditHSACard';
 import EditImageBanner from '@components/EditImageBanner/EditImageBanner';
+import EditKeyAndVault from '@components/EditKeyAndVault';
 import EditMainCategory from '@components/EditMainCategory/EditCategory';
 import EditNotification from '@components/EditNotification';
 import EditProduct from '@components/EditProducts/EditProduct';
 import EditReferral from '@components/EditReferral/EditReferral';
+import EditReport from '@components/EditReport';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditStream from '@components/EditStream';
@@ -79,6 +83,7 @@ import EditAppPage from '@components/NavLists/AppStoreHomePage/EditPage';
 import AddNewHomePage from '@components/NavLists/HomePage/AddNewHomePage';
 import EditHomePage from '@components/NavLists/HomePage/EditHomePage';
 import HomeTableList from '@components/NavLists/HomePage/HomeTableList';
+import KeyAndVaultList from '@components/NavLists/KeyAndVaults/KeyAndVaultList';
 import Logs from '@components/NavLists/Logs/Logs';
 import Notifications from '@components/NavLists/Notifications/Notifications';
 import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
@@ -88,6 +93,7 @@ import AllEasyPortal from '@components/NavLists/Portals/AllEasyPortal';
 import AllProducts from '@components/NavLists/Products/AllProducts';
 import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
 import RemoteEvents from '@components/NavLists/RemoteEvents/RemoteEvents';
+import AllReports from '@components/NavLists/Reports/AllReports';
 import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage';
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
@@ -103,6 +109,7 @@ const Navigation: FC = () => {
     'user-account-manager': <Referrals />,
     'add-new-user': <AddNewUser />,
     'add-agreement': <AddAgreement />,
+    'add-keys-and-vaults': <AddKeyAndVault />,
     'add-biller-category': <AddBillerCategory />,
     'add-wordpress-encrypted-page': <AddWordpressEncryptedPage />,
     'add-hsa-card': <AddHSACard />,
@@ -130,6 +137,8 @@ const Navigation: FC = () => {
     'portal-manager': <AllPortals />,
     'all-portals': <AllPortals />,
     'all-easy-portals': <AllEasyPortal />,
+    'all-reports': <AllReports />,
+    'qux-connex-reports': <AllReports />,
     'remote-events': <RemoteEvents />,
     logs: <Logs />,
     'reported-portals': <ReportedPortals />,
@@ -143,12 +152,14 @@ const Navigation: FC = () => {
     'edit-hsa-card': <EditHSACard />,
     'edit-corporate': <EditCorporate />,
     'edit-ssn-info': <EditSSNInfo />,
+    'edit-branch': <EditBranch />,
     'all-stores': <AllStores />,
     'reported-products': <ReportedProducts />,
     'reported-stores': <ReportedStores />,
     'banned-stores': <BannedStores />,
     'edit-product': <EditProduct />,
     'edit-agreement': <EditAgreement />,
+    'edit-key-vault': <EditKeyAndVault />,
     'edit-main-category': <EditMainCategory />,
     'edit-biller-category': <EditBillerCategory />,
     'edit-biller': <EditBiller />,
@@ -156,8 +167,10 @@ const Navigation: FC = () => {
     'edit-sub-category': <EditSubCategory />,
     'edit-qux-product': <EditQuxProduct />,
     'edit-portal': <EditPortal />,
+    'edit-report': <EditReport />,
     'edit-merchant-store': <EditMerchantStore />,
     'all-ads': <AllAds />,
+    'keys-and-vaults': <KeyAndVaultList />,
     'all-agreements': <AgreementList />,
     'all-wordpress-encrypted-page': <WordpressEncryptedPages />,
     'reported-ads': <ReportedAds />,

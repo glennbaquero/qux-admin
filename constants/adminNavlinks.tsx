@@ -13,6 +13,10 @@ const adminNavLinks: {
   role?: any;
 }[] = [
   {
+    link: 'all-reports',
+    sublist: [{ link: 'qux-connex-reports' }],
+  },
+  {
     link: 'affiliates-referrals',
     sublist: [
       // { link: 'all-users', role: 'auditor' },
@@ -74,7 +78,7 @@ const adminNavLinks: {
   // },
   {
     link: 'qux-webstore',
-    sublist: [{ link: 'products' }, { link: 'affiliates' }],
+    sublist: [{ link: 'products' }, { link: 'affiliates' }, { link: 'keys-and-vaults' }],
     role: 'accountant',
   },
   // {

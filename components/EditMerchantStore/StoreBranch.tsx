@@ -1,0 +1,86 @@
+import { Box, Stack } from '@chakra-ui/react';
+import MenuBuilder from '@components/MenuBuilder';
+import Table from '@components/Table';
+import TableControls from '@components/TableControls';
+import useById from '@store/useById';
+import useIdsList from '@store/useIdsList';
+import useNavigation from '@store/useNavigation';
+import useSearch from '@store/useSearch';
+import { FETCH_STORE_BRANCHES } from 'constants/api';
+import { STORE_BRANCH_HEADING } from 'constants/mockData';
+import { FC, ReactElement, useEffect, useState } from 'react';
+import { useQuery } from 'react-query';
+import errorHandler from 'utils/errorHandler';
+
+const StoreBranch: FC<{ data?: any }> = ({ data }) => {
+  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const setIds = useIdsList((e) => e.setIds);
+  const setBranchId = useById((e) => e.setId);
+
+  const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
+    searchText: e.searchText,
+    page: e.page,
+    setPage: e.setPage,
+    setSearchText: e.setSearchText,
+  }));
+
+  const { data: response } = useQuery(['branches', data?.id, searchText, page], FETCH_STORE_BRANCHES, errorHandler);
+
+  // const setPage = useNavigation((e) => e.setPage);
+
+  useEffect(() => {
+    setPage(1);
+    setSearchText('');
+  }, [currentNav, setPage]);
+  const setIdHandler = (ids): void => {
+    setIds(ids as number[]);
+  };
+
+  const [checkedAll, setCheckedAll] = useState(false);
+
+  return (
+    <Box bg="gray.600" w="100%" h="auto" mr="24px" borderRadius="10px">
+      <Stack m="30px" spacing="5rem">
+        <TableControls
+          name="Store Branch"
+          currentPage={response?.meta.current_page}
+          lastPage={response?.meta.last_page}
+          onNext={(): void => setPage(page + 1)}
+          onPrev={(): void => setPage(page - 1)}
+        />
+        <Table
+          heading={STORE_BRANCH_HEADING((e) => {
+            if (e.target.checked) {
+              setIds(response?.data.reduce((acc: number[], curr) => [...acc, curr.id], []) as number[]);
+              setCheckedAll(true);
+            } else {
+              setIds([]);
+              setCheckedAll(false);
+            }
+          })}
+          data={response?.data ?? []}
+          actions={(id: string): ReactElement => {
+            return (
+              <MenuBuilder
+                key={id}
+                menus={[
+                  {
+                    title: 'Edit',
+                    onClick: (): void => {
+                      setCurrentNav('edit-branch');
+                      setBranchId(+id);
+                    },
+                  },
+                ]}
+              />
+            );
+          }}
+          checkedAll={checkedAll}
+          setIdHandler={setIdHandler}
+        />
+      </Stack>
+    </Box>
+  );
+};
+
+export default StoreBranch;

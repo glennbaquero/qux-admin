@@ -47,6 +47,7 @@ const ProductInfo: FC<{ data?: any; channel?: any; setChannel }> = ({ data, chan
   const [specEditor, setSpecEditor] = useState<any>(EditorState.createEmpty());
   const [overview, setOverview] = useState<any>(EditorState.createEmpty());
   const channelImage = watch('channel_image');
+  // const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
   // const onEditorStateChange = (editorState): void => {
   //   setEditorState(draftToHtml(convertToRaw(editorState.getCurrentContent())));

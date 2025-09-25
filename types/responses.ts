@@ -38,6 +38,16 @@ export interface AgreementData {
   content: string;
   id: string;
 }
+export interface BranchData {
+  name: string;
+  zip: object;
+  delivery_fee: object;
+  shop_hours: object;
+  show_cut_off_hours: string | boolean;
+  cut_off_hours: object;
+  id: string;
+  address: string;
+}
 export interface RemoteEventData {
   key: string;
   event: string;
@@ -51,6 +61,16 @@ export interface PortalData {
   status: string;
   created_at: string;
   updated_at: string;
+}
+export interface AllReportData {
+  id: string;
+  reason: string;
+  reported_by: string;
+  reported_user: string;
+  category: string;
+  sub_category: string;
+  screenshots: object;
+  created_at: string;
 }
 
 export interface CardData {
@@ -248,6 +268,16 @@ export interface ACHData {
   created_at: string;
   updated_at: string;
 }
+export interface KeyVaultData {
+  id: string;
+  name: string;
+  description: string;
+  stock: string;
+  short_description: string;
+  price: number;
+  seller: string;
+}
+
 export interface StreamData {
   id: string;
   streamer: string;
@@ -285,7 +315,6 @@ export interface Portals {
   data: PortalData[];
   meta: ResponseMeta;
 }
-
 export interface Cards {
   data: CardData[];
   meta: ResponseMeta;
@@ -392,6 +421,18 @@ export interface Billers {
   data: BillersData[];
   meta: ResponseMeta;
 }
+export interface KeyAndVaults {
+  data: KeyVaultData[];
+  meta: ResponseMeta;
+}
+export interface Branch {
+  data: BranchData[];
+  meta: ResponseMeta;
+}
+export interface AllReports {
+  data: AllReportData[];
+  meta: ResponseMeta;
+}
 
 export type ResponseTypes =
   | UserData[]
@@ -418,4 +459,7 @@ export type ResponseTypes =
   | RemoteEventData[]
   | AgreementData[]
   | BillersData[]
+  | KeyVaultData[]
+  | BranchData[]
+  | AllReportData[]
   | AffiliateCodeOrderData[];

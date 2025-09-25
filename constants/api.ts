@@ -7,11 +7,14 @@ import {
   AffiliateCodeOrders,
   Affiliates,
   Agreements,
+  AllReports,
   Banners,
   BillerCategories,
   Billers,
+  Branch,
   Cards,
   DMCA,
+  KeyAndVaults,
   Logs,
   Merchant,
   Notifications,
@@ -126,8 +129,11 @@ export const FETCH_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise
   );
 
 export const FETCH_EASY_PORTALS = async ({ queryKey }: QueryFunctionContext): Promise<Portals> =>
-  await getData<Portals>(
-    `admin/easy-portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`,
+  await getData<Portals>(`admin/easy-portal/list/active?search=${queryKey[1]}&page=${queryKey[2]}`);
+
+export const FETCH_REPORTS = async ({ queryKey }: QueryFunctionContext): Promise<AllReports> =>
+  await getData<AllReports>(
+    `admin/reports/list?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
 
@@ -209,6 +215,9 @@ export const FETCH_WITHDRAWS = async ({ queryKey }: QueryFunctionContext): Promi
 export const FETCH_REFERRAL_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/referrals/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_REPORT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/reports/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_ORDER_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/orders/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
@@ -220,6 +229,9 @@ export const FETCH_MERCHANT = async ({ queryKey }: QueryFunctionContext): Promis
 
 export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/products/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_KEYVAULT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/key-vaults/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_AGREEMENT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/agreements/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);
@@ -266,6 +278,12 @@ export const FETCH_AFFILIATE_CODE = async ({ queryKey }: QueryFunctionContext): 
 export const FETCH_PRODUCTS = async ({ queryKey }: QueryFunctionContext): Promise<Products> =>
   await getData<Products>(
     `admin/store/${queryKey[1]}/products?search=${queryKey[2]}&page=${queryKey[3]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_STORE_BRANCHES = async ({ queryKey }: QueryFunctionContext): Promise<Branch> =>
+  await getData<Branch>(
+    `admin/store/branch/${queryKey[1]}?search=${queryKey[2]}&page=${queryKey[3]}`,
     localStorage.QUX_USER_TOKEN
   );
 
@@ -332,6 +350,9 @@ export const FETCH_BANNED_MERCHANT = async ({ queryKey }: QueryFunctionContext):
 export const FETCH_MERCHANT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/store/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
+export const FETCH_BRANCH_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/store/branch/${queryKey[1]}/info`, localStorage.QUX_USER_TOKEN);
+
 export const FETCH_ADS_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/advertisers/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
@@ -368,6 +389,12 @@ export const FETCH_DMCA_ID = async ({ queryKey }: QueryFunctionContext): Promise
 export const FETCH_ACH = async ({ queryKey }: QueryFunctionContext): Promise<ACH> =>
   await getData<ACH>(
     `admin/ach?search=${queryKey[1]}&page=${queryKey[2]}&status=${queryKey[3]}&type=${queryKey[4]}`,
+    localStorage.QUX_USER_TOKEN
+  );
+
+export const FETCH_KEYS_VAULTS = async ({ queryKey }: QueryFunctionContext): Promise<KeyAndVaults> =>
+  await getData<KeyAndVaults>(
+    `admin/key-vaults?search=${queryKey[1]}&page=${queryKey[2]}`,
     localStorage.QUX_USER_TOKEN
   );
 

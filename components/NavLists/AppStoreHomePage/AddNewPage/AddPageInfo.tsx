@@ -15,7 +15,7 @@ const AddPageInfo: FC<{ payloads }> = ({ payloads }) => {
   const type = watch('type');
   const bannerImage = watch('banner_image');
 
-  const pageContent = ['Featured Apps', 'App Banners', 'Category Paid', 'Category Free'];
+  const pageContent = ['Featured Apps', 'App Banners', 'Category Paid', 'Category Free', 'App Banners Carousel'];
 
   const bannerContent = ['App Banners'];
 

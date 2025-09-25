@@ -1,12 +1,16 @@
-import { Box, Image, Stack, Text } from '@chakra-ui/react';
+import { Box, FormControl, FormLabel, Image, Stack, Switch, Text } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
 import TextField from '@components/TextField';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import 'react-datepicker/dist/react-datepicker.css';
 import { Controller, useFormContext } from 'react-hook-form';
 
-const EditStreamInfo: FC<{ data?: any }> = ({ data }) => {
+const EditStreamInfo: FC<{ data?: any; noAds?: any; setNoAds?: any }> = ({ data, noAds, setNoAds }) => {
   const { control } = useFormContext();
+
+  useEffect(() => {
+    setNoAds(data?.no_ads);
+  }, data);
 
   const fallbackImgSrc = 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
 
@@ -61,6 +65,20 @@ const EditStreamInfo: FC<{ data?: any }> = ({ data }) => {
             </FormContainer>
           )}
         />
+
+        <Text fontSize="20px" fontWeight={600} lineHeight="1rem" mb="5" mt="7">
+          No Ads
+        </Text>
+
+        <FormControl display="flex" alignItems="left">
+          <FormLabel htmlFor="no_ads" mb="0">
+            No
+          </FormLabel>
+          <Switch id="no_ads" onChange={(): void => setNoAds(!noAds)} isChecked={noAds} size="lg" />
+          <FormLabel htmlFor="no_ads" mb="0" ml="3">
+            Yes
+          </FormLabel>
+        </FormControl>
 
         <Text fontSize="15px" lineHeight="1rem" fontWeight={500} mt="29px" mb="30px">
           Web Watcher: {data?.statistic?.totalWebRTCWatchersCount}

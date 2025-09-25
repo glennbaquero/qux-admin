@@ -18,7 +18,7 @@ const AddPageInfo: FC<{ payloads: PageProps }> = ({ payloads }) => {
   // const type = watch('type', defaultValue);
   const [type, setType] = useState(defaultValue);
 
-  const pageContent = ['Featured Apps', 'App Banners'];
+  const pageContent = ['Featured Apps', 'App Banners', 'App Banners Carousel'];
 
   const bannerContent = ['App Banners'];
   const bannerTypes = bannerContent.filter((q) => q === type?.label)[0];
