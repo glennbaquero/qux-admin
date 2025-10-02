@@ -50,6 +50,7 @@ const AddNewUser: FC = () => {
       ssn: '12345',
       bank_name: 'TD Bank',
       dob: '1997-01-24',
+      disable_otp_rq: true,
     } as any);
   };
 
