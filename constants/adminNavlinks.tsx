@@ -17,6 +17,9 @@ const adminNavLinks: {
     sublist: [{ link: 'qux-connex-reports' }],
   },
   {
+    link: 'all-users',
+  },
+  {
     link: 'affiliates-referrals',
     sublist: [
       // { link: 'all-users', role: 'auditor' },

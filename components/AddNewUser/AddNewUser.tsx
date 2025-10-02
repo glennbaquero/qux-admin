@@ -8,7 +8,6 @@ import { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import { toast } from 'utils/toast';
-import AddAccountStatus from './AddAccountStatus';
 import AddPersonalInfo from './AddPersonalInfo';
 
 const AddNewUser: FC = () => {
@@ -35,81 +34,24 @@ const AddNewUser: FC = () => {
     await mutate({
       firstname: val.firstname,
       lastname: val.lastname,
-      content_creator_aggreement: val.content_creator_aggreement ?? false,
-      merchant_aggreement: val.merchant_aggreement ?? false,
-      advertiser_aggreement: val.advertiser_aggreement ?? false,
-      purchaser_aggreement: val.purchaser_aggreement ?? false,
-      organization_agreement: val.organization_agreement ?? false,
       email: val.email,
       username: val.username,
-      status: val.status,
-      roles: val.roles,
-      contact_number: val.contact_number,
       password: val.password,
       password_confirmation: val.password_confirmation,
+      billing_address: 'address 1',
+      address_2: 'address 2',
+      city: 'City',
+      state: 'TX',
+      zip: '73301',
+      phone_number: '1234567890',
+      account_number: '2222222251',
+      account_name: 'Qux User',
+      routing_number: '312293505',
+      ssn: '12345',
+      bank_name: 'TD Bank',
+      dob: '1997-01-24',
     } as any);
   };
-  // const { isLoading, mutate } = useMutation(
-  //   async ({
-  //     firstname,
-  //     lastname,
-  //     email,
-  //     password,
-  //     password_confirmation,
-  //     contact_number,
-  //     username,
-  //     // role,
-  //     status,
-  //     roles
-  //   }: CreateUserProps) => {
-  //     const params = qs.stringify({
-  //       firstname,
-  //       lastname,
-  //       email,
-  //       password,
-  //       password_confirmation,
-  //       contact_number,
-  //       username,
-  //       // role,
-  //       status,
-  //       roles
-  //     });
-
-  //     return axios.post(`${STAGING_URL}/admin/users/create?${params}`, null, {
-  //       headers: {
-  //         Authorization: `Bearer ${user?.token}`,
-  //       },
-  //     });
-  //   },
-  //   {
-  //     onSuccess: ({ data }) => {
-  //       if (data.status.success) {
-  //         setNav('all-users');
-  //         toast(`${data?.status.message}`);
-  //       }
-  //     },
-  //     onError: (ex: XMLHttpRequest) => {
-  //       console.error(ex); // eslint-disable-line
-  //       toast(`${ex.response.data.error}`, { status: 'error' });
-  //     },
-  //   }
-  // );
-
-  // const onSubmit: SubmitHandler<FieldValues> = async ({
-  //   firstname,
-  //   lastname,
-  //   email,
-  //   password,
-  //   password_confirmation,
-  //   contact_number,
-  //   username,
-  //   // role,
-  //   status,
-  //   roles,
-
-  // }): Promise<void> => {
-  //   mutate({ firstname, lastname, email, password, password_confirmation, contact_number, username,  status, roles }); //role,
-  // };
 
   return (
     <PageContainer>
@@ -130,7 +72,6 @@ const AddNewUser: FC = () => {
                 </Button>
               </Stack>
             </Stack>
-            <AddAccountStatus />
           </Flex>
         </form>
       </FormProvider>

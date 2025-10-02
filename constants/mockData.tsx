@@ -9,25 +9,21 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
     key: 'check_box',
   },
   {
-    name: 'Box ID',
-    key: 'box_id',
+    name: 'Full Name',
+    key: 'fullname',
+  },
+  {
+    name: 'Username',
+    key: 'username',
   },
   {
     name: 'Email',
     key: 'email',
   },
-  {
-    name: 'Type of account',
-    key: 'type_of_account',
-  },
-  {
-    name: 'Status',
-    key: 'status',
-  },
-  {
-    name: 'Action',
-    key: 'actions',
-  },
+  // {
+  //   name: 'Action',
+  //   key: 'actions',
+  // },
 ];
 
 export const REFERRAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
