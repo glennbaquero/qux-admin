@@ -45,8 +45,8 @@ const ReportInfo: FC<{ data?: any }> = ({ data }) => {
                     src={img}
                     fallbackSrc={fallbackImgSrc}
                     alt={`screenshot-${idx}`}
-                    width="120px"
-                    height="120px"
+                    width="auto"
+                    height="auto"
                     objectFit="cover"
                     borderRadius="10px"
                     border="2px solid #444"
