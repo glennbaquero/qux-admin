@@ -33,13 +33,13 @@ const ReportInfo: FC<{ data?: any }> = ({ data }) => {
             <TextField defaultValue={data?.created_at ?? ''} type="text" isDisabled />
           </FormContainer>
 
-          {Array.isArray(data?.screenshots) && data.screenshots.length > 0 && (
+          {Array.isArray(data?.attachments) && data.attachments.length > 0 && (
             <Box mt="2rem">
               <Text fontWeight="bold" color="white" mb="1rem">
                 Screenshots
               </Text>
               <SimpleGrid columns={[2, null, 3]} spacing="10px">
-                {data.screenshots.map((img: string, idx: number) => (
+                {data.attachments.map((img: string, idx: number) => (
                   <Image
                     key={idx}
                     src={img}
