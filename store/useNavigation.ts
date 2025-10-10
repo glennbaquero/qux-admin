@@ -110,6 +110,7 @@ export type Pages =
   | 'edit-gift-card'
   | 'edit-hsa-card'
   | 'qux-pay-plugin'
+  | 'qux-product-sync-plugin'
   | 'setting'
   | 'subscribers'
   | 'logs'

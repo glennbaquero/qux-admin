@@ -90,6 +90,7 @@ import AddNewPage from '@components/NavLists/PortalHomePage/AddNewPage';
 import EditPage from '@components/NavLists/PortalHomePage/EditPage';
 import PageTableList from '@components/NavLists/PortalHomePage/PageTableList';
 import AllProducts from '@components/NavLists/Products/AllProducts';
+import QuxProductSyncPlugin from '@components/NavLists/QuxProductSyncPlugin';
 import Referrals from '@components/NavLists/RegistrationReferrals/Referrals';
 import RemoteEvents from '@components/NavLists/RemoteEvents/RemoteEvents';
 import AllReports from '@components/NavLists/Reports/AllReports';
@@ -213,6 +214,7 @@ const Navigation: FC = () => {
     'edit-affiliate-code': <EditAffiliateCode />,
     'h-s-a-and-debit-card': <HSACardList />,
     'qux-pay-plugin': <QuxPayPlugin />,
+    'qux-product-sync-plugin': <QuxProductSyncPlugin />,
     'legal-notes': <Note />,
     subscribers: <Subscribers />,
   };
