@@ -683,6 +683,13 @@ const TableController: FC<TableControllerProps> = ({
                 Add Keys and Vaults
               </Button>
             )}
+
+            {name === 'All Stream Achievement' && (
+              <Button variant="add" onClick={(): void => setCurrentNav('add-stream-achievement')}>
+                Add Stream Achievement
+              </Button>
+            )}
+
             {(name === 'All Orders' || name === 'Card Manager' || name === 'HSA And Debit Card Manager') && (
               <Button variant="add" onClick={(): void => exportMutation()} isLoading={isLoading}>
                 Export

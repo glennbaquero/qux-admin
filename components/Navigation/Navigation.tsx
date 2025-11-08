@@ -51,6 +51,7 @@ import AddImageBanner from '@components/AddImageBanner';
 import AddKeyAndVault from '@components/AddKeyAndVault';
 import AddProduct from '@components/AddProducts/AddProduct';
 import AddSKU from '@components/AddSKU/AddSKU';
+import AddStreamAchievement from '@components/AddStreamAchievement';
 import AddSubCategory from '@components/AddSubCategory/AddSubCategory';
 import AddWordpressEncryptedPage from '@components/AddWordpressEncryptedPage/AddWordpressEncryptedPage';
 import EditACHFile from '@components/EditACH/EditACHFile';
@@ -72,6 +73,7 @@ import EditReport from '@components/EditReport';
 import EditSKU from '@components/EditSKU/EditSKU';
 import EditSSNInfo from '@components/EditSSNInfo';
 import EditStream from '@components/EditStream';
+import EditStreamAchievement from '@components/EditStreamAchievement';
 import EditSubCategory from '@components/EditSubCategory/EditSubCategory';
 import EditWordpressEncryptedPage from '@components/EditWordpressEncryptedPage/EditWordpressEncryptedPage';
 import AllAchFiles from '@components/NavLists/AchFile/AllAchFiles';
@@ -98,6 +100,7 @@ import AddNewStorePage from '@components/NavLists/StoreHomePage/AddNewStorePage'
 import EditStorePage from '@components/NavLists/StoreHomePage/EditStorePage';
 import StorePageTableList from '@components/NavLists/StoreHomePage/StorePageTableList';
 import AllStream from '@components/NavLists/Stream/AllStream';
+import StreamAchievements from '@components/NavLists/Stream/StreamAchievements';
 import WordpressEncryptedPages from '@components/NavLists/WordpressEncryptedPages/WordpressEncryptedPages';
 import { FC } from 'react';
 
@@ -192,6 +195,8 @@ const Navigation: FC = () => {
     'home-edit': <EditHomePage />,
     'app-page-edit': <EditAppPage />,
     'all-dmca': <AllDMCA />,
+    'add-stream-achievement': <AddStreamAchievement />,
+    'stream-achievements': <StreamAchievements />,
     'all-store-categories': <AllStoreCategories />,
     'all-biller-categories': <AllBillerCategories />,
     'all-banners': <AllBanners />,
@@ -206,6 +211,7 @@ const Navigation: FC = () => {
     'qux-webstore': <AllProducts />,
     'add-new-product': <AddProduct />,
     'edit-sku': <EditSKU />,
+    'edit-stream-achievement': <EditStreamAchievement />,
     'add-sku': <AddSKU />,
     'add-category': <AddCategory />,
     'add-sub-category': <AddSubCategory />,

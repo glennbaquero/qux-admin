@@ -24,6 +24,7 @@ import {
   Referrals,
   RemoteEvents,
   StoreCategories,
+  StreamAchievements,
   Streams,
   Users,
   Viewers,
@@ -97,6 +98,12 @@ export const FETCH_USER_CORPORATES = async ({ queryKey }: QueryFunctionContext):
 
 export const FETCH_STREAMS = async ({ queryKey }: QueryFunctionContext): Promise<Streams> =>
   await getData<Streams>(`admin/streams?search=${queryKey[1]}&page=${queryKey[2]}`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_STREAM_ACHIEVEMENTS = async ({ queryKey }: QueryFunctionContext): Promise<StreamAchievements> =>
+  await getData<StreamAchievements>(
+    `admin/achievements?search=${queryKey[1]}&page=${queryKey[2]}`,
+    localStorage.QUX_USER_TOKEN
+  );
 
 export const FETCH_NOTIFICATIONS = async ({ queryKey }: QueryFunctionContext): Promise<Notifications> =>
   await getData<Notifications>(
@@ -229,6 +236,9 @@ export const FETCH_PRODUCT_ID = async ({ queryKey }: QueryFunctionContext): Prom
 
 export const FETCH_KEYVAULT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/key-vaults/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
+
+export const FETCH_STREAMACHIEVEMENT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
+  await getData<any>(`admin/achievements/${queryKey[1]}/show`, localStorage.QUX_USER_TOKEN);
 
 export const FETCH_AGREEMENT_ID = async ({ queryKey }: QueryFunctionContext): Promise<any> =>
   await getData<any>(`admin/agreements/show/${queryKey[1]}`, localStorage.QUX_USER_TOKEN);

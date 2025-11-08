@@ -138,6 +138,33 @@ export const STREAM_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>)
   },
 ];
 
+export const STREAM_ACHIEVEMENT_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
+  {
+    name: <Checkbox bg="white" onChange={onClick} />,
+    key: 'check_box',
+  },
+  {
+    name: 'Name',
+    key: 'name',
+  },
+  {
+    name: 'Section',
+    key: 'section_formatted',
+  },
+  {
+    name: 'Type',
+    key: 'type_formatted',
+  },
+  {
+    name: 'Total Requirements',
+    key: 'total_achievement_count',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
+];
+
 export const NOTIFICATION_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [
   {
     name: <Checkbox bg="white" onChange={onClick} />,
@@ -1266,5 +1293,31 @@ export const agreementsType = [
   {
     name: 'Merchant',
     key: 'merchant',
+  },
+];
+
+export const streamAchievementTypes = [
+  {
+    name: 'Viewers',
+    key: 'viewers',
+  },
+  {
+    name: 'Subscribers',
+    key: 'subscriptions',
+  },
+  {
+    name: 'Goal',
+    key: 'count',
+  },
+];
+
+export const streamAchievementSections = [
+  {
+    name: 'Badge',
+    key: 'badge',
+  },
+  {
+    name: 'Emoji',
+    key: 'emoji',
   },
 ];

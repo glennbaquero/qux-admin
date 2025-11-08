@@ -288,6 +288,14 @@ export interface StreamData {
   stream_id: string;
   user_id: string;
 }
+export interface StreamAchievementData {
+  id: string;
+  name: string;
+  total_achievement_count: string | number;
+  type: string;
+  can_achieve_after: any;
+  connected_achievements: any;
+}
 export interface NotificationData {
   id: string;
   user_id: string;
@@ -370,7 +378,10 @@ export interface Streams {
   data: StreamData[];
   meta: ResponseMeta;
 }
-
+export interface StreamAchievements {
+  data: StreamAchievementData[];
+  meta: ResponseMeta;
+}
 export interface Notifications {
   data: NotificationData[];
   meta: ResponseMeta;
@@ -462,4 +473,5 @@ export type ResponseTypes =
   | KeyVaultData[]
   | BranchData[]
   | AllReportData[]
+  | StreamAchievementData[]
   | AffiliateCodeOrderData[];

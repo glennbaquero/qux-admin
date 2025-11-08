@@ -40,7 +40,7 @@ const adminNavLinks: {
   // },
   {
     link: 'all-streams',
-    sublist: [],
+    sublist: [{ link: 'stream-achievements' }],
   },
   {
     link: 'all-notifications',
