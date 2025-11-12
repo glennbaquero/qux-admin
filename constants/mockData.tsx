@@ -20,10 +20,14 @@ export const HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => voi
     name: 'Email',
     key: 'email',
   },
-  // {
-  //   name: 'Action',
-  //   key: 'actions',
-  // },
+  {
+    name: 'On-Hold Amount',
+    key: 'onhold_amount_in_wallet',
+  },
+  {
+    name: 'Action',
+    key: 'actions',
+  },
 ];
 
 export const REFERRAL_HEADING = (onClick: (e: React.ChangeEvent<HTMLInputElement>) => void): any => [

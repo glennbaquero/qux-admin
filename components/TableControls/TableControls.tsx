@@ -123,6 +123,18 @@ const TableController: FC<TableControllerProps> = ({
     }
   );
 
+  const { mutate: clearAllRedisWallet } = useMutation(
+    () => axios.post(`${STAGING_URL}/admin/users/clear/all-redis-wallet`, {}, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`${data.status.message}`);
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
+
   const { mutate: bulkBanMutation } = useMutation(
     (variable) => axios.post(`${STAGING_URL}/${banUrl}`, variable, options),
     {
@@ -643,9 +655,15 @@ const TableController: FC<TableControllerProps> = ({
             )}
 
             {name === 'All Users' && (
-              <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>
-                Add User
-              </Button>
+              <>
+                <Button variant="add" onClick={(): void => setCurrentNav('add-new-user')}>
+                  Add User
+                </Button>{' '}
+                &nbsp;
+                <Button variant="add" onClick={(): void => clearAllRedisWallet()}>
+                  Clear All Redis Wallet
+                </Button>
+              </>
             )}
 
             {name === 'All agreements' && (

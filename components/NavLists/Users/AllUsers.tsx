@@ -2,33 +2,21 @@ import MenuBuilder from '@components/MenuBuilder';
 import PageContainer from '@components/PageContainer';
 import Table from '@components/Table';
 import TableControls from '@components/TableControls';
-import useBannedModal from '@store/useBannedModal';
-import useById from '@store/useById';
-import useDeleteModalStore from '@store/useDeleteModal';
 import useIdsList from '@store/useIdsList';
 import useNavigation from '@store/useNavigation';
 import useSearch from '@store/useSearch';
-import { FETCH_USERS } from 'constants/api';
+import axios from 'axios';
+import { FETCH_USERS, options } from 'constants/api';
 import { HEADING } from 'constants/mockData';
+import { STAGING_URL } from 'constants/url';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 import errorHandler from 'utils/errorHandler';
+import { toast } from 'utils/toast';
 
 const AllUsers: FC = () => {
-  const { setVisible, setTitleAndContent, setUrl, setNav } = useDeleteModalStore((state) => ({
-    setVisible: state.setVisible,
-    setTitleAndContent: state.setTitleAndContent,
-    setUrl: state.setUrl,
-    setNav: state.setNav,
-  }));
-  const { setBannedModalVisible, setBannedModalTitleAndContent, setBannedUrl } = useBannedModal((state) => ({
-    setBannedModalVisible: state.setVisible,
-    setBannedModalTitleAndContent: state.setTitleAndContent,
-    setBannedUrl: state.setUrl,
-  }));
-  const [currentNav, setCurrentNav] = useNavigation((e) => [e.page, e.setPage]);
+  const [currentNav] = useNavigation((e) => [e.page, e.setPage]);
 
-  const setId = useById((e) => e.setId);
   const setIds = useIdsList((e) => e.setIds);
 
   const { searchText, setSearchText, page, setPage } = useSearch((e) => ({
@@ -45,6 +33,18 @@ const AllUsers: FC = () => {
     }
   }, [currentNav, setPage]);
 
+  const { mutate } = useMutation(
+    (variable: { id: string }) =>
+      axios.post(`${STAGING_URL}/admin/users/clear/${variable.id}/redis-wallet`, {}, options),
+    {
+      onSuccess: ({ data }) => {
+        toast(`Successfully ${data.status.message}`);
+      },
+      onError: ({ response }: any) => {
+        toast(response?.data?.message, { status: 'error' });
+      },
+    }
+  );
   const { data: response, refetch } = useQuery(['user', searchText, page], FETCH_USERS, errorHandler);
   const setIdHandler = (ids): void => {
     setIds(ids as number[]);
@@ -93,40 +93,9 @@ const AllUsers: FC = () => {
                 key={id}
                 menus={[
                   {
-                    title: 'Edit account',
+                    title: 'Clear redis wallet',
                     onClick: (): void => {
-                      setCurrentNav('edit-user');
-                      setId(+id);
-                    },
-                  },
-                  {
-                    title: 'Delete account info',
-                    onClick: (): void => {
-                      setVisible(true);
-                      setTitleAndContent(
-                        `Delete account info`,
-                        `Are you sure you want to delete the account information?`
-                      );
-                      setUrl(`admin/users/${+id}/destroy`);
-                      setNav('all-users');
-                      setTimeout(() => refetch(), 2000);
-                    },
-                  },
-                  {
-                    title: 'Ban the account',
-                    onClick: (): void => {
-                      setBannedModalVisible(true);
-                      setBannedModalTitleAndContent('Ban this account', 'Are you sure you want to ban this account?');
-                      setBannedUrl(`admin/users/${+id}/ban`);
-                      setTimeout(() => refetch(), 2000);
-                    },
-                  },
-                  {
-                    title: 'Ban the box',
-                    onClick: (): void => {
-                      setBannedModalVisible(true);
-                      setBannedModalTitleAndContent('Ban this box', 'Are you sure you want to ban this box?');
-                      setBannedUrl(`admin/users/box/${+id}/ban`);
+                      mutate({ id });
                       setTimeout(() => refetch(), 2000);
                     },
                   },
