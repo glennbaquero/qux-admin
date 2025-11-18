@@ -43,7 +43,8 @@ const AddStreamAchievement: FC = () => {
       .forEach((key, index) => {
         const fileList = val[key];
         if (fileList && fileList.length > 0) {
-          formData.append(`images[${index + 1}]`, fileList[0]);
+          formData.append(`images[${index}]`, fileList[0]);
+          formData.append(`reward_name[${index}]`, val['reward-name'][index]);
         }
       });
     mutate(formData as any);

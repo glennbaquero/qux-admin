@@ -1,11 +1,13 @@
 import { Box, Button, Flex, Stack, Text, chakra } from '@chakra-ui/react';
 import FormContainer from '@components/FormContainer';
-import { FC, useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import TextField from '@components/TextField';
+import { FC, ReactElement, useState } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 
 const ImageInfo: FC<{ data?: any }> = () => {
   const { setValue, watch } = useFormContext();
   const [imagesCount, setImagesCount] = useState(1);
+  const { control } = useFormContext();
 
   const images = Array.from({ length: imagesCount }).map((_, i) => watch(`image_${i + 1}`));
 
@@ -53,9 +55,20 @@ const ImageInfo: FC<{ data?: any }> = () => {
         </Flex>
 
         {images.map((_, idx) => (
-          <FormContainer key={`image-${idx}`} label={`Image ${idx + 1}`}>
-            {renderFileInput(`image_${idx + 1}`, watch(`image_${idx + 1}`), 'Upload image')}
-          </FormContainer>
+          <>
+            <FormContainer label="Name">
+              <Controller
+                control={control}
+                name={`reward-name[${idx}]`}
+                render={({ field: { onChange, onBlur, value } }): ReactElement => (
+                  <TextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                )}
+              />
+            </FormContainer>
+            <FormContainer key={`image-${idx}`} label={`Image ${idx + 1}`}>
+              {renderFileInput(`image_${idx}`, watch(`image_${idx}`), 'Upload image')}
+            </FormContainer>
+          </>
         ))}
       </Stack>
     </Box>
